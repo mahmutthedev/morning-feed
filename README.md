@@ -20,11 +20,9 @@ Repository → Actions → Morning feed → Run workflow. It also runs by itself
 
 ## The Apify token
 
-X posts are fetched through [Apify](https://apify.com). The token is stored as a repository secret and nowhere else:
+X posts are fetched through [Apify](https://apify.com). The token is stored as a secret inside the repository environment named `APIFY_TOKEN` (Settings → Environments → APIFY_TOKEN), and the workflow's job names that environment so it can read it.
 
-Settings → Secrets and variables → Actions → **Secrets** tab → New repository secret → name `APIFY_TOKEN`.
-
-It must be a repository secret. An environment secret, a variable, or a Codespaces or Dependabot secret is not visible to the workflow. Never put the token in a file in this repository.
+To replace the token, open that environment and update its secret. A repository secret named `APIFY_TOKEN` (Settings → Secrets and variables → Actions → Secrets tab) works as well. Never put the token in a file in this repository, and never save it as a variable: variables are printed in the run logs, which are public.
 
 ## What it costs
 

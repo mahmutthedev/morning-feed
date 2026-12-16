@@ -138,4 +138,4 @@ API calls (base `https://api.apify.com/v2`, header `Authorization: Bearer <token
 
 - [x] Run locally against the feeds reachable from the build machine; open the page in headless Chrome; fix what is wrong.
 - [x] Push; confirm the workflow run; read `report.json` from `gh-pages`; fix any feed URL that fails from GitHub's runners; confirm the page loads at the Pages address.
-- [ ] Live check of X posts against the real scraper, once the `APIFY_TOKEN` secret is visible to the workflow (it was not during the build).
+- [x] Live check of X posts against the real scraper: 23 posts from all four accounts on 2026-12-16, after pointing the job at the `APIFY_TOKEN` environment.

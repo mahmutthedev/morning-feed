@@ -54,6 +54,11 @@ def run(
     )
     token = (env.get("APIFY_TOKEN") or "").strip() or None
     posts, x_status = collect_posts_safely(config.accounts, settings, now, token, run_actor)
+    if token is None and config.accounts and env.get("TOKEN_SAVED_AS_VARIABLE") == "true":
+        x_status["error"] = (
+            "The Apify token was saved as a repository variable. Delete the variable and save it "
+            "as a repository secret named APIFY_TOKEN instead."
+        )
 
     stats = merge(archive, articles + posts, now, keep_days=settings["keep_days"])
     save_archive(archive_path, archive)

@@ -92,6 +92,12 @@ class RunTests(unittest.TestCase):
         self.assertEqual(report["archive"]["total"], 5)
         self.assertTrue((root / "site" / "index.html").exists())
 
+    def test_token_saved_as_a_variable_is_explained(self):
+        code, report = go(make_root(), env={"TOKEN_SAVED_AS_VARIABLE": "true"})
+        self.assertEqual(code, 0)
+        self.assertFalse(report["x"]["configured"])
+        self.assertIn("repository secret named APIFY_TOKEN", report["x"]["error"])
+
     def test_everything_failing_returns_1_but_still_writes_the_page(self):
         root = make_root()
         code, report = go(root, fetch=bad_fetch, actor=bad_actor)

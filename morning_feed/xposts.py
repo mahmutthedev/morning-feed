@@ -348,8 +348,13 @@ def collect_posts(
     now: datetime,
     token: Optional[str],
     run: Callable = run_actor,
+    keep_rows: bool = False,
 ) -> Tuple[List[dict], dict]:
-    """Fetch recent posts from the listed handles. Returns (posts, status). Never raises."""
+    """Fetch recent posts from the listed handles. Returns (posts, status). Never raises.
+
+    With keep_rows the untouched scraper rows are returned in status["raw_rows"], for
+    looking at what a scraper sends. The caller must take them out before reporting.
+    """
     options = settings["x"]
     dropped = {"not_on_list": 0, "reply": 0, "repost": 0, "too_old": 0, "unreadable": 0}
     status = {
@@ -398,6 +403,8 @@ def collect_posts(
 
     status["fetched"] = len(rows)
     status["row_shape"] = _shape(rows)
+    if keep_rows:
+        status["raw_rows"] = rows
     posts, seen = [], set()
     for row in rows:
         post = normalise_post(row)

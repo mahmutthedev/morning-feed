@@ -53,7 +53,9 @@ def run(
         retry_wait=0.0 if fetch else 3.0,
     )
     token = (env.get("APIFY_TOKEN") or "").strip() or None
-    posts, x_status = collect_posts_safely(config.accounts, settings, now, token, run_actor)
+    dump_rows = env.get("MF_DUMP_RAW") == "1"
+    posts, x_status = collect_posts_safely(config.accounts, settings, now, token, run_actor, dump_rows)
+    raw_rows = x_status.pop("raw_rows", None)
     if token is None and config.accounts and env.get("TOKEN_SAVED_AS_VARIABLE") == "true":
         x_status["error"] = (
             "The Apify token was saved as a repository variable. Delete the variable and save it "
@@ -86,6 +88,9 @@ def run(
     (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     shutil.copyfile(str(archive_path), str(out_dir / "archive.json"))
+    if dump_rows and raw_rows is not None:
+        # Troubleshooting only: what the scraper sent, exactly as it came.
+        (out_dir / "raw_sample.json").write_text(json.dumps(raw_rows, ensure_ascii=False, indent=1), encoding="utf-8")
 
     in_actions = env.get("GITHUB_ACTIONS") == "true"
 
@@ -112,10 +117,10 @@ def run(
     return 0 if collected_something else 1
 
 
-def collect_posts_safely(accounts, settings, now, token, run_actor):
+def collect_posts_safely(accounts, settings, now, token, run_actor, keep_rows=False):
     if run_actor is None:
-        return xposts.collect_posts(accounts, settings, now, token)
-    return xposts.collect_posts(accounts, settings, now, token, run=run_actor)
+        return xposts.collect_posts(accounts, settings, now, token, keep_rows=keep_rows)
+    return xposts.collect_posts(accounts, settings, now, token, run=run_actor, keep_rows=keep_rows)
 
 
 def main(argv=None) -> int:

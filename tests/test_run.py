@@ -92,6 +92,16 @@ class RunTests(unittest.TestCase):
         self.assertEqual(report["archive"]["total"], 5)
         self.assertTrue((root / "site" / "index.html").exists())
 
+    def test_raw_rows_are_written_only_when_asked_and_never_reach_the_report(self):
+        root = make_root()
+        go(root)
+        self.assertFalse((root / "site" / "raw_sample.json").exists())
+        code, report = go(root, env={"APIFY_TOKEN": TOKEN, "MF_DUMP_RAW": "1"})
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads((root / "site" / "raw_sample.json").read_text(encoding="utf-8")), RAW)
+        self.assertNotIn("raw_rows", report["x"])
+        self.assertNotIn("raw_rows", (root / "site" / "index.html").read_text(encoding="utf-8"))
+
     def test_token_saved_as_a_variable_is_explained(self):
         code, report = go(make_root(), env={"TOKEN_SAVED_AS_VARIABLE": "true"})
         self.assertEqual(code, 0)

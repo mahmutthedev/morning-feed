@@ -42,9 +42,14 @@ def build_queries(
     """X search queries covering the handles, a few handles per query."""
     stamp = iso(since)
     when = "since:%s_%s_UTC" % (stamp[:10], stamp[11:19]) if precise else "since:%s" % stamp[:10]
+    size = max(1, per_query)
+    batches = [handles[start:start + size] for start in range(0, len(handles), size)]
+    if size > 1 and len(batches) > 1 and len(batches[-1]) == 1:
+        # A search for one account alone also returns its reposts, which are paid for and then
+        # thrown away. A lone last account joins the group before it instead.
+        batches[-2].extend(batches.pop())
     queries = []
-    for start in range(0, len(handles), max(1, per_query)):
-        batch = handles[start:start + max(1, per_query)]
+    for batch in batches:
         query = "(%s) %s" % (" OR ".join("from:" + handle for handle in batch), when)
         if not include_replies:
             query += " -filter:replies"
@@ -646,6 +651,13 @@ def collect_posts(
 
     status["fetched"] = len(rows)
     status["row_shape"] = _shape(rows)
+    returned = {handle: 0 for handle in handles}  # rows per account before anything is left out
+    for row in rows:
+        author = (row.get("author") or {}) if isinstance(row, dict) else {}
+        name = str(author.get("userName") or author.get("screen_name") or "").lower() if isinstance(author, dict) else ""
+        if name in listed:
+            returned[listed[name]] += 1
+    status["returned_per_account"] = returned
     if keep_rows:
         status["raw_rows"] = rows
     posts, seen = [], set()

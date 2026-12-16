@@ -83,6 +83,12 @@ a { color: inherit; }
 .people button { min-height: 2.6rem; padding: 0 1rem 0 0.45rem; font-size: 0.98rem; font-weight: 500; }
 .people button.everyone { padding-left: 1rem; }
 .people .face { width: 1.8rem; height: 1.8rem; font-size: 0.8rem; }
+.people select {
+  min-height: 2.75rem; max-width: 100%; padding: 0 2.6rem 0 1.1rem; border-radius: 999px; border: 1.5px solid var(--line);
+  background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%232A211A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 1.05rem center / 0.75rem;
+  font: 600 1rem var(--round); color: var(--ink); -webkit-appearance: none; appearance: none; cursor: pointer;
+}
+.people select:hover { border-color: #D9C8B2; }
 
 /* The feed */
 main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
@@ -774,6 +780,16 @@ body.viewing { overflow: hidden; }
       if (!names[key]) { names[key] = post.name || post.handle; }
     });
     function choose(handle) { person = handle; shown = PAGE; renderViews(); renderFeed(); backToTop(); }
+    if (ACCOUNTS.length > 6) {
+      var tally = {};
+      posts.forEach(function (post) { var key = post.handle.toLowerCase(); tally[key] = (tally[key] || 0) + 1; });
+      people.appendChild(el("select", { "aria-label": "Show posts from", on: { change: function (event) { choose(event.target.value || null); } } },
+        [el("option", { value: "", text: "Everyone (" + ACCOUNTS.length + " accounts)", selected: person === null })].concat(ACCOUNTS.map(function (handle) {
+          var key = handle.toLowerCase();
+          return el("option", { value: key, selected: person === key, text: "@" + handle + (names[key] && names[key] !== handle ? ", " + names[key] : "") + " (" + (tally[key] || 0) + ")" });
+        }))));
+      return;
+    }
     people.appendChild(el("button", { type: "button", class: "everyone", "aria-pressed": person === null ? "true" : "false", text: "Everyone", on: { click: function () { choose(null); } } }));
     ACCOUNTS.forEach(function (handle) {
       var key = handle.toLowerCase();
@@ -816,7 +832,7 @@ body.viewing { overflow: hidden; }
       var seen = {};
       posts.forEach(function (post) { seen[post.handle.toLowerCase()] = true; });
       ACCOUNTS.forEach(function (handle) {
-        if (!seen[handle.toLowerCase()]) { lines.push({ bad: true, text: "No posts from @" + handle + " in the last " + KEEP_DAYS + " days. Check the spelling in accounts.txt if that looks wrong." }); }
+        if (!seen[handle.toLowerCase()]) { lines.push({ bad: false, text: "@" + handle + ": nothing of their own in the last " + KEEP_DAYS + " days (reposts and replies are left out). Check the spelling in accounts.txt if that looks wrong." }); }
       });
     } else if (ACCOUNTS.length) {
       lines.push({ bad: true, text: x.configured ? "X posts didn't load (" + (x.error || "no reason given") + ")" : "X posts: not connected yet" });

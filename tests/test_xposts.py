@@ -51,10 +51,17 @@ class BuildQueriesTests(unittest.TestCase):
         )
 
     def test_batches_by_per_query(self):
-        queries = build_queries(["a", "b", "c", "d", "e"], SINCE, per_query=2)
-        self.assertEqual(len(queries), 3)
+        queries = build_queries(["a", "b", "c", "d"], SINCE, per_query=2)
+        self.assertEqual(len(queries), 2)
         self.assertTrue(queries[0].startswith("(from:a OR from:b) "))
-        self.assertTrue(queries[2].startswith("(from:e) "))
+        self.assertTrue(queries[1].startswith("(from:c OR from:d) "))
+
+    def test_a_lone_last_account_joins_the_group_before_it(self):
+        queries = build_queries(["a", "b", "c", "d", "e"], SINCE, per_query=2)
+        self.assertEqual(len(queries), 2)
+        self.assertTrue(queries[1].startswith("(from:c OR from:d OR from:e) "))
+        self.assertEqual(len(build_queries(["a", "b", "c"], SINCE, per_query=1)), 3, "one per run stays one per run")
+        self.assertEqual(len(build_queries(["a"], SINCE, per_query=2)), 1)
 
     def test_reply_filter_only_when_replies_are_excluded(self):
         self.assertNotIn("filter:replies", build_queries(["a"], SINCE, include_replies=True)[0])
@@ -292,6 +299,7 @@ class CollectTests(unittest.TestCase):
             {"not_on_list": 1, "reply": 1, "repost": 1, "too_old": 1, "unreadable": 1},
         )
         self.assertEqual(status["per_account"], {"alpha_dev": 1, "beta_lab": 2})
+        self.assertEqual(status["returned_per_account"], {"alpha_dev": 4, "beta_lab": 2})
         self.assertEqual(status["since"], "2026-12-14T18:00:00Z")
 
     def test_status_describes_the_rows_by_field_name_only(self):

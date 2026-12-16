@@ -37,6 +37,19 @@ class FakeRun:
         return result
 
 
+def held_back():
+    """An empty run the way the scraper reports it when Apify's free plan holds it back (wording from a real run)."""
+    rows = RunRows([])
+    rows.info = {
+        "status_message": "Apify Free plan fair-use limit reached (0 items billed). Limit resets automatically within about 1 hour.",
+        "log_tail": [
+            "2026-12-16T11:20:01.100Z [PlanAccess] Free plan standard access active (origin=API, max_items=50)",
+            "2026-12-16T11:20:01.200Z [RunSummary] status=FREE_QUEUE_BUSY_SKIP real=0 mock=0 capped=0 unrec_pages=0",
+        ],
+    }
+    return rows
+
+
 class BuildQueriesTests(unittest.TestCase):
     def test_one_precise_query(self):
         self.assertEqual(
@@ -332,6 +345,48 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(len(run.calls), 2)
         self.assertEqual({post["id"] for post in posts}, {"x:1001", "x:1002", "x:1008"})
         self.assertTrue(status["run"]["retried"])
+
+    def test_a_run_held_back_by_the_plan_stops_the_rest_and_says_so(self):
+        run = FakeRun(RAW, held_back(), RAW)
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
+        posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run)
+        self.assertEqual(len(run.calls), 2, "runs after the held one are not started: they would come back empty too")
+        self.assertEqual(len(posts), 3, "what came back before the hold is kept")
+        self.assertTrue(status["ok"])
+        self.assertEqual(status["not_checked"], ["beta_lab", "gamma"])
+        self.assertIn("2 of 3 accounts were not checked", status["warning"])
+        self.assertIn("fair-use limit", status["warning"])
+
+    def test_a_first_run_held_back_by_the_plan_is_a_failure_not_an_empty_success(self):
+        run = FakeRun(held_back(), RAW, RAW)
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
+        posts, status = collect_posts(["alpha_dev", "beta_lab"], settings, NOW, "tok", run=run)
+        self.assertEqual(len(run.calls), 1, "no further runs and no second try with the plain date")
+        self.assertEqual(posts, [])
+        self.assertFalse(status["ok"])
+        self.assertIn("fair-use limit", status["error"])
+        self.assertEqual(status["not_checked"], ["alpha_dev", "beta_lab"])
+
+    def test_an_ordinary_empty_run_is_not_mistaken_for_a_held_one(self):
+        quiet = RunRows([])
+        quiet.info = {"status_message": "Done (0 tweets)", "log_tail": [
+            "[PlanAccess] Free plan standard access active (origin=API, max_items=50)",
+            "[RunSummary] status=SUCCEEDED real=0 capped=0 unrec_pages=0"]}
+        run = FakeRun(RAW, quiet, RAW)
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
+        _, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run)
+        self.assertEqual(len(run.calls), 3)
+        self.assertNotIn("not_checked", status)
+        self.assertIsNone(status.get("warning"))
+
+    def test_the_apify_account_id_in_a_run_log_is_not_published(self):
+        rows = RunRows(RAW)
+        rows.info = {"status_message": "Done (3 tweets)", "log_tail": [
+            "2026-12-16T11:19:57.081Z actor_run_context: user_id=AbC123xyz, actor limit info",
+            "2026-12-16T11:19:57.090Z [RunSummary] status=SUCCEEDED real=3 capped=0 unrec_pages=0"]}
+        _, status = collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=FakeRun(rows))
+        self.assertNotIn("AbC123xyz", json.dumps(status))
+        self.assertIn("RunSummary", json.dumps(status["run_log"]), "the scraper's own summary is still kept")
 
     def test_runs_in_parallel_give_the_same_posts(self):
         settings = {"x": dict(SETTINGS["x"], handles_per_query=1, parallel_runs=3)}

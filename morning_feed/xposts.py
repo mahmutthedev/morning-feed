@@ -512,6 +512,27 @@ def _shape(rows) -> dict:
 RUN_LIMIT_ON_FREE_PLAN = 50  # this scraper returns at most 50 posts per run to free Apify accounts
 
 
+HELD_BACK = re.compile(r"fair-use|limit reached|status=\w*_SKIP", re.IGNORECASE)
+
+
+def _held_back(rows) -> Optional[str]:
+    """Apify's own words when a run came back empty because the plan held it back, otherwise None.
+
+    On the free plan this scraper has an hourly fair-use limit. A run over the limit still ends
+    as a success, with no posts, so without this check it looks like nobody posted.
+    """
+    info = getattr(rows, "info", None)
+    if rows or not isinstance(info, dict):
+        return None
+    message = str(info.get("status_message") or "")
+    if HELD_BACK.search(message):
+        return message
+    for line in info.get("log_tail") or []:
+        if HELD_BACK.search(str(line)):
+            return str(line).split("Z ", 1)[-1]
+    return None
+
+
 def _missed_a_page(info: dict) -> bool:
     return any(re.search(r"unrec_pages=[1-9]", line) for line in info.get("log_tail") or [])
 
@@ -585,14 +606,18 @@ def collect_posts(
         cap = max(20, max_items // len(queries))
         workers = max(1, min(int(options.get("parallel_runs", 1)), len(queries)))
         if workers == 1:
-            results = [one_run(query, cap) for query in queries]
+            results = []
+            for query in queries:
+                results.append(one_run(query, cap))
+                if _held_back(results[-1][0]):
+                    break  # the plan is holding runs back, so the rest would come back empty too
         else:
             with ThreadPoolExecutor(max_workers=workers) as pool:
                 results = list(pool.map(lambda query: one_run(query, cap), queries))
         return queries, cap, results
 
     queries, cap, results = fetch(precise=True)
-    if all(rows == [] for rows, _error in results):
+    if all(rows == [] and not _held_back(rows) for rows, _error in results):
         # Some scrapers ignore the time-of-day form of "since:". The plain date always works.
         queries, cap, results = fetch(precise=False)
 
@@ -606,6 +631,24 @@ def collect_posts(
     if errors:
         status["warning"] = "%d of %d scraper runs failed: %s" % (len(errors), len(results), errors[0])
 
+    reasons = [_held_back(group) for group, _error in results]
+    held = [index for index, reason in enumerate(reasons) if reason]
+    held += range(len(results), len(queries))  # the ones after it were never started
+    if held:
+        missed = [listed[name.lower()] for index in held
+                  for name in re.findall(r"from:(\w+)", queries[index]) if name.lower() in listed]
+        status["not_checked"] = missed
+        said = next(reason for reason in reasons if reason).split(", or upgrade")[0][:160].replace(token, "***")
+        if len(held) == len(queries):
+            status["error"] = "Apify's free plan held the scraper back before any account was checked. Apify said: %s." % said
+        else:
+            note = (
+                "Apify's free plan held the scraper back partway, so %d of %d accounts were not checked in this "
+                "update. The next update looks back %d hours and picks up what was missed. Apify said: %s."
+                % (len(missed), len(handles), options["lookback_hours"], said)
+            )
+            status["warning"] = "%s %s" % (status["warning"], note) if status.get("warning") else note
+
     rows = []
     for group, _error in results:
         if group is None:
@@ -616,9 +659,11 @@ def collect_posts(
         info = getattr(group, "info", None)
         if info:
             if status.get("run") is None:
-                status["run"] = info
+                # The log itself is not published: it names the Apify account. Only the notes below are kept.
+                status["run"] = {key: value for key, value in info.items() if key != "log_tail"}
             notes = [line.split("Z ", 1)[-1] for line in info.get("log_tail") or []
-                     if re.search(r"PlanAccess|RunSummary|max pay|limit|quota|rate", line, re.IGNORECASE)]
+                     if re.search(r"PlanAccess|RunSummary|max pay|limit|quota|rate", line, re.IGNORECASE)
+                     and "user_id" not in line]
             status.setdefault("run_log", []).append(
                 {"rows": len(group), "message": (info.get("status_message") or "")[:40], "notes": notes[:6]})
 
@@ -653,5 +698,5 @@ def collect_posts(
             posts.append(post)
 
     status["kept"] = len(posts)
-    status["ok"] = True
+    status["ok"] = status["error"] is None
     return posts, status

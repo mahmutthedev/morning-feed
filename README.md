@@ -49,6 +49,8 @@ Optional overrides in [`settings.json`](settings.json):
 | `x.actor` | `kaitoeasyapi/twitter-x-data-tweet-scraper-pay-per-result-cheapest` | The Apify scraper. Any actor that takes `searchTerms` and `maxItems` should work |
 | `feeds.max_items_per_feed` | 30 | Newest entries read from each feed |
 
+The free plan also has an hourly fair-use limit on this scraper. A morning update makes 12 scraper runs; on 16 Dec about 50 runs in 25 minutes went through before the limit cut in. Over the limit, Apify holds runs back for about an hour. The update then stops starting more runs, the page says which accounts were not checked ("1 thing to check" at the bottom, or a notice at the top of Posts when none were), and the next update picks up what was missed. Every push to `main` that changes code runs a full update, so several pushes within an hour can reach the limit.
+
 ## When something is missing
 
 1. Open "Details" at the foot of the page. It lists every source, what failed and why, and how many posts each account returned.

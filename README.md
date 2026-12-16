@@ -4,7 +4,11 @@ One page, rebuilt every morning: the day's AI briefing, new articles from the la
 
 **The page:** https://mahmutthedev.github.io/morning-feed/
 
-The latest briefing sits at the top. Three buttons switch between Everything, Articles and Posts, and under Posts you can pick one account. Every card is one big link: tap it to open the article or the post.
+The latest briefing sits at the top. Three buttons switch between Everything, Articles and Posts, and under Posts you can pick one account.
+
+- An article card is one big link: tap it to open the article.
+- A post is read in full on the page: the whole text, the quoted post, photos (tap one to see it full size and swipe through the set) and video, which plays in place. The one button that leaves for X is "comments on X".
+- Every card carries a label saying what kind of thing it is: Video, Photo, Quote, Link, Long post, Text, Poll or Article.
 
 ## Change who is in the feed
 
@@ -36,7 +40,7 @@ Optional overrides in [`settings.json`](settings.json):
 | Setting | Default | What it does |
 |---|---|---|
 | `keep_days` | 14 | How far back the page goes |
-| `x.lookback_hours` | 36 | How far back each run asks for posts |
+| `x.lookback_hours` | 36 (set to 48 here) | How far back each run asks for posts |
 | `x.max_posts_per_run` | 300 | Most posts one run may return (and bill) |
 | `x.include_replies` | false | Include replies, which also brings in the rest of a thread |
 | `x.include_reposts` | false | Include reposts |
@@ -47,7 +51,8 @@ Optional overrides in [`settings.json`](settings.json):
 
 1. Open "Details" at the foot of the page. It lists every source, what failed and why, and how many posts each account returned.
 2. A red run under Actions means nothing at all could be collected. GitHub emails you when that happens.
-3. X scrapers on Apify break from time to time. If posts stop arriving and the page says the run failed, pick another actor on the Apify Store and put its name in `x.actor`.
+3. To see exactly what the scraper sends, add `MF_DUMP_RAW: "1"` under the run step's `env` in the workflow for one run. It publishes `raw_sample.json` next to the page. Take it out again afterwards.
+4. X scrapers on Apify break from time to time. If posts stop arriving and the page says the run failed, pick another actor on the Apify Store and put its name in `x.actor`.
 
 Good to know:
 

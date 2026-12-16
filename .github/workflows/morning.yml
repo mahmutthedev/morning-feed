@@ -52,7 +52,6 @@ jobs:
           # Only "true" or "false" reaches the job, never the value. It lets the
           # report say so when the token was saved as a variable by mistake.
           TOKEN_SAVED_AS_VARIABLE: ${{ vars.APIFY_TOKEN != '' }}
-          MF_DUMP_RAW: "1"
         run: python3 -m morning_feed --data data --out site
 
       - name: Publish

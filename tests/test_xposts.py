@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from morning_feed.xposts import ApifyError, build_queries, collect_posts, normalise_post, run_actor
+from morning_feed.xposts import ApifyError, build_queries, collect_posts, normalise_post, post_format, run_actor
 
 RAW = json.loads((Path(__file__).parent / "fixtures" / "apify_items.json").read_text(encoding="utf-8"))
 NOW = datetime(2026, 12, 16, 6, 0, tzinfo=timezone.utc)
@@ -84,15 +84,14 @@ class NormaliseTests(unittest.TestCase):
             post["links"],
             [{"short": "https://t.co/aaa", "url": "https://example.com/article", "display": "example.com/article"}],
         )
-        self.assertEqual(
-            post["quoted"],
-            {
-                "handle": "gamma",
-                "name": "Gamma",
-                "text": "Quoted placeholder text",
-                "url": "https://x.com/gamma/status/900",
-            },
-        )
+        quoted = post["quoted"]
+        self.assertEqual(quoted["handle"], "gamma")
+        self.assertEqual(quoted["name"], "Gamma")
+        self.assertEqual(quoted["text"], "Quoted placeholder text")
+        self.assertEqual(quoted["url"], "https://x.com/gamma/status/900")
+        self.assertEqual(quoted["media"], [])
+        self.assertIsNone(post["card"])
+        self.assertIsNone(post["poll"])
         self.assertFalse(post["is_reply"])
         self.assertFalse(post["is_repost"])
 
@@ -131,6 +130,150 @@ class NormaliseTests(unittest.TestCase):
         post = normalise_post(raw)
         self.assertEqual(post["links"], [])
         self.assertEqual(post["media"], [])
+
+
+def tweet(**extra):
+    row = {"type": "tweet", "id": "77", "url": "https://x.com/alpha_dev/status/77", "text": "Placeholder",
+           "createdAt": "Wed Dec 16 01:00:00 +0000 2026", "author": {"userName": "alpha_dev", "name": "Alpha Dev"}}
+    row.update(extra)
+    return row
+
+
+VIDEO = {
+    "type": "video", "media_url_https": "https://pbs.twimg.com/amplify_video_thumb/1/img/poster.jpg",
+    "url": "https://t.co/vid", "original_info": {"width": 1920, "height": 1080},
+    "video_info": {"aspect_ratio": [16, 9], "duration_millis": 27627, "variants": [
+        {"content_type": "application/x-mpegURL", "url": "https://video.twimg.com/v/pl/list.m3u8"},
+        {"content_type": "video/mp4", "bitrate": 256000, "url": "https://video.twimg.com/v/480x270/low.mp4"},
+        {"content_type": "video/mp4", "bitrate": 2176000, "url": "https://video.twimg.com/v/1280x720/good.mp4"},
+        {"content_type": "video/mp4", "bitrate": 10368000, "url": "https://video.twimg.com/v/1920x1080/huge.mp4"},
+    ]},
+}
+PHOTO = {"type": "photo", "media_url_https": "https://pbs.twimg.com/media/abc.jpg", "url": "https://t.co/pic",
+         "original_info": {"width": 1920, "height": 1848}}
+CARD = {"name": "summary_large_image", "url": "https://t.co/card", "binding_values": [
+    {"key": "title", "value": {"type": "STRING", "string_value": "A placeholder headline"}},
+    {"key": "description", "value": {"type": "STRING", "string_value": "A placeholder description."}},
+    {"key": "domain", "value": {"type": "STRING", "string_value": "www.example.com"}},
+    {"key": "vanity_url", "value": {"type": "STRING", "string_value": "example.com"}},
+    {"key": "thumbnail_image_large", "value": {"type": "IMAGE", "image_value": {"url": "https://pbs.twimg.com/card_img/1/small?name=600x600"}}},
+    {"key": "summary_photo_image_large", "value": {"type": "IMAGE", "image_value": {"url": "https://pbs.twimg.com/card_img/1/big?name=800x419"}}},
+]}
+CARD_LINK = {"urls": [{"url": "https://t.co/card", "expanded_url": "https://www.example.com/story", "display_url": "example.com/story"}]}
+
+
+class RichPostTests(unittest.TestCase):
+    def test_video_gets_a_playable_file_poster_size_and_length(self):
+        post = normalise_post(tweet(text="Watch this https://t.co/vid", extendedEntities={"media": [VIDEO]}))
+        self.assertEqual(post["text"], "Watch this")
+        self.assertEqual(post["media"], [{
+            "type": "video", "url": "https://pbs.twimg.com/amplify_video_thumb/1/img/poster.jpg",
+            "w": 1920, "h": 1080, "video": "https://video.twimg.com/v/1280x720/good.mp4", "duration": 28,
+        }])
+
+    def test_smallest_file_is_used_when_every_file_is_large(self):
+        media = dict(VIDEO, video_info={"variants": [
+            {"content_type": "video/mp4", "bitrate": 9000000, "url": "https://video.twimg.com/v/b.mp4"},
+            {"content_type": "video/mp4", "bitrate": 6000000, "url": "https://video.twimg.com/v/a.mp4"},
+        ]})
+        post = normalise_post(tweet(extendedEntities={"media": [media]}))
+        self.assertEqual(post["media"][0]["video"], "https://video.twimg.com/v/a.mp4")
+
+    def test_video_without_a_usable_file_keeps_its_poster(self):
+        media = dict(VIDEO, video_info={"variants": [{"content_type": "video/mp4", "bitrate": 1, "url": "javascript:x"}]})
+        post = normalise_post(tweet(extendedEntities={"media": [media]}))
+        self.assertEqual(post["media"][0]["type"], "video")
+        self.assertNotIn("video", post["media"][0])
+
+    def test_animated_gif_is_its_own_kind(self):
+        media = dict(VIDEO, type="animated_gif")
+        self.assertEqual(normalise_post(tweet(extendedEntities={"media": [media]}))["media"][0]["type"], "gif")
+
+    def test_photo_carries_its_size(self):
+        post = normalise_post(tweet(extendedEntities={"media": [PHOTO, PHOTO, PHOTO, PHOTO, PHOTO]}))
+        self.assertEqual(len(post["media"]), 4)
+        self.assertEqual(post["media"][0], {"type": "photo", "url": "https://pbs.twimg.com/media/abc.jpg", "w": 1920, "h": 1848})
+
+    def test_link_card(self):
+        post = normalise_post(tweet(text="Read more: https://t.co/card", card=CARD, entities=CARD_LINK))
+        self.assertEqual(post["card"], {
+            "title": "A placeholder headline", "description": "A placeholder description.", "domain": "example.com",
+            "image": "https://pbs.twimg.com/card_img/1/big?name=800x419", "url": "https://www.example.com/story",
+        })
+        self.assertEqual(post["text"], "Read more:", "the link the card stands for is not repeated in the text")
+        self.assertEqual(post["links"], [])
+
+    def test_card_without_a_title_or_address_is_ignored(self):
+        self.assertIsNone(normalise_post(tweet(card={"name": "summary", "binding_values": []}))["card"])
+        untitled = dict(CARD, binding_values=CARD["binding_values"][1:])
+        self.assertIsNone(normalise_post(tweet(card=untitled, entities=CARD_LINK))["card"])
+
+    def test_poll(self):
+        card = {"name": "poll2choice_text_only", "binding_values": [
+            {"key": "choice1_label", "value": {"type": "STRING", "string_value": "Yes"}},
+            {"key": "choice1_count", "value": {"type": "STRING", "string_value": "30"}},
+            {"key": "choice2_label", "value": {"type": "STRING", "string_value": "No"}},
+            {"key": "choice2_count", "value": {"type": "STRING", "string_value": "10"}},
+        ]}
+        post = normalise_post(tweet(card=card))
+        self.assertEqual(post["poll"], [{"label": "Yes", "votes": 30}, {"label": "No", "votes": 10}])
+        self.assertIsNone(post["card"])
+
+    def test_quoted_post_is_complete(self):
+        quoted = {"id": "900", "url": "https://x.com/gamma/status/900", "text": "Quoted &amp; shown in full https://t.co/pic",
+                  "createdAt": "Tue Dec 15 09:00:00 +0000 2026",
+                  "author": {"userName": "gamma", "name": "Gamma", "isBlueVerified": True,
+                             "profilePicture": "https://pbs.twimg.com/profile_images/9/g_normal.jpg"},
+                  "extendedEntities": {"media": [PHOTO, VIDEO]}}
+        post = normalise_post(tweet(quoted_tweet=quoted))
+        self.assertEqual(post["quoted"], {
+            "handle": "gamma", "name": "Gamma", "avatar": "https://pbs.twimg.com/profile_images/9/g_x96.jpg", "verified": True,
+            "text": "Quoted & shown in full", "url": "https://x.com/gamma/status/900", "published": "2026-12-15T09:00:00Z",
+            "links": [],
+            "media": [
+                {"type": "photo", "url": "https://pbs.twimg.com/media/abc.jpg", "w": 1920, "h": 1848},
+                {"type": "video", "url": "https://pbs.twimg.com/amplify_video_thumb/1/img/poster.jpg", "w": 1920, "h": 1080,
+                 "video": "https://video.twimg.com/v/1280x720/good.mp4", "duration": 28},
+            ],
+        })
+
+    def test_article_post(self):
+        post = normalise_post(tweet(article={"title": "A long-form piece", "preview_text": "How it starts."}))
+        self.assertEqual(post["article"], {"title": "A long-form piece", "preview": "How it starts."})
+        self.assertIsNone(normalise_post(tweet(article=None))["article"])
+        self.assertIsNone(normalise_post(tweet(article={}))["article"])
+
+
+class FormatTests(unittest.TestCase):
+    def kind(self, **extra):
+        return post_format(normalise_post(tweet(**extra)))
+
+    def test_each_kind(self):
+        quoted = {"id": "900", "text": "Quoted", "author": {"userName": "gamma", "name": "Gamma"}}
+        self.assertEqual(self.kind(extendedEntities={"media": [VIDEO]}), "video")
+        self.assertEqual(self.kind(extendedEntities={"media": [dict(VIDEO, type="animated_gif")]}), "gif")
+        self.assertEqual(self.kind(extendedEntities={"media": [PHOTO]}), "photo")
+        self.assertEqual(self.kind(extendedEntities={"media": [PHOTO, PHOTO]}), "photos")
+        self.assertEqual(self.kind(article={"title": "Piece"}), "article")
+        self.assertEqual(self.kind(quoted_tweet=quoted), "quote")
+        self.assertEqual(self.kind(text="Read https://t.co/card", card=CARD, entities=CARD_LINK), "link")
+        self.assertEqual(self.kind(text="See https://t.co/a", entities={"urls": [
+            {"url": "https://t.co/a", "expanded_url": "https://example.com/a", "display_url": "example.com/a"}]}), "link")
+        self.assertEqual(self.kind(text="word " * 120), "long")
+        self.assertEqual(self.kind(text="Just a thought"), "text")
+
+    def test_own_media_outranks_a_quote_and_a_quote_outranks_a_link(self):
+        quoted = {"id": "900", "text": "Quoted", "author": {"userName": "gamma", "name": "Gamma"},
+                  "extendedEntities": {"media": [VIDEO]}}
+        self.assertEqual(self.kind(quoted_tweet=quoted, extendedEntities={"media": [PHOTO]}), "photo")
+        self.assertEqual(self.kind(quoted_tweet=quoted), "quote")
+        self.assertEqual(self.kind(quoted_tweet=quoted, card=CARD, entities=CARD_LINK), "quote")
+
+    def test_posts_saved_before_this_existed_still_get_a_kind(self):
+        old = {"kind": "post", "text": "Older shape", "media": [{"type": "video", "url": "https://pbs.twimg.com/x.jpg"}],
+               "links": [], "quoted": {"handle": "g", "name": "G", "text": "q", "url": "https://x.com/g/status/1"}}
+        self.assertEqual(post_format(old), "video")
+        self.assertEqual(post_format({"kind": "post", "text": "Bare"}), "text")
 
 
 class CollectTests(unittest.TestCase):

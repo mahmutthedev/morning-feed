@@ -55,6 +55,10 @@ def build_queries(
 
 # --------------------------------------------------------------------------- one post
 
+MAX_VIDEO_BITRATE = 2_500_000  # about 720p: sharp enough to watch in the feed, light enough to start quickly
+LONG_POST = 500                # characters
+
+
 def _first(mapping, *keys):
     if not isinstance(mapping, dict):
         return None
@@ -84,6 +88,11 @@ def _web_url(value) -> Optional[str]:
     return None
 
 
+def _https_url(value) -> Optional[str]:
+    url = _web_url(value)
+    return url if url and url.startswith("https://") else None
+
+
 def _author(raw: dict) -> Tuple[Optional[str], str, Optional[str], bool]:
     author = _first(raw, "author", "user") or {}
     if not isinstance(author, dict):
@@ -100,6 +109,23 @@ def _author(raw: dict) -> Tuple[Optional[str], str, Optional[str], bool]:
     return handle, name if isinstance(name, str) else handle, avatar, verified
 
 
+def _video_file(entry: dict) -> Optional[str]:
+    """The mp4 to play: the best one that is not heavier than about 720p, else the lightest."""
+    info = entry.get("video_info") or entry.get("videoInfo")
+    variants = info.get("variants") if isinstance(info, dict) else None
+    files = []
+    for variant in variants if isinstance(variants, list) else []:
+        if not isinstance(variant, dict) or "mp4" not in str(variant.get("content_type") or variant.get("contentType") or ""):
+            continue
+        url = _https_url(variant.get("url"))
+        if url:
+            files.append((_count(variant.get("bitrate")) or 0, url))
+    if not files:
+        return None
+    light = [item for item in files if item[0] <= MAX_VIDEO_BITRATE]
+    return max(light)[1] if light else min(files)[1]
+
+
 def _media(raw: dict) -> Tuple[List[dict], List[str]]:
     """Return (media for the page, the t.co links that stand for that media in the text)."""
     found = None
@@ -114,21 +140,37 @@ def _media(raw: dict) -> Tuple[List[dict], List[str]]:
     media, shorts = [], []
     for entry in found or []:
         if isinstance(entry, str):
-            url, kind = _web_url(entry), "photo"
-        elif isinstance(entry, dict):
-            url = _web_url(_first(entry, "media_url_https", "media_url", "thumbnail", "preview_image_url", "url"))
-            kind = str(entry.get("type") or "photo").lower()
-            short = entry.get("url")
-            if isinstance(short, str) and _TCO.fullmatch(short):
-                shorts.append(short)
-                if url == short:
-                    url = None
-        else:
+            url = _web_url(entry)
+            if url:
+                media.append({"type": "photo", "url": url})
             continue
+        if not isinstance(entry, dict):
+            continue
+        url = _web_url(_first(entry, "media_url_https", "media_url", "thumbnail", "preview_image_url", "url"))
+        short = entry.get("url")
+        if isinstance(short, str) and _TCO.fullmatch(short):
+            shorts.append(short)
+            if url == short:
+                url = None
         if not url:
             continue
+        kind = str(entry.get("type") or "photo").lower()
         kind = "video" if "video" in kind else "gif" if "gif" in kind else "photo"
-        media.append({"type": kind, "url": url})
+        item = {"type": kind, "url": url}
+        size = entry.get("original_info") or entry.get("originalInfo")
+        if isinstance(size, dict):
+            width, height = _count(size.get("width")), _count(size.get("height"))
+            if width and height:
+                item["w"], item["h"] = width, height
+        if kind != "photo":
+            playable = _video_file(entry)
+            if playable:
+                item["video"] = playable
+            info = entry.get("video_info") or {}
+            length = _count(info.get("duration_millis")) if isinstance(info, dict) else None
+            if length:
+                item["duration"] = int(round(length / 1000.0))
+        media.append(item)
     return media[:4], shorts
 
 
@@ -150,28 +192,121 @@ def _links(raw: dict) -> List[dict]:
     return links
 
 
+def _card_values(card: dict) -> dict:
+    """A link card's values by name, whichever of X's two layouts the scraper passed on."""
+    values = card.get("binding_values") or card.get("bindingValues")
+    pairs = []
+    if isinstance(values, list):
+        pairs = [(entry.get("key"), entry.get("value")) for entry in values if isinstance(entry, dict)]
+    elif isinstance(values, dict):
+        pairs = list(values.items())
+    found = {}
+    for key, value in pairs:
+        if not isinstance(key, str) or not isinstance(value, dict):
+            continue
+        if isinstance(value.get("string_value"), str):
+            found[key] = value["string_value"]
+        elif isinstance(value.get("image_value"), dict):
+            found[key] = value["image_value"].get("url")
+    return found
+
+
+def _card_and_poll(raw: dict, links: List[dict]) -> Tuple[Optional[dict], Optional[List[dict]], Optional[str]]:
+    """Return (link card, poll choices, the t.co link the card stands for)."""
+    card = raw.get("card")
+    if not isinstance(card, dict):
+        return None, None, None
+    values = _card_values(card)
+
+    choices = []
+    for number in range(1, 5):
+        label = values.get("choice%d_label" % number)
+        if isinstance(label, str) and label:
+            choices.append({"label": label, "votes": _count(values.get("choice%d_count" % number)) or 0})
+    if len(choices) >= 2:
+        return None, choices, None
+
+    short = card.get("url") if isinstance(card.get("url"), str) else values.get("card_url")
+    target = None
+    for link in links:
+        if link["short"] == short:
+            target = link["url"]
+    target = target or _web_url(short if short and not _TCO.fullmatch(str(short)) else None)
+    title = values.get("title")
+    if not (isinstance(title, str) and title.strip() and target):
+        return None, None, None
+    image = None
+    for key in ("summary_photo_image_large", "photo_image_full_size_large", "thumbnail_image_large",
+                "summary_photo_image", "photo_image_full_size", "thumbnail_image", "player_image_large", "player_image"):
+        image = _https_url(values.get(key))
+        if image:
+            break
+    domain = values.get("vanity_url") or values.get("domain") or urlparse(target).netloc
+    return {
+        "title": title.strip(),
+        "description": (values.get("description") or "").strip(),
+        "domain": re.sub(r"^www\.", "", str(domain)),
+        "image": image,
+        "url": target,
+    }, None, short
+
+
 def _status_id(url: str) -> Optional[str]:
     match = re.search(r"/status(?:es)?/(\d+)", url or "")
     return match.group(1) if match else None
 
 
-def _quoted(raw: dict) -> Optional[dict]:
-    quoted = _first(raw, "quoted_tweet", "quotedTweet", "quote", "quoted_status")
-    if not isinstance(quoted, dict):
+def _tidy(text: str, drop) -> str:
+    text = unescape(text)
+    for short in drop:
+        text = text.replace(short, "")
+    return "\n".join(" ".join(line.split()) for line in text.strip().splitlines()).strip()
+
+
+def _body(raw: dict) -> Optional[dict]:
+    """What a post and a quoted post have in common. None when it is not a readable post."""
+    handle, name, avatar, verified = _author(raw)
+    text = _first(raw, "text", "fullText", "full_text")
+    if handle is None or not isinstance(text, str):
         return None
-    handle, name, _avatar, _verified = _author(quoted)
-    text = _first(quoted, "text", "fullText", "full_text")
-    if not handle or not isinstance(text, str):
-        return None
-    tweet_id = _first(quoted, "id", "id_str", "tweetId")
-    url = _web_url(_first(quoted, "url", "twitterUrl"))
+    tweet_id = _first(raw, "id", "id_str", "tweetId", "tweet_id")
+    tweet_id = str(tweet_id) if not isinstance(tweet_id, bool) and str(tweet_id or "").isdigit() else None
+
+    url = _web_url(_first(raw, "url", "twitterUrl"))
     if not url or "/status/" not in url:
         url = "https://x.com/%s/status/%s" % (handle, tweet_id) if tweet_id else "https://x.com/" + handle
+    published = parse_date(_first(raw, "createdAt", "created_at"))
+    media, media_shorts = _media(raw)
     return {
+        "tweet_id": tweet_id,
         "handle": handle,
         "name": name,
-        "text": unescape(text).strip(),
+        "avatar": avatar,
+        "verified": verified,
+        "text": text,
         "url": url.replace("https://twitter.com/", "https://x.com/"),
+        "published": iso(published) if published else None,
+        "media": media,
+        "links": _links(raw),
+        "drop": set(media_shorts),
+    }
+
+
+def _quoted(raw: dict) -> Optional[dict]:
+    quoted = _first(raw, "quoted_tweet", "quotedTweet", "quote", "quoted_status")
+    body = _body(quoted) if isinstance(quoted, dict) else None
+    if body is None:
+        return None
+    return {
+        "handle": body["handle"],
+        "name": body["name"],
+        "avatar": body["avatar"],
+        "verified": body["verified"],
+        "text": _tidy(body["text"], body["drop"]),
+        "url": body["url"],
+        "published": body["published"],
+        "links": body["links"],
+        "media": body["media"],
     }
 
 
@@ -181,40 +316,36 @@ def normalise_post(raw) -> Optional[dict]:
         return None
     if raw.get("type") not in (None, "tweet"):
         return None
-
-    tweet_id = _first(raw, "id", "id_str", "tweetId", "tweet_id")
-    if isinstance(tweet_id, bool) or not str(tweet_id or "").isdigit():
-        return None
-    tweet_id = str(tweet_id)
-
-    text = _first(raw, "text", "fullText", "full_text")
-    published = parse_date(_first(raw, "createdAt", "created_at"))
-    handle, name, avatar, verified = _author(raw)
-    if not isinstance(text, str) or published is None or handle is None:
+    body = _body(raw)
+    if body is None or body["tweet_id"] is None or body["published"] is None:
         return None
 
-    url = _web_url(_first(raw, "url", "twitterUrl"))
-    if not url or "/status/" not in url:
-        url = "https://x.com/%s/status/%s" % (handle, tweet_id)
-    url = url.replace("https://twitter.com/", "https://x.com/")
-
-    media, media_shorts = _media(raw)
-    links = _links(raw)
+    links = body["links"]
     quoted = _quoted(raw)
+    card, poll, card_short = _card_and_poll(raw, links)
 
-    # The text ends with t.co links standing for attached media and for the quoted post.
-    # Both are shown in their own right, so the links are removed from the text.
-    drop = set(media_shorts)
+    # The text carries t.co links standing for attached media, for the quoted post and for
+    # the link card. Each of those is shown in its own right, so its link leaves the text.
+    drop = set(body["drop"])
     if quoted:
         quoted_id = _status_id(quoted["url"])
         for link in list(links):
             if quoted_id and _status_id(link["url"]) == quoted_id:
                 drop.add(link["short"])
                 links.remove(link)
-    text = unescape(text)
-    for short in drop:
-        text = text.replace(short, "")
-    text = "\n".join(" ".join(line.split()) for line in text.strip().splitlines()).strip()
+    if card and card_short and body["text"].rstrip().endswith(card_short):
+        drop.add(card_short)
+        links[:] = [link for link in links if link["short"] != card_short]
+    text = _tidy(body["text"], drop)
+
+    article = raw.get("article")
+    if isinstance(article, dict) and article:
+        article = {
+            "title": str(_first(article, "title") or "").strip(),
+            "preview": str(_first(article, "preview_text", "previewText", "description") or "").strip(),
+        }
+    else:
+        article = None
 
     is_reply = bool(raw.get("isReply")) or bool(_first(raw, "inReplyToId", "in_reply_to_status_id_str"))
     is_repost = (
@@ -224,16 +355,16 @@ def normalise_post(raw) -> Optional[dict]:
     )
 
     return {
-        "id": "x:" + tweet_id,
+        "id": "x:" + body["tweet_id"],
         "kind": "post",
         "section": "posts",
-        "handle": handle,
-        "name": name,
-        "avatar": avatar,
-        "verified": verified,
+        "handle": body["handle"],
+        "name": body["name"],
+        "avatar": body["avatar"],
+        "verified": body["verified"],
         "text": text,
-        "url": url,
-        "published": iso(published),
+        "url": body["url"],
+        "published": body["published"],
         "metrics": {
             "likes": _count(_first(raw, "likeCount", "favorite_count", "likes")) or 0,
             "reposts": _count(_first(raw, "retweetCount", "retweet_count", "retweets")) or 0,
@@ -241,12 +372,41 @@ def normalise_post(raw) -> Optional[dict]:
             "quotes": _count(_first(raw, "quoteCount", "quote_count", "quotes")) or 0,
             "views": _count(_first(raw, "viewCount", "view_count", "views")),
         },
-        "media": media,
+        "media": body["media"],
         "links": links,
         "quoted": quoted,
+        "card": card,
+        "poll": poll,
+        "article": article,
         "is_reply": is_reply,
         "is_repost": is_repost,
     }
+
+
+def post_format(post: dict) -> str:
+    """What kind of post this is, for the label on its card.
+
+    One answer per post, decided by what the author attached: their own video or photos
+    first, then an article or poll, then a quote, then a link, then plain words.
+    """
+    kinds = [item.get("type") for item in post.get("media") or [] if isinstance(item, dict)]
+    if "video" in kinds:
+        return "video"
+    if "gif" in kinds:
+        return "gif"
+    if kinds:
+        return "photos" if len(kinds) > 1 else "photo"
+    if post.get("article"):
+        return "article"
+    if post.get("poll"):
+        return "poll"
+    if post.get("quoted"):
+        return "quote"
+    if post.get("card") or post.get("links"):
+        return "link"
+    if len(post.get("text") or "") > LONG_POST:
+        return "long"
+    return "text"
 
 
 # --------------------------------------------------------------------------- Apify

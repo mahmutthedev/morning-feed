@@ -17,6 +17,18 @@ click. Changed at his request:
 - Articles show a picture when their feed provides one.
 - The collection report is one line at the foot with a "Details" toggle.
 
+Second request the same evening, posts only:
+
+- A post is fully readable on the page: complete text, the complete quoted post
+  with its own media, photos in a grid with a full-size viewer (arrows, swipe,
+  Esc), and video and GIFs playing in place from X's own files.
+- A post card is no longer a link. The only way out to X is one button,
+  "N comments on X".
+- Link previews are shown as a card that opens the linked page.
+- Every card has one label for its kind: Video, GIF, Photo, N photos, Article,
+  Poll, Quote, Link, Long post, Text. The label is decided by what the author
+  attached, in that order. It is worked out when the page is built, not stored.
+
 Where this revision and the text below disagree, the revision wins. The
 collection side (sources, accounts, rules, hosting) is unchanged.
 

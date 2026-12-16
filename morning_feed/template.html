@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFDDBA">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; media-src https:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FFE3C2'/%3E%3Ccircle cx='16' cy='17' r='7' fill='%23FF8A3D'/%3E%3C/svg%3E">
 <title>__PAGE_TITLE__</title>
 <style>
@@ -96,8 +96,8 @@ main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
 }
 .card.opens:hover { transform: translateY(-2px); box-shadow: var(--shadow-up); }
 .card.opens:active { transform: translateY(0); box-shadow: var(--shadow); }
-.card:focus-within { outline: 3px solid var(--link); outline-offset: 3px; }
-.card :focus-visible { outline: none; }
+.card.opens:focus-within { outline: 3px solid var(--link); outline-offset: 3px; }
+.card.opens .stretch:focus-visible { outline: none; }
 /* The whole card is the click target: its main link is stretched over it. */
 .stretch { text-decoration: none; }
 .stretch::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
@@ -109,11 +109,24 @@ main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
   display: grid; place-items: center; font: 700 1.05rem var(--round);
 }
 .face img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.who { min-width: 0; line-height: 1.25; }
+.who { min-width: 0; flex: 1 1 auto; line-height: 1.25; }
 .who b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.who span { display: block; color: var(--soft); font-size: 0.93rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.when { margin-left: auto; flex: none; display: flex; align-items: center; gap: 0.5rem; color: var(--soft); font-size: 0.95rem; white-space: nowrap; }
-.new { padding: 0.1rem 0.6rem; border-radius: 999px; background: #FFE8D4; color: #B5480A; font: 600 0.82rem var(--round); }
+.who .sub { display: flex; align-items: center; gap: 0.45rem; color: var(--soft); font-size: 0.93rem; white-space: nowrap; overflow: hidden; }
+.who .sub span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.who .sub span:last-child { flex: none; }
+.who .sub i { flex: none; width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.7; }
+.tags { margin-left: auto; flex: none; display: flex; align-items: center; gap: 0.45rem; }
+.new { padding: 0.28rem 0.7rem; border-radius: 999px; background: #FFE8D4; color: #B5480A; font: 600 0.86rem var(--round); }
+
+/* What kind of thing each card is */
+.kind { padding: 0.28rem 0.8rem; border-radius: 999px; font: 600 0.86rem var(--round); white-space: nowrap; background: #F3EADF; color: #6A5846; }
+.kind.video { background: #FFE1DE; color: #B42318; }
+.kind.gif { background: #E1F5E4; color: #1E7B34; }
+.kind.photo, .kind.photos { background: #DCEEFF; color: #0B5CAD; }
+.kind.quote { background: #EFE5FF; color: #6B31C9; }
+.kind.link { background: #D8F4F1; color: #0F6E66; }
+.kind.article { background: #FFF0BF; color: #8A6100; }
+.kind.poll { background: #FFDCE6; color: #B4234D; }
 
 .story { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.1rem; align-items: start; margin-top: 0.95rem; }
 .story h3 { margin: 0; font: 700 1.38rem/1.28 var(--round); letter-spacing: -0.012em; }
@@ -129,23 +142,65 @@ main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
 .lead .go { display: inline-flex; align-items: center; margin-top: 1.25rem; min-height: 3rem; padding: 0 1.4rem; border-radius: 999px; background: var(--ink); color: #fff; font: 600 1.05rem var(--round); }
 .lead .picture { display: block; width: 100%; max-height: 15rem; object-fit: cover; border-radius: 16px; margin-bottom: 1.3rem; }
 
-/* Posts */
+/* Posts: everything is read, looked at and played here. X is only for the comments. */
 .text { margin: 0.9rem 0 0; font-size: 1.12rem; line-height: 1.55; white-space: pre-wrap; }
 .text a { color: var(--link); text-decoration: none; }
 .text a:hover { text-decoration: underline; }
-.media { margin-top: 1rem; display: grid; gap: 4px; border-radius: 16px; overflow: hidden; background: var(--tint); }
-.media.many { grid-template-columns: 1fr 1fr; }
-.media div { position: relative; }
-.media img { display: block; width: 100%; max-height: 26rem; object-fit: cover; }
-.media.many img { aspect-ratio: 4 / 3; height: 100%; }
-.media .video::after { content: "Video"; position: absolute; left: 0.6rem; bottom: 0.6rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: rgb(0 0 0 / 0.7); color: #fff; font: 600 0.82rem var(--round); }
-.quoted { margin-top: 1rem; padding: 0.9rem 1.05rem; border-radius: 16px; background: var(--tint); font-size: 1rem; }
-.quoted b { font-weight: 600; }
-.quoted span { color: var(--soft); }
-.quoted p { margin: 0.25rem 0 0; display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
-.stats { display: flex; gap: 1.25rem; margin-top: 1rem; color: var(--soft); font-size: 0.97rem; font-variant-numeric: tabular-nums; }
+
+.media { margin-top: 1rem; display: grid; gap: 5px; border-radius: 16px; overflow: hidden; }
+.media.grid { grid-template-columns: 1fr 1fr; }
+.media.grid.n3 > :first-child { grid-column: 1 / -1; }
+.shot { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--tint); cursor: zoom-in; overflow: hidden; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.media.grid .shot { aspect-ratio: 4 / 3; }
+.media.grid.n3 > .shot:first-child { aspect-ratio: 16 / 9; }
+.media.one .shot { max-height: 38rem; border-radius: 16px; }
+.media.one .shot img { object-fit: contain; max-height: 38rem; }
+.shot:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
+.shot .count { position: absolute; right: 0.6rem; bottom: 0.6rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: rgb(0 0 0 / 0.65); color: #fff; font: 600 0.82rem var(--round); }
+.media video { display: block; width: 100%; max-height: 38rem; background: #000; border-radius: 16px; }
+.media a.shot { cursor: pointer; border-radius: 16px; }
+.media a.shot::after { content: "Watch on X"; position: absolute; left: 0.6rem; bottom: 0.6rem; padding: 0.2rem 0.7rem; border-radius: 999px; background: rgb(0 0 0 / 0.7); color: #fff; font: 600 0.86rem var(--round); }
+
+.linkcard { display: block; margin-top: 1rem; border: 1.5px solid var(--line); border-radius: 16px; overflow: hidden; text-decoration: none; background: var(--card); transition: border-color 0.15s; }
+.linkcard:hover { border-color: #D9C8B2; }
+.linkcard img { display: block; width: 100%; aspect-ratio: 1.91 / 1; object-fit: cover; background: var(--tint); }
+.linkcard div { padding: 0.85rem 1.05rem 0.95rem; }
+.linkcard small { display: block; color: var(--soft); font-size: 0.9rem; }
+.linkcard b { display: block; margin-top: 0.1rem; font: 700 1.08rem/1.3 var(--round); }
+.linkcard span { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0.25rem; color: var(--soft); font-size: 0.96rem; }
+
+.poll { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.45rem; }
+.poll li { position: relative; display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.9rem; border-radius: 12px; background: var(--tint); overflow: hidden; }
+.poll li i { position: absolute; inset: 0 auto 0 0; background: #FFDCC2; }
+.poll li span { position: relative; }
+.poll li b { position: relative; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.quoted { margin-top: 1rem; padding: 1rem 1.05rem 1.1rem; border-radius: 18px; background: var(--tint); }
+.quoted .face { width: 2rem; height: 2rem; font-size: 0.85rem; }
+.quoted .top { gap: 0.6rem; }
+.quoted .text { font-size: 1.03rem; margin-top: 0.7rem; }
+.quoted .media { margin-top: 0.8rem; }
+.quoted .shot { background: #F1E6D6; }
+
+.under { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.15rem; }
+.stats { display: flex; gap: 1.25rem; color: var(--soft); font-size: 0.97rem; font-variant-numeric: tabular-nums; }
 .stats > span { display: inline-flex; align-items: center; gap: 0.38rem; }
 .stats svg { width: 1.08rem; height: 1.08rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.onx { margin-left: auto; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.15rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); font: 600 0.98rem var(--round); text-decoration: none; white-space: nowrap; transition: border-color 0.15s, background-color 0.15s; }
+.onx:hover { border-color: var(--ink); }
+
+/* Looking at photos full size without leaving the page */
+.viewer { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgb(24 17 10 / 0.94); touch-action: pan-y; }
+.viewer img { max-width: 94vw; max-height: 86vh; object-fit: contain; border-radius: 10px; background: rgb(255 255 255 / 0.06); }
+.viewer button { position: absolute; width: 3.1rem; height: 3.1rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.16); color: #fff; font-size: 1.7rem; line-height: 1; display: grid; place-items: center; }
+.viewer button:hover { background: rgb(255 255 255 / 0.28); }
+.viewer button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.viewer .v-close { top: 1rem; right: 1rem; }
+.viewer .v-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.viewer .v-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+.viewer p { position: absolute; bottom: 1rem; left: 0; right: 0; margin: 0; text-align: center; color: #fff; font: 600 1rem var(--round); }
+body.viewing { overflow: hidden; }
 
 /* Notes from the feed itself */
 .card.say { background: #FFF2D6; box-shadow: none; padding: 1.3rem 1.45rem; }
@@ -193,6 +248,14 @@ main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
 <main class="wrap" id="feed"></main>
 
 <footer class="foot wrap" id="foot"></footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <img id="v-image" alt="">
+  <button type="button" class="v-close" id="v-close" aria-label="Close photos">&times;</button>
+  <button type="button" class="v-prev" id="v-prev" aria-label="Previous photo">&lsaquo;</button>
+  <button type="button" class="v-next" id="v-next" aria-label="Next photo">&rsaquo;</button>
+  <p id="v-count" aria-live="polite"></p>
+</div>
 
 <script id="feed-data" type="application/json">__FEED_DATA__</script>
 <script>
@@ -324,11 +387,23 @@ main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
     return box;
   }
 
-  function topLine(item, badge, name, sub, timeNode) {
+  var KINDS = {
+    video: "Video", gif: "GIF", photo: "Photo", photos: "Photos", article: "Article", poll: "Poll",
+    quote: "Quote", link: "Link", "long": "Long post", text: "Text"
+  };
+
+  function topLine(item, badge, name, handle, time, kind, kindText) {
+    var sub = [];
+    if (handle) { sub.push(el("span", { text: handle })); }
+    if (handle && time) { sub.push(el("i", { "aria-hidden": "true" })); }
+    if (time) { sub.push(el("span", { text: time })); }
     return el("div", { class: "top" }, [
       badge,
-      el("div", { class: "who" }, [el("b", { text: name }), sub ? el("span", { text: sub }) : null]),
-      el("div", { class: "when" }, [isNew(item) ? el("span", { class: "new", text: "New" }) : null, timeNode])
+      el("div", { class: "who" }, [el("b", { text: name }), sub.length ? el("div", { class: "sub" }, sub) : null]),
+      el("div", { class: "tags" }, [
+        item && isNew(item) ? el("span", { class: "new", text: "New" }) : null,
+        kindText ? el("span", { class: "kind " + kind, text: kindText }) : null
+      ])
     ]);
   }
 
@@ -353,9 +428,8 @@ main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
       thumb = el("img", { class: "thumb", src: source, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
       thumb.addEventListener("error", function () { thumb.remove(); });
     }
-    var label = timeLabel(item);
     return el("article", { class: "card" + (safeUrl(item.url) ? " opens" : "") }, [
-      topLine(item, face(item.source, item.source), item.source, null, label ? el("span", { text: label }) : null),
+      topLine(item, face(item.source, item.source), item.source, null, timeLabel(item), "story", "Article"),
       el("div", { class: "story" }, [
         el("div", {}, [el("h3", {}, [link]), item.summary ? el("p", { text: item.summary }) : null]),
         thumb
@@ -405,18 +479,111 @@ main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
     return holder;
   }
 
-  function mediaGrid(item) {
-    var usable = (item.media || []).filter(function (entry) { return picture(entry.url); });
-    if (!usable.length) { return null; }
-    var grid = el("div", { class: "media" + (usable.length > 1 ? " many" : "") });
-    usable.forEach(function (entry) {
-      var frame = el("div", { class: entry.type === "photo" ? "" : "video" });
-      var image = el("img", { src: picture(entry.url), alt: entry.type === "photo" ? "Image in the post" : "Video in the post", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
-      image.addEventListener("error", function () { frame.remove(); if (!grid.children.length) { grid.remove(); } });
-      frame.appendChild(image);
-      grid.appendChild(frame);
+  /* Photos come in sizes; ask for the one that fits where it is shown. */
+  function sized(url, name) {
+    var match = /^https:\/\/pbs\.twimg\.com\/media\/([\w-]+)\.(jpg|jpeg|png|webp)$/i.exec(url || "");
+    return match ? "https://pbs.twimg.com/media/" + match[1] + "?format=" + match[2].toLowerCase() + "&name=" + name : url;
+  }
+  function photoImage(url, name, alt) {
+    var image = el("img", { src: sized(url, name), alt: alt, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+    image.addEventListener("error", function retry() {
+      image.removeEventListener("error", retry);
+      if (image.getAttribute("src") !== url) { image.setAttribute("src", url); }
     });
-    return grid;
+    return image;
+  }
+  function ratio(entry) { return entry.w && entry.h ? "aspect-ratio:" + entry.w + " / " + entry.h : null; }
+
+  function gallery(post) {
+    var usable = (post.media || []).filter(function (entry) { return picture(entry.url); });
+    if (!usable.length) { return null; }
+    var photos = usable.filter(function (entry) { return entry.type === "photo"; });
+    var allPhotos = photos.length === usable.length;
+    var layout = usable.length === 1 || !allPhotos ? "one" : "grid n" + usable.length;
+    var box = el("div", { class: "media " + layout });
+
+    usable.forEach(function (entry) {
+      if (entry.type === "photo") {
+        var index = photos.indexOf(entry);
+        var label = "Photo " + (index + 1) + " of " + photos.length + " by " + (post.name || post.handle) + ". Open full size";
+        var button = el("button", { type: "button", class: "shot", "aria-label": label, style: layout === "one" ? ratio(entry) : null,
+          on: { click: function () { openViewer(photos, index, button); } } },
+          [photoImage(picture(entry.url), layout === "one" ? "medium" : "small", "")]);
+        box.appendChild(button);
+        return;
+      }
+      var file = picture(entry.video);
+      if (!file) {
+        // An older post saved without its video file: the poster links to the post instead.
+        var fallback = outLink(post.url, "", "shot");
+        fallback.setAttribute("aria-label", "Watch this video on X");
+        if (ratio(entry)) { fallback.setAttribute("style", ratio(entry)); }
+        fallback.appendChild(photoImage(picture(entry.url), "medium", ""));
+        box.appendChild(fallback);
+        return;
+      }
+      var video = el("video", {
+        src: file, poster: picture(entry.url), controls: true, playsinline: true, preload: "none",
+        loop: entry.type === "gif", style: ratio(entry),
+        "aria-label": (entry.type === "gif" ? "GIF" : "Video") + " by " + (post.name || post.handle)
+      });
+      if (entry.type === "gif") { video.muted = true; }
+      box.appendChild(video);
+    });
+    return box;
+  }
+
+  function linkCard(card) {
+    var address = safeUrl(card && card.url);
+    if (!address || !card.title) { return null; }
+    var image = picture(card.image);
+    var node = el("a", { class: "linkcard", href: address, target: "_blank", rel: "noopener noreferrer" }, [
+      image ? el("img", { src: image, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" }) : null,
+      el("div", {}, [
+        el("small", { text: card.domain || "" }),
+        el("b", { text: card.title }),
+        card.description ? el("span", { text: card.description }) : null
+      ])
+    ]);
+    var picture_ = node.querySelector("img");
+    if (picture_) { picture_.addEventListener("error", function () { picture_.remove(); }); }
+    return node;
+  }
+
+  function pollList(choices) {
+    if (!Array.isArray(choices) || choices.length < 2) { return null; }
+    var total = choices.reduce(function (sum, choice) { return sum + (choice.votes || 0); }, 0);
+    return el("ul", { class: "poll", "aria-label": "Poll" }, choices.map(function (choice) {
+      var share = total ? Math.round(100 * (choice.votes || 0) / total) : 0;
+      return el("li", {}, [
+        el("i", { style: "width:" + share + "%", "aria-hidden": "true" }),
+        el("span", { text: choice.label }),
+        el("b", { text: total ? share + "%" : "" })
+      ]);
+    }));
+  }
+
+  function articleBox(post) {
+    if (!post.article) { return null; }
+    var address = safeUrl(post.url);
+    if (!address) { return null; }
+    return el("a", { class: "linkcard", href: address, target: "_blank", rel: "noopener noreferrer" }, [
+      el("div", {}, [
+        el("small", { text: "Article on X" }),
+        el("b", { text: post.article.title || "Read the article" }),
+        post.article.preview ? el("span", { text: post.article.preview }) : null
+      ])
+    ]);
+  }
+
+  function quotedPost(quoted) {
+    if (!quoted || !(quoted.text || (quoted.media || []).length)) { return null; }
+    var time = quoted.published ? timeLabel({ published: quoted.published }) || shortDay.format(new Date(quoted.published)) : "";
+    return el("div", { class: "quoted" }, [
+      topLine(null, face(quoted.name || quoted.handle, quoted.handle, quoted.avatar), quoted.name || quoted.handle, "@" + quoted.handle, time),
+      quoted.text ? richText(quoted.text, quoted.links) : null,
+      gallery(quoted)
+    ]);
   }
 
   function stat(path, count, word, many) {
@@ -427,27 +594,87 @@ main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
 
   function postCard(item) {
     var date = when(item);
-    var label = timeLabel(item) || shortDay.format(date);
     var metrics = item.metrics || {};
-    var quoted = null;
-    if (item.quoted && item.quoted.text) {
-      quoted = el("div", { class: "quoted" }, [
-        el("b", { text: item.quoted.name || item.quoted.handle }), " ", el("span", { text: "@" + item.quoted.handle }),
-        el("p", { text: item.quoted.text })
-      ]);
-    }
+    var kind = KINDS[item.format] ? item.format : "text";
+    var kindText = kind === "photos" ? (item.media || []).length + " photos" : KINDS[kind];
     var stats = [stat(HEART, metrics.likes || 0, "like")];
     if (metrics.reposts) { stats.push(stat(REPOST, metrics.reposts, "repost")); }
     if (typeof metrics.views === "number" && metrics.views > 0) { stats.push(stat(EYE, metrics.views, "view")); }
-    return el("article", { class: "card" + (safeUrl(item.url) ? " opens" : "") }, [
+    var replies = metrics.replies || 0;
+    var toX = outLink(item.url, replies ? compact(replies) + (replies === 1 ? " comment on X" : " comments on X") : "Open on X", "onx");
+    return el("article", { class: "card post" }, [
       topLine(item, face(item.name || item.handle, item.handle, item.avatar), item.name || item.handle, "@" + item.handle,
-        outLink(item.url, label, "stretch", "Open this post by " + (item.name || item.handle) + " on X")),
-      richText(item.text || "", item.links),
-      mediaGrid(item),
-      quoted,
-      el("div", { class: "stats" }, stats)
+        timeLabel(item) || shortDay.format(date), kind, kindText),
+      item.text ? richText(item.text, item.links) : null,
+      gallery(item),
+      linkCard(item.card),
+      pollList(item.poll),
+      articleBox(item),
+      quotedPost(item.quoted),
+      el("div", { class: "under" }, [el("div", { class: "stats" }, stats), toX])
     ]);
   }
+
+  /* ---------- photo viewer ---------- */
+
+  var viewer = byId("viewer");
+  var viewing = { photos: [], index: 0, opener: null };
+
+  function showPhoto() {
+    var entry = viewing.photos[viewing.index];
+    var image = byId("v-image");
+    var plain = picture(entry.url);
+    image.onerror = function () { image.onerror = null; image.src = plain; };
+    image.src = sized(plain, "large");
+    var many = viewing.photos.length > 1;
+    byId("v-prev").hidden = !many;
+    byId("v-next").hidden = !many;
+    byId("v-count").textContent = many ? (viewing.index + 1) + " of " + viewing.photos.length : "";
+  }
+  function openViewer(photos, index, opener) {
+    viewing = { photos: photos, index: index, opener: opener };
+    viewer.hidden = false;
+    document.body.classList.add("viewing");
+    showPhoto();
+    byId("v-close").focus();
+  }
+  function closeViewer() {
+    if (viewer.hidden) { return; }
+    viewer.hidden = true;
+    document.body.classList.remove("viewing");
+    byId("v-image").removeAttribute("src");
+    if (viewing.opener && viewing.opener.focus) { viewing.opener.focus(); }
+  }
+  function step(by) {
+    if (viewing.photos.length < 2) { return; }
+    viewing.index = (viewing.index + by + viewing.photos.length) % viewing.photos.length;
+    showPhoto();
+  }
+  byId("v-close").addEventListener("click", closeViewer);
+  byId("v-prev").addEventListener("click", function () { step(-1); });
+  byId("v-next").addEventListener("click", function () { step(1); });
+  viewer.addEventListener("click", function (event) { if (event.target === viewer) { closeViewer(); } });
+  document.addEventListener("keydown", function (event) {
+    if (viewer.hidden) { return; }
+    if (event.key === "Escape") { closeViewer(); }
+    else if (event.key === "ArrowLeft") { step(-1); }
+    else if (event.key === "ArrowRight") { step(1); }
+    else if (event.key === "Tab") {
+      // keep the keyboard inside the viewer while it is open
+      var stops = [byId("v-close"), byId("v-prev"), byId("v-next")].filter(function (button) { return !button.hidden; });
+      var at = stops.indexOf(document.activeElement);
+      stops[(at + (event.shiftKey ? stops.length - 1 : 1)) % stops.length].focus();
+      event.preventDefault();
+    }
+  });
+  var touchX = null;
+  viewer.addEventListener("touchstart", function (event) { touchX = event.changedTouches[0].clientX; }, { passive: true });
+  viewer.addEventListener("touchend", function (event) {
+    if (touchX === null) { return; }
+    var moved = event.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(moved) > 50) { step(moved < 0 ? 1 : -1); }
+  }, { passive: true });
 
   function sayCard(title, text) {
     return el("div", { class: "card say" }, [el("h3", { text: title }), text ? el("p", { text: text }) : null]);

@@ -2,7 +2,32 @@
 # Add or remove a line, save, and the feed rebuilds within a couple of minutes.
 # Posts are collected from these accounts and from nobody else.
 
+# Creators
 MatthewBerman
-AnthropicAI
-OpenAI
 theo
+AiBreakfast
+TheRundownAI
+
+# Labs and products
+AnthropicAI
+claudeai
+OpenAI
+OpenAIDevs
+ChatGPTapp
+GoogleDeepMind
+GeminiApp
+GoogleAI
+xai
+AIatMeta
+MistralAI
+huggingface
+cursor_ai
+perplexity_ai
+
+# People
+sama
+DarioAmodei
+demishassabis
+gdb
+karpathy
+alexalbert__

@@ -3,7 +3,7 @@
   "keep_days": 14,
   "x": {
     "lookback_hours": 48,
-    "max_posts_per_run": 300,
+    "max_posts_per_run": 900,
     "include_replies": false,
     "include_reposts": false
   }

@@ -124,15 +124,11 @@ main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
 .tags { margin-left: auto; flex: none; display: flex; align-items: center; gap: 0.45rem; }
 .new { padding: 0.28rem 0.7rem; border-radius: 999px; background: #FFE8D4; color: #B5480A; font: 600 0.86rem var(--round); }
 
-/* What kind of thing each card is */
-.kind { padding: 0.28rem 0.8rem; border-radius: 999px; font: 600 0.86rem var(--round); white-space: nowrap; background: #F3EADF; color: #6A5846; }
-.kind.video { background: #FFE1DE; color: #B42318; }
-.kind.gif { background: #E1F5E4; color: #1E7B34; }
-.kind.photo, .kind.photos { background: #DCEEFF; color: #0B5CAD; }
-.kind.quote { background: #EFE5FF; color: #6B31C9; }
-.kind.link { background: #D8F4F1; color: #0F6E66; }
+/* Where each card comes from: a post on X, an article on a site, or the daily briefing */
+.kind { padding: 0.28rem 0.8rem; border-radius: 999px; font: 600 0.86rem var(--round); white-space: nowrap; }
+.kind.post { background: #DCEEFF; color: #0B5CAD; }
 .kind.article { background: #FFF0BF; color: #8A6100; }
-.kind.poll { background: #FFDCE6; color: #B4234D; }
+.kind.briefing { background: #FFE3D0; color: #B5480A; }
 
 .story { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1.1rem; align-items: start; margin-top: 0.95rem; }
 .story h3 { margin: 0; font: 700 1.38rem/1.28 var(--round); letter-spacing: -0.012em; }
@@ -393,11 +389,6 @@ body.viewing { overflow: hidden; }
     return box;
   }
 
-  var KINDS = {
-    video: "Video", gif: "GIF", photo: "Photo", photos: "Photos", article: "Article", poll: "Poll",
-    quote: "Quote", link: "Link", "long": "Long post", text: "Text"
-  };
-
   function topLine(item, badge, name, handle, time, kind, kindText) {
     var sub = [];
     if (handle) { sub.push(el("span", { text: handle })); }
@@ -435,7 +426,8 @@ body.viewing { overflow: hidden; }
       thumb.addEventListener("error", function () { thumb.remove(); });
     }
     return el("article", { class: "card" + (safeUrl(item.url) ? " opens" : "") }, [
-      topLine(item, face(item.source, item.source), item.source, null, timeLabel(item), "story", "Article"),
+      topLine(item, face(item.source, item.source), item.source, null, timeLabel(item),
+        item.section === "briefing" ? "briefing" : "article", item.section === "briefing" ? "Briefing" : "Article"),
       el("div", { class: "story" }, [
         el("div", {}, [el("h3", {}, [link]), item.summary ? el("p", { text: item.summary }) : null]),
         thumb
@@ -601,8 +593,6 @@ body.viewing { overflow: hidden; }
   function postCard(item) {
     var date = when(item);
     var metrics = item.metrics || {};
-    var kind = KINDS[item.format] ? item.format : "text";
-    var kindText = kind === "photos" ? (item.media || []).length + " photos" : KINDS[kind];
     var stats = [stat(HEART, metrics.likes || 0, "like")];
     if (metrics.reposts) { stats.push(stat(REPOST, metrics.reposts, "repost")); }
     if (typeof metrics.views === "number" && metrics.views > 0) { stats.push(stat(EYE, metrics.views, "view")); }
@@ -610,7 +600,7 @@ body.viewing { overflow: hidden; }
     var toX = outLink(item.url, replies ? compact(replies) + (replies === 1 ? " comment on X" : " comments on X") : "Open on X", "onx");
     return el("article", { class: "card post" }, [
       topLine(item, face(item.name || item.handle, item.handle, item.avatar), item.name || item.handle, "@" + item.handle,
-        timeLabel(item) || shortDay.format(date), kind, kindText),
+        timeLabel(item) || shortDay.format(date), "post", "Post"),
       item.text ? richText(item.text, item.links) : null,
       gallery(item),
       linkCard(item.card),

@@ -66,9 +66,6 @@ class RunTests(unittest.TestCase):
         self.assertEqual(report["generated_at"], "2026-12-16T06:00:00Z")
         html = (root / "site" / "index.html").read_text(encoding="utf-8")
         self.assertIn("Placeholder post two", html)
-        self.assertIn('"format":"photo"', html, "every post is labelled with its kind on the page")
-        archive = json.loads((root / "data" / "archive.json").read_text(encoding="utf-8"))
-        self.assertTrue(all("format" not in item for item in archive["items"].values()), "the label is worked out at build time")
         self.assertIn("Model \\u0026 tools update", html)
         self.assertEqual(
             (root / "site" / "archive.json").read_text(encoding="utf-8"),

@@ -25,9 +25,9 @@ Second request the same evening, posts only:
 - A post card is no longer a link. The only way out to X is one button,
   "N comments on X".
 - Link previews are shown as a card that opens the linked page.
-- Every card has one label for its kind: Video, GIF, Photo, N photos, Article,
-  Poll, Quote, Link, Long post, Text. The label is decided by what the author
-  attached, in that order. It is worked out when the page is built, not stored.
+- Every card has one label saying where it comes from: Post (X), Article (a
+  site's blog) or Briefing (the daily newsletter). An earlier attempt labelled
+  posts by format (Video, Photo, Quote, Link); Mahmut wanted the source instead.
 
 Where this revision and the text below disagree, the revision wins. The
 collection side (sources, accounts, rules, hosting) is unchanged.

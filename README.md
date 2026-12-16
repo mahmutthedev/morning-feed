@@ -8,7 +8,7 @@ The latest briefing sits at the top. Three buttons switch between Everything, Ar
 
 - An article card is one big link: tap it to open the article.
 - A post is read in full on the page: the whole text, the quoted post, photos (tap one to see it full size and swipe through the set) and video, which plays in place. The one button that leaves for X is "comments on X".
-- Every card carries a label saying what kind of thing it is: Video, Photo, Quote, Link, Long post, Text, Poll or Article.
+- Every card carries a label saying where it comes from: Post (X), Article (a site's blog) or Briefing (the daily newsletter).
 
 ## Change who is in the feed
 

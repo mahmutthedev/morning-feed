@@ -62,7 +62,6 @@ def build_queries(
 # --------------------------------------------------------------------------- one post
 
 MAX_VIDEO_BITRATE = 2_500_000  # about 720p: sharp enough to watch in the feed, light enough to start quickly
-LONG_POST = 500                # characters
 
 
 def _first(mapping, *keys):
@@ -387,32 +386,6 @@ def normalise_post(raw) -> Optional[dict]:
         "is_reply": is_reply,
         "is_repost": is_repost,
     }
-
-
-def post_format(post: dict) -> str:
-    """What kind of post this is, for the label on its card.
-
-    One answer per post, decided by what the author attached: their own video or photos
-    first, then an article or poll, then a quote, then a link, then plain words.
-    """
-    kinds = [item.get("type") for item in post.get("media") or [] if isinstance(item, dict)]
-    if "video" in kinds:
-        return "video"
-    if "gif" in kinds:
-        return "gif"
-    if kinds:
-        return "photos" if len(kinds) > 1 else "photo"
-    if post.get("article"):
-        return "article"
-    if post.get("poll"):
-        return "poll"
-    if post.get("quoted"):
-        return "quote"
-    if post.get("card") or post.get("links"):
-        return "link"
-    if len(post.get("text") or "") > LONG_POST:
-        return "long"
-    return "text"
 
 
 # --------------------------------------------------------------------------- Apify

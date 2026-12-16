@@ -64,10 +64,7 @@ def run(
 
     stats = merge(archive, articles + posts, now, keep_days=settings["keep_days"])
     save_archive(archive_path, archive)
-    items = [
-        dict(item, format=xposts.post_format(item)) if item.get("kind") == "post" else item
-        for item in items_newest_first(archive)
-    ]
+    items = items_newest_first(archive)
 
     report = {
         "generated_at": iso(now),

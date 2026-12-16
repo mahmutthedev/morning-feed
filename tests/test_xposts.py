@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from morning_feed.xposts import ApifyError, RunRows, build_queries, collect_posts, normalise_post, post_format, run_actor
+from morning_feed.xposts import ApifyError, RunRows, build_queries, collect_posts, normalise_post, run_actor
 
 RAW = json.loads((Path(__file__).parent / "fixtures" / "apify_items.json").read_text(encoding="utf-8"))
 NOW = datetime(2026, 12, 16, 6, 0, tzinfo=timezone.utc)
@@ -250,38 +250,6 @@ class RichPostTests(unittest.TestCase):
         self.assertEqual(post["article"], {"title": "A long-form piece", "preview": "How it starts."})
         self.assertIsNone(normalise_post(tweet(article=None))["article"])
         self.assertIsNone(normalise_post(tweet(article={}))["article"])
-
-
-class FormatTests(unittest.TestCase):
-    def kind(self, **extra):
-        return post_format(normalise_post(tweet(**extra)))
-
-    def test_each_kind(self):
-        quoted = {"id": "900", "text": "Quoted", "author": {"userName": "gamma", "name": "Gamma"}}
-        self.assertEqual(self.kind(extendedEntities={"media": [VIDEO]}), "video")
-        self.assertEqual(self.kind(extendedEntities={"media": [dict(VIDEO, type="animated_gif")]}), "gif")
-        self.assertEqual(self.kind(extendedEntities={"media": [PHOTO]}), "photo")
-        self.assertEqual(self.kind(extendedEntities={"media": [PHOTO, PHOTO]}), "photos")
-        self.assertEqual(self.kind(article={"title": "Piece"}), "article")
-        self.assertEqual(self.kind(quoted_tweet=quoted), "quote")
-        self.assertEqual(self.kind(text="Read https://t.co/card", card=CARD, entities=CARD_LINK), "link")
-        self.assertEqual(self.kind(text="See https://t.co/a", entities={"urls": [
-            {"url": "https://t.co/a", "expanded_url": "https://example.com/a", "display_url": "example.com/a"}]}), "link")
-        self.assertEqual(self.kind(text="word " * 120), "long")
-        self.assertEqual(self.kind(text="Just a thought"), "text")
-
-    def test_own_media_outranks_a_quote_and_a_quote_outranks_a_link(self):
-        quoted = {"id": "900", "text": "Quoted", "author": {"userName": "gamma", "name": "Gamma"},
-                  "extendedEntities": {"media": [VIDEO]}}
-        self.assertEqual(self.kind(quoted_tweet=quoted, extendedEntities={"media": [PHOTO]}), "photo")
-        self.assertEqual(self.kind(quoted_tweet=quoted), "quote")
-        self.assertEqual(self.kind(quoted_tweet=quoted, card=CARD, entities=CARD_LINK), "quote")
-
-    def test_posts_saved_before_this_existed_still_get_a_kind(self):
-        old = {"kind": "post", "text": "Older shape", "media": [{"type": "video", "url": "https://pbs.twimg.com/x.jpg"}],
-               "links": [], "quoted": {"handle": "g", "name": "G", "text": "q", "url": "https://x.com/g/status/1"}}
-        self.assertEqual(post_format(old), "video")
-        self.assertEqual(post_format({"kind": "post", "text": "Bare"}), "text")
 
 
 class CollectTests(unittest.TestCase):

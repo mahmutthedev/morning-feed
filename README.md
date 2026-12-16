@@ -4,7 +4,7 @@ One page, rebuilt every morning: the day's AI briefing, new articles from the la
 
 **The page:** https://mahmutthedev.github.io/morning-feed/
 
-Tabs follow the 45-minute routine: Briefing, Articles, Posts, then Saved, where your picks and notes live. The timer and the ruler across the top track the five parts of the routine.
+The latest briefing sits at the top. Three buttons switch between Everything, Articles and Posts, and under Posts you can pick one account. Every card is one big link: tap it to open the article or the post.
 
 ## Change who is in the feed
 
@@ -47,14 +47,14 @@ Optional overrides in [`settings.json`](settings.json):
 
 ## When something is missing
 
-1. Open "Collection details" at the foot of the page. It lists every source, what failed and why, and how many posts each account returned.
+1. Open "Details" at the foot of the page. It lists every source, what failed and why, and how many posts each account returned.
 2. A red run under Actions means nothing at all could be collected. GitHub emails you when that happens.
 3. X scrapers on Apify break from time to time. If posts stop arriving and the page says the run failed, pick another actor on the Apify Store and put its name in `x.actor`.
 
 Good to know:
 
 - Anthropic publishes no feeds of its own. The three Anthropic sources, and Cursor, are community-maintained feeds and can lag.
-- Saved items, notes and the timer live in the browser you use, not in this repository. Export notes with "Copy as Markdown" or "Download .md".
+- "New" marks what arrived since the update you last looked at. That memory lives in the browser you use.
 - X's terms prohibit scraping. This setup uses Apify and no X login.
 - If GitHub ever pauses the daily schedule, it emails you, and "Enable workflow" under Actions turns it back on.
 

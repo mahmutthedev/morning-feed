@@ -2,6 +2,24 @@
 
 Date: 2026-12-16. Owner: Mahmut (mahmutthedev).
 
+## Revision, 2026-12-16 (evening)
+
+Mahmut saw the first version and rejected the page: cluttered, gloomy, hard to
+click. Changed at his request:
+
+- Removed the 45-minute timer, the routine ruler, the Saved list, the notes
+  questions and the Markdown export. The page is a feed and nothing else.
+- One column of large cards. The whole card opens the article or post.
+- Light, warm colours on every device (no dark theme), rounded type, big
+  buttons: Everything, Articles, Posts, and one button per account under Posts.
+- The latest briefing is a single card at the top of Everything.
+- 30 cards at a time with a "Show more" button.
+- Articles show a picture when their feed provides one.
+- The collection report is one line at the foot with a "Details" toggle.
+
+Where this revision and the text below disagree, the revision wins. The
+collection side (sources, accounts, rules, hosting) is unchanged.
+
 ## Intent and why
 
 Mahmut wants a morning routine of about 45 minutes: read, pick a few things,

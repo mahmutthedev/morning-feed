@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 import time
 import urllib.error
 import urllib.request
@@ -109,6 +110,48 @@ def _entry_link(children: dict) -> str:
     return ""
 
 
+_IMG_TAG = re.compile(r"<img\b[^>]*>", re.IGNORECASE)
+_IMG_SRC = re.compile(r"""\bsrc\s*=\s*["']([^"']+)["']""", re.IGNORECASE)
+_TINY = re.compile(r"""\b(?:width|height)\s*=\s*["']?[01]["']?(?:\D|$)""", re.IGNORECASE)
+
+
+def _https_picture(base: str, value) -> Optional[str]:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    url = urljoin(base, value.strip())
+    parts = urlparse(url)
+    return url if parts.scheme == "https" and parts.netloc else None
+
+
+def _entry_image(entry, children: dict, base: str) -> Optional[str]:
+    """A picture for the entry: one the feed declares, else the first real one in its body."""
+    for child in entry:
+        name = _local(child.tag)
+        kind = (child.get("type") or "").lower()
+        declared = None
+        if name == "thumbnail":
+            declared = child.get("url")
+        elif name == "content" and child.get("url") and (child.get("medium") == "image" or kind.startswith("image/")):
+            declared = child.get("url")
+        elif name == "enclosure" and kind.startswith("image/"):
+            declared = child.get("url") or child.get("href")
+        elif name == "link" and child.get("rel") == "enclosure" and kind.startswith("image/"):
+            declared = child.get("href")
+        picture = _https_picture(base, declared)
+        if picture:
+            return picture
+    for tag in _SUMMARY_TAGS:
+        for element in children.get(tag, []):
+            for image_tag in _IMG_TAG.findall(_text(element)):
+                if _TINY.search(image_tag):
+                    continue  # tracking pixels
+                source = _IMG_SRC.search(image_tag)
+                picture = _https_picture(base, source.group(1)) if source else None
+                if picture:
+                    return picture
+    return None
+
+
 def parse_feed(data: bytes, feed: dict, now: datetime) -> List[dict]:
     """Turn the bytes of an RSS or Atom document into article items."""
     data = data.lstrip(b"\xef\xbb\xbf \t\r\n")
@@ -172,6 +215,7 @@ def parse_feed(data: bytes, feed: dict, now: datetime) -> List[dict]:
             "title": title,
             "url": url,
             "summary": _truncate(summary),
+            "image": _entry_image(entry, children, feed["url"]),
             "published": iso(published) if published else None,
         })
     return items

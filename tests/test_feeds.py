@@ -84,6 +84,44 @@ class AtomTests(unittest.TestCase):
         self.assertEqual(item["summary"], "Content text.")
 
 
+def one_item(inner, feed=RSS_FEED):
+    xml = (
+        '<rss xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">'
+        "<channel><item><title>T</title><link>https://a.example/1</link>%s</item></channel></rss>" % inner
+    ).encode()
+    return parse_feed(xml, feed, NOW)[0]
+
+
+class ImageTests(unittest.TestCase):
+    def test_media_thumbnail(self):
+        item = one_item('<media:thumbnail url="https://img.example/thumb.jpg"/>')
+        self.assertEqual(item["image"], "https://img.example/thumb.jpg")
+
+    def test_media_content_image(self):
+        item = one_item('<media:content url="https://img.example/big.png" medium="image"/>')
+        self.assertEqual(item["image"], "https://img.example/big.png")
+
+    def test_image_enclosure_but_not_audio(self):
+        self.assertEqual(
+            one_item('<enclosure url="https://img.example/cover.jpg" type="image/jpeg" length="1"/>')["image"],
+            "https://img.example/cover.jpg",
+        )
+        self.assertIsNone(one_item('<enclosure url="https://a.example/show.mp3" type="audio/mpeg"/>')["image"])
+
+    def test_first_picture_in_the_body(self):
+        body = "<description><![CDATA[<p>Hi</p><img width=\"1\" height=\"1\" src=\"https://t.example/pixel.gif\">" \
+               "<img alt=\"x\" src=\"/pictures/first.jpg\"><img src=\"https://img.example/second.jpg\">]]></description>"
+        feed = dict(RSS_FEED, url="https://lab.example/rss.xml")
+        self.assertEqual(one_item(body, feed)["image"], "https://lab.example/pictures/first.jpg")
+
+    def test_only_https_pictures_are_kept(self):
+        self.assertIsNone(one_item('<media:thumbnail url="http://img.example/thumb.jpg"/>')["image"])
+        self.assertIsNone(one_item('<media:thumbnail url="javascript:alert(1)"/>')["image"])
+
+    def test_no_picture_means_none(self):
+        self.assertIsNone(one_item("<description>Just words</description>")["image"])
+
+
 class SafetyTests(unittest.TestCase):
     def test_entity_declarations_are_refused(self):
         bomb = b'<?xml version="1.0"?><!DOCTYPE lolz [<!ENTITY lol "lol">]><rss><channel/></rss>'

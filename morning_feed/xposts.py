@@ -623,8 +623,14 @@ def collect_posts(
         rows.extend(group)
         if cap > RUN_LIMIT_ON_FREE_PLAN and len(group) == RUN_LIMIT_ON_FREE_PLAN:
             status["capped_runs"] += 1
-        if status.get("run") is None and getattr(group, "info", None):
-            status["run"] = group.info
+        info = getattr(group, "info", None)
+        if info:
+            if status.get("run") is None:
+                status["run"] = info
+            notes = [line.split("Z ", 1)[-1] for line in info.get("log_tail") or []
+                     if re.search(r"PlanAccess|RunSummary|max pay|limit|quota|rate", line, re.IGNORECASE)]
+            status.setdefault("run_log", []).append(
+                {"rows": len(group), "message": (info.get("status_message") or "")[:40], "notes": notes[:6]})
 
     status["fetched"] = len(rows)
     status["row_shape"] = _shape(rows)

@@ -436,6 +436,24 @@ def http_json(method: str, url: str, token: str, body=None, timeout: float = 60.
         raise ApifyError("could not read Apify's answer (%s)" % (error or type(error).__name__))
 
 
+class RunRows(list):
+    """The rows of a finished run, plus what Apify said about the run itself."""
+
+    info: dict = {}
+
+
+def _log_tail(run_id: str, token: str, lines: int = 25) -> List[str]:
+    """The last lines the scraper logged. Only for the report; never fails the run."""
+    request = urllib.request.Request("%s/actor-runs/%s/log" % (API, run_id))
+    request.add_header("Authorization", "Bearer " + token)
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            text = response.read(400_000).decode("utf-8", "replace")
+    except Exception:
+        return []
+    return [line[:300].replace(token, "***") for line in text.strip().splitlines()[-lines:]]
+
+
 def run_actor(
     actor: str,
     actor_input: dict,
@@ -473,7 +491,17 @@ def run_actor(
     rows = http("GET", "%s/datasets/%s/items?format=json&clean=true&limit=%d" % (API, dataset, int(max_items)), token)
     if not isinstance(rows, list):
         raise ApifyError("the scraper results were not a list")
-    return rows
+    result = RunRows(rows)
+    stats = run.get("stats") if isinstance(run.get("stats"), dict) else {}
+    result.info = {
+        "status_message": run.get("statusMessage"),
+        "options": run.get("options"),
+        "seconds": stats.get("runTimeSecs"),
+        "cost_usd": run.get("usageTotalUsd"),
+        "charged": run.get("chargedEventCounts"),
+        "log_tail": _log_tail(run_id, token) if http is http_json else [],
+    }
+    return result
 
 
 def _shape(rows) -> dict:
@@ -562,6 +590,7 @@ def collect_posts(
         return [], status
 
     status["fetched"] = len(rows)
+    status["run"] = getattr(rows, "info", None)
     status["row_shape"] = _shape(rows)
     if keep_rows:
         status["raw_rows"] = rows

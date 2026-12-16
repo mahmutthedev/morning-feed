@@ -401,6 +401,8 @@ class RunActorTests(unittest.TestCase):
         ])
         items = run_actor("user/actor-name", {"q": 1}, "tok", 50, http=http, sleep=lambda s: None)
         self.assertEqual(items, [{"id": "1"}, {"id": "2"}])
+        self.assertEqual(items.info["log_tail"], [], "the log is only read over the real connection")
+        self.assertIn("status_message", items.info)
         method, url, token, body = http.calls[0]
         self.assertEqual(method, "POST")
         self.assertEqual(url, "https://api.apify.com/v2/acts/user~actor-name/runs")

@@ -43,7 +43,9 @@ jobs:
 
       - name: Collect and build the page
         env:
-          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          # APIFY_TOKEN is the documented name. The others are accepted so that a
+          # near-miss when saving the secret still works.
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN || secrets.APIFY_API_TOKEN || secrets.APIFY_KEY || secrets.APIFY_API_KEY || secrets.APIFY }}
           # Only "true" or "false" reaches the job, never the value. It lets the
           # report say so when the token was saved as a variable by mistake.
           TOKEN_SAVED_AS_VARIABLE: ${{ vars.APIFY_TOKEN != '' }}

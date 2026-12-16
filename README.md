@@ -1,0 +1,84 @@
+# Morning feed
+
+One page, rebuilt every morning: the day's AI briefing, new articles from the labs, and X posts from accounts you pick and nobody else.
+
+**The page:** https://mahmutthedev.github.io/morning-feed/
+
+Tabs follow the 45-minute routine: Briefing, Articles, Posts, then Saved, where your picks and notes live. The timer and the ruler across the top track the five parts of the routine.
+
+## Change who is in the feed
+
+Edit [`accounts.txt`](accounts.txt) on GitHub: one X handle per line. Saving the file rebuilds the page within a couple of minutes. A line that is not a valid handle is skipped and named at the foot of the page.
+
+## Change the article sources
+
+Edit [`feeds.json`](feeds.json). Each entry has a `name`, the `url` of an RSS or Atom feed, and a `section`: `briefing` for the daily newsletter, `articles` for everything else.
+
+## Refresh it now
+
+Repository → Actions → Morning feed → Run workflow. It also runs by itself every day at 21:37 UTC, which is 05:37 in Kuala Lumpur. To move the time, change the `cron` line in [`.github/workflows/morning.yml`](.github/workflows/morning.yml) (it is in UTC).
+
+## The Apify token
+
+X posts are fetched through [Apify](https://apify.com). The token is stored as a repository secret and nowhere else:
+
+Settings → Secrets and variables → Actions → **Secrets** tab → New repository secret → name `APIFY_TOKEN`.
+
+It must be a repository secret. An environment secret, a variable, or a Codespaces or Dependabot secret is not visible to the workflow. Never put the token in a file in this repository.
+
+## What it costs
+
+- GitHub Actions and Pages are free for a public repository.
+- Apify bills per post returned by the scraper, around $0.14 per 1,000 on the free plan when this was set up. Four accounts come to a few cents a month, inside the free plan's monthly credit. `max_posts_per_run` caps what a single run can return.
+
+## Settings
+
+Optional overrides in [`settings.json`](settings.json):
+
+| Setting | Default | What it does |
+|---|---|---|
+| `keep_days` | 14 | How far back the page goes |
+| `x.lookback_hours` | 36 | How far back each run asks for posts |
+| `x.max_posts_per_run` | 300 | Most posts one run may return (and bill) |
+| `x.include_replies` | false | Include replies, which also brings in the rest of a thread |
+| `x.include_reposts` | false | Include reposts |
+| `x.actor` | `kaitoeasyapi/twitter-x-data-tweet-scraper-pay-per-result-cheapest` | The Apify scraper. Any actor that takes `searchTerms` and `maxItems` should work |
+| `feeds.max_items_per_feed` | 30 | Newest entries read from each feed |
+
+## When something is missing
+
+1. Open "Collection details" at the foot of the page. It lists every source, what failed and why, and how many posts each account returned.
+2. A red run under Actions means nothing at all could be collected. GitHub emails you when that happens.
+3. X scrapers on Apify break from time to time. If posts stop arriving and the page says the run failed, pick another actor on the Apify Store and put its name in `x.actor`.
+
+Good to know:
+
+- Anthropic publishes no feeds of its own. The three Anthropic sources, and Cursor, are community-maintained feeds and can lag.
+- Saved items, notes and the timer live in the browser you use, not in this repository. Export notes with "Copy as Markdown" or "Download .md".
+- X's terms prohibit scraping. This setup uses Apify and no X login.
+
+## Run it on your own machine
+
+Needs Python 3.9 or newer and nothing else.
+
+```sh
+git clone https://github.com/mahmutthedev/morning-feed && cd morning-feed
+export APIFY_TOKEN="$(pbpaste)"     # with the token on the clipboard; skip this line to build without posts
+python3 -m morning_feed
+open site/index.html
+```
+
+Tests: `python3 -m unittest discover -s tests`
+
+## How it is put together
+
+| Part | Job |
+|---|---|
+| `morning_feed/feeds.py` | Fetch RSS and Atom feeds |
+| `morning_feed/xposts.py` | Run the Apify scraper, keep only posts from listed accounts |
+| `morning_feed/store.py` | The 14-day archive |
+| `morning_feed/site.py`, `template.html` | Build the page |
+| `morning_feed/__main__.py` | One run, start to finish |
+| `.github/workflows/morning.yml` | Schedule and publishing |
+
+Built output is pushed to the `gh-pages` branch as a single fresh commit each run: `index.html`, `archive.json` (read back on the next run) and `report.json`. Design notes are in [`docs/superpowers/specs`](docs/superpowers/specs).

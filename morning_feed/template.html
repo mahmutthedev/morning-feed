@@ -76,12 +76,12 @@ button { cursor: pointer; }
 
 /* The bar that stays in view: routine ruler, tabs, timer */
 .bar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--mist); }
-.ruler, .ruler-names { display: flex; gap: 2px; }
+.ruler, .ruler-names { display: flex; gap: 2px; max-width: var(--wrap); margin: 0 auto; padding: 0 1rem; }
 .ruler span { height: 6px; background: var(--mist); overflow: hidden; }
 .ruler i { display: block; height: 100%; width: 0; background: var(--marker); }
 .ruler span.current { background: color-mix(in srgb, var(--mist) 55%, var(--slate)); }
-.ruler-names { display: none; max-width: none; font-size: 0.75rem; color: var(--slate); line-height: 1.2; }
-.ruler-names span { padding: 0.25rem 0.3rem 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ruler-names { display: none; font-size: 0.75rem; color: var(--slate); line-height: 1.2; }
+.ruler-names span { padding: 0.25rem 0.3rem 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ruler-names span.current { color: var(--ink); font-weight: 600; }
 .bar-row {
   display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;

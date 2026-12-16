@@ -288,8 +288,7 @@ def run_actor(
 ) -> List[dict]:
     """Start the actor, wait for it to finish, return the rows it produced."""
     deadline = clock() + timeout
-    started = http("POST", "%s/acts/%s/runs?maxItems=%d" % (API, actor.replace("/", "~"), int(max_items)),
-                   token, actor_input)
+    started = http("POST", "%s/acts/%s/runs" % (API, actor.replace("/", "~")), token, actor_input)
     run = started.get("data") if isinstance(started, dict) else None
     if not isinstance(run, dict) or not run.get("id"):
         raise ApifyError("Apify did not start the scraper run")
@@ -337,7 +336,10 @@ def collect_posts(
         status["error"] = "No accounts are listed in accounts.txt."
         return [], status
     if not token:
-        status["error"] = "No Apify token. Add it as the APIFY_TOKEN secret to switch on X posts."
+        status["error"] = (
+            "X posts are off because no Apify token reached this run. Save it as a repository secret "
+            "named APIFY_TOKEN: Settings, Secrets and variables, Actions, Secrets tab, New repository secret."
+        )
         return [], status
     status["configured"] = True
 
@@ -353,7 +355,9 @@ def collect_posts(
             per_query=options["handles_per_query"], precise=precise,
         )
         status["queries"] = queries
-        actor_input = {"searchTerms": queries, "maxItems": max_items, "queryType": "Latest"}
+        # The actor applies maxItems to each query, so the run's total stays within the cap.
+        per_query = max(20, max_items // len(queries))
+        actor_input = {"searchTerms": queries, "maxItems": per_query, "queryType": "Latest"}
         actor_input.update(options.get("extra_input") or {})
         rows = run(options["actor"], actor_input, token, max_items)
         return rows if isinstance(rows, list) else []

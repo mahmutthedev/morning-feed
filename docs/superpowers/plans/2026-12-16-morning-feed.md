@@ -1,6 +1,6 @@
 # Morning feed Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** A scheduled program that collects a daily AI briefing, lab articles and X posts from a fixed list of accounts, and publishes them as one scrollable page.
 
@@ -66,10 +66,10 @@ Post: `{"id": "x:<tweet id>", "kind": "post", "section": "posts", "handle": str,
 - `config.load_config(root: Path) -> Config` with fields `root, accounts, rejected_accounts, feeds, settings`; raises `ConfigError`.
 - `config.DEFAULT_SETTINGS`.
 
-- [ ] Tests: RFC 822, ISO with `Z`, ISO with offset and fractional seconds, date-only, tweet format `Thu Oct 17 09:30:41 +0000 2024`, garbage returns `None`.
-- [ ] Tests: `parse_accounts` accepts `theo`, `@theo`, `https://x.com/theo`, strips `# comments` and blanks, de-duplicates case-insensitively keeping first spelling, returns invalid lines (`theo.v3`, 16+ chars) as rejected.
-- [ ] Tests: `load_config` merges `settings.json` over defaults (nested `x`), works with `settings.json` absent, raises `ConfigError` for a feed without an http(s) URL or with an unknown section.
-- [ ] Implement, run, commit.
+- [x] Tests: RFC 822, ISO with `Z`, ISO with offset and fractional seconds, date-only, tweet format `Thu Oct 17 09:30:41 +0000 2024`, garbage returns `None`.
+- [x] Tests: `parse_accounts` accepts `theo`, `@theo`, `https://x.com/theo`, strips `# comments` and blanks, de-duplicates case-insensitively keeping first spelling, returns invalid lines (`theo.v3`, 16+ chars) as rejected.
+- [x] Tests: `load_config` merges `settings.json` over defaults (nested `x`), works with `settings.json` absent, raises `ConfigError` for a feed without an http(s) URL or with an unknown section.
+- [x] Implement, run, commit.
 
 ### Task 2: Feeds
 
@@ -77,10 +77,10 @@ Post: `{"id": "x:<tweet id>", "kind": "post", "section": "posts", "handle": str,
 
 **Interfaces:** consumes `dates`. Produces `strip_html(str) -> str`, `parse_feed(data: bytes, feed: dict, now) -> list[dict]`, `fetch_url(url, timeout=20.0) -> bytes`, `collect_feeds(feeds, now, max_items=30, timeout=20.0, fetch=fetch_url) -> tuple[list[dict], list[dict]]` (items, statuses `{"name","section","ok","items","error"}`), `FeedError`.
 
-- [ ] Tests: RSS item maps to the article shape; Atom entry uses `link[@rel=alternate]/@href` and `published` or `updated`; `content:encoded` used when `description` is absent; summary is tag-free, entity-decoded, at most 280 characters, ends on a word; relative links resolve against the feed URL; non-http links drop the item; ids are stable across runs and differ between feeds; item without a date has `published` `None`.
-- [ ] Tests: a document containing `<!ENTITY` raises `FeedError`; malformed XML raises `FeedError`.
-- [ ] Tests: `collect_feeds` with a fetch that raises for one feed returns the other feed's items and one failed status carrying the error text; `max_items` keeps the newest.
-- [ ] Implement, run, commit.
+- [x] Tests: RSS item maps to the article shape; Atom entry uses `link[@rel=alternate]/@href` and `published` or `updated`; `content:encoded` used when `description` is absent; summary is tag-free, entity-decoded, at most 280 characters, ends on a word; relative links resolve against the feed URL; non-http links drop the item; ids are stable across runs and differ between feeds; item without a date has `published` `None`.
+- [x] Tests: a document containing `<!ENTITY` raises `FeedError`; malformed XML raises `FeedError`.
+- [x] Tests: `collect_feeds` with a fetch that raises for one feed returns the other feed's items and one failed status carrying the error text; `max_items` keeps the newest.
+- [x] Implement, run, commit.
 
 ### Task 3: X posts
 
@@ -92,11 +92,11 @@ Query format: `(from:a OR from:b) since:2026-12-15_09:30:00_UTC -filter:replies`
 
 API calls (base `https://api.apify.com/v2`, header `Authorization: Bearer <token>`): `POST /acts/{user~actor}/runs?maxItems=N` with the input JSON; `GET /actor-runs/{id}?waitForFinish=30` until status is `SUCCEEDED`, `FAILED`, `ABORTED` or `TIMED-OUT`; `GET /datasets/{defaultDatasetId}/items?format=json&clean=true&limit=N`.
 
-- [ ] Tests: `build_queries` batches by `per_query`, formats both date styles, adds the reply filter only when replies are excluded.
-- [ ] Tests: `normalise_post` maps the actor's shape (`id`, `url`, `text`, `createdAt`, `author.userName/name/profilePicture`, counts, `extendedEntities.media`, `entities.urls`, `quoted_tweet`), tolerates alternative keys (`fullText`, `author.screen_name`, `favorite_count`), unescapes entities, removes the trailing media `t.co` link, returns `None` for rows without id, text, author or date and for `type` other than `tweet`.
-- [ ] Tests: `collect_posts` drops and counts authors not on the list, replies, reposts and posts older than `since`; counts `per_account`; without a token returns `configured: False` and never calls `run`; with no handles likewise; a `run` that raises gives `ok: False` with the message; the token never appears in the status.
-- [ ] Tests: `run_actor` with a fake `http` follows start, poll, items; raises `ApifyError` on a `FAILED` run and on timeout.
-- [ ] Implement, run, commit.
+- [x] Tests: `build_queries` batches by `per_query`, formats both date styles, adds the reply filter only when replies are excluded.
+- [x] Tests: `normalise_post` maps the actor's shape (`id`, `url`, `text`, `createdAt`, `author.userName/name/profilePicture`, counts, `extendedEntities.media`, `entities.urls`, `quoted_tweet`), tolerates alternative keys (`fullText`, `author.screen_name`, `favorite_count`), unescapes entities, removes the trailing media `t.co` link, returns `None` for rows without id, text, author or date and for `type` other than `tweet`.
+- [x] Tests: `collect_posts` drops and counts authors not on the list, replies, reposts and posts older than `since`; counts `per_account`; without a token returns `configured: False` and never calls `run`; with no handles likewise; a `run` that raises gives `ok: False` with the message; the token never appears in the status.
+- [x] Tests: `run_actor` with a fake `http` follows start, poll, items; raises `ApifyError` on a `FAILED` run and on timeout.
+- [x] Implement, run, commit.
 
 ### Task 4: Archive
 
@@ -104,8 +104,8 @@ API calls (base `https://api.apify.com/v2`, header `Authorization: Bearer <token
 
 **Interfaces:** `load_archive(path) -> dict` (`{"version": 1, "items": {}, "seen": {}}`), `merge(archive, items, now, keep_days=14) -> dict` (`{"added","updated","pruned"}`), `save_archive(path, archive)`, `items_newest_first(archive) -> list[dict]`.
 
-- [ ] Tests: new items are added with `first_seen = now`; a re-fetched post updates metrics and keeps `first_seen`; items older than `keep_days` (by `published`, else `first_seen`) are pruned and never added; an undated item whose id is in `seen` is not re-added; missing file and corrupt JSON both load as empty; save then load round-trips; ordering is newest first.
-- [ ] Implement, run, commit.
+- [x] Tests: new items are added with `first_seen = now`; a re-fetched post updates metrics and keeps `first_seen`; items older than `keep_days` (by `published`, else `first_seen`) are pruned and never added; an undated item whose id is in `seen` is not re-added; missing file and corrupt JSON both load as empty; save then load round-trips; ordering is newest first.
+- [x] Implement, run, commit.
 
 ### Task 5: Page
 
@@ -113,9 +113,9 @@ API calls (base `https://api.apify.com/v2`, header `Authorization: Bearer <token
 
 **Interfaces:** `embed_json(data) -> str`, `render_page(page_data: dict) -> str` where `page_data = {"title", "generated_at", "items", "report", "accounts"}`.
 
-- [ ] Tests: `embed_json` output contains no `<`, `>` or `&` and parses back to the same data; `render_page` output contains exactly one data block, round-trips items containing `</script><script>alert(1)</script>`, and leaves no `__FEED_DATA__` placeholder.
-- [ ] Implement the template per the spec's "What he sees"; check it by running the script against a generated page in headless Chrome at 390 px and 1280 px.
-- [ ] Commit.
+- [x] Tests: `embed_json` output contains no `<`, `>` or `&` and parses back to the same data; `render_page` output contains exactly one data block, round-trips items containing `</script><script>alert(1)</script>`, and leaves no `__FEED_DATA__` placeholder.
+- [x] Implement the template per the spec's "What he sees"; check it by running the script against a generated page in headless Chrome at 390 px and 1280 px.
+- [x] Commit.
 
 ### Task 6: Run command
 
@@ -123,18 +123,19 @@ API calls (base `https://api.apify.com/v2`, header `Authorization: Bearer <token
 
 **Interfaces:** `run(root, data_dir, out_dir, now=None, env=os.environ, fetch=feeds.fetch_url, run_actor=xposts.run_actor) -> int`, `main(argv=None) -> int`. Writes `data_dir/archive.json`, `out_dir/index.html`, `out_dir/archive.json`, `out_dir/report.json`, `out_dir/.nojekyll`.
 
-- [ ] Tests (temp dirs, fake fetch and fake actor): a normal run writes all five files, returns 0 and the report lists every feed and per-account counts; one failing feed still returns 0 and is named in the report; no token returns 0 with `x.configured` false; every source failing returns 1 but still writes the page; a second run with the same data adds nothing.
-- [ ] Implement, run, commit.
+- [x] Tests (temp dirs, fake fetch and fake actor): a normal run writes all five files, returns 0 and the report lists every feed and per-account counts; one failing feed still returns 0 and is named in the report; no token returns 0 with `x.configured` false; every source failing returns 1 but still writes the page; a second run with the same data adds nothing.
+- [x] Implement, run, commit.
 
 ### Task 7: Workflow and README
 
 **Files:** Create `.github/workflows/morning.yml`, `README.md`, `.gitignore`.
 
-- [ ] Workflow: triggers `schedule: "37 21 * * *"`, `workflow_dispatch`, `push` to `main` (ignoring `**.md` and `docs/**`); `permissions: contents: write`; concurrency group `morning-feed`; steps: checkout, tests (skipped on schedule), restore `archive.json` from `gh-pages` if present, run with `APIFY_TOKEN` from secrets, force-push `site/` as a single commit to `gh-pages`.
-- [ ] README: where the page is, how to change accounts and sources, how to refresh by hand, what it costs, how to run locally, where to look when something is missing.
-- [ ] Commit.
+- [x] Workflow: triggers `schedule: "37 21 * * *"`, `workflow_dispatch`, `push` to `main` (ignoring `**.md` and `docs/**`); `permissions: contents: write`; concurrency group `morning-feed`; steps: checkout, tests (skipped on schedule), restore `archive.json` from `gh-pages` if present, run with `APIFY_TOKEN` from secrets, force-push `site/` as a single commit to `gh-pages`.
+- [x] README: where the page is, how to change accounts and sources, how to refresh by hand, what it costs, how to run locally, where to look when something is missing.
+- [x] Commit.
 
 ### Task 8: Live check
 
-- [ ] Run locally against the feeds reachable from the build machine; open the page in headless Chrome; fix what is wrong.
-- [ ] Push; confirm the workflow run; read `report.json` from `gh-pages`; fix any feed URL that fails from GitHub's runners; confirm the page loads at the Pages address.
+- [x] Run locally against the feeds reachable from the build machine; open the page in headless Chrome; fix what is wrong.
+- [x] Push; confirm the workflow run; read `report.json` from `gh-pages`; fix any feed URL that fails from GitHub's runners; confirm the page loads at the Pages address.
+- [ ] Live check of X posts against the real scraper, once the `APIFY_TOKEN` secret is visible to the workflow (it was not during the build).

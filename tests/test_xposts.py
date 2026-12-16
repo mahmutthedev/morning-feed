@@ -168,6 +168,14 @@ class CollectTests(unittest.TestCase):
             },
         )
 
+    def test_cap_is_shared_between_queries(self):
+        run = FakeRun(RAW)
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
+        collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run)
+        self.assertEqual(len(run.calls[0]["input"]["searchTerms"]), 3)
+        self.assertEqual(run.calls[0]["input"]["maxItems"], 100)
+        self.assertEqual(run.calls[0]["max_items"], 300)
+
     def test_replies_and_reposts_can_be_included(self):
         settings = {"x": dict(SETTINGS["x"], include_replies=True, include_reposts=True)}
         posts, status = collect_posts(["alpha_dev", "beta_lab"], settings, NOW, "tok", run=FakeRun(RAW))
@@ -243,7 +251,7 @@ class RunActorTests(unittest.TestCase):
         self.assertEqual(items, [{"id": "1"}, {"id": "2"}])
         method, url, token, body = http.calls[0]
         self.assertEqual(method, "POST")
-        self.assertEqual(url, "https://api.apify.com/v2/acts/user~actor-name/runs?maxItems=50")
+        self.assertEqual(url, "https://api.apify.com/v2/acts/user~actor-name/runs")
         self.assertEqual(token, "tok")
         self.assertEqual(body, {"q": 1})
         self.assertEqual(http.calls[1][1], "https://api.apify.com/v2/actor-runs/run1?waitForFinish=30")

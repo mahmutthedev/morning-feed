@@ -56,6 +56,7 @@ Good to know:
 - Anthropic publishes no feeds of its own. The three Anthropic sources, and Cursor, are community-maintained feeds and can lag.
 - Saved items, notes and the timer live in the browser you use, not in this repository. Export notes with "Copy as Markdown" or "Download .md".
 - X's terms prohibit scraping. This setup uses Apify and no X login.
+- If GitHub ever pauses the daily schedule, it emails you, and "Enable workflow" under Actions turns it back on.
 
 ## Run it on your own machine
 

@@ -1,0 +1,58 @@
+name: Morning feed
+
+on:
+  schedule:
+    # 21:37 UTC is 05:37 in Kuala Lumpur (UTC+8). GitHub often starts scheduled
+    # jobs a few minutes late, hence the head start on 06:00.
+    - cron: "37 21 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: morning-feed
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # Plain git instead of a marketplace action, so nothing here needs version upkeep.
+      - name: Get the code
+        run: git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+
+      - name: Run the tests
+        if: github.event_name != 'schedule'
+        run: python3 -m unittest discover -s tests
+
+      - name: Bring back the archive from the last run
+        run: |
+          mkdir -p data
+          if git fetch --quiet --depth 1 origin gh-pages 2>/dev/null; then
+            git show FETCH_HEAD:archive.json > data/archive.json 2>/dev/null || rm -f data/archive.json
+          fi
+
+      - name: Collect and build the page
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: python3 -m morning_feed --data data --out site
+
+      - name: Publish
+        if: always() && hashFiles('site/index.html') != ''
+        run: |
+          cd site
+          git init --quiet --initial-branch gh-pages
+          git config user.name "morning-feed"
+          git config user.email "morning-feed@users.noreply.github.com"
+          git add --all
+          git commit --quiet --message "Feed built $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push --quiet --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

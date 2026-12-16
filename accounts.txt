@@ -1,0 +1,8 @@
+# X accounts in your feed. One handle per line.
+# Add or remove a line, save, and the feed rebuilds within a couple of minutes.
+# Posts are collected from these accounts and from nobody else.
+
+MatthewBerman
+AnthropicAI
+OpenAI
+theo

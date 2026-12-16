@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Example Lab News</title>
+  <link>https://lab.example/news</link>
+  <atom:link href="https://lab.example/rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Model &amp; tools update</title>
+    <link>https://lab.example/news/model-update</link>
+    <guid isPermaLink="false">post-1</guid>
+    <pubDate>Tue, 15 Dec 2026 09:00:00 +0000</pubDate>
+    <description><![CDATA[<p>A <b>short</b> note about&nbsp;the update. <script>alert(1)</script>More text.</p>]]></description>
+  </item>
+  <item>
+    <title>Older post with relative link</title>
+    <link>/news/older</link>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0000</pubDate>
+    <content:encoded><![CDATA[<p>Body only in content.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>No date here</title>
+    <link>https://lab.example/news/undated</link>
+  </item>
+  <item>
+    <title>Bad link</title>
+    <link>javascript:alert(1)</link>
+    <pubDate>Tue, 15 Dec 2026 10:00:00 +0000</pubDate>
+  </item>
+</channel>
+</rss>

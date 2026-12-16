@@ -1,0 +1,7 @@
+# Built output and the local archive. On GitHub these live on the gh-pages branch.
+/site/
+/data/
+__pycache__/
+*.pyc
+.env
+.DS_Store

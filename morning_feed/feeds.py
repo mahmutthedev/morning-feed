@@ -1,0 +1,257 @@
+"""Fetches RSS and Atom feeds and turns their entries into article items."""
+
+from __future__ import annotations
+
+import hashlib
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+import zlib
+from datetime import datetime, timedelta
+from html.parser import HTMLParser
+from typing import Callable, List, Optional, Tuple
+from urllib.parse import urljoin, urlparse
+
+from .dates import iso, parse_date
+
+USER_AGENT = "morning-feed/1.0 (personal feed reader; +https://github.com/mahmutthedev/morning-feed)"
+MAX_BYTES = 8 * 1024 * 1024
+SUMMARY_LIMIT = 280
+
+_BLOCK_TAGS = {
+    "p", "br", "div", "li", "ul", "ol", "tr", "td", "th", "table", "hr", "blockquote",
+    "section", "article", "h1", "h2", "h3", "h4", "h5", "h6", "figure", "figcaption",
+}
+_SKIPPED_TAGS = {"script", "style", "template", "noscript"}
+_DATE_TAGS = ("pubDate", "published", "date", "issued", "created", "updated", "modified")
+_SUMMARY_TAGS = ("description", "summary", "encoded", "content")
+
+
+class FeedError(Exception):
+    """A feed could not be fetched or read."""
+
+
+class _TextOnly(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts: List[str] = []
+        self._skipping = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in _SKIPPED_TAGS:
+            self._skipping += 1
+        elif tag in _BLOCK_TAGS:
+            self.parts.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag in _SKIPPED_TAGS:
+            self._skipping = max(0, self._skipping - 1)
+        elif tag in _BLOCK_TAGS:
+            self.parts.append(" ")
+
+    def handle_data(self, data):
+        if not self._skipping:
+            self.parts.append(data)
+
+
+def strip_html(value: str) -> str:
+    """Return the readable text of an HTML fragment, on one line."""
+    if not value:
+        return ""
+    parser = _TextOnly()
+    try:
+        parser.feed(value)
+        parser.close()
+    except Exception:  # a broken fragment still yields whatever was read so far
+        pass
+    return " ".join("".join(parser.parts).replace("\xa0", " ").split())
+
+
+def _truncate(text: str, limit: int = SUMMARY_LIMIT) -> str:
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1]
+    space = cut.rfind(" ")
+    if space > limit * 0.6:
+        cut = cut[:space]
+    return cut.rstrip(" ,;:-") + "…"
+
+
+def _local(tag) -> str:
+    return tag.rsplit("}", 1)[-1] if isinstance(tag, str) else ""
+
+
+def _text(element) -> str:
+    return "".join(element.itertext()).strip() if element is not None else ""
+
+
+def _is_web_url(url: str) -> bool:
+    parts = urlparse(url)
+    return parts.scheme in ("http", "https") and bool(parts.netloc)
+
+
+def _entry_link(children: dict) -> str:
+    links = children.get("link", [])
+    for element in links:  # Atom: <link href="..." rel="alternate"/>
+        href = (element.get("href") or "").strip()
+        if href and (element.get("rel") or "alternate") == "alternate":
+            return href
+    for element in links:  # RSS: <link>https://...</link>
+        if _text(element):
+            return _text(element)
+    for element in children.get("guid", []):
+        if element.get("isPermaLink", "true").lower() != "false" and _text(element):
+            return _text(element)
+    for element in children.get("id", []):
+        if _text(element).startswith(("http://", "https://")):
+            return _text(element)
+    return ""
+
+
+def parse_feed(data: bytes, feed: dict, now: datetime) -> List[dict]:
+    """Turn the bytes of an RSS or Atom document into article items."""
+    data = data.lstrip(b"\xef\xbb\xbf \t\r\n")
+    if b"<!ENTITY" in data:
+        raise FeedError("the feed declares XML entities, which are not accepted")
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError as error:
+        raise FeedError("not a readable feed (%s)" % error)
+
+    entries = [element for element in root.iter() if _local(element.tag) in ("item", "entry")]
+    if not entries:
+        raise FeedError("the feed has no entries")
+
+    items = []
+    for entry in entries:
+        children: dict = {}
+        for child in entry:
+            children.setdefault(_local(child.tag), []).append(child)
+
+        url = urljoin(feed["url"], _entry_link(children))
+        if not _is_web_url(url):
+            continue
+
+        published = None
+        for tag in _DATE_TAGS:
+            for element in children.get(tag, []):
+                published = parse_date(_text(element))
+                if published:
+                    break
+            if published:
+                break
+        if published and published > now + timedelta(days=1):
+            published = now  # some feeds post-date entries
+
+        summary = ""
+        for tag in _SUMMARY_TAGS:
+            for element in children.get(tag, []):
+                summary = strip_html(_text(element))
+                if summary:
+                    break
+            if summary:
+                break
+
+        title = strip_html(_text(children["title"][0])) if children.get("title") else ""
+        if not title:
+            title = _truncate(summary, 90) or url
+
+        identity = ""
+        for tag in ("guid", "id"):
+            if children.get(tag) and _text(children[tag][0]):
+                identity = _text(children[tag][0])
+                break
+        digest = hashlib.sha1((feed["name"] + "\n" + (identity or url)).encode("utf-8")).hexdigest()
+
+        items.append({
+            "id": "a:" + digest[:16],
+            "kind": "article",
+            "section": feed["section"],
+            "source": feed["name"],
+            "title": title,
+            "url": url,
+            "summary": _truncate(summary),
+            "published": iso(published) if published else None,
+        })
+    return items
+
+
+def fetch_url(url: str, timeout: float = 20.0) -> bytes:
+    request = urllib.request.Request(url, headers={
+        "User-Agent": USER_AGENT,
+        "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5",
+        "Accept-Encoding": "gzip",
+    })
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            data = response.read(MAX_BYTES + 1)
+            encoding = (response.headers.get("Content-Encoding") or "").lower()
+    except urllib.error.HTTPError as error:
+        raise FeedError("HTTP %d" % error.code)
+    except urllib.error.URLError as error:
+        raise FeedError("could not connect (%s)" % error.reason)
+    except OSError as error:
+        raise FeedError("could not connect (%s)" % (error or type(error).__name__))
+
+    if len(data) > MAX_BYTES:
+        raise FeedError("the feed is larger than 8 MB")
+    if encoding == "gzip" or data[:2] == b"\x1f\x8b":
+        try:
+            unpacker = zlib.decompressobj(16 + zlib.MAX_WBITS)
+            data = unpacker.decompress(data, MAX_BYTES * 4)
+            if unpacker.unconsumed_tail:
+                raise FeedError("the feed is too large once unpacked")
+        except zlib.error as error:
+            raise FeedError("could not unpack the feed (%s)" % error)
+    return data
+
+
+def _is_temporary(error: FeedError) -> bool:
+    message = str(error)
+    return message.startswith(("HTTP 5", "HTTP 429", "could not connect"))
+
+
+def collect_feeds(
+    feeds: List[dict],
+    now: datetime,
+    max_items: int = 30,
+    timeout: float = 20.0,
+    fetch: Callable = fetch_url,
+    retry_wait: float = 0.0,
+) -> Tuple[List[dict], List[dict]]:
+    """Fetch every feed. Returns (items, one status per feed). A failing feed never raises."""
+    items: List[dict] = []
+    statuses: List[dict] = []
+    seen_urls = set()
+
+    for feed in feeds:
+        status = {"name": feed["name"], "section": feed["section"], "ok": False, "items": 0, "error": None}
+        try:
+            try:
+                data = fetch(feed["url"], timeout=timeout)
+            except FeedError as error:
+                if not (retry_wait and _is_temporary(error)):
+                    raise
+                time.sleep(retry_wait)
+                data = fetch(feed["url"], timeout=timeout)
+            parsed = parse_feed(data, feed, now)
+        except FeedError as error:
+            status["error"] = str(error)
+        except Exception as error:  # one odd feed must not stop the morning's run
+            status["error"] = "%s: %s" % (type(error).__name__, error)
+        else:
+            parsed.sort(key=lambda item: item["published"] or "", reverse=True)
+            kept = 0
+            for item in parsed:
+                if kept >= max_items:
+                    break
+                if item["url"] in seen_urls:
+                    continue
+                seen_urls.add(item["url"])
+                items.append(item)
+                kept += 1
+            status["ok"] = True
+            status["items"] = kept
+        statuses.append(status)
+    return items, statuses

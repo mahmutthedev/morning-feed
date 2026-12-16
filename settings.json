@@ -1,0 +1,10 @@
+{
+  "title": "Morning feed",
+  "keep_days": 14,
+  "x": {
+    "lookback_hours": 36,
+    "max_posts_per_run": 300,
+    "include_replies": false,
+    "include_reposts": false
+  }
+}

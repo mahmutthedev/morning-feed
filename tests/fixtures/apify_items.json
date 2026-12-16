@@ -1,0 +1,76 @@
+[
+  {
+    "type": "tweet",
+    "id": "1001",
+    "url": "https://x.com/alpha_dev/status/1001",
+    "twitterUrl": "https://twitter.com/alpha_dev/status/1001",
+    "text": "Placeholder post one &amp; a link https://t.co/aaa https://t.co/qqq https://t.co/mmm",
+    "createdAt": "Wed Dec 16 01:00:00 +0000 2026",
+    "likeCount": 120, "retweetCount": 14, "replyCount": 3, "quoteCount": 2, "viewCount": "9000",
+    "isReply": false, "isRetweet": false, "isQuote": true,
+    "author": {"userName": "alpha_dev", "name": "Alpha Dev", "isBlueVerified": true,
+               "profilePicture": "https://pbs.twimg.com/profile_images/1/a_normal.jpg"},
+    "entities": {"urls": [
+      {"url": "https://t.co/aaa", "expanded_url": "https://example.com/article", "display_url": "example.com/article"},
+      {"url": "https://t.co/qqq", "expanded_url": "https://x.com/gamma/status/900", "display_url": "x.com/gamma/status/900"}
+    ]},
+    "extendedEntities": {"media": [
+      {"type": "photo", "media_url_https": "https://pbs.twimg.com/media/one.jpg", "url": "https://t.co/mmm"}
+    ]},
+    "quoted_tweet": {"id": "900", "url": "https://x.com/gamma/status/900", "text": "Quoted placeholder text",
+                     "author": {"userName": "gamma", "name": "Gamma"}}
+  },
+  {
+    "type": "tweet",
+    "id": "1002",
+    "url": "https://x.com/Beta_Lab/status/1002",
+    "text": "Placeholder post two",
+    "createdAt": "Tue Dec 15 20:00:00 +0000 2026",
+    "likeCount": 5, "retweetCount": 0, "replyCount": 0, "quoteCount": 0, "viewCount": 300,
+    "isReply": false,
+    "author": {"userName": "Beta_Lab", "name": "Beta Lab"}
+  },
+  {
+    "type": "tweet",
+    "id": "1003",
+    "url": "https://x.com/stranger/status/1003",
+    "text": "Post from an account that is not on the list",
+    "createdAt": "Wed Dec 16 02:00:00 +0000 2026",
+    "author": {"userName": "stranger", "name": "Stranger"}
+  },
+  {
+    "type": "tweet",
+    "id": "1004",
+    "url": "https://x.com/alpha_dev/status/1004",
+    "text": "@someone a reply",
+    "createdAt": "Wed Dec 16 02:30:00 +0000 2026",
+    "isReply": true,
+    "author": {"userName": "alpha_dev", "name": "Alpha Dev"}
+  },
+  {
+    "type": "tweet",
+    "id": "1005",
+    "url": "https://x.com/alpha_dev/status/1005",
+    "text": "An old placeholder post",
+    "createdAt": "Thu Dec 10 02:30:00 +0000 2026",
+    "author": {"userName": "alpha_dev", "name": "Alpha Dev"}
+  },
+  {"type": "mock_tweet", "id": -1, "text": "A promotional row, not a post"},
+  {
+    "type": "tweet",
+    "id": "1007",
+    "url": "https://x.com/alpha_dev/status/1007",
+    "text": "RT @gamma: reposted placeholder",
+    "createdAt": "Wed Dec 16 03:00:00 +0000 2026",
+    "isRetweet": true,
+    "author": {"userName": "alpha_dev", "name": "Alpha Dev"}
+  },
+  {
+    "id_str": "1008",
+    "fullText": "Alternative shape placeholder",
+    "created_at": "2026-12-16T03:30:00.000Z",
+    "favorite_count": 7, "retweet_count": 1,
+    "author": {"screen_name": "beta_lab", "name": "Beta Lab",
+               "profile_image_url_https": "https://pbs.twimg.com/profile_images/2/b_normal.jpg"}
+  }
+]

@@ -1,0 +1,13 @@
+[
+  {"name": "The Rundown AI", "section": "briefing", "url": "https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml"},
+
+  {"name": "Anthropic News", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"},
+  {"name": "Anthropic Engineering", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml"},
+  {"name": "Anthropic Research", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml"},
+  {"name": "OpenAI", "section": "articles", "url": "https://openai.com/news/rss.xml"},
+  {"name": "Google DeepMind", "section": "articles", "url": "https://deepmind.google/blog/rss.xml"},
+  {"name": "Hugging Face", "section": "articles", "url": "https://huggingface.co/blog/feed.xml"},
+  {"name": "Cursor", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cursor.xml"},
+  {"name": "Simon Willison", "section": "articles", "url": "https://simonwillison.net/atom/entries/"},
+  {"name": "Latent Space", "section": "articles", "url": "https://www.latent.space/feed"}
+]

@@ -4,7 +4,7 @@ One page, rebuilt every morning: the day's AI briefing, new articles from the la
 
 **The page:** https://mahmutthedev.github.io/morning-feed/
 
-The latest briefing sits at the top. Three buttons switch between Everything, Articles and Posts, and under Posts you can pick one account.
+The latest briefing sits at the top. Three buttons switch between Everything, Articles and Posts, and under Posts you can pick one account. Set apart from those, Videos shows the latest 20 uploads (title and thumbnail) from each YouTube channel in `youtube.json`, all channels at once or one at a time.
 
 - An article card is one big link: tap it to open the article.
 - A post is read in full on the page: the whole text, the quoted post, photos (tap one to see it full size and swipe through the set) and video, which plays in place. The one button that leaves for X is "comments on X".
@@ -13,6 +13,10 @@ The latest briefing sits at the top. Three buttons switch between Everything, Ar
 ## Change who is in the feed
 
 Edit [`accounts.txt`](accounts.txt) on GitHub: one X handle per line. Saving the file rebuilds the page within a couple of minutes. A line that is not a valid handle is skipped and named at the foot of the page.
+
+## Change the YouTube channels
+
+Edit [`youtube.json`](youtube.json): one entry per channel, with its `handle` (the part after `@` in the channel's address) and, optionally, its `channel_id` (starts with `UC`). No API key is needed: each update reads the channel's Videos tab, which leaves out Shorts. When that page can't be read, the channel's public feed is used (it only has the newest 15, and needs the `channel_id`), and when both fail the list from the last update stays. `youtube.videos_per_channel` in `settings.json` changes the 20.
 
 ## Change the article sources
 
@@ -84,9 +88,10 @@ Tests: `python3 -m unittest discover -s tests`
 |---|---|
 | `morning_feed/feeds.py` | Fetch RSS and Atom feeds |
 | `morning_feed/xposts.py` | Run the Apify scraper, keep only posts from listed accounts |
+| `morning_feed/youtube.py` | Latest videos from the channels in `youtube.json` |
 | `morning_feed/store.py` | The 14-day archive |
 | `morning_feed/site.py`, `template.html` | Build the page |
 | `morning_feed/__main__.py` | One run, start to finish |
 | `.github/workflows/morning.yml` | Schedule and publishing |
 
-Built output is pushed to the `gh-pages` branch as a single fresh commit each run: `index.html`, `archive.json` (read back on the next run) and `report.json`. Design notes are in [`docs/superpowers/specs`](docs/superpowers/specs).
+Built output is pushed to the `gh-pages` branch as a single fresh commit each run: `index.html`, `archive.json` and `youtube.json` (both read back on the next run) and `report.json`. Design notes are in [`docs/superpowers/specs`](docs/superpowers/specs).

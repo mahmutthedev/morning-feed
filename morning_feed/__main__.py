@@ -17,7 +17,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable, Mapping, Optional
 
-from . import xposts
+from . import xposts, youtube
 from .config import ConfigError, load_config
 from .dates import iso, utc_now
 from .feeds import collect_feeds, fetch_url
@@ -33,6 +33,7 @@ def run(
     env: Optional[Mapping[str, str]] = None,
     fetch: Optional[Callable] = None,
     run_actor: Optional[Callable] = None,
+    fetch_youtube: Optional[Callable] = None,
     log: Callable = print,
 ) -> int:
     """Returns 0 when at least one source could be collected, 1 when none could."""
@@ -62,6 +63,20 @@ def run(
             "as a repository secret named APIFY_TOKEN instead."
         )
 
+    videos_path = data_dir / "youtube.json"
+    previous_videos = _load_videos(videos_path)
+    channels, video_status = youtube.collect_videos(
+        config.channels,
+        fetch=fetch_youtube or youtube.fetch_page,
+        previous=previous_videos,
+        limit=settings["youtube"]["videos_per_channel"],
+        timeout=settings["feeds"]["timeout_seconds"],
+        pause=0.0 if fetch_youtube else 1.0,
+    )
+    videos = {"generated_at": iso(now), "channels": channels}
+    data_dir.mkdir(parents=True, exist_ok=True)
+    videos_path.write_text(json.dumps(videos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
     stats = merge(archive, articles + posts, now, keep_days=settings["keep_days"])
     save_archive(archive_path, archive)
     items = items_newest_first(archive)
@@ -73,6 +88,7 @@ def run(
         "rejected_accounts": config.rejected_accounts,
         "feeds": feed_statuses,
         "x": x_status,
+        "youtube": video_status,
         "archive": dict(stats, total=len(items)),
     }
     page = render_page({
@@ -80,6 +96,7 @@ def run(
         "generated_at": iso(now),
         "accounts": config.accounts,
         "items": items,
+        "videos": channels,
         "report": report,
     })
 
@@ -88,6 +105,7 @@ def run(
     (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     shutil.copyfile(str(archive_path), str(out_dir / "archive.json"))
+    shutil.copyfile(str(videos_path), str(out_dir / "youtube.json"))
     if dump_rows and raw_rows is not None:
         # Troubleshooting only: what the scraper sent, exactly as it came.
         (out_dir / "raw_sample.json").write_text(json.dumps(raw_rows, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -107,14 +125,29 @@ def run(
         log("posts %d kept of %d returned (%s)" % (x_status["kept"], x_status["fetched"], counts))
     else:
         warn("X posts: %s" % x_status["error"])
+    if video_status["configured"]:
+        if video_status["per_channel"]:
+            log("videos " + ", ".join("@%s %d" % pair for pair in video_status["per_channel"].items()))
+        if video_status.get("error"):
+            warn("YouTube: %s" % video_status["error"])
     for line in config.rejected_accounts:
         warn('accounts.txt: "%s" is not a valid X handle and was skipped' % line)
     log("archive: %(added)d added, %(updated)d updated, %(pruned)d aged out" % stats + ", %d kept" % len(items))
 
-    collected_something = x_status["ok"] or any(status["ok"] for status in feed_statuses)
+    collected_something = x_status["ok"] or video_status["ok"] or any(status["ok"] for status in feed_statuses)
     if not collected_something:
         log(("::error::" if in_actions else "error: ") + "No source could be collected.")
     return 0 if collected_something else 1
+
+
+def _load_videos(path: Path):
+    """The channel lists from the last update, kept when YouTube can't be reached."""
+    try:
+        saved = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    channels = saved.get("channels") if isinstance(saved, dict) else None
+    return channels if isinstance(channels, list) else []
 
 
 def collect_posts_safely(accounts, settings, now, token, run_actor, keep_rows=False):

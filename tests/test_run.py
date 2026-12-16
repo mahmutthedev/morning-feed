@@ -152,3 +152,45 @@ class RunTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VideoRunTests(unittest.TestCase):
+    def test_videos_are_collected_kept_and_published(self):
+        from tests.test_youtube import renderer_page
+
+        root = make_root()
+        (root / "youtube.json").write_text(json.dumps(["@nicksaraev"]), encoding="utf-8")
+
+        def fetch_youtube(url, timeout=20.0):
+            if "/@" in url:
+                return renderer_page(25)
+            from morning_feed.youtube import YouTubeError
+            raise YouTubeError("feed not used here")
+
+        code = run(root, root / "data", root / "site", now=NOW, env={"APIFY_TOKEN": TOKEN},
+                   fetch=good_fetch, run_actor=good_actor, fetch_youtube=fetch_youtube, log=lambda *a: None)
+        self.assertEqual(code, 0)
+        report = json.loads((root / "site" / "report.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["youtube"]["per_channel"], {"nicksaraev": 20})
+        saved = json.loads((root / "site" / "youtube.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(saved["channels"][0]["videos"]), 20)
+        self.assertTrue((root / "data" / "youtube.json").exists())
+        page = (root / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Video number 19", page)
+
+        # Next update: YouTube can't be reached, last update's list stays.
+        def down(url, timeout=20.0):
+            from morning_feed.youtube import YouTubeError
+            raise YouTubeError("HTTP 429")
+
+        run(root, root / "data", root / "site", now=NOW, env={"APIFY_TOKEN": TOKEN},
+            fetch=good_fetch, run_actor=good_actor, fetch_youtube=down, log=lambda *a: None)
+        saved = json.loads((root / "site" / "youtube.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(saved["channels"][0]["videos"]), 20)
+        self.assertEqual(saved["channels"][0]["source"], "last update")
+
+    def test_no_youtube_file_means_no_videos(self):
+        root = make_root()
+        code, report = go(root)
+        self.assertEqual(code, 0)
+        self.assertFalse(report["youtube"]["configured"])

@@ -14,6 +14,7 @@ SETTINGS = {
         "lookback_hours": 36,
         "max_posts_per_run": 300,
         "handles_per_query": 10,
+        "parallel_runs": 1,
         "include_replies": False,
         "include_reposts": False,
         "extra_input": {},
@@ -320,13 +321,41 @@ class CollectTests(unittest.TestCase):
             },
         )
 
-    def test_cap_is_shared_between_queries(self):
+    def test_each_group_of_accounts_gets_its_own_run_and_shares_the_cap(self):
         run = FakeRun(RAW)
         settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
-        collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run)
-        self.assertEqual(len(run.calls[0]["input"]["searchTerms"]), 3)
-        self.assertEqual(run.calls[0]["input"]["maxItems"], 100)
-        self.assertEqual(run.calls[0]["max_items"], 300)
+        posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run)
+        self.assertEqual(len(run.calls), 3)
+        self.assertEqual([len(call["input"]["searchTerms"]) for call in run.calls], [1, 1, 1])
+        self.assertTrue(run.calls[1]["input"]["searchTerms"][0].startswith("(from:beta_lab) "))
+        self.assertEqual({call["input"]["maxItems"] for call in run.calls}, {100})
+        self.assertEqual(status["runs"], 3)
+        self.assertEqual(len(posts), 3)
+
+    def test_one_failed_group_does_not_lose_the_others(self):
+        run = FakeRun(ApifyError("the scraper run ended as FAILED"), RAW)
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
+        posts, status = collect_posts(["alpha_dev", "beta_lab"], settings, NOW, "tok", run=run)
+        self.assertTrue(status["ok"])
+        self.assertEqual(len(posts), 3)
+        self.assertEqual(status["failed_runs"], 1)
+        self.assertIn("1 of 2 scraper runs failed", status["warning"])
+
+    def test_a_run_that_comes_back_exactly_full_is_flagged(self):
+        full = [dict(RAW[0], id=str(2000 + n), url="https://x.com/alpha_dev/status/%d" % (2000 + n)) for n in range(50)]
+        _, status = collect_posts(["alpha_dev"], SETTINGS, NOW, "tok", run=FakeRun(full))
+        self.assertEqual(status["capped_runs"], 1)
+        _, status = collect_posts(["alpha_dev"], SETTINGS, NOW, "tok", run=FakeRun(full[:49]))
+        self.assertEqual(status["capped_runs"], 0)
+
+    def test_runs_in_parallel_give_the_same_posts(self):
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1, parallel_runs=3)}
+        def run(actor, actor_input, token, max_items):
+            return [row for row in RAW if isinstance(row.get("author"), dict)
+                    and "from:" + str(row["author"].get("userName") or row["author"].get("screen_name")).lower() + ")" in actor_input["searchTerms"][0].lower()]
+        posts, status = collect_posts(["alpha_dev", "beta_lab"], settings, NOW, "tok", run=run)
+        self.assertEqual({post["id"] for post in posts}, {"x:1001", "x:1002", "x:1008"})
+        self.assertEqual(status["per_account"], {"alpha_dev": 1, "beta_lab": 2})
 
     def test_replies_and_reposts_can_be_included(self):
         settings = {"x": dict(SETTINGS["x"], include_replies=True, include_reposts=True)}

@@ -22,8 +22,9 @@ DEFAULT_SETTINGS = {
     "x": {
         "actor": "kaitoeasyapi/twitter-x-data-tweet-scraper-pay-per-result-cheapest",
         "lookback_hours": 36,
-        "max_posts_per_run": 300,
-        "handles_per_query": 10,
+        "max_posts_per_run": 900,
+        "handles_per_query": 3,
+        "parallel_runs": 3,
         "include_replies": False,
         "include_reposts": False,
         "extra_input": {},
@@ -123,6 +124,7 @@ def _check_settings(settings: dict) -> None:
     whole(x.get("lookback_hours"), 1, 24 * 14, "x.lookback_hours")
     whole(x.get("max_posts_per_run"), 20, 5000, "x.max_posts_per_run")
     whole(x.get("handles_per_query"), 1, 20, "x.handles_per_query")
+    whole(x.get("parallel_runs"), 1, 8, "x.parallel_runs")
     if not isinstance(x.get("actor"), str) or "/" not in x["actor"]:
         raise ConfigError('settings.json: x.actor must look like "user/actor-name".')
     if not isinstance(x.get("extra_input"), dict):

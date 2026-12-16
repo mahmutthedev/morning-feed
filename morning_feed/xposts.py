@@ -11,6 +11,7 @@ import re
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from html import unescape
 from typing import Callable, List, Optional, Tuple
@@ -530,6 +531,9 @@ def _shape(rows) -> dict:
 
 # --------------------------------------------------------------------------- collect
 
+RUN_LIMIT_ON_FREE_PLAN = 50  # this scraper returns at most 50 posts per run to free Apify accounts
+
+
 def collect_posts(
     handles: List[str],
     settings: dict,
@@ -540,6 +544,9 @@ def collect_posts(
 ) -> Tuple[List[dict], dict]:
     """Fetch recent posts from the listed handles. Returns (posts, status). Never raises.
 
+    The handles are split into small groups and each group gets its own scraper run,
+    because a run returns a limited number of posts. One failed group does not lose the rest.
+
     With keep_rows the untouched scraper rows are returned in status["raw_rows"], for
     looking at what a scraper sends. The caller must take them out before reporting.
     """
@@ -548,6 +555,7 @@ def collect_posts(
     status = {
         "configured": False, "ok": False, "error": None, "since": None, "queries": [],
         "fetched": 0, "kept": 0, "per_account": {handle: 0 for handle in handles}, "dropped": dropped,
+        "runs": 0, "failed_runs": 0, "capped_runs": 0,
     }
     if not handles:
         status["error"] = "No accounts are listed in accounts.txt."
@@ -565,32 +573,60 @@ def collect_posts(
     listed = {handle.lower(): handle for handle in handles}
     max_items = int(options["max_posts_per_run"])
 
-    def fetch(precise: bool) -> List[dict]:
+    def explain(error: Exception) -> str:
+        message = str(error) if isinstance(error, ApifyError) else "%s: %s" % (type(error).__name__, error)
+        return message.replace(token, "***")
+
+    def one_run(query: str, cap: int):
+        actor_input = {"searchTerms": [query], "maxItems": cap, "queryType": "Latest"}
+        actor_input.update(options.get("extra_input") or {})
+        try:
+            rows = run(options["actor"], actor_input, token, cap)
+            return (rows if isinstance(rows, list) else []), None
+        except Exception as error:  # one group failing must not lose the others
+            return None, explain(error)
+
+    def fetch(precise: bool):
         queries = build_queries(
             handles, since,
             include_replies=options["include_replies"], include_reposts=options["include_reposts"],
             per_query=options["handles_per_query"], precise=precise,
         )
-        status["queries"] = queries
-        # The actor applies maxItems to each query, so the run's total stays within the cap.
-        per_query = max(20, max_items // len(queries))
-        actor_input = {"searchTerms": queries, "maxItems": per_query, "queryType": "Latest"}
-        actor_input.update(options.get("extra_input") or {})
-        rows = run(options["actor"], actor_input, token, max_items)
-        return rows if isinstance(rows, list) else []
+        cap = max(20, max_items // len(queries))
+        workers = max(1, min(int(options.get("parallel_runs", 3)), len(queries)))
+        if workers == 1:
+            results = [one_run(query, cap) for query in queries]
+        else:
+            with ThreadPoolExecutor(max_workers=workers) as pool:
+                results = list(pool.map(lambda query: one_run(query, cap), queries))
+        return queries, cap, results
 
-    try:
-        rows = fetch(precise=True)
-        if not rows:
-            # Some scrapers ignore the time-of-day form of "since:". The plain date always works.
-            rows = fetch(precise=False)
-    except Exception as error:
-        message = str(error) if isinstance(error, ApifyError) else "%s: %s" % (type(error).__name__, error)
-        status["error"] = message.replace(token, "***")
+    queries, cap, results = fetch(precise=True)
+    if all(rows == [] for rows, _error in results):
+        # Some scrapers ignore the time-of-day form of "since:". The plain date always works.
+        queries, cap, results = fetch(precise=False)
+
+    status["queries"] = queries
+    status["runs"] = len(results)
+    errors = [error for _rows, error in results if error]
+    status["failed_runs"] = len(errors)
+    if errors and len(errors) == len(results):
+        status["error"] = errors[0]
         return [], status
+    if errors:
+        status["warning"] = "%d of %d scraper runs failed: %s" % (len(errors), len(results), errors[0])
+
+    rows = []
+    for group, _error in results:
+        if group is None:
+            continue
+        rows.extend(group)
+        if cap > RUN_LIMIT_ON_FREE_PLAN and len(group) == RUN_LIMIT_ON_FREE_PLAN:
+            status["capped_runs"] += 1
+        if status.get("run") is None and getattr(group, "info", None):
+            status["run"] = group.info
 
     status["fetched"] = len(rows)
-    status["run"] = getattr(rows, "info", None)
     status["row_shape"] = _shape(rows)
     if keep_rows:
         status["raw_rows"] = rows

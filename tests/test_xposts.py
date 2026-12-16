@@ -150,6 +150,15 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(status["per_account"], {"alpha_dev": 1, "beta_lab": 2})
         self.assertEqual(status["since"], "2026-12-14T18:00:00Z")
 
+    def test_status_describes_the_rows_by_field_name_only(self):
+        _, status = collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=FakeRun(RAW))
+        shape = status["row_shape"]
+        self.assertIn("createdAt", shape["fields"])
+        self.assertIn("userName", shape["author"])
+        self.assertIn("urls", shape["entities"])
+        self.assertNotIn("Placeholder", json.dumps(shape), "values must not leak into the report")
+        self.assertNotIn("alpha_dev", json.dumps(shape))
+
     def test_actor_input_shape(self):
         run = FakeRun(RAW)
         settings = {"x": dict(SETTINGS["x"], extra_input={"lang": "en"})}

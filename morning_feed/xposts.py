@@ -316,6 +316,30 @@ def run_actor(
     return rows
 
 
+def _shape(rows) -> dict:
+    """Field names (never values) of the first row the scraper returned.
+
+    Scrapers change their output without notice. This is what to look at when posts
+    stop appearing or lose their pictures.
+    """
+    first = next((row for row in rows if isinstance(row, dict)), None)
+    if first is None:
+        return {}
+    shape = {"fields": sorted(str(key) for key in first)[:80]}
+    for key in ("author", "user", "entities", "extendedEntities", "extended_entities",
+                "quoted_tweet", "quote", "retweeted_tweet"):
+        value = first.get(key)
+        if isinstance(value, dict):
+            shape[key] = sorted(str(inner) for inner in value)[:60]
+    for row in rows:
+        media = row.get("media") if isinstance(row, dict) else None
+        if isinstance(media, list) and media:
+            entry = media[0]
+            shape["media"] = sorted(str(inner) for inner in entry)[:40] if isinstance(entry, dict) else type(entry).__name__
+            break
+    return shape
+
+
 # --------------------------------------------------------------------------- collect
 
 def collect_posts(
@@ -373,6 +397,7 @@ def collect_posts(
         return [], status
 
     status["fetched"] = len(rows)
+    status["row_shape"] = _shape(rows)
     posts, seen = [], set()
     for row in rows:
         post = normalise_post(row)

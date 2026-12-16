@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from morning_feed.xposts import ApifyError, build_queries, collect_posts, normalise_post, post_format, run_actor
+from morning_feed.xposts import ApifyError, RunRows, build_queries, collect_posts, normalise_post, post_format, run_actor
 
 RAW = json.loads((Path(__file__).parent / "fixtures" / "apify_items.json").read_text(encoding="utf-8"))
 NOW = datetime(2026, 12, 16, 6, 0, tzinfo=timezone.utc)
@@ -347,6 +347,15 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(status["capped_runs"], 1)
         _, status = collect_posts(["alpha_dev"], SETTINGS, NOW, "tok", run=FakeRun(full[:49]))
         self.assertEqual(status["capped_runs"], 0)
+
+    def test_a_run_that_missed_a_page_is_asked_once_more(self):
+        first = RunRows(RAW[:1])
+        first.info = {"log_tail": ["[RunSummary] status=SUCCEEDED real=1 gw_fails=1 unrec_pages=1 sec=21"]}
+        run = FakeRun(first, RAW)
+        posts, status = collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=run)
+        self.assertEqual(len(run.calls), 2)
+        self.assertEqual({post["id"] for post in posts}, {"x:1001", "x:1002", "x:1008"})
+        self.assertTrue(status["run"]["retried"])
 
     def test_runs_in_parallel_give_the_same_posts(self):
         settings = {"x": dict(SETTINGS["x"], handles_per_query=1, parallel_runs=3)}

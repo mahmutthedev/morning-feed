@@ -42,8 +42,8 @@ Optional overrides in [`settings.json`](settings.json):
 | `keep_days` | 14 | How far back the page goes |
 | `x.lookback_hours` | 36 (set to 48 here) | How far back each run asks for posts |
 | `x.max_posts_per_run` | 900 | Most posts one morning's collection may return (and bill), shared across the scraper runs |
-| `x.handles_per_query` | 3 | Accounts per scraper run. On Apify's free plan this scraper returns at most 50 posts per run, so accounts are collected in small groups |
-| `x.parallel_runs` | 3 | Scraper runs in flight at once |
+| `x.handles_per_query` | 2 | Accounts per scraper run. On Apify's free plan this scraper returns at most 50 posts per run, so accounts are collected in small groups |
+| `x.parallel_runs` | 1 | Scraper runs in flight at once. Keep it at 1 on the free plan: runs made at the same time came back incomplete |
 | `x.include_replies` | false | Include replies, which also brings in the rest of a thread |
 | `x.include_reposts` | false | Include reposts |
 | `x.actor` | `kaitoeasyapi/twitter-x-data-tweet-scraper-pay-per-result-cheapest` | The Apify scraper. Any actor that takes `searchTerms` and `maxItems` should work |

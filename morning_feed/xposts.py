@@ -534,6 +534,10 @@ def _shape(rows) -> dict:
 RUN_LIMIT_ON_FREE_PLAN = 50  # this scraper returns at most 50 posts per run to free Apify accounts
 
 
+def _missed_a_page(info: dict) -> bool:
+    return any(re.search(r"unrec_pages=[1-9]", line) for line in info.get("log_tail") or [])
+
+
 def collect_posts(
     handles: List[str],
     settings: dict,
@@ -582,7 +586,15 @@ def collect_posts(
         actor_input.update(options.get("extra_input") or {})
         try:
             rows = run(options["actor"], actor_input, token, cap)
-            return (rows if isinstance(rows, list) else []), None
+            rows = rows if isinstance(rows, list) else []
+            info = getattr(rows, "info", None)
+            if info and _missed_a_page(info):
+                # The scraper said it could not read one page of results: ask once more and keep both.
+                again = run(options["actor"], actor_input, token, cap)
+                merged = RunRows(list(rows) + (list(again) if isinstance(again, list) else []))
+                merged.info = dict(info, retried=True)
+                rows = merged
+            return rows, None
         except Exception as error:  # one group failing must not lose the others
             return None, explain(error)
 
@@ -593,7 +605,7 @@ def collect_posts(
             per_query=options["handles_per_query"], precise=precise,
         )
         cap = max(20, max_items // len(queries))
-        workers = max(1, min(int(options.get("parallel_runs", 3)), len(queries)))
+        workers = max(1, min(int(options.get("parallel_runs", 1)), len(queries)))
         if workers == 1:
             results = [one_run(query, cap) for query in queries]
         else:

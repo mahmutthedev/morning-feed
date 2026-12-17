@@ -418,8 +418,9 @@ def collect_videos(
                     details = {"why": str(problem)}
                 if details.get("why"):
                     watch["why"][details["why"]] = watch["why"].get(details["why"], 0) + 1
-                    if details["why"] == "bot check":
-                        watch_budget = 0  # the rest would get the same answer
+                    # A bot check or a rate limit answers every page the same way for a while:
+                    # stop instead of piling on requests that also slow the channel pages.
+                    watch_budget = 0
                 if details.get("published"):
                     watch["dated"] += 1
                     video.pop("approx", None)

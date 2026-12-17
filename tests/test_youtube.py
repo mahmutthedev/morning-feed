@@ -211,8 +211,22 @@ class CollectTests(unittest.TestCase):
             count.append(url)
             return watch_page(url.rsplit("=", 1)[1])
 
-        collect_videos([CHANNEL], fetch, now=NOW, limit=20, max_watch_pages=7)
+        _, status = collect_videos([CHANNEL], fetch, now=NOW, limit=20, max_watch_pages=7)
         self.assertEqual(len(count), 7)
+        self.assertEqual(status["video_pages"]["dated"], 7)
+
+    def test_stops_reading_video_pages_after_a_refusal(self):
+        tried = []
+
+        def fetch(url, timeout=20.0):
+            if "/@" in url:
+                return renderer_page(20)
+            tried.append(url)
+            raise YouTubeError("HTTP 429")
+
+        _, status = collect_videos([CHANNEL], fetch, now=NOW, limit=20)
+        self.assertEqual([u for u in tried if "watch" in u][1:], [])
+        self.assertEqual(status["video_pages"]["why"], {"HTTP 429": 1})
 
     def test_falls_back_to_the_feed_when_the_page_fails(self):
         def fetch(url, timeout=20.0):

@@ -376,7 +376,13 @@ def collect_videos(
                         error = "%s; feed: %s" % (error, problem)
                     break
         if page is None and feed and feed["videos"]:
-            page, source, error = dict(feed, avatar=None, subscribers=None), "feed", None
+            # The feed only has the newest 15: make up the rest from the last update.
+            listed = {video["id"] for video in feed["videos"]}
+            older = [dict(video) for video in old.get("videos", [])
+                     if isinstance(video, dict) and video.get("id") and video.get("title") and video["id"] not in listed]
+            older.sort(key=lambda video: video.get("published") or "", reverse=True)
+            page = dict(feed, avatar=None, subscribers=None, videos=feed["videos"] + older)
+            source, error = "feed", None
 
         entry = {"handle": handle, "url": "https://www.youtube.com/@" + handle, "channel_id": channel_id}
         if page is None:
@@ -412,6 +418,8 @@ def collect_videos(
                     details = {"why": str(problem)}
                 if details.get("why"):
                     watch["why"][details["why"]] = watch["why"].get(details["why"], 0) + 1
+                    if details["why"] == "bot check":
+                        watch_budget = 0  # the rest would get the same answer
                 if details.get("published"):
                     watch["dated"] += 1
                     video.pop("approx", None)

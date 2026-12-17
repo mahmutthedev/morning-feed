@@ -223,10 +223,33 @@ class CollectTests(unittest.TestCase):
                 return rss(15)
             raise YouTubeError("HTTP 429")
 
-        channels, status = collect_videos([CHANNEL], fetch, now=NOW, limit=20)
-        self.assertEqual(len(channels[0]["videos"]), 15)
+        old = [{"id": vid(n), "title": "Older %d" % n, "published": "2026-11-%02dT00:00:00Z" % (30 - n), "views": 9, "outlier": 1.0}
+               for n in range(10, 22)]
+        previous = [{"handle": "nicksaraev", "avatar": AVATAR, "subscribers": 7, "videos": old}]
+        channels, status = collect_videos([CHANNEL], fetch, previous=previous, now=NOW, limit=20)
+        videos = channels[0]["videos"]
+        # The feed's 15, then the last update's older ones to make up 20.
+        self.assertEqual([v["id"] for v in videos], [vid(n) for n in range(20)])
+        self.assertEqual(videos[0]["title"], "Feed video 0")
+        self.assertEqual(videos[17]["title"], "Older 17")
+        self.assertEqual((channels[0]["avatar"], channels[0]["subscribers"]), (AVATAR, 7))
         self.assertEqual(channels[0]["source"], "feed")
         self.assertTrue(status["ok"])
+
+    def test_stops_reading_video_pages_after_a_bot_check(self):
+        tried = []
+
+        def fetch(url, timeout=20.0):
+            if "/@" in url:
+                return renderer_page(20)
+            if "feeds/" in url:
+                raise YouTubeError("HTTP 404")
+            tried.append(url)
+            return b"Sign in to confirm you're not a bot"
+
+        _, status = collect_videos([CHANNEL], fetch, now=NOW, limit=20)
+        self.assertEqual(len(tried), 1)
+        self.assertEqual(status["video_pages"]["why"], {"bot check": 1})
 
     def test_keeps_last_list_when_everything_fails(self):
         def fetch(url, timeout=20.0):

@@ -72,6 +72,7 @@ def run(
         limit=settings["youtube"]["videos_per_channel"],
         timeout=settings["feeds"]["timeout_seconds"],
         pause=0.0 if fetch_youtube else 1.0,
+        now=now,
     )
     videos = {"generated_at": iso(now), "channels": channels}
     data_dir.mkdir(parents=True, exist_ok=True)

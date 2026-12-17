@@ -4,7 +4,7 @@ One page, rebuilt every morning: the day's AI briefing, new articles from the la
 
 **The page:** https://mahmutthedev.github.io/morning-feed/
 
-The latest briefing sits at the top. Three buttons switch between Everything, Articles and Posts, and under Posts you can pick one account. Set apart from those, Videos shows the latest 20 uploads (title and thumbnail) from each YouTube channel in `youtube.json`, all channels at once or one at a time.
+The latest briefing sits at the top. Three buttons switch between Everything, Articles and Posts, and under Posts you can pick one account. Set apart from those, Videos is one list of the latest 20 uploads from each YouTube channel in `youtube.json`, newest first, or one channel at a time. Each video shows its views, its outlier score (its views over the median of the channel's last 20, so 3× means three times the channel's usual), the channel's photo and subscriber count, and how long ago it went up, which the page keeps counting by itself.
 
 - An article card is one big link: tap it to open the article.
 - A post is read in full on the page: the whole text, the quoted post, photos (tap one to see it full size and swipe through the set) and video, which plays in place. The one button that leaves for X is "comments on X".
@@ -16,7 +16,7 @@ Edit [`accounts.txt`](accounts.txt) on GitHub: one X handle per line. Saving the
 
 ## Change the YouTube channels
 
-Edit [`youtube.json`](youtube.json): one entry per channel, with its `handle` (the part after `@` in the channel's address) and, optionally, its `channel_id` (starts with `UC`). No API key is needed: each update reads the channel's Videos tab, which leaves out Shorts. When that page can't be read, the channel's public feed is used (it only has the newest 15, and needs the `channel_id`), and when both fail the list from the last update stays. `youtube.videos_per_channel` in `settings.json` changes the 20.
+Edit [`youtube.json`](youtube.json): one entry per channel, with its `handle` (the part after `@` in the channel's address) and, optionally, its `channel_id` (starts with `UC`). No API key is needed: each update reads the channel's Videos tab, which leaves out Shorts and gives rounded view counts and rough ages. The channel's public feed adds exact upload times and view counts for its newest entries, and a video's own page is read once for any upload time still missing; exact times are kept from then on. When the Videos tab can't be read, the feed's list is used (it needs the `channel_id`), and when both fail the list from the last update stays. `youtube.videos_per_channel` in `settings.json` changes the 20.
 
 ## Change the article sources
 

@@ -98,19 +98,23 @@ a { color: inherit; }
 
 /* The videos dashboard: wider, so more of each channel fits on screen */
 body.watching .wrap { max-width: 76rem; }
-.channel { margin: 1.25rem 0 2.75rem; }
-.channel-head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; min-width: 0; }
-.channel-head h2 { margin: 0; font: 700 1.35rem/1.2 var(--round); letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.channel-head .who { flex: 1 1 auto; }
-.channel-head .sub { color: var(--soft); font-size: 0.93rem; }
-.channel-head .onx { margin-left: 0; flex: none; }
-.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: 1.4rem 1.1rem; }
-.vtile { display: block; text-decoration: none; border-radius: 16px; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1.7rem 1.25rem; margin-top: 1rem; }
+.vtile { position: relative; min-width: 0; }
 .vtile .frame { display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--tint); box-shadow: var(--shadow); transition: transform 0.16s ease, box-shadow 0.16s ease; }
-.vtile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vtile .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .vtile:hover .frame { transform: translateY(-2px); box-shadow: var(--shadow-up); }
-.vtile b { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 0.6rem; font: 600 1.02rem/1.35 var(--round); }
-.vtile:hover b { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+.vtile .about { display: flex; gap: 0.7rem; margin-top: 0.7rem; min-width: 0; }
+.vtile .face { width: 2.3rem; height: 2.3rem; font-size: 0.95rem; }
+.vtile .lines { min-width: 0; flex: 1 1 auto; }
+.vtile h3 { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font: 600 1.02rem/1.35 var(--round); }
+.vtile:hover h3 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+.vtile .by { margin-top: 0.2rem; color: var(--soft); font-size: 0.9rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vtile .nums { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; margin-top: 0.15rem; color: var(--soft); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.vtile .nums i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.7; }
+.outlier { padding: 0.08rem 0.5rem; border-radius: 999px; background: #EFE8DF; color: #6A5846; font: 700 0.8rem var(--round); }
+.outlier.up { background: #DDF3E2; color: #1E7B34; }
+.outlier.big { background: #1E9E45; color: #fff; }
+.vtile .stretch::after { border-radius: 14px; }
 
 /* The feed */
 main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
@@ -247,9 +251,7 @@ body.viewing { overflow: hidden; }
   .thumb { width: 5.25rem; height: 5.25rem; border-radius: 14px; }
   .story h3 { font-size: 1.24rem; }
   .pills button { padding: 0 1.15rem; }
-  .vgrid { grid-template-columns: 1fr 1fr; gap: 1.1rem 0.75rem; }
-  .vtile b { font-size: 0.95rem; }
-  .channel-head .onx { display: none; }
+  .vgrid { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .pills button, .vtile .frame { transition: none; }
@@ -725,38 +727,81 @@ body.viewing { overflow: hidden; }
 
   /* ---------- videos ---------- */
 
-  function videoTile(video) {
+  function ago(date, rough) {
+    var seconds = Math.max(0, (Date.now() - date) / 1000);
+    var steps = [[60, "second", 1], [3600, "minute", 60], [86400, "hour", 3600], [604800, "day", 86400], [2629800, "week", 604800], [31557600, "month", 2629800], [Infinity, "year", 31557600]];
+    if (seconds < 45) { return "just now"; }
+    for (var i = 0; i < steps.length; i += 1) {
+      if (seconds < steps[i][0]) {
+        var count = Math.max(1, Math.floor(seconds / steps[i][2]));
+        return (rough && i > 1 ? "about " : "") + plural(count, steps[i][1]) + " ago";
+      }
+    }
+    return "";
+  }
+  var uploadTime = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  var ticking = [];
+  function liveAgo(video) {
+    var date = new Date(video.published);
+    if (!video.published || isNaN(date)) { return null; }
+    var node = el("time", { datetime: video.published, title: (video.approx ? "Around " : "") + uploadTime.format(date), text: ago(date, video.approx) });
+    ticking.push(function () { node.textContent = ago(date, video.approx); });
+    return node;
+  }
+  window.setInterval(function () { ticking.forEach(function (update) { update(); }); }, 30000);
+
+  function subscribers(count) {
+    if (typeof count !== "number") { return ""; }
+    var text = count >= 1e6 ? (count / 1e6).toFixed(count >= 1e7 ? 1 : 2).replace(/\.?0+$/, "") + "M" : count >= 1e3 ? (count / 1e3).toFixed(count >= 1e5 ? 0 : 1).replace(/\.0$/, "") + "K" : String(count);
+    return text + " subscribers";
+  }
+  function outlierChip(score) {
+    if (typeof score !== "number") { return null; }
+    return el("span", {
+      class: "outlier" + (score >= 3 ? " big" : score >= 1.5 ? " up" : ""),
+      title: "Views compared with the median of this channel's last 20 videos",
+      text: (score >= 10 ? Math.round(score) : score.toFixed(1)) + "\u00d7"
+    });
+  }
+  function videoTile(video, entry) {
     var image = el("img", { src: picture(video.thumb), alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
     image.addEventListener("error", function () { image.remove(); });
-    var link = el("a", { class: "vtile", href: safeUrl(video.url), target: "_blank", rel: "noopener noreferrer" }, [
-      el("span", { class: "frame" }, [image]),
-      el("b", { text: video.title || "" })
-    ]);
-    return link;
-  }
-  function channelSection(entry) {
-    var videos = (entry.videos || []).filter(function (video) { return safeUrl(video.url) && picture(video.thumb); });
-    var section = el("section", { class: "channel", "aria-label": entry.name || entry.handle }, [
-      el("div", { class: "channel-head" }, [
-        face(entry.name || entry.handle, entry.handle),
-        el("div", { class: "who" }, [el("h2", { text: entry.name || entry.handle }), el("div", { class: "sub", text: "@" + entry.handle + (videos.length ? " · latest " + videos.length : "") })]),
-        outLink(entry.url, "Channel on YouTube", "onx")
+    var name = entry.name || entry.handle;
+    var nums = [];
+    if (typeof video.views === "number") { nums.push(el("span", { text: compact(video.views) + " views" })); }
+    var chip = outlierChip(video.outlier);
+    if (chip) { nums.push(chip); }
+    var time = liveAgo(video);
+    if (time) { if (nums.length) { nums.push(el("i", { "aria-hidden": "true" })); } nums.push(time); }
+    return el("article", { class: "vtile" }, [
+      el("a", { class: "frame stretch", href: safeUrl(video.url), target: "_blank", rel: "noopener noreferrer", "aria-label": video.title || "Video" }, [image]),
+      el("div", { class: "about" }, [
+        face(name, entry.handle, entry.avatar),
+        el("div", { class: "lines" }, [
+          el("h3", { text: video.title || "" }),
+          el("div", { class: "by", text: name + (typeof entry.subscribers === "number" ? " \u00b7 " + subscribers(entry.subscribers) : "") }),
+          nums.length ? el("div", { class: "nums" }, nums) : null
+        ])
       ])
     ]);
-    if (entry.error && videos.length) {
-      section.appendChild(sayCard("Couldn't refresh this channel", "These are from an earlier update. (" + entry.error + ")"));
-    }
-    if (!videos.length) {
-      section.appendChild(sayCard("No videos yet", entry.error ? "The channel didn't load: " + entry.error : "Nothing came back for this channel."));
-      return section;
-    }
-    section.appendChild(el("div", { class: "vgrid" }, videos.map(videoTile)));
-    return section;
   }
   function renderVideos(feed) {
-    CHANNELS.forEach(function (entry) {
-      if (channel === null || entry.handle.toLowerCase() === channel) { feed.appendChild(channelSection(entry)); }
+    ticking = [];
+    var shownChannels = CHANNELS.filter(function (entry) { return channel === null || entry.handle.toLowerCase() === channel; });
+    var broken = shownChannels.filter(function (entry) { return entry.error; });
+    if (broken.length) {
+      feed.appendChild(sayCard(plural(broken.length, "channel") + " didn't refresh in the last update",
+        broken.map(function (entry) { return (entry.name || entry.handle) + " (" + entry.error + ")"; }).join("; ") + ". Videos from an earlier update are shown where there are any."));
+    }
+    var all = [];
+    shownChannels.forEach(function (entry) {
+      (entry.videos || []).forEach(function (video) {
+        if (safeUrl(video.url) && picture(video.thumb)) { all.push({ video: video, entry: entry }); }
+      });
     });
+    all.sort(function (a, b) { return (b.video.published || "").localeCompare(a.video.published || ""); });
+    if (!all.length) { feed.appendChild(sayCard("No videos yet", "They appear after the next update.")); return; }
+    feed.appendChild(el("div", { class: "vgrid" }, all.map(function (pair) { return videoTile(pair.video, pair.entry); })));
   }
 
   function renderFeed() {
@@ -842,7 +887,7 @@ body.viewing { overflow: hidden; }
       CHANNELS.forEach(function (entry) {
         var key = entry.handle.toLowerCase();
         people.appendChild(el("button", { type: "button", "aria-pressed": channel === key ? "true" : "false", on: { click: function () { pick(key); } } }, [
-          face(entry.name || entry.handle, entry.handle), entry.name || "@" + entry.handle
+          face(entry.name || entry.handle, entry.handle, entry.avatar), entry.name || "@" + entry.handle
         ]));
       });
       return;

@@ -80,7 +80,7 @@ def rss(count, channel_id="UCbo-KbSjJDG6JWQ_MTZ_rNA", start=0):
 
 
 def watch_page(video_id):
-    return ('<script>var ytInitialPlayerResponse = {"videoDetails":{"videoId":"%s","viewCount":"4321"},'
+    return ('<script>var ytInitialPlayerResponse = {"videoDetails":{"videoId":"%s","thumbnail":{"thumbnails":[]},"viewCount":"4321"},'
             '"microformat":{"playerMicroformatRenderer":{"uploadDate":"2026-11-01T08:00:00-07:00",'
             '"publishDate":"2026-11-01T08:00:00-07:00"}}};</script>' % video_id).encode()
 
@@ -118,6 +118,12 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(page["name"], "Nate Herk | AI Automation")
         self.assertEqual(page["subscribers"], 1180000)
 
+    def test_page_data_given_as_an_escaped_string(self):
+        data = json.loads(lockup_page(2).decode().split(" = ", 1)[1].rsplit(";</script>", 1)[0])
+        escaped = json.dumps(data).replace("{", "\\x7b").replace("}", "\\x7d").replace('"', '\\x22')
+        page = parse_channel_page(("<script>var ytInitialData = '%s';</script>" % escaped).encode(), NOW)
+        self.assertEqual([v["title"] for v in page["videos"]], ["Lockup video 0", "Lockup video 1"])
+
     def test_page_without_data_is_an_error(self):
         with self.assertRaises(YouTubeError):
             parse_channel_page(b"<html>Before you continue to YouTube</html>", NOW)
@@ -140,7 +146,8 @@ class ParseTests(unittest.TestCase):
 
     def test_watch_page(self):
         self.assertEqual(parse_watch_page(watch_page(vid(3))), {"published": "2026-11-01T15:00:00Z", "views": 4321})
-        self.assertEqual(parse_watch_page(b"<html>nothing</html>"), {})
+        self.assertNotIn("published", parse_watch_page(b"<html>nothing</html>"))
+        self.assertEqual(parse_watch_page(b"Sign in to confirm you're not a bot")["why"], "bot check")
 
 
 class CollectTests(unittest.TestCase):

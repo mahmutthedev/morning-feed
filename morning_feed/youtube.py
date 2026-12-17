@@ -48,7 +48,8 @@ _UNIT = {
     "week": 7 * 86400, "wk": 7 * 86400, "month": 30 * 86400, "mo": 30 * 86400, "year": 365 * 86400, "yr": 365 * 86400,
 }
 _UPLOAD = re.compile(r'"(?:uploadDate|publishDate)"\s*:\s*"([^"]+)"')
-_VIEWS = re.compile(r'"videoDetails"\s*:\s*\{[^{}]*?"viewCount"\s*:\s*"(\d+)"')
+_VIEWS = re.compile(r'"viewCount"\s*:\s*"(\d+)"')
+_JS_ESCAPE = re.compile(r"\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|.)", re.DOTALL)
 _AVATAR_SIZE = re.compile(r"=s\d+")
 
 
@@ -194,15 +195,38 @@ def _clean(videos: List[dict]) -> List[dict]:
     return kept
 
 
+def _unescape_js(body: str) -> str:
+    simple = {"n": "\n", "t": "\t", "r": "\r", "b": "\b", "f": "\f", "0": "\0"}
+
+    def one(match):
+        code = match.group(1)
+        if code[0] in "xu" and len(code) > 1:
+            return chr(int(code[1:], 16))
+        return simple.get(code, code)
+
+    return _JS_ESCAPE.sub(one, body)
+
+
 def parse_channel_page(data: bytes, now: Optional[datetime] = None) -> dict:
     now = now or utc_now()
     text = data.decode("utf-8", errors="replace")
     match = _DATA_START.search(text)
     if not match:
         raise YouTubeError("the channel page carried no video list")
+    start = match.end()
     try:
-        initial, _ = json.JSONDecoder().raw_decode(text, match.end())
+        if text[start:start + 1] in ("'", '"'):
+            # Some responses carry the data as an escaped JavaScript string.
+            quote = text[start]
+            end = start + 1
+            while end < len(text) and text[end] != quote:
+                end += 2 if text[end] == "\\" else 1
+            initial = json.loads(_unescape_js(text[start + 1:end]))
+        else:
+            initial, _ = json.JSONDecoder().raw_decode(text, start)
     except ValueError:
+        raise YouTubeError("the channel page's video list could not be read (it starts %r)" % text[start:start + 40])
+    if not isinstance(initial, dict):
         raise YouTubeError("the channel page's video list could not be read")
     found: List[dict] = []
     _walk(initial.get("contents"), found, now)
@@ -247,6 +271,19 @@ def parse_channel_rss(data: bytes) -> dict:
     }
 
 
+def _why_empty(text: str) -> str:
+    """A short public-safe reason a video page carried no upload time."""
+    lowered = text.lower()
+    if "confirm you" in lowered and "not a bot" in lowered:
+        return "bot check"
+    if "consent.youtube.com" in lowered or "before you continue" in lowered:
+        return "consent page"
+    if '"playabilitystatus"' in lowered and '"login_required"' in lowered:
+        return "sign-in required"
+    title = re.search(r"<title>([^<]{0,60})", text)
+    return "no upload time on the page (%s, %d bytes)" % (title.group(1).strip() if title else "no title", len(text))
+
+
 def parse_watch_page(data: bytes) -> dict:
     """A video's own page: its exact upload time and view count."""
     text = data.decode("utf-8", errors="replace")
@@ -255,9 +292,12 @@ def parse_watch_page(data: bytes) -> dict:
     published = parse_date(match.group(1)) if match else None
     if published:
         found["published"] = iso(published)
-    views = _VIEWS.search(text)
+    details = text.find('"videoDetails"')
+    views = _VIEWS.search(text, details) if details >= 0 else None
     if views:
         found["views"] = int(views.group(1))
+    if "published" not in found:
+        found["why"] = _why_empty(text)
     return found
 
 
@@ -303,6 +343,8 @@ def collect_videos(
     before = {str(entry.get("handle", "")).lower(): entry for entry in (previous or []) if isinstance(entry, dict)}
     results, per_channel, failed, errors = [], {}, [], []
     watch_budget = max_watch_pages
+    watch = {"tried": 0, "dated": 0, "why": {}}
+    feed_errors: List[str] = []
 
     for number, channel in enumerate(channels):
         if pause and number:
@@ -320,11 +362,19 @@ def collect_videos(
             error, page = str(problem), None
         channel_id = (page or {}).get("channel_id") or channel.get("channel_id")
         if channel_id:
-            try:
-                feed = parse_channel_rss(fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + channel_id, timeout=timeout))
-            except YouTubeError as problem:
-                if page is None:
-                    error = "%s; feed: %s" % (error, problem)
+            for attempt in range(2):
+                try:
+                    feed = parse_channel_rss(fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + channel_id, timeout=timeout))
+                    break
+                except YouTubeError as problem:
+                    if attempt == 0 and str(problem).startswith(("HTTP 5", "HTTP 429", "could not connect")):
+                        if pause:
+                            time.sleep(pause * 2)
+                        continue
+                    feed_errors.append("@%s: %s" % (handle, problem))
+                    if page is None:
+                        error = "%s; feed: %s" % (error, problem)
+                    break
         if page is None and feed and feed["videos"]:
             page, source, error = dict(feed, avatar=None, subscribers=None), "feed", None
 
@@ -353,13 +403,17 @@ def collect_videos(
                 video["published"] = known[video["id"]]["published"]
             if (video.get("approx") or not video.get("published")) and watch_budget > 0:
                 watch_budget -= 1
+                watch["tried"] += 1
                 if pause:
                     time.sleep(pause / 2)
                 try:
                     details = parse_watch_page(fetch("https://www.youtube.com/watch?v=" + video["id"], timeout=timeout))
-                except YouTubeError:
-                    details = {}
+                except YouTubeError as problem:
+                    details = {"why": str(problem)}
+                if details.get("why"):
+                    watch["why"][details["why"]] = watch["why"].get(details["why"], 0) + 1
                 if details.get("published"):
+                    watch["dated"] += 1
                     video.pop("approx", None)
                     video["published"] = details["published"]
                 if details.get("views") is not None:
@@ -381,7 +435,11 @@ def collect_videos(
         "ok": bool(channels) and len(failed) < len(channels),
         "per_channel": per_channel,
         "failed": failed,
+        "rough_dates": sum(1 for entry in results for video in entry["videos"] if video.get("approx")),
+        "video_pages": watch,
     }
+    if feed_errors:
+        status["feed_errors"] = feed_errors
     if errors:
         status["error"] = "; ".join(errors)
     return results, status

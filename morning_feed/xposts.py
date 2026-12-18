@@ -512,6 +512,10 @@ def _shape(rows) -> dict:
 RUN_LIMIT_ON_FREE_PLAN = 50  # this scraper returns at most 50 posts per run to free Apify accounts
 
 
+# When Apify holds a run back (its free queue is busy, or the hourly fair-use limit), wait and ask
+# again. The waits are shared by the whole update, so it ends well inside the job's 15 minutes.
+HELD_RETRY_WAITS = (90, 240)
+
 HELD_BACK = re.compile(r"fair-use|limit reached|status=\w*_SKIP", re.IGNORECASE)
 
 
@@ -544,6 +548,7 @@ def collect_posts(
     token: Optional[str],
     run: Callable = run_actor,
     keep_rows: bool = False,
+    sleep: Callable = time.sleep,
 ) -> Tuple[List[dict], dict]:
     """Fetch recent posts from the listed handles. Returns (posts, status). Never raises.
 
@@ -597,6 +602,8 @@ def collect_posts(
         except Exception as error:  # one group failing must not lose the others
             return None, explain(error)
 
+    waits = list(HELD_RETRY_WAITS)
+
     def fetch(precise: bool):
         queries = build_queries(
             handles, since,
@@ -608,8 +615,12 @@ def collect_posts(
         if workers == 1:
             results = []
             for query in queries:
-                results.append(one_run(query, cap))
-                if _held_back(results[-1][0]):
+                result = one_run(query, cap)
+                while _held_back(result[0]) and waits:
+                    sleep(waits.pop(0))
+                    result = one_run(query, cap)
+                results.append(result)
+                if _held_back(result[0]):
                     break  # the plan is holding runs back, so the rest would come back empty too
         else:
             with ThreadPoolExecutor(max_workers=workers) as pool:

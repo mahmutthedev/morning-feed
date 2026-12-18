@@ -6,7 +6,7 @@ on:
     # ran at 01:54 UTC on 17 Dec and 00:57 UTC on 18 Dec, so the morning page was
     # a day old at 06:00 in Kuala Lumpur (UTC+8). So there is one start every hour
     # from 18:17 to 23:17 UTC (02:17 to 07:17 in Kuala Lumpur), and a scheduled
-    # start that finds the page less than 2 hours old does nothing (see "Skip if
+    # start that finds the page less than 2 hours old and complete does nothing (see "Skip if
     # the page is fresh"). Whatever the delay, about three of them run each night
     # and the last one lands close to the morning.
     - cron: "17 18-23 * * *"
@@ -57,8 +57,11 @@ jobs:
           built=$(git log -1 --format=%ct FETCH_HEAD 2>/dev/null || echo 0)
           age=$(( $(date +%s) - built ))
           echo "The page was built $(( age / 60 )) minutes ago."
-          if [ "$age" -lt 7200 ]; then
-            echo "Less than 2 hours old, so this scheduled start does nothing."
+          # An update that Apify held back partway is not fresh: the next start fills it in.
+          complete=$(git show FETCH_HEAD:report.json 2>/dev/null | python3 -c 'import json, sys; x = json.load(sys.stdin).get("x") or {}; print("no" if x.get("not_checked") or (x.get("configured") and not x.get("ok")) else "yes")' 2>/dev/null || echo no)
+          echo "The last update was complete: $complete."
+          if [ "$age" -lt 7200 ] && [ "$complete" = "yes" ]; then
+            echo "Less than 2 hours old and complete, so this scheduled start does nothing."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
 

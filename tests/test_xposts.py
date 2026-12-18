@@ -346,11 +346,33 @@ class CollectTests(unittest.TestCase):
         self.assertEqual({post["id"] for post in posts}, {"x:1001", "x:1002", "x:1008"})
         self.assertTrue(status["run"]["retried"])
 
-    def test_a_run_held_back_by_the_plan_stops_the_rest_and_says_so(self):
-        run = FakeRun(RAW, held_back(), RAW)
+    def test_a_held_run_is_tried_again_after_a_wait_and_then_the_rest_carry_on(self):
+        run = FakeRun(RAW, held_back(), RAW, RAW)
+        waits = []
         settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
-        posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run)
-        self.assertEqual(len(run.calls), 2, "runs after the held one are not started: they would come back empty too")
+        posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run, sleep=waits.append)
+        self.assertEqual(len(run.calls), 4)
+        self.assertEqual(waits, [90])
+        self.assertEqual(run.calls[1]["input"], run.calls[2]["input"], "the held group is the one asked again")
+        self.assertNotIn("not_checked", status)
+        self.assertIsNone(status.get("warning"))
+        self.assertTrue(status["ok"])
+
+    def test_waits_for_held_runs_are_shared_by_the_whole_update(self):
+        run = FakeRun(held_back(), RAW, held_back(), held_back(), RAW)
+        waits = []
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
+        _, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run, sleep=waits.append)
+        self.assertEqual(waits, [90, 240], "at most two waits in one update, so it stays inside the job's time limit")
+        self.assertEqual(status["not_checked"], ["beta_lab", "gamma"])
+
+    def test_a_run_held_back_by_the_plan_stops_the_rest_and_says_so(self):
+        run = FakeRun(RAW, held_back(), held_back(), held_back(), RAW)
+        waits = []
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
+        posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run, sleep=waits.append)
+        self.assertEqual(waits, [90, 240])
+        self.assertEqual(len(run.calls), 4, "runs after the held one are not started: they would come back empty too")
         self.assertEqual(len(posts), 3, "what came back before the hold is kept")
         self.assertTrue(status["ok"])
         self.assertEqual(status["not_checked"], ["beta_lab", "gamma"])
@@ -358,10 +380,10 @@ class CollectTests(unittest.TestCase):
         self.assertIn("fair-use limit", status["warning"])
 
     def test_a_first_run_held_back_by_the_plan_is_a_failure_not_an_empty_success(self):
-        run = FakeRun(held_back(), RAW, RAW)
+        run = FakeRun(held_back(), held_back(), held_back(), RAW, RAW)
         settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
-        posts, status = collect_posts(["alpha_dev", "beta_lab"], settings, NOW, "tok", run=run)
-        self.assertEqual(len(run.calls), 1, "no further runs and no second try with the plain date")
+        posts, status = collect_posts(["alpha_dev", "beta_lab"], settings, NOW, "tok", run=run, sleep=lambda seconds: None)
+        self.assertEqual(len(run.calls), 3, "two tries after waiting, then no further runs and no second try with the plain date")
         self.assertEqual(posts, [])
         self.assertFalse(status["ok"])
         self.assertIn("fair-use limit", status["error"])

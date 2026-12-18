@@ -48,6 +48,7 @@ jobs:
           if git fetch --quiet --depth 1 origin gh-pages 2>/dev/null; then
             git show FETCH_HEAD:archive.json > data/archive.json 2>/dev/null || rm -f data/archive.json
             git show FETCH_HEAD:youtube.json > data/youtube.json 2>/dev/null || rm -f data/youtube.json
+            git show FETCH_HEAD:report.json > data/last_report.json 2>/dev/null || rm -f data/last_report.json
           fi
 
       - name: Skip if the page is fresh

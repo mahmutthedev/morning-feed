@@ -37,6 +37,20 @@ def update_url(env: Mapping[str, str]) -> Optional[str]:
     return "https://github.com/" + repo + "/actions/workflows/" + WORKFLOW_FILE
 
 
+def missed_first(accounts, last_report: Path):
+    """The accounts, with those Apify held back in the last update moved to the front.
+
+    When Apify's free queue is busy it stops a run partway, so the accounts at the end of the
+    list are the ones that miss out. Starting with them means no account misses twice in a row.
+    """
+    try:
+        missed = json.loads(last_report.read_text(encoding="utf-8"))["x"]["not_checked"] or []
+        missed = {str(name).lower() for name in missed}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return list(accounts)
+    return [a for a in accounts if a.lower() in missed] + [a for a in accounts if a.lower() not in missed]
+
+
 def run(
     root: Path,
     data_dir: Path,
@@ -67,7 +81,9 @@ def run(
     )
     token = (env.get("APIFY_TOKEN") or "").strip() or None
     dump_rows = env.get("MF_DUMP_RAW") == "1"
-    posts, x_status = collect_posts_safely(config.accounts, settings, now, token, run_actor, dump_rows)
+    order = missed_first(config.accounts, data_dir / "last_report.json")
+    posts, x_status = collect_posts_safely(order, settings, now, token, run_actor, dump_rows)
+    x_status["per_account"] = {handle: x_status["per_account"].get(handle, 0) for handle in config.accounts}
     raw_rows = x_status.pop("raw_rows", None)
     if token is None and config.accounts and env.get("TOKEN_SAVED_AS_VARIABLE") == "true":
         x_status["error"] = (

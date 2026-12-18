@@ -85,6 +85,31 @@ class RunTests(unittest.TestCase):
             html = (root / "site" / "index.html").read_text(encoding="utf-8")
             self.assertIn('"update_url":null', html)
 
+    def test_accounts_missed_last_time_are_checked_first(self):
+        root = make_root(accounts="alpha_dev\nbeta_lab\ngamma\ndelta\n")
+        (root / "data").mkdir()
+        (root / "data" / "last_report.json").write_text(
+            json.dumps({"x": {"not_checked": ["gamma", "delta"]}}), encoding="utf-8")
+        queries = []
+        def actor(name, actor_input, token, max_items):
+            queries.extend(actor_input["searchTerms"])
+            return RAW
+        code, report = go(root, actor=actor)
+        self.assertEqual(code, 0)
+        self.assertTrue(queries[0].startswith("(from:gamma OR from:delta) "), queries[0])
+        self.assertEqual(report["accounts"], ["alpha_dev", "beta_lab", "gamma", "delta"])
+
+    def test_a_missing_or_broken_last_report_keeps_the_usual_order(self):
+        root = make_root(accounts="alpha_dev\nbeta_lab\ngamma\ndelta\n")
+        (root / "data").mkdir()
+        (root / "data" / "last_report.json").write_text("not json", encoding="utf-8")
+        queries = []
+        def actor(name, actor_input, token, max_items):
+            queries.extend(actor_input["searchTerms"])
+            return RAW
+        go(root, actor=actor)
+        self.assertTrue(queries[0].startswith("(from:alpha_dev OR from:beta_lab) "), queries[0])
+
     def test_one_failing_feed_is_reported_and_the_run_still_succeeds(self):
         def fetch(url, timeout=20.0):
             if "lab.example" in url:

@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFDDBA">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; media-src https:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src https: data:; media-src https:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FFE3C2'/%3E%3Ccircle cx='16' cy='17' r='7' fill='%23FF8A3D'/%3E%3C/svg%3E">
 <title>__PAGE_TITLE__</title>
 <style>
@@ -64,6 +64,20 @@ a { color: inherit; }
   background: var(--card); box-shadow: var(--shadow); font: 600 1rem var(--round);
 }
 .hello .fresh b { color: #C2500B; }
+.hello .updated { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0.9rem 0 0; color: #6A5846; font-size: 1rem; }
+.hello .updated.old .when { color: #B5480A; font-weight: 600; }
+.hello .update-now {
+  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.4rem 1.05rem; border-radius: 999px;
+  background: var(--card); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; font: 600 1rem var(--round);
+}
+.hello .update-now:hover { box-shadow: var(--shadow-up); }
+.hello .update-now:focus-visible, .newer button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.hello .waiting { font-size: 0.95rem; }
+.newer { position: fixed; left: 50%; bottom: 1.25rem; z-index: 30; transform: translateX(-50%); }
+.newer button {
+  min-height: 2.75rem; padding: 0.55rem 1.3rem; border: 0; white-space: nowrap; border-radius: 999px; cursor: pointer;
+  background: var(--accent); color: #fff; box-shadow: var(--shadow-up); font: 700 1rem var(--round);
+}
 
 /* What to show */
 .views { position: sticky; top: 0; z-index: 10; padding: 0.75rem 0; transition: background-color 0.2s; }
@@ -264,6 +278,7 @@ body.viewing { overflow: hidden; }
 <header class="hello wrap">
   <h1 id="greeting">Good morning</h1>
   <p class="date" id="date"></p>
+  <p class="updated" id="updated" hidden></p>
   <p class="fresh" id="fresh" hidden></p>
 </header>
 
@@ -277,6 +292,8 @@ body.viewing { overflow: hidden; }
 <main class="wrap" id="feed"></main>
 
 <footer class="foot wrap" id="foot"></footer>
+
+<div class="newer" id="newer" hidden><button type="button" id="newer-go">New update ready. Show it</button></div>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
   <img id="v-image" alt="">
@@ -937,6 +954,78 @@ body.viewing { overflow: hidden; }
     }
   }
 
+  /* ---------- keeping the page current ---------- */
+
+  var OLD_AFTER_HOURS = 12;
+  var waitTimer = null;
+
+  function sinceText(date) {
+    var minutes = Math.max(0, Math.round((NOW - date) / 60000));
+    if (minutes < 60) { return minutes < 2 ? "just now" : minutes + " min ago"; }
+    var hours = Math.round(minutes / 60);
+    return hours < 48 ? plural(hours, "hour") + " ago" : plural(Math.round(hours / 24), "day") + " ago";
+  }
+
+  function renderUpdated() {
+    var line = byId("updated");
+    if (isNaN(GENERATED)) { return; }
+    var day = dayKey(GENERATED) === TODAY ? "today" : dayKey(GENERATED) === YESTERDAY ? "yesterday" : shortDay.format(GENERATED);
+    var old = NOW - GENERATED > OLD_AFTER_HOURS * 3600000;
+    clear(line);
+    line.classList.toggle("old", old);
+    line.appendChild(el("span", { class: "when", text: "Updated " + day + " at " + clockTime.format(GENERATED) + " (" + sinceText(GENERATED) + ")" }));
+    var target = safeUrl(DATA.update_url);
+    if (target) {
+      line.appendChild(el("a", { class: "update-now", href: target, target: "_blank", rel: "noopener noreferrer",
+        "aria-label": "Update now: opens GitHub, where you press Run workflow",
+        text: "Update now", on: { click: startWaiting } }));
+    }
+    line.hidden = false;
+  }
+
+  function startWaiting() {
+    var line = byId("updated");
+    var note = line.querySelector(".waiting") || line.appendChild(el("span", { class: "waiting" }));
+    note.textContent = "On GitHub, press Run workflow. This page reloads by itself when the update is ready, in about 2 minutes.";
+    var tries = 0;
+    if (waitTimer) { window.clearInterval(waitTimer); }
+    waitTimer = window.setInterval(function () {
+      tries += 1;
+      if (tries > 60) { window.clearInterval(waitTimer); waitTimer = null; note.textContent = "No new update yet. Check the run on GitHub."; return; }
+      checkForNewer();
+    }, 15000);
+  }
+
+  function showNewest(stamp) {
+    window.location.replace(window.location.pathname + "?v=" + encodeURIComponent(stamp));
+  }
+
+  function checkForNewer() {
+    if (!window.fetch || window.location.protocol !== "https:") { return; }
+    window.fetch("report.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (report) {
+        var stamp = report && typeof report.generated_at === "string" ? report.generated_at : "";
+        if (!stamp || !(new Date(stamp) > GENERATED)) { return; }
+        // Reload by itself only once per update, so a slow cache can never cause a reload loop.
+        var tried = new URLSearchParams(window.location.search).get("v") === stamp;
+        var busy = window.scrollY > 200 || !byId("viewer").hidden;
+        if (!busy && !tried) { showNewest(stamp); return; }
+        var box = byId("newer");
+        box.dataset.stamp = stamp;
+        box.hidden = false;
+      })
+      .catch(function () { /* offline or blocked: keep what is shown */ });
+  }
+
+  byId("newer-go").addEventListener("click", function () { showNewest(byId("newer").dataset.stamp); });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") { checkForNewer(); }
+  });
+  window.setInterval(function () {
+    if (document.visibilityState === "visible") { checkForNewer(); }
+  }, 300000);
+
   function renderFoot() {
     var foot = byId("foot");
     var feeds = Array.isArray(REPORT.feeds) ? REPORT.feeds : [];
@@ -983,10 +1072,12 @@ body.viewing { overflow: hidden; }
   window.addEventListener("scroll", markStuck, { passive: true });
 
   renderHello();
+  renderUpdated();
   renderViews();
   renderFeed();
   renderFoot();
   markStuck();
+  checkForNewer();
 })();
 </script>
 </body>

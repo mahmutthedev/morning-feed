@@ -72,6 +72,19 @@ class RunTests(unittest.TestCase):
             (root / "data" / "archive.json").read_text(encoding="utf-8"),
         )
 
+    def test_page_links_to_the_update_button_when_run_on_github(self):
+        root = make_root()
+        go(root, env={"APIFY_TOKEN": TOKEN, "GITHUB_REPOSITORY": "someone/morning-feed"})
+        html = (root / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('"update_url":"https://github.com/someone/morning-feed/actions/workflows/morning.yml"', html)
+
+    def test_no_update_link_outside_github_or_with_an_odd_repository_name(self):
+        for env in ({"APIFY_TOKEN": TOKEN}, {"APIFY_TOKEN": TOKEN, "GITHUB_REPOSITORY": "bad name/<x>"}):
+            root = make_root()
+            go(root, env=env)
+            html = (root / "site" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('"update_url":null', html)
+
     def test_one_failing_feed_is_reported_and_the_run_still_succeeds(self):
         def fetch(url, timeout=20.0):
             if "lab.example" in url:

@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 from datetime import datetime
@@ -23,6 +24,17 @@ from .dates import iso, utc_now
 from .feeds import collect_feeds, fetch_url
 from .site import render_page
 from .store import items_newest_first, load_archive, merge, save_archive
+
+
+WORKFLOW_FILE = "morning.yml"
+
+
+def update_url(env: Mapping[str, str]) -> Optional[str]:
+    """Where the page's Update button goes: the workflow's "Run workflow" page on GitHub."""
+    repo = env.get("GITHUB_REPOSITORY") or ""
+    if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo):
+        return None
+    return "https://github.com/" + repo + "/actions/workflows/" + WORKFLOW_FILE
 
 
 def run(
@@ -99,6 +111,7 @@ def run(
         "items": items,
         "videos": channels,
         "report": report,
+        "update_url": update_url(env),
     })
 
     out_dir.mkdir(parents=True, exist_ok=True)

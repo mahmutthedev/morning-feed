@@ -24,7 +24,7 @@ Edit [`feeds.json`](feeds.json). Each entry has a `name`, the `url` of an RSS or
 
 ## Refresh it now
 
-Repository → Actions → Morning feed → Run workflow. It also runs by itself every day at 21:37 UTC, which is 05:37 in Kuala Lumpur. To move the time, change the `cron` line in [`.github/workflows/morning.yml`](.github/workflows/morning.yml) (it is in UTC).
+The "Update now" button at the top of the page, or Repository → Actions → Morning feed → Run workflow. An update takes about two minutes, and an open page reloads by itself when the new one is published. It also runs by itself overnight: GitHub starts it every hour from 18:17 to 23:17 UTC (02:17 to 07:17 in Kuala Lumpur), and a scheduled start does nothing when the page is less than 2 hours old. GitHub often starts scheduled jobs hours late, which is why there is more than one. The times are the `cron` line in [`.github/workflows/morning.yml`](.github/workflows/morning.yml) (in UTC).
 
 ## The Apify token
 

@@ -58,6 +58,11 @@ class RenderTests(unittest.TestCase):
         self.assertNotIn("<script src=", html)
         self.assertNotIn('rel="stylesheet"', html)
 
+    def test_page_may_only_fetch_from_its_own_site(self):
+        html = render_page(page_data())
+        self.assertIn("connect-src 'self'", html)
+        self.assertIn("default-src 'none'", html)
+
 
 if __name__ == "__main__":
     unittest.main()

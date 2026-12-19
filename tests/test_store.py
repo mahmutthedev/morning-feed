@@ -25,6 +25,22 @@ def empty():
 
 
 class MergeTests(unittest.TestCase):
+    def test_backdated_article_from_a_known_source_is_placed_when_it_turned_up(self):
+        archive = empty()
+        merge(archive, [article("a:1", "2026-12-15T09:00:00Z")], NOW)
+        later = NOW + timedelta(hours=12)
+        merge(archive, [article("a:1", "2026-12-15T09:00:00Z"), article("a:2", "2026-12-06T09:00:00Z")], later)
+        self.assertEqual(archive["items"]["a:2"]["surfaced"], iso(later))
+        self.assertNotIn("surfaced", archive["items"]["a:1"])
+        self.assertEqual([i["id"] for i in items_newest_first(archive)], ["a:2", "a:1"])
+        merge(archive, [article("a:2", "2026-12-06T09:00:00Z")], later + timedelta(hours=1))
+        self.assertEqual(archive["items"]["a:2"]["surfaced"], iso(later))
+
+    def test_a_new_sources_older_articles_keep_their_own_dates(self):
+        archive = empty()
+        merge(archive, [article("a:1", "2026-12-06T09:00:00Z")], NOW)
+        self.assertNotIn("surfaced", archive["items"]["a:1"])
+
     def test_new_items_are_added_with_first_seen(self):
         archive = empty()
         stats = merge(archive, [article("a:1", "2026-12-15T09:00:00Z")], NOW)

@@ -10,6 +10,7 @@ from typing import List
 from .dates import iso, parse_date
 
 SEEN_DAYS = 400  # how long an id is remembered after its item has aged out
+LATE_AFTER = timedelta(hours=48)  # an article that turns up this long after its date counts as late
 
 
 def _empty() -> dict:
@@ -35,7 +36,9 @@ def save_archive(path: Path, archive: dict) -> None:
 
 
 def _when(item: dict):
-    return parse_date(item.get("published")) or parse_date(item.get("first_seen"))
+    """Where the item belongs in the feed: when it surfaced if it turned up late, else its date."""
+    return (parse_date(item.get("surfaced")) or parse_date(item.get("published"))
+            or parse_date(item.get("first_seen")))
 
 
 def merge(archive: dict, items: List[dict], now: datetime, keep_days: int = 14) -> dict:
@@ -44,6 +47,10 @@ def merge(archive: dict, items: List[dict], now: datetime, keep_days: int = 14) 
     stored = archive["items"]
     seen = archive["seen"]
     stats = {"added": 0, "updated": 0, "pruned": 0}
+    # Sources that were already being read before this update. A new article from one of them
+    # dated days ago was back-dated by its feed (Google DeepMind does this), so it is placed at
+    # the moment it appeared instead of sinking below everything already read.
+    known_sources = {entry.get("source") for entry in stored.values() if entry.get("kind") == "article"}
 
     for item in items:
         if not isinstance(item, dict) or not item.get("id"):
@@ -51,7 +58,10 @@ def merge(archive: dict, items: List[dict], now: datetime, keep_days: int = 14) 
         item_id = item["id"]
         if item_id in stored:
             first_seen = stored[item_id].get("first_seen") or iso(now)
-            stored[item_id] = dict(item, first_seen=first_seen)
+            refreshed = dict(item, first_seen=first_seen)
+            if stored[item_id].get("surfaced"):
+                refreshed["surfaced"] = stored[item_id]["surfaced"]
+            stored[item_id] = refreshed
             stats["updated"] += 1
             continue
         published = parse_date(item.get("published"))
@@ -59,7 +69,11 @@ def merge(archive: dict, items: List[dict], now: datetime, keep_days: int = 14) 
             continue  # an undated entry that already had its turn
         if published is not None and published < cutoff:
             continue
-        stored[item_id] = dict(item, first_seen=iso(now))
+        entry = dict(item, first_seen=iso(now))
+        if (item.get("kind") == "article" and item.get("source") in known_sources and item_id not in seen
+                and published is not None and published < now - LATE_AFTER):
+            entry["surfaced"] = iso(now)
+        stored[item_id] = entry
         seen[item_id] = iso(now)
         stats["added"] += 1
 

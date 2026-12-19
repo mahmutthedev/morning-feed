@@ -4,6 +4,7 @@
   {"name": "Anthropic News", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"},
   {"name": "Anthropic Engineering", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml"},
   {"name": "Anthropic Research", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml"},
+  {"name": "Claude Blog", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude.xml"},
   {"name": "OpenAI", "section": "articles", "url": "https://openai.com/news/rss.xml"},
   {"name": "Google DeepMind", "section": "articles", "url": "https://deepmind.google/blog/rss.xml"},
   {"name": "Hugging Face", "section": "articles", "url": "https://huggingface.co/blog/feed.xml"},
@@ -16,7 +17,7 @@
   {"name": "Mistral AI", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_mistral.xml"},
   {"name": "MIT Technology Review AI", "section": "articles", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"},
   {"name": "TechCrunch AI", "section": "articles", "url": "https://techcrunch.com/category/artificial-intelligence/feed/"},
-  {"name": "Import AI", "section": "articles", "url": "https://importai.substack.com/feed"},
+  {"name": "Import AI", "section": "articles", "url": "https://jack-clark.net/feed/"},
   {"name": "Interconnects", "section": "articles", "url": "https://www.interconnects.ai/feed"},
   {"name": "One Useful Thing", "section": "articles", "url": "https://www.oneusefulthing.org/feed"}
 ]

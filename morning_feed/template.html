@@ -388,6 +388,8 @@ body.viewing { overflow: hidden; }
   var clockTime = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" });
 
   function when(item) { return new Date(item.published || item.first_seen); }
+  /* An article its feed back-dated is placed on the day it turned up. */
+  function placed(item) { return new Date(item.surfaced || item.published || item.first_seen); }
   function dayName(key) {
     if (key === TODAY) { return "Today"; }
     if (key === YESTERDAY) { return "Yesterday"; }
@@ -489,7 +491,7 @@ body.viewing { overflow: hidden; }
   }
 
   function leadCard(item) {
-    var day = dayKey(when(item));
+    var day = dayKey(placed(item));
     var image = null;
     var source = picture(item.image);
     if (source) {
@@ -862,7 +864,7 @@ body.viewing { overflow: hidden; }
 
     var lastDay = null;
     list.slice(0, shown).forEach(function (item) {
-      var key = dayKey(when(item));
+      var key = dayKey(placed(item));
       if (key !== lastDay) { feed.appendChild(el("h2", { class: "day", text: dayName(key) })); lastDay = key; }
       feed.appendChild(item.kind === "post" ? postCard(item) : articleCard(item));
     });

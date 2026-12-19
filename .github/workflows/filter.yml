@@ -1,0 +1,42 @@
+name: Apply noise filter
+
+# Claude writes its verdicts on X posts into verdicts.json (see docs/noise-filter.md).
+# Pushing that file rebuilds the page from the last update with the new verdicts.
+# Nothing is collected again, so no Apify runs.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "verdicts.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: morning-feed
+  cancel-in-progress: false
+
+jobs:
+  refilter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get the code
+        run: git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+
+      - name: Bring back the last update
+        run: |
+          mkdir -p data
+          git fetch --quiet --depth 1 origin gh-pages
+          git show FETCH_HEAD:archive.json > data/archive.json
+          git show FETCH_HEAD:youtube.json > data/youtube.json 2>/dev/null || rm -f data/youtube.json
+          git show FETCH_HEAD:report.json > data/last_report.json 2>/dev/null || rm -f data/last_report.json
+
+      - name: Rebuild the page with the verdicts
+        run: python3 -m morning_feed --refilter --data data --out site
+
+      - name: Publish
+        run: bash scripts/publish.sh site

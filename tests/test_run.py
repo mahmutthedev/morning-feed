@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from morning_feed.__main__ import run
+from morning_feed.__main__ import refilter, run
 from morning_feed.feeds import FeedError
 from morning_feed.xposts import RunRows
 
@@ -49,10 +49,10 @@ def bad_actor(actor, actor_input, token, max_items):
     raise RuntimeError("scraper exploded while using " + token)
 
 
-def go(root, env=None, fetch=good_fetch, actor=good_actor, now=NOW, ask_model=None):
+def go(root, env=None, fetch=good_fetch, actor=good_actor, now=NOW):
     code = run(root, root / "data", root / "site", now=now,
                env={"APIFY_TOKEN": TOKEN} if env is None else env,
-               fetch=fetch, run_actor=actor, ask_model=ask_model, log=lambda *a: None)
+               fetch=fetch, run_actor=actor, log=lambda *a: None)
     report_path = root / "site" / "report.json"
     report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else None
     return code, report
@@ -82,28 +82,38 @@ class RunTests(unittest.TestCase):
 
     def test_noise_filter_hides_posts_from_the_page_and_lists_them_in_the_report(self):
         root = make_root()
-
-        def ask(messages, model, token):
-            posts = json.loads(messages[-1]["content"])["posts"]
-            return json.dumps({"verdicts": [
-                {"n": p["n"], "keep": "Placeholder post two" not in p["text"], "why": "joke"} for p in posts]})
-
-        code, report = go(root, env={"APIFY_TOKEN": TOKEN, "ANTHROPIC_API_KEY": "key"}, ask_model=ask)
+        code, report = go(root)
+        posts = [i for i in json.loads((root / "data" / "archive.json").read_text())["items"].values() if i["kind"] == "post"]
+        target = next(p for p in posts if "Placeholder post two" in p["text"])
+        (root / "verdicts.json").write_text(json.dumps({"posts": {target["id"]: {"keep": False, "why": "joke"}}}))
+        code, report = go(root)
         self.assertEqual(code, 0)
         html = (root / "site" / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("Placeholder post two", html.split('"report"')[0])
-        self.assertTrue(report["filter"]["ok"])
-        self.assertEqual(report["filter"]["judged"], 3)
         self.assertEqual([h["why"] for h in report["filter"]["hidden"]], ["joke"])
+        self.assertEqual(report["filter"]["waiting"], 2)
         self.assertEqual(report["archive"]["total"], 8)
-        saved = json.loads((root / "data" / "archive.json").read_text(encoding="utf-8"))
-        self.assertEqual(sum(1 for i in saved["items"].values() if "curation" in i), 3)
 
-    def test_without_an_anthropic_key_every_post_is_shown(self):
+    def test_refilter_rebuilds_the_page_from_the_last_update_without_collecting(self):
         root = make_root()
-        code, report = go(root)
-        self.assertFalse(report["filter"]["ok"])
-        self.assertIn("Placeholder post two", (root / "site" / "index.html").read_text(encoding="utf-8"))
+        go(root)
+        last = root / "last"
+        last.mkdir()
+        for name in ("archive.json", "youtube.json"):
+            (last / name).write_text((root / "site" / name).read_text())
+        (last / "last_report.json").write_text((root / "site" / "report.json").read_text())
+        archive = json.loads((last / "archive.json").read_text())
+        target = next(i for i in archive["items"].values() if "Placeholder post two" in i.get("text", ""))
+        (root / "verdicts.json").write_text(json.dumps({"posts": {target["id"]: {"keep": False, "why": "joke"}}}))
+        code = refilter(root, last, root / "out", env={}, log=lambda *a: None)
+        self.assertEqual(code, 0)
+        report = json.loads((root / "out" / "report.json").read_text())
+        self.assertEqual(report["generated_at"], "2026-12-16T06:00:00Z")
+        self.assertEqual(len(report["filter"]["hidden"]), 1)
+        self.assertEqual(report["feeds"][0]["name"], "Example Lab")
+        html = (root / "out" / "index.html").read_text()
+        self.assertNotIn("Placeholder post two", html.split('"report"')[0])
+        self.assertIn("Model \\u0026 tools update", html)
 
     def test_page_links_to_the_update_button_when_run_on_github(self):
         root = make_root()

@@ -50,12 +50,8 @@ def merge(archive: dict, items: List[dict], now: datetime, keep_days: int = 14) 
             continue
         item_id = item["id"]
         if item_id in stored:
-            old = stored[item_id]
-            first_seen = old.get("first_seen") or iso(now)
+            first_seen = stored[item_id].get("first_seen") or iso(now)
             stored[item_id] = dict(item, first_seen=first_seen)
-            # The noise filter's verdict stays with the post while its text is unchanged.
-            if "curation" in old and "curation" not in item and old.get("text") == item.get("text"):
-                stored[item_id]["curation"] = old["curation"]
             stats["updated"] += 1
             continue
         published = parse_date(item.get("published"))

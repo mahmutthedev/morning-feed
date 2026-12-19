@@ -29,6 +29,7 @@ from .store import items_newest_first, load_archive, merge, save_archive
 
 
 WORKFLOW_FILE = "morning.yml"
+VERDICTS_FILE = "verdicts.json"   # the noise filter's verdicts, written by Claude (see docs/noise-filter.md)
 
 
 def update_url(env: Mapping[str, str]) -> Optional[str]:
@@ -62,7 +63,6 @@ def run(
     fetch: Optional[Callable] = None,
     run_actor: Optional[Callable] = None,
     fetch_youtube: Optional[Callable] = None,
-    ask_model: Optional[Callable] = None,
     log: Callable = print,
 ) -> int:
     """Returns 0 when at least one source could be collected, 1 when none could."""
@@ -97,20 +97,16 @@ def run(
     data_dir.mkdir(parents=True, exist_ok=True)
     videos_path.write_text(json.dumps(videos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    model_token = (env.get("ANTHROPIC_API_KEY") or "").strip() or None
+    verdicts = curate.load_verdicts(root / VERDICTS_FILE)
 
     def write_site(posts, x_status, final):
-        """Writes the page. A page written before the end (final=False) leaves data/ untouched
-        and does not ask the noise filter: new posts are checked once, when the update finishes."""
+        """Writes the page. A page written before the end (final=False) leaves data/ untouched."""
         x_status["per_account"] = {handle: x_status["per_account"].get(handle, 0) for handle in config.accounts}
         target = archive if final else copy.deepcopy(archive)
         stats = merge(target, articles + posts, now, keep_days=settings["keep_days"])
+        filter_status = curate.apply(target, verdicts)
         if final:
-            filter_status = curate.curate(target, now, model_token, model=settings["filter"]["model"],
-                                          **({"ask": ask_model, "pause": 0} if ask_model else {}))
             save_archive(archive_path, target)
-        else:
-            filter_status = {"ok": True, "judged": 0, "hidden_now": 0, "waiting": 0, "error": None}
         all_items = items_newest_first(target)
         filter_status["hidden"] = curate.hidden_summary(all_items)
         items = curate.shown(all_items)
@@ -205,17 +201,59 @@ def run(
             warn("YouTube: %s" % video_status["error"])
     for line in config.rejected_accounts:
         warn('accounts.txt: "%s" is not a valid X handle and was skipped' % line)
-    if filter_status["ok"]:
-        log("noise filter: %d posts checked, %d hidden now, %d hidden in all" % (
-            filter_status["judged"], filter_status["hidden_now"], len(filter_status["hidden"])))
-    else:
-        warn("noise filter: %s; %d posts shown unchecked" % (filter_status["error"], filter_status["waiting"]))
+    log("noise filter: %d posts hidden, %d still without a verdict" % (len(filter_status["hidden"]), filter_status["waiting"]))
     log("archive: %(added)d added, %(updated)d updated, %(pruned)d aged out" % stats + ", %d kept" % len(items))
 
     collected_something = x_status["ok"] or video_status["ok"] or any(status["ok"] for status in feed_statuses)
     if not collected_something:
         log(("::error::" if in_actions else "error: ") + "No source could be collected.")
     return 0 if collected_something else 1
+
+
+def refilter(root: Path, data_dir: Path, out_dir: Path, env: Optional[Mapping[str, str]] = None, log: Callable = print) -> int:
+    """Rebuilds the page from the last update with the current verdicts.json, collecting nothing.
+
+    data_dir holds the last update's archive.json, youtube.json and last_report.json (from gh-pages).
+    """
+    env = os.environ if env is None else env
+    root, data_dir, out_dir = Path(root), Path(data_dir), Path(out_dir)
+    config = load_config(root)
+    archive = load_archive(data_dir / "archive.json")
+    if not archive["items"]:
+        log("refilter: no archive from the last update, nothing to rebuild")
+        return 1
+    try:
+        report = json.loads((data_dir / "last_report.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        report = {}
+    if not isinstance(report, dict):
+        report = {}
+    filter_status = curate.apply(archive, curate.load_verdicts(root / VERDICTS_FILE))
+    all_items = items_newest_first(archive)
+    filter_status["hidden"] = curate.hidden_summary(all_items)
+    report["filter"] = filter_status
+    report["published_at"] = iso(utc_now())
+    generated = report.get("generated_at") or report["published_at"]
+    channels = _load_videos(data_dir / "youtube.json")
+    page = render_page({
+        "title": config.settings["title"],
+        "generated_at": generated,
+        "published_at": report["published_at"],
+        "accounts": config.accounts,
+        "items": curate.shown(all_items),
+        "videos": channels,
+        "report": report,
+        "update_url": update_url(env),
+    })
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "index.html").write_text(page, encoding="utf-8")
+    (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (out_dir / ".nojekyll").write_text("", encoding="utf-8")
+    save_archive(out_dir / "archive.json", archive)
+    if (data_dir / "youtube.json").exists():
+        shutil.copyfile(str(data_dir / "youtube.json"), str(out_dir / "youtube.json"))
+    log("noise filter: %d posts hidden, %d still without a verdict" % (len(filter_status["hidden"]), filter_status["waiting"]))
+    return 0
 
 
 def _load_videos(path: Path):
@@ -241,9 +279,12 @@ def main(argv=None) -> int:
     parser.add_argument("--root", default=".", help="folder holding accounts.txt, feeds.json and settings.json")
     parser.add_argument("--data", default=None, help="folder for archive.json (default: <root>/data)")
     parser.add_argument("--out", default=None, help="folder for the built page (default: <root>/site)")
+    parser.add_argument("--refilter", action="store_true", help="only rebuild the page from the last update with verdicts.json")
     args = parser.parse_args(argv)
     root = Path(args.root)
     try:
+        if args.refilter:
+            return refilter(root, Path(args.data) if args.data else root / "data", Path(args.out) if args.out else root / "site")
         return run(root, Path(args.data) if args.data else root / "data", Path(args.out) if args.out else root / "site")
     except ConfigError as error:
         print("error: %s" % error, file=sys.stderr)

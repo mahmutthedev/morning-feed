@@ -22,9 +22,6 @@ DEFAULT_SETTINGS = {
     "youtube": {
         "videos_per_channel": 20,
     },
-    "filter": {
-        "model": "claude-opus-5-5",
-    },
     "x": {
         "actor": "kaitoeasyapi/twitter-x-data-tweet-scraper-pay-per-result-cheapest",
         "lookback_hours": 36,
@@ -186,7 +183,7 @@ def load_config(root: Path) -> Config:
     if not isinstance(overrides, dict):
         raise ConfigError("settings.json must be an object.")
     settings = _merge(DEFAULT_SETTINGS, overrides)
-    for group in ("feeds", "x", "youtube", "filter"):
+    for group in ("feeds", "x", "youtube"):
         if not isinstance(settings.get(group), dict):
             raise ConfigError('settings.json: "%s" must be an object.' % group)
     _check_settings(settings)

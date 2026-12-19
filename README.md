@@ -28,9 +28,7 @@ The "Update now" button at the top of the page, or Repository → Actions → Mo
 
 ## The noise filter
 
-Every new X post is read once by Claude (`claude-opus-5-5`, set in `settings.json` under `filter.model`), which decides whether it adds value. News, launches, research, technical tips, demos and real analysis stay. Personal posts, jokes, vague hype, reactions, complaints, engagement bait and plugs for the author's own business are hidden. The hidden posts, with the reason, are listed under Details at the bottom of the page and in `report.json` (`filter.hidden`).
-
-It needs an API key from the Claude Console saved as the repository secret `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions → New repository secret). Without it, or when Claude can't be reached, nothing is hidden and the next update catches up. The instructions are `INSTRUCTIONS` in [`morning_feed/curate.py`](morning_feed/curate.py); after changing them, change `RULE` there too so the archive is judged again.
+X posts that add no value (personal posts, jokes, vague hype, reactions, complaints, engagement bait, plugs for the author's own business) are hidden. Claude judges each new post once, in a scheduled Claude task that runs each morning after the update, and writes its verdicts into [`verdicts.json`](verdicts.json). Pushing that file rebuilds the page without collecting again (workflow "Apply noise filter"). The rules and the steps are in [`docs/noise-filter.md`](docs/noise-filter.md). Hidden posts, with the reason, are listed under Details at the bottom of the page and in `report.json` (`filter.hidden`). A post without a verdict is shown, and to bring a hidden post back, set its `keep` to `true` in `verdicts.json`.
 
 ## The Apify token
 
@@ -41,7 +39,7 @@ To replace the token, open that environment and update its secret. A repository 
 ## What it costs
 
 - GitHub Actions and Pages are free for a public repository.
-- The noise filter is billed by Anthropic per token: about 60 new posts a day, a few dollars a month on Opus 5.5, cents on Haiku 5.5.
+- The noise filter runs as a Claude task on the owner's Claude plan: no API key and no extra bill.
 - Apify bills per post returned by the scraper, around $0.14 per 1,000 on the free plan when this was set up. Four accounts come to a few cents a month, inside the free plan's monthly credit. `max_posts_per_run` caps what a single run can return.
 
 ## Settings
@@ -96,10 +94,11 @@ Tests: `python3 -m unittest discover -s tests`
 | `morning_feed/feeds.py` | Fetch RSS and Atom feeds |
 | `morning_feed/xposts.py` | Run the Apify scraper, keep only posts from listed accounts |
 | `morning_feed/youtube.py` | Latest videos from the channels in `youtube.json` |
-| `morning_feed/curate.py` | The noise filter for X posts |
+| `morning_feed/curate.py` | The noise filter: applies `verdicts.json`, lists posts that need a verdict |
 | `morning_feed/store.py` | The 14-day archive |
 | `morning_feed/site.py`, `template.html` | Build the page |
 | `morning_feed/__main__.py` | One run, start to finish |
 | `.github/workflows/morning.yml` | Schedule and publishing |
+| `.github/workflows/filter.yml` | Rebuild the page when `verdicts.json` changes |
 
 Built output is pushed to the `gh-pages` branch as a single fresh commit each run: `index.html`, `archive.json` and `youtube.json` (both read back on the next run) and `report.json`. Design notes are in [`docs/superpowers/specs`](docs/superpowers/specs).

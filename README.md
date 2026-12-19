@@ -26,6 +26,10 @@ Edit [`feeds.json`](feeds.json). Each entry has a `name`, the `url` of an RSS or
 
 The "Update now" button at the top of the page, or Repository → Actions → Morning feed → Run workflow. An update takes about two minutes, and an open page reloads by itself when the new one is published. It also runs by itself overnight: GitHub starts it every hour from 18:17 to 23:17 UTC (02:17 to 07:17 in Kuala Lumpur), and a scheduled start does nothing when the page is less than 2 hours old. GitHub often starts scheduled jobs hours late, which is why there is more than one. When Apify's free queue holds scraper runs back, an update keeps trying for about 30 minutes, publishes the page early with a progress bar showing how many accounts are in, and then starts a follow-up update for any accounts still missing (at most 4 updates in a row). The times are the `cron` line in [`.github/workflows/morning.yml`](.github/workflows/morning.yml) (in UTC).
 
+## The noise filter
+
+Every new X post is read once by a language model (GitHub Models, `openai/gpt-4.1-mini`, free with the workflow's own token) that decides whether it adds value. News, launches, research, technical tips, demos and real analysis stay. Personal posts, jokes, vague hype, reactions, complaints, engagement bait and plugs for the author's own business are hidden. The hidden posts, with the reason, are listed under Details at the bottom of the page and in `report.json` (`filter.hidden`). The instructions are `INSTRUCTIONS` in [`morning_feed/curate.py`](morning_feed/curate.py); after changing them, change `RULE` there too so the archive is judged again. If GitHub Models can't be reached, nothing is hidden and the next update catches up.
+
 ## The Apify token
 
 X posts are fetched through [Apify](https://apify.com). The token is stored as a secret inside the repository environment named `APIFY_TOKEN` (Settings → Environments → APIFY_TOKEN), and the workflow's job names that environment so it can read it.
@@ -34,7 +38,7 @@ To replace the token, open that environment and update its secret. A repository 
 
 ## What it costs
 
-- GitHub Actions and Pages are free for a public repository.
+- GitHub Actions and Pages are free for a public repository, and so is the noise filter (GitHub Models' free tier).
 - Apify bills per post returned by the scraper, around $0.14 per 1,000 on the free plan when this was set up. Four accounts come to a few cents a month, inside the free plan's monthly credit. `max_posts_per_run` caps what a single run can return.
 
 ## Settings
@@ -89,6 +93,7 @@ Tests: `python3 -m unittest discover -s tests`
 | `morning_feed/feeds.py` | Fetch RSS and Atom feeds |
 | `morning_feed/xposts.py` | Run the Apify scraper, keep only posts from listed accounts |
 | `morning_feed/youtube.py` | Latest videos from the channels in `youtube.json` |
+| `morning_feed/curate.py` | The noise filter for X posts |
 | `morning_feed/store.py` | The 14-day archive |
 | `morning_feed/site.py`, `template.html` | Build the page |
 | `morning_feed/__main__.py` | One run, start to finish |

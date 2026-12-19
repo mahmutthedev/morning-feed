@@ -24,6 +24,8 @@ on:
 permissions:
   contents: write
   actions: write   # to start a follow-up update when Apify kept accounts back
+  # The noise filter asks GitHub Models (free) with this job's own token. See morning_feed/curate.py.
+  models: read
 
 concurrency:
   group: morning-feed

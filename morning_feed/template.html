@@ -1075,8 +1075,17 @@ body.viewing { overflow: hidden; }
       if (x.capped_runs) { lines.push({ bad: true, text: plural(x.capped_runs, "group") + " of accounts hit the scraper's limit of 50 posts per run, so some older posts may be missing. Lower x.handles_per_query in settings.json." }); }
       if (x.held && x.held.times) { lines.push({ bad: !x.held.cleared, text: "Apify's queue was busy: it held scraper runs back " + plural(x.held.times, "time") + ", and the update waited " + Math.round(x.held.waited_seconds / 60) + " min" + (x.held.cleared ? " until it cleared." : " without it clearing.") }); }
       if (x.warning) { lines.push({ bad: true, text: x.warning }); }
+      var filter = REPORT.filter || {};
+      var hidden = Array.isArray(filter.hidden) ? filter.hidden : [];
+      if (filter.ok) {
+        lines.push({ bad: false, text: "Noise filter: " + plural(hidden.length, "post") + " hidden (personal posts, jokes, plugs, reactions)" + (hidden.length ? ":" : ".") });
+      } else if (filter.error) {
+        lines.push({ bad: true, text: "Noise filter didn't run (" + filter.error + "), so " + plural(filter.waiting || 0, "post") + " are shown unchecked." });
+      }
+      hidden.forEach(function (post) { lines.push({ bad: false, text: "Hidden: @" + post.handle + " (" + post.why + "): " + post.text }); });
       var seen = {};
       posts.forEach(function (post) { seen[post.handle.toLowerCase()] = true; });
+      hidden.forEach(function (post) { if (post.handle) { seen[String(post.handle).toLowerCase()] = true; } });
       ACCOUNTS.forEach(function (handle) {
         if (!seen[handle.toLowerCase()]) { lines.push({ bad: false, text: "@" + handle + ": nothing of their own in the last " + KEEP_DAYS + " days (reposts and replies are left out). Check the spelling in accounts.txt if that looks wrong." }); }
       });

@@ -20,7 +20,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable, Mapping, Optional
 
-from . import xposts, youtube
+from . import curate, xposts, youtube
 from .config import ConfigError, load_config
 from .dates import iso, utc_now
 from .feeds import collect_feeds, fetch_url
@@ -62,6 +62,7 @@ def run(
     fetch: Optional[Callable] = None,
     run_actor: Optional[Callable] = None,
     fetch_youtube: Optional[Callable] = None,
+    ask_model: Optional[Callable] = None,
     log: Callable = print,
 ) -> int:
     """Returns 0 when at least one source could be collected, 1 when none could."""
@@ -96,14 +97,22 @@ def run(
     data_dir.mkdir(parents=True, exist_ok=True)
     videos_path.write_text(json.dumps(videos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
+    model_token = (env.get("GITHUB_MODELS_TOKEN") or env.get("GH_TOKEN") or env.get("GITHUB_TOKEN") or "").strip() or None
+
     def write_site(posts, x_status, final):
-        """Writes the page. A page written before the end (final=False) leaves data/ untouched."""
+        """Writes the page. A page written before the end (final=False) leaves data/ untouched
+        and does not ask the noise filter: new posts are checked once, when the update finishes."""
         x_status["per_account"] = {handle: x_status["per_account"].get(handle, 0) for handle in config.accounts}
         target = archive if final else copy.deepcopy(archive)
         stats = merge(target, articles + posts, now, keep_days=settings["keep_days"])
         if final:
+            filter_status = curate.curate(target, now, model_token, **({"ask": ask_model, "pause": 0} if ask_model else {}))
             save_archive(archive_path, target)
-        items = items_newest_first(target)
+        else:
+            filter_status = {"ok": True, "judged": 0, "hidden_now": 0, "waiting": 0, "error": None}
+        all_items = items_newest_first(target)
+        filter_status["hidden"] = curate.hidden_summary(all_items)
+        items = curate.shown(all_items)
         report = {
             "generated_at": iso(now),
             "published_at": iso(utc_now()),
@@ -113,7 +122,8 @@ def run(
             "feeds": feed_statuses,
             "x": x_status,
             "youtube": video_status,
-            "archive": dict(stats, total=len(items)),
+            "filter": filter_status,
+            "archive": dict(stats, total=len(all_items)),
         }
         page = render_page({
             "title": settings["title"],
@@ -131,7 +141,7 @@ def run(
         (out_dir / ".nojekyll").write_text("", encoding="utf-8")
         save_archive(out_dir / "archive.json", target)
         shutil.copyfile(str(videos_path), str(out_dir / "youtube.json"))
-        return stats, items
+        return stats, items, filter_status
 
     published_early = []
 
@@ -167,7 +177,7 @@ def run(
         # The workflow starts a follow-up update for the missing accounts, up to 4 updates in a row.
         attempt = int(env.get("MF_ATTEMPT") or "1") if str(env.get("MF_ATTEMPT") or "1").isdigit() else 1
         x_status["follow_up"] = env.get("GITHUB_ACTIONS") == "true" and attempt < 4
-    stats, items = write_site(posts, x_status, final=True)
+    stats, items, filter_status = write_site(posts, x_status, final=True)
     if dump_rows and raw_rows is not None:
         # Troubleshooting only: what the scraper sent, exactly as it came.
         (out_dir / "raw_sample.json").write_text(json.dumps(raw_rows, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -194,6 +204,11 @@ def run(
             warn("YouTube: %s" % video_status["error"])
     for line in config.rejected_accounts:
         warn('accounts.txt: "%s" is not a valid X handle and was skipped' % line)
+    if filter_status["ok"]:
+        log("noise filter: %d posts checked, %d hidden now, %d hidden in all" % (
+            filter_status["judged"], filter_status["hidden_now"], len(filter_status["hidden"])))
+    else:
+        warn("noise filter: %s; %d posts shown unchecked" % (filter_status["error"], filter_status["waiting"]))
     log("archive: %(added)d added, %(updated)d updated, %(pruned)d aged out" % stats + ", %d kept" % len(items))
 
     collected_something = x_status["ok"] or video_status["ok"] or any(status["ok"] for status in feed_statuses)

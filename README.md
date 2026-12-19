@@ -24,7 +24,7 @@ Edit [`feeds.json`](feeds.json). Each entry has a `name`, the `url` of an RSS or
 
 ## Refresh it now
 
-The "Update now" button at the top of the page, or Repository → Actions → Morning feed → Run workflow. An update takes about two minutes, and an open page reloads by itself when the new one is published. It also runs by itself overnight: GitHub starts it every hour from 18:17 to 23:17 UTC (02:17 to 07:17 in Kuala Lumpur), and a scheduled start does nothing when the page is less than 2 hours old. GitHub often starts scheduled jobs hours late, which is why there is more than one. The times are the `cron` line in [`.github/workflows/morning.yml`](.github/workflows/morning.yml) (in UTC).
+The "Update now" button at the top of the page, or Repository → Actions → Morning feed → Run workflow. An update takes about two minutes, and an open page reloads by itself when the new one is published. It also runs by itself overnight: GitHub starts it every hour from 18:17 to 23:17 UTC (02:17 to 07:17 in Kuala Lumpur), and a scheduled start does nothing when the page is less than 2 hours old. GitHub often starts scheduled jobs hours late, which is why there is more than one. When Apify's free queue holds scraper runs back, an update keeps trying for about 30 minutes, publishes the page early with a progress bar showing how many accounts are in, and then starts a follow-up update for any accounts still missing (at most 4 updates in a row). The times are the `cron` line in [`.github/workflows/morning.yml`](.github/workflows/morning.yml) (in UTC).
 
 ## The Apify token
 

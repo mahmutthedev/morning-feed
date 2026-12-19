@@ -6,6 +6,7 @@ from pathlib import Path
 
 from morning_feed.__main__ import run
 from morning_feed.feeds import FeedError
+from morning_feed.xposts import RunRows
 
 FIXTURES = Path(__file__).parent / "fixtures"
 RAW = json.loads((FIXTURES / "apify_items.json").read_text(encoding="utf-8"))
@@ -31,6 +32,13 @@ def good_fetch(url, timeout=20.0):
 
 def bad_fetch(url, timeout=20.0):
     raise FeedError("HTTP 503")
+
+
+def held_rows():
+    rows = RunRows([])
+    rows.info = {"status_message": "", "log_tail": [
+        "2026-12-18T22:06:30.000Z [RunSummary] status=FREE_QUEUE_BUSY_SKIP real=0 mock=0 capped=0 unrec_pages=0"]}
+    return rows
 
 
 def good_actor(actor, actor_input, token, max_items):
@@ -109,6 +117,25 @@ class RunTests(unittest.TestCase):
             return RAW
         go(root, actor=actor)
         self.assertTrue(queries[0].startswith("(from:alpha_dev OR from:beta_lab) "), queries[0])
+
+    def test_while_apify_holds_runs_back_the_page_is_published_with_what_is_in(self):
+        root = make_root(accounts="alpha_dev\nbeta_lab\ngamma\ndelta\n")
+        snapshots = root / "snapshots"
+        script = root / "publish.sh"
+        script.write_text('mkdir -p "%s" && cp "$1/report.json" "%s/$(date +%%s%%N).json"\n' % (snapshots, snapshots), encoding="utf-8")
+        answers = [RAW, held_rows(), RAW]
+        def actor(name, actor_input, token, max_items):
+            return answers.pop(0) if answers else RAW
+        code, report = go(root, env={"APIFY_TOKEN": TOKEN, "MF_PUBLISH_SCRIPT": str(script)}, actor=actor)
+        self.assertEqual(code, 0)
+        early = [json.loads(path.read_text(encoding="utf-8")) for path in sorted(snapshots.iterdir())]
+        self.assertEqual(len(early), 1)
+        self.assertTrue(early[0]["x"]["in_progress"])
+        self.assertEqual(early[0]["x"]["not_checked"], ["gamma", "delta"])
+        self.assertIn("next_try_at", early[0]["x"])
+        self.assertNotIn("in_progress", report["x"])
+        self.assertNotIn("not_checked", report["x"])
+        self.assertIn("published_at", report)
 
     def test_one_failing_feed_is_reported_and_the_run_still_succeeds(self):
         def fetch(url, timeout=20.0):

@@ -12,7 +12,7 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from html import unescape
 from typing import Callable, List, Optional, Tuple
 from urllib.parse import urlparse
@@ -551,6 +551,8 @@ def collect_posts(
     run: Callable = run_actor,
     keep_rows: bool = False,
     sleep: Callable = time.sleep,
+    progress: Optional[Callable] = None,
+    clock: Callable = time.time,
 ) -> Tuple[List[dict], dict]:
     """Fetch recent posts from the listed handles. Returns (posts, status). Never raises.
 
@@ -559,14 +561,22 @@ def collect_posts(
 
     With keep_rows the untouched scraper rows are returned in status["raw_rows"], for
     looking at what a scraper sends. The caller must take them out before reporting.
+
+    progress(posts, status) is called before each wait for a held-back run, with what has come in
+    so far: status["in_progress"] is True, status["not_checked"] lists the accounts still to come
+    and status["next_try_at"] says when the next try starts. The caller can publish that page.
     """
     options = settings["x"]
-    dropped = {"not_on_list": 0, "reply": 0, "repost": 0, "too_old": 0, "unreadable": 0}
-    status = {
-        "configured": False, "ok": False, "error": None, "since": None, "queries": [],
-        "fetched": 0, "kept": 0, "per_account": {handle: 0 for handle in handles}, "dropped": dropped,
-        "runs": 0, "failed_runs": 0, "capped_runs": 0,
-    }
+
+    def new_status():
+        return {
+            "configured": False, "ok": False, "error": None, "since": None, "queries": [],
+            "fetched": 0, "kept": 0, "per_account": {handle: 0 for handle in handles},
+            "dropped": {"not_on_list": 0, "reply": 0, "repost": 0, "too_old": 0, "unreadable": 0},
+            "runs": 0, "failed_runs": 0, "capped_runs": 0,
+        }
+
+    status = new_status()
     if not handles:
         status["error"] = "No accounts are listed in accounts.txt."
         return [], status
@@ -605,7 +615,7 @@ def collect_posts(
             return None, explain(error)
 
     waits = list(HELD_RETRY_WAITS)
-    held = {"times": 0, "waited_seconds": 0, "cleared": True}
+    holds = {"times": 0, "waited_seconds": 0}
 
     def fetch(precise: bool):
         queries = build_queries(
@@ -621,8 +631,10 @@ def collect_posts(
                 result = one_run(query, cap)
                 while _held_back(result[0]) and waits:
                     wait = waits.pop(0)
-                    held["times"] += 1
-                    held["waited_seconds"] += wait
+                    holds["times"] += 1
+                    holds["waited_seconds"] += wait
+                    if progress is not None:
+                        report_progress(queries, cap, results + [result], wait)
                     sleep(wait)
                     result = one_run(query, cap)
                 results.append(result)
@@ -633,91 +645,108 @@ def collect_posts(
                 results = list(pool.map(lambda query: one_run(query, cap), queries))
         return queries, cap, results
 
+    def report_progress(queries, cap, results, wait):
+        try:
+            posts, partial = summarise(queries, cap, results)
+            partial["in_progress"] = True
+            partial["next_try_at"] = iso(datetime.fromtimestamp(clock() + wait, tz=timezone.utc))
+            progress(posts, partial)
+        except Exception:  # a page that can't be shown early must not stop the update
+            pass
+
+    def summarise(queries, cap, results):
+        status = new_status()
+        status["configured"] = True
+        status["since"] = iso(since)
+        dropped = status["dropped"]
+        return _summarise(status, dropped, queries, cap, results)
+
+    def _summarise(status, dropped, queries, cap, results):
+        status["queries"] = queries
+        status["runs"] = len(results)
+        if holds["times"]:
+            # How long Apify held runs back, so the cool-down can be measured over several mornings.
+            status["held"] = dict(holds, cleared=not _held_back(results[-1][0]))
+        errors = [error for _rows, error in results if error]
+        status["failed_runs"] = len(errors)
+        if errors and len(errors) == len(results):
+            status["error"] = errors[0]
+            return [], status
+        if errors:
+            status["warning"] = "%d of %d scraper runs failed: %s" % (len(errors), len(results), errors[0])
+
+        reasons = [_held_back(group) for group, _error in results]
+        held = [index for index, reason in enumerate(reasons) if reason]
+        held += range(len(results), len(queries))  # the ones after it were never started
+        if held:
+            missed = [listed[name.lower()] for index in held
+                      for name in re.findall(r"from:(\w+)", queries[index]) if name.lower() in listed]
+            status["not_checked"] = missed
+            said = next(reason for reason in reasons if reason).split(", or upgrade")[0][:160].replace(token, "***")
+            if len(held) == len(queries):
+                status["error"] = "Apify's free plan held the scraper back before any account was checked. Apify said: %s." % said
+            else:
+                note = (
+                    "Apify's free plan held the scraper back partway, so %d of %d accounts were not checked in this "
+                    "update. The next update looks back %d hours and picks up what was missed. Apify said: %s."
+                    % (len(missed), len(handles), options["lookback_hours"], said)
+                )
+                status["warning"] = "%s %s" % (status["warning"], note) if status.get("warning") else note
+
+        rows = []
+        for group, _error in results:
+            if group is None:
+                continue
+            rows.extend(group)
+            if cap > RUN_LIMIT_ON_FREE_PLAN and len(group) == RUN_LIMIT_ON_FREE_PLAN:
+                status["capped_runs"] += 1
+            info = getattr(group, "info", None)
+            if info:
+                if status.get("run") is None:
+                    # The log itself is not published: it names the Apify account. Only the notes below are kept.
+                    status["run"] = {key: value for key, value in info.items() if key != "log_tail"}
+                notes = [line.split("Z ", 1)[-1] for line in info.get("log_tail") or []
+                         if re.search(r"PlanAccess|RunSummary|max pay|limit|quota|rate", line, re.IGNORECASE)
+                         and "user_id" not in line]
+                status.setdefault("run_log", []).append(
+                    {"rows": len(group), "message": (info.get("status_message") or "")[:40], "notes": notes[:6]})
+
+        status["fetched"] = len(rows)
+        status["row_shape"] = _shape(rows)
+        returned = {handle: 0 for handle in handles}  # rows per account before anything is left out
+        for row in rows:
+            author = (row.get("author") or {}) if isinstance(row, dict) else {}
+            name = str(author.get("userName") or author.get("screen_name") or "").lower() if isinstance(author, dict) else ""
+            if name in listed:
+                returned[listed[name]] += 1
+        status["returned_per_account"] = returned
+        if keep_rows:
+            status["raw_rows"] = rows
+        posts, seen = [], set()
+        for row in rows:
+            post = normalise_post(row)
+            if post is None:
+                dropped["unreadable"] += 1
+            elif post["handle"].lower() not in listed:
+                dropped["not_on_list"] += 1
+            elif post["is_repost"] and not options["include_reposts"]:
+                dropped["repost"] += 1
+            elif post["is_reply"] and not options["include_replies"]:
+                dropped["reply"] += 1
+            elif parse_date(post["published"]) < since:
+                dropped["too_old"] += 1
+            elif post["id"] not in seen:
+                seen.add(post["id"])
+                post["handle"] = listed[post["handle"].lower()]
+                status["per_account"][post["handle"]] += 1
+                posts.append(post)
+
+        status["kept"] = len(posts)
+        status["ok"] = status["error"] is None
+        return posts, status
+
     queries, cap, results = fetch(precise=True)
     if all(rows == [] and not _held_back(rows) for rows, _error in results):
         # Some scrapers ignore the time-of-day form of "since:". The plain date always works.
         queries, cap, results = fetch(precise=False)
-
-    status["queries"] = queries
-    status["runs"] = len(results)
-    if held["times"]:
-        # How long Apify held runs back, so the cool-down can be measured over several mornings.
-        held["cleared"] = not _held_back(results[-1][0])
-        status["held"] = held
-    errors = [error for _rows, error in results if error]
-    status["failed_runs"] = len(errors)
-    if errors and len(errors) == len(results):
-        status["error"] = errors[0]
-        return [], status
-    if errors:
-        status["warning"] = "%d of %d scraper runs failed: %s" % (len(errors), len(results), errors[0])
-
-    reasons = [_held_back(group) for group, _error in results]
-    held = [index for index, reason in enumerate(reasons) if reason]
-    held += range(len(results), len(queries))  # the ones after it were never started
-    if held:
-        missed = [listed[name.lower()] for index in held
-                  for name in re.findall(r"from:(\w+)", queries[index]) if name.lower() in listed]
-        status["not_checked"] = missed
-        said = next(reason for reason in reasons if reason).split(", or upgrade")[0][:160].replace(token, "***")
-        if len(held) == len(queries):
-            status["error"] = "Apify's free plan held the scraper back before any account was checked. Apify said: %s." % said
-        else:
-            note = (
-                "Apify's free plan held the scraper back partway, so %d of %d accounts were not checked in this "
-                "update. The next update looks back %d hours and picks up what was missed. Apify said: %s."
-                % (len(missed), len(handles), options["lookback_hours"], said)
-            )
-            status["warning"] = "%s %s" % (status["warning"], note) if status.get("warning") else note
-
-    rows = []
-    for group, _error in results:
-        if group is None:
-            continue
-        rows.extend(group)
-        if cap > RUN_LIMIT_ON_FREE_PLAN and len(group) == RUN_LIMIT_ON_FREE_PLAN:
-            status["capped_runs"] += 1
-        info = getattr(group, "info", None)
-        if info:
-            if status.get("run") is None:
-                # The log itself is not published: it names the Apify account. Only the notes below are kept.
-                status["run"] = {key: value for key, value in info.items() if key != "log_tail"}
-            notes = [line.split("Z ", 1)[-1] for line in info.get("log_tail") or []
-                     if re.search(r"PlanAccess|RunSummary|max pay|limit|quota|rate", line, re.IGNORECASE)
-                     and "user_id" not in line]
-            status.setdefault("run_log", []).append(
-                {"rows": len(group), "message": (info.get("status_message") or "")[:40], "notes": notes[:6]})
-
-    status["fetched"] = len(rows)
-    status["row_shape"] = _shape(rows)
-    returned = {handle: 0 for handle in handles}  # rows per account before anything is left out
-    for row in rows:
-        author = (row.get("author") or {}) if isinstance(row, dict) else {}
-        name = str(author.get("userName") or author.get("screen_name") or "").lower() if isinstance(author, dict) else ""
-        if name in listed:
-            returned[listed[name]] += 1
-    status["returned_per_account"] = returned
-    if keep_rows:
-        status["raw_rows"] = rows
-    posts, seen = [], set()
-    for row in rows:
-        post = normalise_post(row)
-        if post is None:
-            dropped["unreadable"] += 1
-        elif post["handle"].lower() not in listed:
-            dropped["not_on_list"] += 1
-        elif post["is_repost"] and not options["include_reposts"]:
-            dropped["repost"] += 1
-        elif post["is_reply"] and not options["include_replies"]:
-            dropped["reply"] += 1
-        elif parse_date(post["published"]) < since:
-            dropped["too_old"] += 1
-        elif post["id"] not in seen:
-            seen.add(post["id"])
-            post["handle"] = listed[post["handle"].lower()]
-            status["per_account"][post["handle"]] += 1
-            posts.append(post)
-
-    status["kept"] = len(posts)
-    status["ok"] = status["error"] is None
-    return posts, status
+    return summarise(queries, cap, results)

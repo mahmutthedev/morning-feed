@@ -359,6 +359,33 @@ class CollectTests(unittest.TestCase):
         self.assertTrue(status["ok"])
         self.assertEqual(status["held"], {"times": 2, "waited_seconds": sum(HELD_RETRY_WAITS[:2]), "cleared": True})
 
+    def test_progress_shows_what_came_in_while_the_rest_wait(self):
+        run = FakeRun(RAW, held_back(), held_back(), RAW, RAW)
+        seen = []
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
+        posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run,
+                                      sleep=lambda s: None, clock=lambda: 1766124000.0,
+                                      progress=lambda p, st: seen.append((len(p), st)))
+        self.assertEqual(len(seen), 2, "once before each wait")
+        count, first = seen[0]
+        self.assertTrue(first["in_progress"])
+        self.assertEqual(first["not_checked"], ["beta_lab", "gamma"])
+        self.assertEqual(first["next_try_at"], "2025-12-19T06:01:00Z")
+        self.assertEqual(count, 3, "what the first run returned is already in")
+        self.assertNotIn("in_progress", status)
+        self.assertNotIn("not_checked", status)
+        self.assertEqual(len(posts), 3)
+
+    def test_a_failing_progress_callback_does_not_stop_the_update(self):
+        def boom(posts, status):
+            raise RuntimeError("could not publish")
+        run = FakeRun(RAW, held_back(), RAW, RAW)
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
+        posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run,
+                                      sleep=lambda s: None, progress=boom)
+        self.assertTrue(status["ok"])
+        self.assertEqual(len(posts), 3)
+
     def test_it_keeps_trying_for_up_to_half_an_hour_in_all(self):
         self.assertGreaterEqual(sum(HELD_RETRY_WAITS), 25 * 60)
         self.assertLessEqual(sum(HELD_RETRY_WAITS), 32 * 60, "must end inside the job's 45 minutes")

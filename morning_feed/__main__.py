@@ -9,10 +9,12 @@ The Apify token is read from the APIFY_TOKEN environment variable only.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -79,18 +81,6 @@ def run(
         fetch=fetch or fetch_url,
         retry_wait=0.0 if fetch else 3.0,
     )
-    token = (env.get("APIFY_TOKEN") or "").strip() or None
-    dump_rows = env.get("MF_DUMP_RAW") == "1"
-    order = missed_first(config.accounts, data_dir / "last_report.json")
-    posts, x_status = collect_posts_safely(order, settings, now, token, run_actor, dump_rows)
-    x_status["per_account"] = {handle: x_status["per_account"].get(handle, 0) for handle in config.accounts}
-    raw_rows = x_status.pop("raw_rows", None)
-    if token is None and config.accounts and env.get("TOKEN_SAVED_AS_VARIABLE") == "true":
-        x_status["error"] = (
-            "The Apify token was saved as a repository variable. Delete the variable and save it "
-            "as a repository secret named APIFY_TOKEN instead."
-        )
-
     videos_path = data_dir / "youtube.json"
     previous_videos = _load_videos(videos_path)
     channels, video_status = youtube.collect_videos(
@@ -106,36 +96,78 @@ def run(
     data_dir.mkdir(parents=True, exist_ok=True)
     videos_path.write_text(json.dumps(videos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    stats = merge(archive, articles + posts, now, keep_days=settings["keep_days"])
-    save_archive(archive_path, archive)
-    items = items_newest_first(archive)
+    def write_site(posts, x_status, final):
+        """Writes the page. A page written before the end (final=False) leaves data/ untouched."""
+        x_status["per_account"] = {handle: x_status["per_account"].get(handle, 0) for handle in config.accounts}
+        target = archive if final else copy.deepcopy(archive)
+        stats = merge(target, articles + posts, now, keep_days=settings["keep_days"])
+        if final:
+            save_archive(archive_path, target)
+        items = items_newest_first(target)
+        report = {
+            "generated_at": iso(now),
+            "published_at": iso(utc_now()),
+            "keep_days": settings["keep_days"],
+            "accounts": config.accounts,
+            "rejected_accounts": config.rejected_accounts,
+            "feeds": feed_statuses,
+            "x": x_status,
+            "youtube": video_status,
+            "archive": dict(stats, total=len(items)),
+        }
+        page = render_page({
+            "title": settings["title"],
+            "generated_at": iso(now),
+            "published_at": report["published_at"],
+            "accounts": config.accounts,
+            "items": items,
+            "videos": channels,
+            "report": report,
+            "update_url": update_url(env),
+        })
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(page, encoding="utf-8")
+        (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        (out_dir / ".nojekyll").write_text("", encoding="utf-8")
+        save_archive(out_dir / "archive.json", target)
+        shutil.copyfile(str(videos_path), str(out_dir / "youtube.json"))
+        return stats, items
 
-    report = {
-        "generated_at": iso(now),
-        "keep_days": settings["keep_days"],
-        "accounts": config.accounts,
-        "rejected_accounts": config.rejected_accounts,
-        "feeds": feed_statuses,
-        "x": x_status,
-        "youtube": video_status,
-        "archive": dict(stats, total=len(items)),
-    }
-    page = render_page({
-        "title": settings["title"],
-        "generated_at": iso(now),
-        "accounts": config.accounts,
-        "items": items,
-        "videos": channels,
-        "report": report,
-        "update_url": update_url(env),
-    })
+    published_early = []
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "index.html").write_text(page, encoding="utf-8")
-    (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    (out_dir / ".nojekyll").write_text("", encoding="utf-8")
-    shutil.copyfile(str(archive_path), str(out_dir / "archive.json"))
-    shutil.copyfile(str(videos_path), str(out_dir / "youtube.json"))
+    def publish_early(posts, x_status):
+        """While Apify holds runs back: publish what is in so far, so the page shows progress.
+
+        Only when more accounts are in than last time, since GitHub Pages allows about 10 builds an hour.
+        """
+        waiting = len(x_status.get("not_checked") or [])
+        if published_early and published_early[-1] == waiting:
+            return
+        published_early.append(waiting)
+        write_site(posts, x_status, final=False)
+        command = env.get("MF_PUBLISH_SCRIPT")
+        if command:
+            try:
+                subprocess.run(["bash", command, str(out_dir)], check=False, timeout=180)
+            except (OSError, subprocess.SubprocessError) as error:
+                log("could not publish the page early: %s" % error)
+
+    token = (env.get("APIFY_TOKEN") or "").strip() or None
+    dump_rows = env.get("MF_DUMP_RAW") == "1"
+    order = missed_first(config.accounts, data_dir / "last_report.json")
+    posts, x_status = collect_posts_safely(order, settings, now, token, run_actor, dump_rows, progress=publish_early)
+    raw_rows = x_status.pop("raw_rows", None)
+    if token is None and config.accounts and env.get("TOKEN_SAVED_AS_VARIABLE") == "true":
+        x_status["error"] = (
+            "The Apify token was saved as a repository variable. Delete the variable and save it "
+            "as a repository secret named APIFY_TOKEN instead."
+        )
+
+    if x_status.get("not_checked"):
+        # The workflow starts a follow-up update for the missing accounts, up to 4 updates in a row.
+        attempt = int(env.get("MF_ATTEMPT") or "1") if str(env.get("MF_ATTEMPT") or "1").isdigit() else 1
+        x_status["follow_up"] = env.get("GITHUB_ACTIONS") == "true" and attempt < 4
+    stats, items = write_site(posts, x_status, final=True)
     if dump_rows and raw_rows is not None:
         # Troubleshooting only: what the scraper sent, exactly as it came.
         (out_dir / "raw_sample.json").write_text(json.dumps(raw_rows, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -180,10 +212,12 @@ def _load_videos(path: Path):
     return channels if isinstance(channels, list) else []
 
 
-def collect_posts_safely(accounts, settings, now, token, run_actor, keep_rows=False):
-    if run_actor is None:
-        return xposts.collect_posts(accounts, settings, now, token, keep_rows=keep_rows)
-    return xposts.collect_posts(accounts, settings, now, token, run=run_actor, keep_rows=keep_rows)
+def collect_posts_safely(accounts, settings, now, token, run_actor, keep_rows=False, progress=None):
+    extra = {"progress": progress}
+    if run_actor is not None:
+        # Tests stand in for the scraper; they also must not wait for real.
+        extra.update(run=run_actor, sleep=lambda seconds: None)
+    return xposts.collect_posts(accounts, settings, now, token, keep_rows=keep_rows, **extra)
 
 
 def main(argv=None) -> int:

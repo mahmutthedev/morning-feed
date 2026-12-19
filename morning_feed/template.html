@@ -73,6 +73,12 @@ a { color: inherit; }
 .hello .update-now:hover { box-shadow: var(--shadow-up); }
 .hello .update-now:focus-visible, .newer button:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 .hello .waiting { font-size: 0.95rem; }
+.pulling { margin: 1rem 0 0; padding: 0.9rem 1.1rem 1rem; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+.pulling p { margin: 0; }
+.pulling-title { font: 600 1.02rem var(--round); }
+.pulling-bar { height: 0.55rem; margin: 0.65rem 0 0.55rem; border-radius: 999px; background: var(--tint); overflow: hidden; }
+.pulling-bar span { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.4s; }
+.pulling-note { color: var(--soft); font-size: 0.95rem; }
 .newer { position: fixed; left: 50%; bottom: 1.25rem; z-index: 30; transform: translateX(-50%); }
 .newer button {
   min-height: 2.75rem; padding: 0.55rem 1.3rem; border: 0; white-space: nowrap; border-radius: 999px; cursor: pointer;
@@ -279,6 +285,7 @@ body.viewing { overflow: hidden; }
   <h1 id="greeting">Good morning</h1>
   <p class="date" id="date"></p>
   <p class="updated" id="updated" hidden></p>
+  <div class="pulling" id="pulling" role="status" hidden></div>
   <p class="fresh" id="fresh" hidden></p>
 </header>
 
@@ -314,6 +321,7 @@ body.viewing { overflow: hidden; }
   var ACCOUNTS = Array.isArray(DATA.accounts) ? DATA.accounts : [];
   var CHANNELS = Array.isArray(DATA.videos) ? DATA.videos : [];
   var GENERATED = new Date(DATA.generated_at);
+  var PUBLISHED = new Date(DATA.published_at || DATA.generated_at);
   var NOW = new Date();
   var KEEP_DAYS = REPORT.keep_days || 14;
   var PAGE = 30;
@@ -966,6 +974,31 @@ body.viewing { overflow: hidden; }
     return hours < 48 ? plural(hours, "hour") + " ago" : plural(Math.round(hours / 24), "day") + " ago";
   }
 
+  var XSTATE = REPORT.x || {};
+  var STILL_MISSING = Array.isArray(XSTATE.not_checked) ? XSTATE.not_checked.length : 0;
+  var PULLING = !!XSTATE.configured && STILL_MISSING > 0;
+
+  function renderPulling() {
+    var box = byId("pulling");
+    if (!PULLING) { return; }
+    var total = ACCOUNTS.length || STILL_MISSING;
+    var done = Math.max(0, total - STILL_MISSING);
+    clear(box);
+    box.appendChild(el("p", { class: "pulling-title" }, [
+      el("b", { text: XSTATE.in_progress ? "Still pulling X posts" : "Some X posts are still missing" }),
+      document.createTextNode(": " + done + " of " + plural(total, "account") + " in")
+    ]));
+    var bar = el("div", { class: "pulling-bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(total), "aria-valuenow": String(done) });
+    bar.appendChild(el("span", { style: "width:" + Math.round(done / total * 100) + "%" }));
+    box.appendChild(bar);
+    box.appendChild(el("p", { class: "pulling-note", text: XSTATE.in_progress
+      ? "Apify's queue is busy, so the other " + STILL_MISSING + " are tried again every few minutes. This page fills in by itself."
+      : XSTATE.follow_up
+        ? "Apify's queue stayed busy. Another update starts by itself to fetch the other " + STILL_MISSING + ", and this page fills in when it does."
+        : "Apify's queue stayed busy through four updates in a row. Press Update now to try again." }));
+    box.hidden = false;
+  }
+
   function renderUpdated() {
     var line = byId("updated");
     if (isNaN(GENERATED)) { return; }
@@ -1005,8 +1038,8 @@ body.viewing { overflow: hidden; }
     window.fetch("report.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (response) { return response.ok ? response.json() : null; })
       .then(function (report) {
-        var stamp = report && typeof report.generated_at === "string" ? report.generated_at : "";
-        if (!stamp || !(new Date(stamp) > GENERATED)) { return; }
+        var stamp = report && typeof (report.published_at || report.generated_at) === "string" ? (report.published_at || report.generated_at) : "";
+        if (!stamp || !(new Date(stamp) > PUBLISHED)) { return; }
         // Reload by itself only once per update, so a slow cache can never cause a reload loop.
         var tried = new URLSearchParams(window.location.search).get("v") === stamp;
         var busy = window.scrollY > 200 || !byId("viewer").hidden;
@@ -1022,9 +1055,10 @@ body.viewing { overflow: hidden; }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") { checkForNewer(); }
   });
+  // While X posts are still coming in, look for the next version every 30 seconds.
   window.setInterval(function () {
     if (document.visibilityState === "visible") { checkForNewer(); }
-  }, 300000);
+  }, PULLING ? 30000 : 300000);
 
   function renderFoot() {
     var foot = byId("foot");
@@ -1074,6 +1108,7 @@ body.viewing { overflow: hidden; }
 
   renderHello();
   renderUpdated();
+  renderPulling();
   renderViews();
   renderFeed();
   renderFoot();

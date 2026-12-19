@@ -11,6 +11,10 @@ on:
     # and the last one lands close to the morning.
     - cron: "17 18-23 * * *"
   workflow_dispatch:
+    inputs:
+      attempt:
+        description: "Leave at 1. Follow-up updates count up when Apify kept accounts back."
+        default: "1"
   push:
     branches: [main]
     paths-ignore:
@@ -19,6 +23,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # to start a follow-up update when Apify kept accounts back
 
 concurrency:
   group: morning-feed
@@ -76,15 +81,26 @@ jobs:
           # Only "true" or "false" reaches the job, never the value. It lets the
           # report say so when the token was saved as a variable by mistake.
           TOKEN_SAVED_AS_VARIABLE: ${{ vars.APIFY_TOKEN != '' }}
+          # Lets the update publish the page early, with what is in so far, while Apify holds runs back.
+          MF_PUBLISH_SCRIPT: ${{ github.workspace }}/scripts/publish.sh
+          MF_ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
         run: python3 -m morning_feed --data data --out site
 
       - name: Publish
         if: always() && hashFiles('site/index.html') != ''
+        run: bash scripts/publish.sh site
+
+      # Apify still kept accounts back after about 30 minutes of trying: start another update
+      # straight away, which begins with those accounts. At most 4 updates in a row.
+      - name: Try again if accounts are still missing
+        if: success() && hashFiles('site/report.json') != ''
+        env:
+          ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
         run: |
-          cd site
-          git init --quiet --initial-branch gh-pages
-          git config user.name "morning-feed"
-          git config user.email "morning-feed@users.noreply.github.com"
-          git add --all
-          git commit --quiet --message "Feed built $(date -u +'%Y-%m-%d %H:%M UTC')"
-          git push --quiet --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          missing=$(python3 -c 'import json; x = json.load(open("site/report.json")).get("x") or {}; print(len(x.get("not_checked") or []))')
+          echo "Accounts still missing: $missing (update $ATTEMPT of at most 4)."
+          if [ "$missing" -gt 0 ] && [ "$ATTEMPT" -lt 4 ]; then
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/morning.yml/dispatches" \
+              -f ref="$GITHUB_REF_NAME" -f "inputs[attempt]=$(( ATTEMPT + 1 ))"
+            echo "Started update $(( ATTEMPT + 1 ))."
+          fi

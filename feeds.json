@@ -9,5 +9,14 @@
   {"name": "Hugging Face", "section": "articles", "url": "https://huggingface.co/blog/feed.xml"},
   {"name": "Cursor", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cursor.xml"},
   {"name": "Simon Willison", "section": "articles", "url": "https://simonwillison.net/atom/entries/"},
-  {"name": "Latent Space", "section": "articles", "url": "https://www.latent.space/feed"}
+  {"name": "Latent Space", "section": "articles", "url": "https://www.latent.space/feed"},
+  {"name": "Google AI", "section": "articles", "url": "https://blog.google/technology/ai/rss/"},
+  {"name": "Google Research", "section": "articles", "url": "https://research.google/blog/rss/"},
+  {"name": "Meta AI", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_meta_ai.xml"},
+  {"name": "Mistral AI", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_mistral.xml"},
+  {"name": "MIT Technology Review AI", "section": "articles", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"},
+  {"name": "TechCrunch AI", "section": "articles", "url": "https://techcrunch.com/category/artificial-intelligence/feed/"},
+  {"name": "Import AI", "section": "articles", "url": "https://importai.substack.com/feed"},
+  {"name": "Interconnects", "section": "articles", "url": "https://www.interconnects.ai/feed"},
+  {"name": "One Useful Thing", "section": "articles", "url": "https://www.oneusefulthing.org/feed"}
 ]

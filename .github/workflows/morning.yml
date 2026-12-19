@@ -27,7 +27,8 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Up to about 30 minutes of waiting when Apify holds scraper runs back (see xposts.py).
+    timeout-minutes: 45
     # The Apify token is stored as a secret inside the repository environment
     # named APIFY_TOKEN. Naming the environment here is what makes it available.
     environment: APIFY_TOKEN

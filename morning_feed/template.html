@@ -1039,6 +1039,7 @@ body.viewing { overflow: hidden; }
       var per = Object.keys(x.per_account || {}).map(function (handle) { return "@" + handle + " " + x.per_account[handle]; });
       lines.push({ bad: false, text: "X posts: " + plural(x.kept || 0, "post") + " in the last update" + (per.length ? " (" + per.join(", ") + ")" : "") });
       if (x.capped_runs) { lines.push({ bad: true, text: plural(x.capped_runs, "group") + " of accounts hit the scraper's limit of 50 posts per run, so some older posts may be missing. Lower x.handles_per_query in settings.json." }); }
+      if (x.held && x.held.times) { lines.push({ bad: !x.held.cleared, text: "Apify's queue was busy: it held scraper runs back " + plural(x.held.times, "time") + ", and the update waited " + Math.round(x.held.waited_seconds / 60) + " min" + (x.held.cleared ? " until it cleared." : " without it clearing.") }); }
       if (x.warning) { lines.push({ bad: true, text: x.warning }); }
       var seen = {};
       posts.forEach(function (post) { seen[post.handle.toLowerCase()] = true; });

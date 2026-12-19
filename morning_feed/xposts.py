@@ -513,8 +513,10 @@ RUN_LIMIT_ON_FREE_PLAN = 50  # this scraper returns at most 50 posts per run to 
 
 
 # When Apify holds a run back (its free queue is busy, or the hourly fair-use limit), wait and ask
-# again. The waits are shared by the whole update, so it ends well inside the job's 15 minutes.
-HELD_RETRY_WAITS = (90, 240)
+# again, waiting a little longer each time: 1, 2, 3, 4, then 5 minutes, about half an hour in all.
+# The waits are shared by the whole update, so it ends inside the job's 45 minutes. On 18 Dec a
+# busy queue held runs for more than 5.5 minutes and had cleared 8 minutes later.
+HELD_RETRY_WAITS = (60, 120, 180, 240, 300, 300, 300, 300)
 
 HELD_BACK = re.compile(r"fair-use|limit reached|status=\w*_SKIP", re.IGNORECASE)
 
@@ -603,6 +605,7 @@ def collect_posts(
             return None, explain(error)
 
     waits = list(HELD_RETRY_WAITS)
+    held = {"times": 0, "waited_seconds": 0, "cleared": True}
 
     def fetch(precise: bool):
         queries = build_queries(
@@ -617,7 +620,10 @@ def collect_posts(
             for query in queries:
                 result = one_run(query, cap)
                 while _held_back(result[0]) and waits:
-                    sleep(waits.pop(0))
+                    wait = waits.pop(0)
+                    held["times"] += 1
+                    held["waited_seconds"] += wait
+                    sleep(wait)
                     result = one_run(query, cap)
                 results.append(result)
                 if _held_back(result[0]):
@@ -634,6 +640,10 @@ def collect_posts(
 
     status["queries"] = queries
     status["runs"] = len(results)
+    if held["times"]:
+        # How long Apify held runs back, so the cool-down can be measured over several mornings.
+        held["cleared"] = not _held_back(results[-1][0])
+        status["held"] = held
     errors = [error for _rows, error in results if error]
     status["failed_runs"] = len(errors)
     if errors and len(errors) == len(results):

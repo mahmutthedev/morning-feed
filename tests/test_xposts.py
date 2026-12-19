@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from morning_feed.xposts import ApifyError, RunRows, build_queries, collect_posts, normalise_post, run_actor
+from morning_feed.xposts import HELD_RETRY_WAITS, ApifyError, RunRows, build_queries, collect_posts, normalise_post, run_actor
 
 RAW = json.loads((Path(__file__).parent / "fixtures" / "apify_items.json").read_text(encoding="utf-8"))
 NOW = datetime(2026, 12, 16, 6, 0, tzinfo=timezone.utc)
@@ -347,32 +347,38 @@ class CollectTests(unittest.TestCase):
         self.assertTrue(status["run"]["retried"])
 
     def test_a_held_run_is_tried_again_after_a_wait_and_then_the_rest_carry_on(self):
-        run = FakeRun(RAW, held_back(), RAW, RAW)
+        run = FakeRun(RAW, held_back(), held_back(), RAW, RAW)
         waits = []
         settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
         posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run, sleep=waits.append)
-        self.assertEqual(len(run.calls), 4)
-        self.assertEqual(waits, [90])
-        self.assertEqual(run.calls[1]["input"], run.calls[2]["input"], "the held group is the one asked again")
+        self.assertEqual(len(run.calls), 5)
+        self.assertEqual(waits, list(HELD_RETRY_WAITS[:2]))
+        self.assertEqual(run.calls[1]["input"], run.calls[3]["input"], "the held group is the one asked again")
         self.assertNotIn("not_checked", status)
         self.assertIsNone(status.get("warning"))
         self.assertTrue(status["ok"])
+        self.assertEqual(status["held"], {"times": 2, "waited_seconds": sum(HELD_RETRY_WAITS[:2]), "cleared": True})
+
+    def test_it_keeps_trying_for_up_to_half_an_hour_in_all(self):
+        self.assertGreaterEqual(sum(HELD_RETRY_WAITS), 25 * 60)
+        self.assertLessEqual(sum(HELD_RETRY_WAITS), 32 * 60, "must end inside the job's 45 minutes")
 
     def test_waits_for_held_runs_are_shared_by_the_whole_update(self):
-        run = FakeRun(held_back(), RAW, held_back(), held_back(), RAW)
+        steps = len(HELD_RETRY_WAITS)
+        run = FakeRun(held_back(), RAW, *[held_back() for _ in range(steps)], RAW)
         waits = []
         settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
         _, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run, sleep=waits.append)
-        self.assertEqual(waits, [90, 240], "at most two waits in one update, so it stays inside the job's time limit")
+        self.assertEqual(waits, list(HELD_RETRY_WAITS))
         self.assertEqual(status["not_checked"], ["beta_lab", "gamma"])
+        self.assertFalse(status["held"]["cleared"])
 
     def test_a_run_held_back_by_the_plan_stops_the_rest_and_says_so(self):
-        run = FakeRun(RAW, held_back(), held_back(), held_back(), RAW)
-        waits = []
+        steps = len(HELD_RETRY_WAITS)
+        run = FakeRun(RAW, *[held_back() for _ in range(steps + 1)], RAW)
         settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
-        posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run, sleep=waits.append)
-        self.assertEqual(waits, [90, 240])
-        self.assertEqual(len(run.calls), 4, "runs after the held one are not started: they would come back empty too")
+        posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run, sleep=lambda seconds: None)
+        self.assertEqual(len(run.calls), steps + 2, "runs after the held one are not started: they would come back empty too")
         self.assertEqual(len(posts), 3, "what came back before the hold is kept")
         self.assertTrue(status["ok"])
         self.assertEqual(status["not_checked"], ["beta_lab", "gamma"])
@@ -380,10 +386,11 @@ class CollectTests(unittest.TestCase):
         self.assertIn("fair-use limit", status["warning"])
 
     def test_a_first_run_held_back_by_the_plan_is_a_failure_not_an_empty_success(self):
-        run = FakeRun(held_back(), held_back(), held_back(), RAW, RAW)
+        steps = len(HELD_RETRY_WAITS)
+        run = FakeRun(*[held_back() for _ in range(steps + 1)], RAW, RAW)
         settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
         posts, status = collect_posts(["alpha_dev", "beta_lab"], settings, NOW, "tok", run=run, sleep=lambda seconds: None)
-        self.assertEqual(len(run.calls), 3, "two tries after waiting, then no further runs and no second try with the plain date")
+        self.assertEqual(len(run.calls), steps + 1, "then no further runs and no second try with the plain date")
         self.assertEqual(posts, [])
         self.assertFalse(status["ok"])
         self.assertIn("fair-use limit", status["error"])

@@ -1,0 +1,25 @@
+name: Models check (temporary)
+on:
+  push:
+    branches: [claude/project-thread-6xmcnu]
+permissions:
+  contents: read
+  models: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask GitHub Models once
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          for model in openai/gpt-4.1-mini openai/gpt-4o-mini; do
+            echo "== $model"
+            curl -sS -D headers.txt -o body.txt -w "HTTP %{http_code}, %{size_download} bytes, final url %{url_effective}\n" \
+              -X POST https://models.github.ai/inference/chat/completions \
+              -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" -H "Content-Type: application/json" \
+              -d "{\"model\":\"$model\",\"temperature\":0,\"response_format\":{\"type\":\"json_object\"},\"messages\":[{\"role\":\"system\",\"content\":\"Answer in JSON.\"},{\"role\":\"user\",\"content\":\"Say {\\\"ok\\\": true}\"}]}" || true
+            grep -i -E "^(HTTP|content-type|x-ratelimit|location)" headers.txt || true
+            head -c 600 body.txt; echo
+          done

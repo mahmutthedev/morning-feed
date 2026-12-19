@@ -73,7 +73,7 @@ class CurateTests(unittest.TestCase):
         status = curate.curate(archive, NOW, token=None, ask=answer_from(set()), pause=0)
         self.assertFalse(status["ok"])
         self.assertNotIn("curation", archive["items"]["x:1"])
-        self.assertIn("token", status["error"])
+        self.assertIn("ANTHROPIC_API_KEY", status["error"])
 
     def test_a_failed_request_keeps_the_posts_visible_and_stops(self):
         archive = archive_of(*[post(n, "p%d" % n) for n in range(1, 30)])
@@ -99,6 +99,25 @@ class CurateTests(unittest.TestCase):
         curate.curate(archive, NOW, token="T", ask=partial, pause=0)
         self.assertFalse(archive["items"]["x:1"]["curation"]["keep"])
         self.assertNotIn("curation", archive["items"]["x:2"])
+
+    def test_a_declined_batch_is_skipped_and_the_next_one_still_runs(self):
+        archive = archive_of(*[post(n, "p%d" % n) for n in range(1, 5)])
+        calls = []
+
+        def declines_first(messages, model, token):
+            calls.append(1)
+            if len(calls) == 1:
+                raise curate.CurateSkip()
+            return answer_from(set())(messages, model, token)
+
+        status = curate.curate(archive, NOW, token="T", ask=declines_first, pause=0, batch_size=2)
+        self.assertTrue(status["ok"])
+        self.assertEqual((len(calls), status["judged"], status["skipped"]), (2, 2, 2))
+
+    def test_the_model_comes_from_the_caller(self):
+        ask = answer_from(set())
+        curate.curate(archive_of(post(1)), NOW, token="T", ask=ask, pause=0, model="claude-haiku-5-5")
+        self.assertEqual(ask.calls[0]["model"], "claude-haiku-5-5")
 
     def test_an_unreadable_answer_is_an_error_not_a_crash(self):
         archive = archive_of(post(1))

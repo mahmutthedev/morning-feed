@@ -24,8 +24,6 @@ on:
 permissions:
   contents: write
   actions: write   # to start a follow-up update when Apify kept accounts back
-  # The noise filter asks GitHub Models (free) with this job's own token. See morning_feed/curate.py.
-  models: read
 
 concurrency:
   group: morning-feed
@@ -86,7 +84,14 @@ jobs:
           # Lets the update publish the page early, with what is in so far, while Apify holds runs back.
           MF_PUBLISH_SCRIPT: ${{ github.workspace }}/scripts/publish.sh
           MF_ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
-        run: python3 -m morning_feed --data data --out site
+          # The noise filter (morning_feed/curate.py). Without this secret every post is shown.
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          # The noise filter needs Anthropic's package; the rest is standard library. A failed install only turns the filter off.
+          python3 -m pip install --quiet --disable-pip-version-check anthropic \
+            || python3 -m pip install --quiet --disable-pip-version-check --break-system-packages anthropic \
+            || echo "::warning::could not install the anthropic package"
+          python3 -m morning_feed --data data --out site
 
       - name: Publish
         if: always() && hashFiles('site/index.html') != ''

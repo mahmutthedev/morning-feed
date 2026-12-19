@@ -1,34 +1,31 @@
-"""The noise filter: a language model reads each new X post once and decides whether it is worth seeing.
+"""The noise filter: Claude reads each new X post once and decides whether it is worth seeing.
 
 Kept: news, launches, research, technical tips, demos and real analysis about AI.
 Hidden: personal life, jokes, vague hype, reactions, complaints, engagement bait and plugs
 for the author's own business that carry no news.
 
-It runs on GitHub Models with the workflow's own GITHUB_TOKEN (permission "models: read"),
-so there is no key to look after and no bill. Each post is judged once; the verdict is kept
-with the post in the archive. When the model can't be reached, nothing is hidden: unjudged
-posts stay on the page and are judged by the next update.
+It needs the repository secret ANTHROPIC_API_KEY and the `anthropic` package (the workflow
+installs it). Each post is judged once; the verdict is kept with the post in the archive.
+When Claude can't be reached, nothing is hidden: unjudged posts stay on the page and are
+judged by the next update.
 """
 
 from __future__ import annotations
 
 import json
 import time
-import urllib.error
 import urllib.parse
-import urllib.request
 from datetime import datetime
 from typing import Callable, Iterable, List, Optional
 
 from .dates import iso
 
-ENDPOINT = "https://models.github.ai/inference/chat/completions"
-MODEL = "openai/gpt-4.1-mini"
+MODEL = "claude-opus-5-5"   # settings.json "filter": {"model": ...} overrides it
 # Change this when the instructions below change, so every post in the archive is judged again.
 RULE = "2026-12-19"
-BATCH_SIZE = 12          # keeps each request under the free tier's 8,000-token input limit
-MAX_REQUESTS_PER_RUN = 30   # GitHub Models' free tier allows about 150 requests a day for this model
-PAUSE_SECONDS = 4.5         # and 15 a minute
+BATCH_SIZE = 25
+MAX_REQUESTS_PER_RUN = 20
+PAUSE_SECONDS = 1.0
 
 INSTRUCTIONS = """\
 You curate a personal morning feed for someone who follows AI closely for work. They read it to
@@ -62,40 +59,72 @@ A short reaction to a quoted post: keep it only when the quoted post is itself v
 because the reader sees the quoted post in full. When in doubt, keep a post only if it contains
 a concrete fact, result or idea.
 
-Answer with JSON only, in this shape:
-{"verdicts": [{"n": 1, "keep": true, "why": "model launch"}, {"n": 2, "keep": false, "why": "TV show"}]}
-One verdict for every post. "why" is at most six words."""
+Give one verdict for every post. "why" is at most six words, such as "model launch" or "TV show"."""
 
 
 class CurateError(Exception):
-    """The model could not be asked, or its answer could not be read."""
+    """Claude could not be asked, or its answer could not be read. The filter stops for this update."""
 
 
-def ask_github_models(messages: List[dict], model: str, token: str, timeout: float = 60.0) -> str:
-    body = {"model": model, "messages": messages, "temperature": 0, "response_format": {"type": "json_object"}}
-    request = urllib.request.Request(ENDPOINT, data=json.dumps(body).encode("utf-8"), method="POST")
-    request.add_header("Authorization", "Bearer " + token)
-    request.add_header("Accept", "application/vnd.github+json")
-    request.add_header("X-GitHub-Api-Version", "2022-11-28")
-    request.add_header("Content-Type", "application/json")
+class CurateSkip(Exception):
+    """Claude declined this batch. Its posts stay unjudged and the filter goes on with the next batch."""
+
+
+VERDICT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "verdicts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"n": {"type": "integer"}, "keep": {"type": "boolean"}, "why": {"type": "string"}},
+                "required": ["n", "keep", "why"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["verdicts"],
+    "additionalProperties": False,
+}
+
+
+def ask_claude(messages: List[dict], model: str, token: str) -> str:
+    """One request to Claude. messages[0] is the instructions, messages[-1] the posts."""
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
-            payload = json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as error:
-        detail = ""
-        try:
-            detail = str((json.loads(error.read().decode("utf-8")).get("error") or {}).get("message") or "")[:200]
-        except Exception:
-            pass
-        raise CurateError("GitHub Models answered HTTP %d%s" % (error.code, ": " + detail if detail else ""))
-    except urllib.error.URLError as error:
-        raise CurateError("could not reach GitHub Models (%s)" % error.reason)
-    except (OSError, ValueError) as error:
-        raise CurateError("could not read GitHub Models' answer (%s)" % (error or type(error).__name__))
+        import anthropic
+    except ImportError:
+        raise CurateError("the anthropic package is not installed")
+    client = anthropic.Anthropic(api_key=token, timeout=120.0)
     try:
-        return payload["choices"][0]["message"]["content"]
-    except (KeyError, IndexError, TypeError):
-        raise CurateError("GitHub Models sent an answer without a message")
+        response = client.beta.messages.create(
+            model=model,
+            max_tokens=16000,
+            system=messages[0]["content"],
+            messages=[{"role": "user", "content": messages[-1]["content"]}],
+            output_config={"effort": "low", "format": {"type": "json_schema", "schema": VERDICT_SCHEMA}},
+            # If a post trips a safety check, the request is answered by a fallback model instead of failing.
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+        )
+    except anthropic.AuthenticationError:
+        raise CurateError("Claude did not accept the API key (check the ANTHROPIC_API_KEY secret)")
+    except anthropic.PermissionDeniedError as error:
+        raise CurateError("Claude refused the key (HTTP 403, %s)" % getattr(error, "type", "permission_error"))
+    except anthropic.RateLimitError:
+        raise CurateError("Claude's rate limit was reached; the rest is checked next update")
+    except anthropic.APIStatusError as error:
+        kind = getattr(error, "type", None) or ""
+        if error.status_code == 402 or kind == "billing_error":
+            raise CurateError("the Claude account is out of credit")
+        raise CurateError("Claude answered HTTP %d%s" % (error.status_code, " (%s)" % kind if kind else ""))
+    except anthropic.APIConnectionError:
+        raise CurateError("could not reach Claude")
+    if response.stop_reason == "refusal":
+        raise CurateSkip()
+    text = "".join(block.text for block in response.content if block.type == "text")
+    if response.stop_reason == "max_tokens" or not text:
+        raise CurateSkip()
+    return text
 
 
 def _clip(text, limit: int) -> str:
@@ -160,7 +189,7 @@ def curate(
     archive: dict,
     now: datetime,
     token: Optional[str],
-    ask: Callable = ask_github_models,
+    ask: Callable = ask_claude,
     model: str = MODEL,
     batch_size: int = BATCH_SIZE,
     max_requests: int = MAX_REQUESTS_PER_RUN,
@@ -173,7 +202,7 @@ def curate(
     if not waiting:
         return status
     if not token:
-        status.update(ok=False, error="no GitHub token, so new posts were not checked")
+        status.update(ok=False, error="no ANTHROPIC_API_KEY secret yet, so new posts were not checked")
         return status
 
     for number, start in enumerate(range(0, len(waiting), batch_size)):
@@ -189,6 +218,9 @@ def curate(
         ]
         try:
             verdicts = _verdicts(ask(messages, model, token), len(batch))
+        except CurateSkip:
+            status["skipped"] = status.get("skipped", 0) + len(batch)
+            continue
         except CurateError as error:
             status.update(ok=False, error=str(error))
             break

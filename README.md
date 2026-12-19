@@ -28,7 +28,9 @@ The "Update now" button at the top of the page, or Repository → Actions → Mo
 
 ## The noise filter
 
-Every new X post is read once by a language model (GitHub Models, `openai/gpt-4.1-mini`, free with the workflow's own token) that decides whether it adds value. News, launches, research, technical tips, demos and real analysis stay. Personal posts, jokes, vague hype, reactions, complaints, engagement bait and plugs for the author's own business are hidden. The hidden posts, with the reason, are listed under Details at the bottom of the page and in `report.json` (`filter.hidden`). The instructions are `INSTRUCTIONS` in [`morning_feed/curate.py`](morning_feed/curate.py); after changing them, change `RULE` there too so the archive is judged again. If GitHub Models can't be reached, nothing is hidden and the next update catches up.
+Every new X post is read once by Claude (`claude-opus-5-5`, set in `settings.json` under `filter.model`), which decides whether it adds value. News, launches, research, technical tips, demos and real analysis stay. Personal posts, jokes, vague hype, reactions, complaints, engagement bait and plugs for the author's own business are hidden. The hidden posts, with the reason, are listed under Details at the bottom of the page and in `report.json` (`filter.hidden`).
+
+It needs an API key from the Claude Console saved as the repository secret `ANTHROPIC_API_KEY` (Settings → Secrets and variables → Actions → New repository secret). Without it, or when Claude can't be reached, nothing is hidden and the next update catches up. The instructions are `INSTRUCTIONS` in [`morning_feed/curate.py`](morning_feed/curate.py); after changing them, change `RULE` there too so the archive is judged again.
 
 ## The Apify token
 
@@ -38,7 +40,8 @@ To replace the token, open that environment and update its secret. A repository 
 
 ## What it costs
 
-- GitHub Actions and Pages are free for a public repository, and so is the noise filter (GitHub Models' free tier).
+- GitHub Actions and Pages are free for a public repository.
+- The noise filter is billed by Anthropic per token: about 60 new posts a day, a few dollars a month on Opus 5.5, cents on Haiku 5.5.
 - Apify bills per post returned by the scraper, around $0.14 per 1,000 on the free plan when this was set up. Four accounts come to a few cents a month, inside the free plan's monthly credit. `max_posts_per_run` caps what a single run can return.
 
 ## Settings

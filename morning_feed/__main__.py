@@ -97,7 +97,7 @@ def run(
     data_dir.mkdir(parents=True, exist_ok=True)
     videos_path.write_text(json.dumps(videos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    model_token = (env.get("GITHUB_MODELS_TOKEN") or env.get("GH_TOKEN") or env.get("GITHUB_TOKEN") or "").strip() or None
+    model_token = (env.get("ANTHROPIC_API_KEY") or "").strip() or None
 
     def write_site(posts, x_status, final):
         """Writes the page. A page written before the end (final=False) leaves data/ untouched
@@ -106,7 +106,8 @@ def run(
         target = archive if final else copy.deepcopy(archive)
         stats = merge(target, articles + posts, now, keep_days=settings["keep_days"])
         if final:
-            filter_status = curate.curate(target, now, model_token, **({"ask": ask_model, "pause": 0} if ask_model else {}))
+            filter_status = curate.curate(target, now, model_token, model=settings["filter"]["model"],
+                                          **({"ask": ask_model, "pause": 0} if ask_model else {}))
             save_archive(archive_path, target)
         else:
             filter_status = {"ok": True, "judged": 0, "hidden_now": 0, "waiting": 0, "error": None}

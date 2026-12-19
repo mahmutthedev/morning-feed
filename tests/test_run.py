@@ -88,7 +88,7 @@ class RunTests(unittest.TestCase):
             return json.dumps({"verdicts": [
                 {"n": p["n"], "keep": "Placeholder post two" not in p["text"], "why": "joke"} for p in posts]})
 
-        code, report = go(root, env={"APIFY_TOKEN": TOKEN, "GH_TOKEN": "gh-token"}, ask_model=ask)
+        code, report = go(root, env={"APIFY_TOKEN": TOKEN, "ANTHROPIC_API_KEY": "key"}, ask_model=ask)
         self.assertEqual(code, 0)
         html = (root / "site" / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("Placeholder post two", html.split('"report"')[0])
@@ -99,7 +99,7 @@ class RunTests(unittest.TestCase):
         saved = json.loads((root / "data" / "archive.json").read_text(encoding="utf-8"))
         self.assertEqual(sum(1 for i in saved["items"].values() if "curation" in i), 3)
 
-    def test_without_a_github_token_every_post_is_shown(self):
+    def test_without_an_anthropic_key_every_post_is_shown(self):
         root = make_root()
         code, report = go(root)
         self.assertFalse(report["filter"]["ok"])

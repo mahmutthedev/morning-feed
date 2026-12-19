@@ -41,10 +41,10 @@ def bad_actor(actor, actor_input, token, max_items):
     raise RuntimeError("scraper exploded while using " + token)
 
 
-def go(root, env=None, fetch=good_fetch, actor=good_actor, now=NOW):
+def go(root, env=None, fetch=good_fetch, actor=good_actor, now=NOW, ask_model=None):
     code = run(root, root / "data", root / "site", now=now,
                env={"APIFY_TOKEN": TOKEN} if env is None else env,
-               fetch=fetch, run_actor=actor, log=lambda *a: None)
+               fetch=fetch, run_actor=actor, ask_model=ask_model, log=lambda *a: None)
     report_path = root / "site" / "report.json"
     report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else None
     return code, report
@@ -71,6 +71,31 @@ class RunTests(unittest.TestCase):
             (root / "site" / "archive.json").read_text(encoding="utf-8"),
             (root / "data" / "archive.json").read_text(encoding="utf-8"),
         )
+
+    def test_noise_filter_hides_posts_from_the_page_and_lists_them_in_the_report(self):
+        root = make_root()
+
+        def ask(messages, model, token):
+            posts = json.loads(messages[-1]["content"])["posts"]
+            return json.dumps({"verdicts": [
+                {"n": p["n"], "keep": "Placeholder post two" not in p["text"], "why": "joke"} for p in posts]})
+
+        code, report = go(root, env={"APIFY_TOKEN": TOKEN, "GH_TOKEN": "gh-token"}, ask_model=ask)
+        self.assertEqual(code, 0)
+        html = (root / "site" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("Placeholder post two", html.split('"report"')[0])
+        self.assertTrue(report["filter"]["ok"])
+        self.assertEqual(report["filter"]["judged"], 3)
+        self.assertEqual([h["why"] for h in report["filter"]["hidden"]], ["joke"])
+        self.assertEqual(report["archive"]["total"], 8)
+        saved = json.loads((root / "data" / "archive.json").read_text(encoding="utf-8"))
+        self.assertEqual(sum(1 for i in saved["items"].values() if "curation" in i), 3)
+
+    def test_without_a_github_token_every_post_is_shown(self):
+        root = make_root()
+        code, report = go(root)
+        self.assertFalse(report["filter"]["ok"])
+        self.assertIn("Placeholder post two", (root / "site" / "index.html").read_text(encoding="utf-8"))
 
     def test_page_links_to_the_update_button_when_run_on_github(self):
         root = make_root()

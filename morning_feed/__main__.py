@@ -18,7 +18,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable, Mapping, Optional
 
-from . import xposts, youtube
+from . import curate, xposts, youtube
 from .config import ConfigError, load_config
 from .dates import iso, utc_now
 from .feeds import collect_feeds, fetch_url
@@ -60,6 +60,7 @@ def run(
     fetch: Optional[Callable] = None,
     run_actor: Optional[Callable] = None,
     fetch_youtube: Optional[Callable] = None,
+    ask_model: Optional[Callable] = None,
     log: Callable = print,
 ) -> int:
     """Returns 0 when at least one source could be collected, 1 when none could."""
@@ -107,8 +108,12 @@ def run(
     videos_path.write_text(json.dumps(videos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     stats = merge(archive, articles + posts, now, keep_days=settings["keep_days"])
+    model_token = (env.get("GITHUB_MODELS_TOKEN") or env.get("GH_TOKEN") or env.get("GITHUB_TOKEN") or "").strip() or None
+    filter_status = curate.curate(archive, now, model_token, **({"ask": ask_model, "pause": 0} if ask_model else {}))
     save_archive(archive_path, archive)
-    items = items_newest_first(archive)
+    all_items = items_newest_first(archive)
+    filter_status["hidden"] = curate.hidden_summary(all_items)
+    items = curate.shown(all_items)
 
     report = {
         "generated_at": iso(now),
@@ -118,7 +123,8 @@ def run(
         "feeds": feed_statuses,
         "x": x_status,
         "youtube": video_status,
-        "archive": dict(stats, total=len(items)),
+        "filter": filter_status,
+        "archive": dict(stats, total=len(all_items)),
     }
     page = render_page({
         "title": settings["title"],
@@ -162,6 +168,11 @@ def run(
             warn("YouTube: %s" % video_status["error"])
     for line in config.rejected_accounts:
         warn('accounts.txt: "%s" is not a valid X handle and was skipped' % line)
+    if filter_status["ok"]:
+        log("noise filter: %d posts checked, %d hidden now, %d hidden in all" % (
+            filter_status["judged"], filter_status["hidden_now"], len(filter_status["hidden"])))
+    else:
+        warn("noise filter: %s; %d posts shown unchecked" % (filter_status["error"], filter_status["waiting"]))
     log("archive: %(added)d added, %(updated)d updated, %(pruned)d aged out" % stats + ", %d kept" % len(items))
 
     collected_something = x_status["ok"] or video_status["ok"] or any(status["ok"] for status in feed_statuses)

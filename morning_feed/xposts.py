@@ -575,7 +575,9 @@ def _try_again(result) -> bool:
     if error:
         return bool(TRY_AGAIN.search(error))
     info = getattr(rows, "info", None)
-    return isinstance(info, dict) and "run stopped" in str(info.get("status_message") or "").lower()
+    message = str(info.get("status_message") or "") if isinstance(info, dict) else ""
+    # xquik/x-tweet-scraper ends a run as a success when some searches failed: "Xquik was busy, so 2 targets failed".
+    return "run stopped" in message.lower() or bool(re.search(r"was busy, so \d+ targets? failed", message, re.IGNORECASE))
 
 
 def _missed_a_page(info: dict) -> bool:

@@ -33,6 +33,10 @@ def main() -> int:
     # one-run: all 12 searches (2 accounts each) in a single scraper run.
     # per-group: one run per search, like the page does today.
     settings["x"]["queries_per_run"] = 12 if variant.startswith("one-run") else 1
+    if variant.startswith("split3"):
+        # three runs of 4 searches (8 accounts) each, at the same time
+        settings["x"]["queries_per_run"] = 4
+        settings["x"]["parallel_runs"] = 3
     if variant.endswith("-rich"):
         settings["x"]["extra_input"] = {"outputVariant": "rich"}
 

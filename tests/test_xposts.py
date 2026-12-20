@@ -442,6 +442,14 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(len(posts), 3)
         self.assertEqual(len(waits), 1)
 
+    def test_a_run_where_xquik_was_busy_for_some_searches_is_asked_again(self):
+        part = RunRows(RAW[:1])
+        part.info = {"status_message": "X could not find 2 targets. Xquik was busy, so 2 targets failed. Busy answers are never charged.", "log_tail": []}
+        run = FakeRun(part, RAW)
+        posts, status = collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=run, sleep=lambda seconds: None)
+        self.assertEqual(len(run.calls), 2)
+        self.assertEqual(len(posts), 3)
+
     def test_accounts_whose_runs_kept_failing_count_as_not_checked(self):
         busy = ApifyError("the scraper run ended as FAILED: X data provider did not respond: HTTP 503 no_capacity")
         run = FakeRun(RAW, *[busy for _ in range(len(HELD_RETRY_WAITS) + 1)])

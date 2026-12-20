@@ -294,3 +294,29 @@ class VideoRunTests(unittest.TestCase):
         code, report = go(root)
         self.assertEqual(code, 0)
         self.assertFalse(report["youtube"]["configured"])
+
+
+class XApiRunTest(unittest.TestCase):
+    def test_with_an_x_api_token_posts_come_from_x_and_ids_are_kept_for_next_time(self):
+        from unittest import mock
+        from morning_feed import xapi
+        from tests.test_xapi import INCLUDES, POST
+        calls = []
+
+        def http(url, token):
+            calls.append(url)
+            if "/users/by" in url:
+                return {"data": [{"id": "1", "username": "alpha_dev"}, {"id": "2", "username": "beta_lab"}]}
+            if "/users/1/tweets" in url:
+                return {"data": [POST], "includes": INCLUDES, "meta": {"newest_id": "1001"}}
+            return {"meta": {}}
+        root = make_root()
+        with mock.patch.object(xapi, "http_get", http):
+            code, report = go(root, env={"X_BEARER_TOKEN": "X-SECRET"}, actor=bad_actor,
+                              now=datetime(2026, 12, 20, 6, 0, tzinfo=timezone.utc))
+        self.assertEqual(code, 0)
+        self.assertEqual(report["x"]["source"], "x_api")
+        self.assertEqual(report["x"]["per_account"]["alpha_dev"], 1)
+        self.assertEqual(report["x"]["user_ids"]["beta_lab"], "2")
+        self.assertNotIn("X-SECRET", (root / "site" / "report.json").read_text(encoding="utf-8"))
+        self.assertNotIn("X-SECRET", (root / "site" / "index.html").read_text(encoding="utf-8"))

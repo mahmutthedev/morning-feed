@@ -1,0 +1,47 @@
+name: Test X API source (test branch only)
+
+# Builds the page with X posts from X's own API and keeps it as a run artifact.
+# It never publishes: gh-pages and the live page are not touched.
+on:
+  push:
+    branches: [claude/project-thread-ajqtxv]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the code
+        run: git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/${GITHUB_REPOSITORY}.git" .
+      - name: Run the tests
+        run: python3 -m unittest discover -s tests
+      - name: Bring back the last report (read only)
+        run: |
+          mkdir -p data
+          git fetch --quiet --depth 1 origin gh-pages && git show FETCH_HEAD:archive.json > data/archive.json || true
+      - name: Collect and build (not published)
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: |
+          start=$(date +%s)
+          python3 -m morning_feed --data data --out site || true
+          echo "Whole update took $(( $(date +%s) - start )) s"
+          python3 - <<'PY'
+          import json
+          x = json.load(open("site/report.json"))["x"]
+          print("source:", x.get("source"), "| ok:", x.get("ok"), "| error:", x.get("error"))
+          print("accounts with posts: %d of %d" % (sum(1 for v in x.get("per_account", {}).values() if v), len(x.get("per_account", {}))))
+          for k in ("fetched", "kept", "requests", "retries", "failed_requests", "user_lookups", "cost_usd_estimate", "seconds", "not_checked", "warning"):
+              print("%s: %s" % (k, x.get(k)))
+          print("per account:", x.get("per_account"))
+          PY
+      - name: Keep the page and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: site

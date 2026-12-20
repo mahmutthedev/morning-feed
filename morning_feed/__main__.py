@@ -3,7 +3,8 @@
     python3 -m morning_feed            # reads ./accounts.txt, ./feeds.json, ./settings.json
     python3 -m morning_feed --out site --data data
 
-The Apify token is read from the APIFY_TOKEN environment variable only.
+The Apify token is read from the APIFY_TOKEN environment variable only. When X_BEARER_TOKEN
+is set, X posts come from X's own API instead (xapi.py).
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable, Mapping, Optional
 
-from . import curate, xposts, youtube
+from . import curate, xapi, xposts, youtube
 from .config import ConfigError, load_config
 from .dates import iso, utc_now
 from .feeds import collect_feeds, fetch_url
@@ -162,7 +163,18 @@ def run(
     token = (env.get("APIFY_TOKEN") or "").strip() or None
     dump_rows = env.get("MF_DUMP_RAW") == "1"
     order = missed_first(config.accounts, data_dir / "last_report.json")
-    posts, x_status = collect_posts_safely(order, settings, now, token, run_actor, dump_rows, progress=publish_early, log=log)
+    x_token = (env.get("X_BEARER_TOKEN") or "").strip() or None
+    if x_token:
+        # X's own API instead of Apify (see xapi.py). It needs the last report for account ids
+        # and the newest post seen per account, so each post is read (and paid for) about once.
+        try:
+            last_x = json.loads((data_dir / "last_report.json").read_text(encoding="utf-8")).get("x")
+        except (OSError, ValueError, AttributeError):
+            last_x = None
+        posts, x_status = xapi.collect_posts(order, settings, now, x_token, last_x=last_x, log=log)
+        token = x_token
+    else:
+        posts, x_status = collect_posts_safely(order, settings, now, token, run_actor, dump_rows, progress=publish_early, log=log)
     raw_rows = x_status.pop("raw_rows", None)
     if token is None and config.accounts and env.get("TOKEN_SAVED_AS_VARIABLE") == "true":
         x_status["error"] = (

@@ -806,3 +806,20 @@ class ChainTests(unittest.TestCase):
         self.assertEqual(len(sent["search_terms"]), 2)
         self.assertEqual(sent["search_sort"], "Latest")
         self.assertNotIn("searchTerms", sent)
+
+
+class SkippedTargetTests(unittest.TestCase):
+    def test_accounts_with_nothing_in_a_run_that_skipped_searches_are_handed_on(self):
+        rows = RunRows(rows_for("alpha_dev", "6001"))
+        rows.info = {"status_message": "Finished. 1 tweets fetched. X could not find 1 target. Read 1 targets & skipped 1.",
+                     "log_tail": []}
+        run = ByActor(first=[rows], second=[rows_for("beta_lab", "6002")])
+        settings = chain_settings(handles_per_query=2)
+        posts, status = collect_from_sources(["alpha_dev", "beta_lab"], settings, NOW, "tok", run=run,
+                                             sleep=lambda s: None)
+        second = [i for name, i in run.calls if name == "second"]
+        self.assertEqual(len(second), 1)
+        self.assertIn("from:beta_lab", second[0]["searchTerms"][0])
+        self.assertNotIn("from:alpha_dev", second[0]["searchTerms"][0])
+        self.assertEqual(len(posts), 2)
+        self.assertNotIn("not_checked", status)

@@ -582,6 +582,9 @@ def _busy(result) -> bool:
     return not error and isinstance(info, dict) and bool(_BUSY.search(str(info.get("status_message") or "")))
 
 
+SKIPPED = re.compile(r"skipped \d+|could not find \d+ target", re.IGNORECASE)
+
+
 def _try_again(result) -> bool:
     """True when a run failed, or stopped partway, for a reason that a later try can fix."""
     rows, error = result
@@ -804,8 +807,17 @@ def collect_posts(
         # Runs that still failed for lack of capacity: their accounts were not checked either.
         failed = [index for index, result in enumerate(results)
                   if (result[1] and _try_again(result)) or _busy(result)]
-        if held or failed:
-            status["not_checked"] = names(set(held) | set(failed))
+        # A run that says it skipped some searches ("Read 7 targets & skipped 1") does not say which:
+        # its accounts that came back with nothing count as not checked, so the next scraper asks for them.
+        skipped = []
+        for index, (group, error) in enumerate(results):
+            info = getattr(group, "info", None)
+            if not error and isinstance(info, dict) and SKIPPED.search(str(info.get("status_message") or "")):
+                authors = {str(_author(row)[0] or "").lower() for row in group if isinstance(row, dict)}
+                skipped += [name for name in names([index]) if name.lower() not in authors]
+        if held or failed or skipped:
+            missing = set(names(set(held) | set(failed))) | set(skipped)
+            status["not_checked"] = [handle for handle in handles if handle in missing]
 
         errors = [error for _rows, error in results if error]
         status["failed_runs"] = len(errors)

@@ -386,9 +386,50 @@ class CollectTests(unittest.TestCase):
         self.assertTrue(status["ok"])
         self.assertEqual(len(posts), 3)
 
+    def test_a_run_that_failed_because_x_had_no_capacity_is_tried_again(self):
+        busy = ApifyError("the scraper run ended as FAILED: 0 tweets: X data provider did not respond to "
+                          "tweet/advanced_search: HTTP 503 b'{\"error\":\"no_capacity\"}'. Charged $0.")
+        run = FakeRun(RAW, busy, RAW, RAW)
+        waits = []
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
+        posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run, sleep=waits.append)
+        self.assertEqual(len(run.calls), 4)
+        self.assertEqual(run.calls[1]["input"], run.calls[2]["input"])
+        self.assertEqual(waits, [HELD_RETRY_WAITS[0]])
+        self.assertEqual(status["failed_runs"], 0)
+        self.assertIsNone(status.get("warning"))
+
+    def test_a_run_that_stopped_partway_is_asked_again_and_both_answers_are_kept(self):
+        part = RunRows(RAW[:1])
+        part.info = {"status_message": "Saved 1 tweets, then the run stopped: X data provider did not respond", "log_tail": []}
+        run = FakeRun(part, RAW)
+        waits = []
+        posts, status = collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=run, sleep=waits.append)
+        self.assertEqual(len(run.calls), 2)
+        self.assertEqual(len(posts), 3)
+        self.assertEqual(len(waits), 1)
+
+    def test_accounts_whose_runs_kept_failing_count_as_not_checked(self):
+        busy = ApifyError("the scraper run ended as FAILED: X data provider did not respond: HTTP 503 no_capacity")
+        run = FakeRun(RAW, *[busy for _ in range(len(HELD_RETRY_WAITS) + 1)])
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
+        posts, status = collect_posts(["alpha_dev", "beta_lab"], settings, NOW, "tok", run=run, sleep=lambda s: None)
+        self.assertEqual(status["not_checked"], ["beta_lab"])
+        self.assertEqual(len(posts), 3)
+        self.assertTrue(status["ok"])
+
+    def test_other_failures_are_not_retried(self):
+        run = FakeRun(ApifyError("the scraper run ended as FAILED: invalid input"), RAW)
+        waits = []
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
+        _, status = collect_posts(["alpha_dev", "beta_lab"], settings, NOW, "tok", run=run, sleep=waits.append)
+        self.assertEqual(waits, [])
+        self.assertEqual(status["failed_runs"], 1)
+        self.assertNotIn("not_checked", status)
+
     def test_it_keeps_trying_for_up_to_half_an_hour_in_all(self):
         self.assertGreaterEqual(sum(HELD_RETRY_WAITS), 25 * 60)
-        self.assertLessEqual(sum(HELD_RETRY_WAITS), 32 * 60, "must end inside the job's 45 minutes")
+        self.assertLessEqual(sum(HELD_RETRY_WAITS), 32 * 60, "must end inside the job's 60 minutes")
 
     def test_waits_for_held_runs_are_shared_by_the_whole_update(self):
         steps = len(HELD_RETRY_WAITS)

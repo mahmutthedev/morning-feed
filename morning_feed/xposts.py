@@ -514,7 +514,7 @@ RUN_LIMIT_ON_FREE_PLAN = 200  # clearcaption: about 10 requests (~200 posts) per
 
 # When Apify holds a run back (its free queue is busy, or the hourly fair-use limit), wait and ask
 # again, waiting a little longer each time: 1, 2, 3, 4, then 5 minutes, about half an hour in all.
-# The waits are shared by the whole update, so it ends inside the job's 45 minutes. On 18 Dec a
+# The waits are shared by the whole update, so it ends inside the job's 60 minutes. On 18 Dec a
 # busy queue held runs for more than 5.5 minutes and had cleared 8 minutes later.
 HELD_RETRY_WAITS = (60, 120, 180, 240, 300, 300, 300, 300)
 
@@ -537,6 +537,19 @@ def _held_back(rows) -> Optional[str]:
         if HELD_BACK.search(str(line)):
             return str(line).split("Z ", 1)[-1]
     return None
+
+
+# Failures worth trying again: X had no capacity, or the scraper's data provider did not answer.
+TRY_AGAIN = re.compile(r"no_capacity|did not respond|temporarily unavailable|HTTP 5\d\d|run stopped", re.IGNORECASE)
+
+
+def _try_again(result) -> bool:
+    """True when a run failed, or stopped partway, for a reason that a later try can fix."""
+    rows, error = result
+    if error:
+        return bool(TRY_AGAIN.search(error))
+    info = getattr(rows, "info", None)
+    return isinstance(info, dict) and "run stopped" in str(info.get("status_message") or "").lower()
 
 
 def _missed_a_page(info: dict) -> bool:
@@ -629,7 +642,9 @@ def collect_posts(
             results = []
             for query in queries:
                 result = one_run(query, cap)
-                while _held_back(result[0]) and waits:
+                kept = []  # rows from a run that stopped partway are kept when it is asked again
+                while (_held_back(result[0]) or _try_again(result)) and waits:
+                    kept.extend(result[0] or [])
                     wait = waits.pop(0)
                     holds["times"] += 1
                     holds["waited_seconds"] += wait
@@ -637,6 +652,10 @@ def collect_posts(
                         report_progress(queries, cap, results + [result], wait)
                     sleep(wait)
                     result = one_run(query, cap)
+                if kept:
+                    merged = RunRows(kept + list(result[0] or []))
+                    merged.info = getattr(result[0], "info", None)
+                    result = (merged, result[1])
                 results.append(result)
                 if _held_back(result[0]):
                     break  # the plan is holding runs back, so the rest would come back empty too
@@ -667,6 +686,18 @@ def collect_posts(
         if holds["times"]:
             # How long Apify held runs back, so the cool-down can be measured over several mornings.
             status["held"] = dict(holds, cleared=not _held_back(results[-1][0]))
+        def names(indexes):
+            return [listed[name.lower()] for index in sorted(indexes)
+                    for name in re.findall(r"from:(\w+)", queries[index]) if name.lower() in listed]
+
+        reasons = [_held_back(group) for group, _error in results]
+        held = [index for index, reason in enumerate(reasons) if reason]
+        held += range(len(results), len(queries))  # the ones after it were never started
+        # Runs that still failed for lack of capacity: their accounts were not checked either.
+        failed = [index for index, result in enumerate(results) if result[1] and _try_again(result)]
+        if held or failed:
+            status["not_checked"] = names(set(held) | set(failed))
+
         errors = [error for _rows, error in results if error]
         status["failed_runs"] = len(errors)
         if errors and len(errors) == len(results):
@@ -675,13 +706,8 @@ def collect_posts(
         if errors:
             status["warning"] = "%d of %d scraper runs failed: %s" % (len(errors), len(results), errors[0])
 
-        reasons = [_held_back(group) for group, _error in results]
-        held = [index for index, reason in enumerate(reasons) if reason]
-        held += range(len(results), len(queries))  # the ones after it were never started
         if held:
-            missed = [listed[name.lower()] for index in held
-                      for name in re.findall(r"from:(\w+)", queries[index]) if name.lower() in listed]
-            status["not_checked"] = missed
+            missed = names(held)
             said = next(reason for reason in reasons if reason).split(", or upgrade")[0][:160].replace(token, "***")
             if len(held) == len(queries):
                 status["error"] = "Apify's free plan held the scraper back before any account was checked. Apify said: %s." % said

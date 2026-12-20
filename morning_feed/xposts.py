@@ -591,6 +591,24 @@ def _try_again(result) -> bool:
     return isinstance(info, dict) and "run stopped" in str(info.get("status_message") or "").lower()
 
 
+def scweet_row(row):
+    """altimis/scweet keeps X's own tweet object under `tweet`: lift the id, link, media and entities."""
+    if not isinstance(row, dict):
+        return row
+    merged = dict(row)
+    inner = row.get("tweet") if isinstance(row.get("tweet"), dict) else {}
+    merged["id"] = str(inner.get("rest_id") or row.get("id") or "").replace("tweet-", "")
+    if row.get("tweet_url"):
+        merged["url"] = row.get("tweet_url")
+    if isinstance(inner.get("media"), list) and inner["media"]:
+        merged["media"] = inner["media"]
+    legacy = inner.get("legacy") if isinstance(inner.get("legacy"), dict) else inner
+    for key in ("extended_entities", "entities", "quoted_status", "retweeted_status", "card"):
+        if key not in merged and legacy.get(key) is not None:
+            merged[key] = legacy[key]
+    return merged
+
+
 def _missed_a_page(info: dict) -> bool:
     return any(re.search(r"unrec_pages=[1-9]", line) for line in info.get("log_tail") or [])
 
@@ -663,13 +681,22 @@ def collect_posts(
         # A run can carry several searches, one per line (x.queries_per_run). Each search keeps
         # its own cap, so one busy account cannot crowd out the others.
         terms = query.split("\n")
-        actor_input = {"searchTerms": terms, "maxItems": cap * len(terms), "queryType": "Latest"}
-        if len(terms) > 1:
-            actor_input["maxItemsPerTarget"] = cap
+        if options.get("input_style") == "scweet":
+            actor_input = {"search_terms": terms, "search_sort": "Latest", "max_items": cap * len(terms),
+                           "per_input_limit": cap}
+        else:
+            actor_input = {"searchTerms": terms, "maxItems": cap * len(terms), "queryType": "Latest"}
+            if len(terms) > 1:
+                actor_input["maxItemsPerTarget"] = cap
         actor_input.update(options.get("extra_input") or {})
         cap = cap * len(terms)
+        extra = {"timeout": float(options["run_timeout_seconds"])} if options.get("run_timeout_seconds") and run is run_actor else {}
         try:
-            rows = run(options["actor"], actor_input, token, cap)
+            rows = run(options["actor"], actor_input, token, cap, **extra)
+            if options.get("input_style") == "scweet" and isinstance(rows, list):
+                adapted = RunRows([scweet_row(row) for row in rows])
+                adapted.info = getattr(rows, "info", None)
+                rows = adapted
             rows = rows if isinstance(rows, list) else []
             info = getattr(rows, "info", None)
             if info and _missed_a_page(info):
@@ -698,10 +725,14 @@ def collect_posts(
         queries = ["\n".join(queries[start:start + per_run]) for start in range(0, len(queries), per_run)]
         workers = max(1, min(int(options.get("parallel_runs", 1)), len(queries)))
         def attempt(query, done):
+            took = clock()
             result = one_run(query, cap)
+            took = clock() - took
             kept = []  # rows from a run that stopped partway are kept when it is asked again
             busy_tries = 0
             while True:
+                if clock() - begun + took > budget_seconds:
+                    break  # another try would not finish in time: the next scraper takes over
                 if _busy(result) and busy_tries < BUSY_RETRIES:
                     # Only some searches failed because the scraper was busy: ask again soon.
                     busy_tries += 1
@@ -717,7 +748,9 @@ def collect_posts(
                     break
                 kept.extend(result[0] or [])
                 sleep(wait)
+                took = clock()
                 result = one_run(query, cap)
+                took = clock() - took
             if kept:
                 merged = RunRows(kept + list(result[0] or []))
                 merged.info = getattr(result[0], "info", None)
@@ -769,7 +802,8 @@ def collect_posts(
         held = [index for index, reason in enumerate(reasons) if reason]
         held += range(len(results), len(queries))  # the ones after it were never started
         # Runs that still failed for lack of capacity: their accounts were not checked either.
-        failed = [index for index, result in enumerate(results) if result[1] and _try_again(result)]
+        failed = [index for index, result in enumerate(results)
+                  if (result[1] and _try_again(result)) or _busy(result)]
         if held or failed:
             status["not_checked"] = names(set(held) | set(failed))
 
@@ -852,3 +886,130 @@ def collect_posts(
         # Some scrapers ignore the time-of-day form of "since:". The plain date always works.
         queries, cap, results = fetch(precise=False)
     return summarise(queries, cap, results)
+
+
+# --------------------------------------------------------------------------- several scrapers
+
+def collect_from_sources(
+    handles: List[str],
+    settings: dict,
+    now: datetime,
+    token: Optional[str],
+    run: Callable = run_actor,
+    sleep: Callable = time.sleep,
+    progress: Optional[Callable] = None,
+    log: Callable = lambda message: None,
+    clock: Callable = time.time,
+    keep_rows: bool = False,
+    extra_sources: Optional[List[Tuple[str, Callable]]] = None,
+) -> Tuple[List[dict], dict]:
+    """Ask the scrapers in settings["x"]["sources"] one after the other. Each one is asked only
+    for the accounts the ones before it could not check, so one fills in what another missed.
+
+    extra_sources are (name, fetch) pairs tried last, each fetch(handles) -> (posts, status),
+    such as X's own API when its key exists.
+    """
+    options = settings["x"]
+    sources = options.get("sources") or [{"name": options["actor"].split("/")[0], "actor": options["actor"]}]
+    remaining = list(handles)
+    posts: List[dict] = []
+    seen = set()
+    steps: List[dict] = []
+    statuses: List[dict] = []
+
+    def add(new_posts):
+        for post in new_posts:
+            if post["id"] not in seen:
+                seen.add(post["id"])
+                posts.append(post)
+
+    def combined(last: dict, missing: List[str]) -> dict:
+        status = dict(last)
+        status["per_account"] = {handle: 0 for handle in handles}
+        for post in posts:
+            if post["handle"] in status["per_account"]:
+                status["per_account"][post["handle"]] += 1
+        status["kept"] = len(posts)
+        status["fetched"] = sum(one.get("fetched", 0) for one in statuses)
+        status["sources"] = steps
+        status["configured"] = any(one.get("configured") for one in statuses) or bool(last.get("configured"))
+        status.pop("not_checked", None)
+        status.pop("in_progress", None)
+        if missing:
+            status["not_checked"] = [handle for handle in handles if handle in set(missing)]
+        held = [one["held"] for one in statuses if one.get("held")]
+        if held:
+            status["held"] = {"times": sum(h["times"] for h in held),
+                              "waited_seconds": sum(h["waited_seconds"] for h in held),
+                              "cleared": not missing}
+        status["run_log"] = [entry for one in statuses for entry in one.get("run_log") or []]
+        ok = [one for one in statuses if one.get("ok")]
+        status["ok"] = bool(ok) and len(missing) < len(handles)
+        status["error"] = None if status["ok"] else next((one.get("error") for one in statuses if one.get("error")), None)
+        if missing and status["ok"]:
+            status["warning"] = ("%d of %d accounts could not be checked by any scraper in this update: %s."
+                                 % (len(missing), len(handles), ", ".join("@" + h for h in status["not_checked"])))
+        else:
+            status["warning"] = None
+        return status
+
+    def ask(name, fetch):
+        nonlocal remaining
+        started = clock()
+        new_posts, status = fetch(remaining)
+        add(new_posts)
+        statuses.append(status)
+        if status.get("not_checked") is not None:
+            missed = list(status["not_checked"])
+        elif status.get("ok"):
+            missed = []
+        else:
+            missed = list(remaining)
+        step = {"name": name, "asked": len(remaining), "posts": len(new_posts), "missed": len(missed),
+                "seconds": round(clock() - started), "error": status.get("error"), "warning": status.get("warning")}
+        if status.get("cost_usd") is not None:
+            step["cost_usd"] = status["cost_usd"]
+        steps.append(step)
+        log("%s: asked for %d accounts, %d posts, %d accounts missed, %d s" % (
+            name, step["asked"], step["posts"], step["missed"], step["seconds"]))
+        remaining = [handle for handle in remaining if handle in set(missed)]
+
+    for source in sources:
+        if not remaining:
+            break
+        local = dict(options)
+        local.update({key: value for key, value in source.items() if key not in ("name", "budget_minutes")})
+        budget = float(source.get("budget_minutes", 35)) * 60
+
+        def early(partial_posts, partial_status, _name=source.get("name")):
+            if progress is None:
+                return
+            mine = list(posts) + [p for p in partial_posts if p["id"] not in seen]
+            missing = list(partial_status.get("not_checked") or [])
+            saved = list(posts)
+            posts[:] = mine
+            try:
+                snapshot = combined(partial_status, missing)
+            finally:
+                posts[:] = saved
+            snapshot["in_progress"] = True
+            snapshot["next_try_at"] = partial_status.get("next_try_at")
+            progress(mine, snapshot)
+
+        def fetch(wanted, _local=local, _budget=budget, _early=early):
+            return collect_posts(wanted, {"x": _local}, now, token, run=run, keep_rows=keep_rows,
+                                 sleep=sleep, progress=_early, clock=clock, log=log, budget_seconds=_budget)
+
+        ask(source.get("name") or local["actor"], fetch)
+
+    for name, fetch in extra_sources or []:
+        if not remaining:
+            break
+        ask(name, fetch)
+
+    if not statuses:
+        return [], {"configured": False, "ok": False, "error": "No scraper is set up.", "per_account": {h: 0 for h in handles}}
+    status = combined(statuses[-1], remaining)
+    if keep_rows:
+        status["raw_rows"] = [row for one in statuses for row in one.pop("raw_rows", None) or []]
+    return posts, status

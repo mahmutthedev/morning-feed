@@ -1075,6 +1075,9 @@ body.viewing { overflow: hidden; }
       var per = Object.keys(x.per_account || {}).map(function (handle) { return "@" + handle + " " + x.per_account[handle]; });
       lines.push({ bad: false, text: "X posts: " + plural(x.kept || 0, "post") + " in the last update" + (per.length ? " (" + per.join(", ") + ")" : "") });
       if (x.capped_runs) { lines.push({ bad: true, text: plural(x.capped_runs, "group") + " of accounts hit the scraper's limit of 50 posts per run, so some older posts may be missing. Lower x.handles_per_query in settings.json." }); }
+      (Array.isArray(x.sources) ? x.sources : []).forEach(function (step) {
+        lines.push({ bad: !!step.error, text: "Scraper " + step.name + ": asked for " + plural(step.asked, "account") + ", " + plural(step.posts, "post") + ", " + (step.missed ? step.missed + " missed and passed on" : "none missed") + ", " + Math.round(step.seconds / 60) + " min" + (step.error ? " (" + step.error + ")" : "") });
+      });
       if (x.held && x.held.times) { lines.push({ bad: !x.held.cleared, text: "Apify's queue was busy: it held scraper runs back " + plural(x.held.times, "time") + ", and the update waited " + Math.round(x.held.waited_seconds / 60) + " min" + (x.held.cleared ? " until it cleared." : " without it clearing.") }); }
       if (x.warning) { lines.push({ bad: true, text: x.warning }); }
       var filter = REPORT.filter || {};

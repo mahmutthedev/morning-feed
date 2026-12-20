@@ -56,6 +56,7 @@ Optional overrides in [`settings.json`](settings.json):
 | `x.include_replies` | false | Include replies, which also brings in the rest of a thread |
 | `x.include_reposts` | false | Include reposts |
 | `x.actor` | `clearcaption/x-tweet-scraper-complete` | The Apify scraper (the earlier kaitoeasyapi one was discontinued on 19 Dec 2026). Any actor that takes `searchTerms` and `maxItems` should work |
+| `x.sources` | xquik, then clearcaption, then Scweet | Scrapers asked one after the other. Each is asked only for the accounts the ones before it could not check. Per scraper: `actor`, `budget_minutes`, and any `x` setting to override. When the `X_BEARER_TOKEN` secret exists, X's own API is asked last. |
 | `feeds.max_items_per_feed` | 30 | Newest entries read from each feed |
 
 The free plan also has an hourly fair-use limit on this scraper. A morning update makes 12 scraper runs; on 16 Dec about 50 runs in 25 minutes went through before the limit cut in. Over the limit, Apify holds runs back for about an hour. The update then stops starting more runs, the page says which accounts were not checked ("1 thing to check" at the bottom, or a notice at the top of Posts when none were), and the next update picks up what was missed. Every push to `main` that changes code runs a full update, so several pushes within an hour can reach the limit.

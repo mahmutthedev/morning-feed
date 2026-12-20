@@ -170,6 +170,15 @@ def _check_settings(settings: dict) -> None:
         raise ConfigError('settings.json: x.actor must look like "user/actor-name".')
     if not isinstance(x.get("extra_input"), dict):
         raise ConfigError("settings.json: x.extra_input must be an object.")
+    sources = x.get("sources")
+    if sources is not None:
+        if not isinstance(sources, list) or not sources:
+            raise ConfigError("settings.json: x.sources must be a list of scrapers.")
+        for number, source in enumerate(sources, 1):
+            if not isinstance(source, dict) or not isinstance(source.get("actor"), str) or "/" not in source["actor"]:
+                raise ConfigError('settings.json: x.sources[%d] needs an "actor" like "user/actor-name".' % number)
+            if not isinstance(source.get("extra_input", {}), dict):
+                raise ConfigError("settings.json: x.sources[%d].extra_input must be an object." % number)
 
 
 def load_config(root: Path) -> Config:

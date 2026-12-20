@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from morning_feed.xposts import HELD_RETRY_WAITS, RUN_LIMIT_ON_FREE_PLAN, TRY_AGAIN, ApifyError, RunRows, build_queries, collect_posts, normalise_post, run_actor
+from morning_feed.xposts import HELD_RETRY_WAITS, RUN_LIMIT_ON_FREE_PLAN, TRY_AGAIN, ApifyError, RunRows, build_queries, collect_from_sources, collect_posts, normalise_post, run_actor, scweet_row
 
 RAW = json.loads((Path(__file__).parent / "fixtures" / "apify_items.json").read_text(encoding="utf-8"))
 NOW = datetime(2026, 12, 16, 6, 0, tzinfo=timezone.utc)
@@ -698,3 +698,111 @@ class RunActorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ByActor:
+    """Stands in for run_actor when several scrapers are chained: answers per actor, in order."""
+
+    def __init__(self, **answers):
+        self.answers = {name: list(queue) for name, queue in answers.items()}
+        self.calls = []
+
+    def __call__(self, actor, actor_input, token, max_items, **_):
+        name = actor.split("/")[0]
+        self.calls.append((name, actor_input))
+        queue = self.answers.get(name) or []
+        result = queue.pop(0) if queue else []
+        if isinstance(result, Exception):
+            raise result
+        return result
+
+
+def chain_settings(**extra):
+    x = dict(SETTINGS["x"], handles_per_query=1)
+    x["sources"] = [{"name": "first", "actor": "first/actor"}, {"name": "second", "actor": "second/actor"}]
+    x.update(extra)
+    return {"x": x}
+
+
+def rows_for(handle, ident):
+    row = dict(RAW[0])
+    row = json.loads(json.dumps(row))
+    row["id"] = ident
+    row["url"] = "https://x.com/%s/status/%s" % (handle, ident)
+    row["author"] = dict(row.get("author") or {}, userName=handle)
+    return [row]
+
+
+class ChainTests(unittest.TestCase):
+    def test_the_second_scraper_fills_in_the_accounts_the_first_missed(self):
+        busy = ApifyError("X data provider did not respond: HTTP 503 no_capacity")
+        run = ByActor(first=[rows_for("alpha_dev", "5001")] + [busy] * 20, second=[rows_for("beta_lab", "5002")])
+        posts, status = collect_from_sources(["alpha_dev", "beta_lab"], chain_settings(), NOW, "tok", run=run,
+                                             sleep=lambda s: None)
+        asked_second = [i for name, i in run.calls if name == "second"]
+        self.assertEqual(len(asked_second), 1)
+        self.assertIn("from:beta_lab", asked_second[0]["searchTerms"][0])
+        self.assertNotIn("from:alpha_dev", asked_second[0]["searchTerms"][0])
+        self.assertEqual(sorted(p["handle"] for p in posts), ["alpha_dev", "beta_lab"])
+        self.assertNotIn("not_checked", status)
+        self.assertTrue(status["ok"])
+        self.assertEqual([step["name"] for step in status["sources"]], ["first", "second"])
+        self.assertEqual(status["per_account"], {"alpha_dev": 1, "beta_lab": 1})
+
+    def test_the_next_scraper_is_not_asked_when_nothing_was_missed(self):
+        run = ByActor(first=[rows_for("alpha_dev", "5001"), rows_for("beta_lab", "5002")])
+        _, status = collect_from_sources(["alpha_dev", "beta_lab"], chain_settings(), NOW, "tok", run=run,
+                                         sleep=lambda s: None)
+        self.assertEqual({name for name, _ in run.calls}, {"first"})
+        self.assertEqual(len(status["sources"]), 1)
+
+    def test_a_scraper_that_fails_entirely_hands_every_account_on(self):
+        gone = ApifyError("the scraper run ended as FAILED: This Actor has been permanently discontinued (410 Gone)")
+        run = ByActor(first=[gone, gone], second=[rows_for("alpha_dev", "5001"), rows_for("beta_lab", "5002")])
+        posts, status = collect_from_sources(["alpha_dev", "beta_lab"], chain_settings(), NOW, "tok", run=run,
+                                             sleep=lambda s: None)
+        self.assertEqual(len(posts), 2)
+        self.assertTrue(status["ok"])
+        self.assertIsNone(status["error"])
+
+    def test_accounts_no_scraper_could_check_are_listed(self):
+        busy = ApifyError("HTTP 503 no_capacity")
+        run = ByActor(first=[rows_for("alpha_dev", "5001")] + [busy] * 20, second=[busy] * 20)
+        _, status = collect_from_sources(["alpha_dev", "beta_lab"], chain_settings(), NOW, "tok", run=run,
+                                         sleep=lambda s: None)
+        self.assertEqual(status["not_checked"], ["beta_lab"])
+        self.assertIn("@beta_lab", status["warning"])
+
+    def test_the_same_post_from_two_scrapers_is_kept_once(self):
+        busy = ApifyError("HTTP 503 no_capacity")
+        run = ByActor(first=[rows_for("alpha_dev", "5001")] + [busy] * 20,
+                      second=[rows_for("alpha_dev", "5001") + rows_for("beta_lab", "5002")])
+        posts, _ = collect_from_sources(["alpha_dev", "beta_lab"], chain_settings(), NOW, "tok", run=run,
+                                        sleep=lambda s: None)
+        self.assertEqual(len(posts), 2)
+
+    def test_extra_sources_are_tried_last_for_what_is_still_missing(self):
+        busy = ApifyError("HTTP 503 no_capacity")
+        run = ByActor(first=[busy] * 20, second=[busy] * 20)
+        asked = []
+        def xapi(handles):
+            asked.append(list(handles))
+            return [], {"configured": True, "ok": True, "error": None, "per_account": {}, "fetched": 0}
+        _, status = collect_from_sources(["alpha_dev", "beta_lab"], chain_settings(), NOW, "tok", run=run,
+                                         sleep=lambda s: None, extra_sources=[("X API", xapi)])
+        self.assertEqual(asked, [["alpha_dev", "beta_lab"]])
+        self.assertNotIn("not_checked", status)
+
+    def test_scweet_input_and_rows(self):
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1, queries_per_run=2, input_style="scweet",
+                              actor="altimis/scweet")}
+        row = {"id": "tweet-777", "tweet_url": "https://x.com/alpha_dev/status/777",
+               "tweet": {"rest_id": "777", "media": [{"type": "photo"}]}}
+        self.assertEqual(scweet_row(row)["id"], "777")
+        self.assertEqual(scweet_row(row)["url"], "https://x.com/alpha_dev/status/777")
+        run = ByActor(altimis=[[]])
+        collect_posts(["alpha_dev", "beta_lab"], settings, NOW, "tok", run=run, sleep=lambda s: None)
+        sent = run.calls[0][1]
+        self.assertEqual(len(sent["search_terms"]), 2)
+        self.assertEqual(sent["search_sort"], "Latest")
+        self.assertNotIn("searchTerms", sent)

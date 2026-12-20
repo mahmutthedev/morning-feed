@@ -6,6 +6,32 @@
     "handles_per_query": 2,
     "max_posts_per_run": 900,
     "include_replies": false,
-    "include_reposts": false
+    "include_reposts": false,
+    "sources": [
+      {
+        "name": "xquik",
+        "actor": "xquik/x-tweet-scraper",
+        "queries_per_run": 4,
+        "parallel_runs": 3,
+        "run_timeout_seconds": 900,
+        "budget_minutes": 16,
+        "extra_input": {
+          "outputVariant": "rich"
+        }
+      },
+      {
+        "name": "clearcaption",
+        "actor": "clearcaption/x-tweet-scraper-complete",
+        "budget_minutes": 6
+      },
+      {
+        "name": "Scweet",
+        "actor": "altimis/scweet",
+        "input_style": "scweet",
+        "queries_per_run": 12,
+        "run_timeout_seconds": 400,
+        "budget_minutes": 7
+      }
+    ]
   }
 }

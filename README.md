@@ -55,7 +55,7 @@ Optional overrides in [`settings.json`](settings.json):
 | `x.parallel_runs` | 1 | Scraper runs in flight at once. Keep it at 1 on the free plan: runs made at the same time came back incomplete |
 | `x.include_replies` | false | Include replies, which also brings in the rest of a thread |
 | `x.include_reposts` | false | Include reposts |
-| `x.actor` | `kaitoeasyapi/twitter-x-data-tweet-scraper-pay-per-result-cheapest` | The Apify scraper. Any actor that takes `searchTerms` and `maxItems` should work |
+| `x.actor` | `clearcaption/x-tweet-scraper-complete` | The Apify scraper (the earlier kaitoeasyapi one was discontinued on 19 Dec 2026). Any actor that takes `searchTerms` and `maxItems` should work |
 | `feeds.max_items_per_feed` | 30 | Newest entries read from each feed |
 
 The free plan also has an hourly fair-use limit on this scraper. A morning update makes 12 scraper runs; on 16 Dec about 50 runs in 25 minutes went through before the limit cut in. Over the limit, Apify holds runs back for about an hour. The update then stops starting more runs, the page says which accounts were not checked ("1 thing to check" at the bottom, or a notice at the top of Posts when none were), and the next update picks up what was missed. Every push to `main` that changes code runs a full update, so several pushes within an hour can reach the limit.

@@ -509,7 +509,7 @@ def _shape(rows) -> dict:
 
 # --------------------------------------------------------------------------- collect
 
-RUN_LIMIT_ON_FREE_PLAN = 50  # this scraper returns at most 50 posts per run to free Apify accounts
+RUN_LIMIT_ON_FREE_PLAN = 200  # clearcaption: about 10 requests (~200 posts) per run on the free plan
 
 
 # When Apify holds a run back (its free queue is busy, or the hourly fair-use limit), wait and ask

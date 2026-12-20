@@ -23,7 +23,7 @@ DEFAULT_SETTINGS = {
         "videos_per_channel": 20,
     },
     "x": {
-        "actor": "kaitoeasyapi/twitter-x-data-tweet-scraper-pay-per-result-cheapest",
+        "actor": "clearcaption/x-tweet-scraper-complete",  # the kaitoeasyapi scraper was discontinued on 19 Dec 2026
         "lookback_hours": 36,
         "max_posts_per_run": 900,
         "handles_per_query": 2,

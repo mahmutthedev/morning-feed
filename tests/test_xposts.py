@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from morning_feed.xposts import HELD_RETRY_WAITS, ApifyError, RunRows, build_queries, collect_posts, normalise_post, run_actor
+from morning_feed.xposts import HELD_RETRY_WAITS, RUN_LIMIT_ON_FREE_PLAN, ApifyError, RunRows, build_queries, collect_posts, normalise_post, run_actor
 
 RAW = json.loads((Path(__file__).parent / "fixtures" / "apify_items.json").read_text(encoding="utf-8"))
 NOW = datetime(2026, 12, 16, 6, 0, tzinfo=timezone.utc)
@@ -331,10 +331,10 @@ class CollectTests(unittest.TestCase):
         self.assertIn("1 of 2 scraper runs failed", status["warning"])
 
     def test_a_run_that_comes_back_exactly_full_is_flagged(self):
-        full = [dict(RAW[0], id=str(2000 + n), url="https://x.com/alpha_dev/status/%d" % (2000 + n)) for n in range(50)]
+        full = [dict(RAW[0], id=str(2000 + n), url="https://x.com/alpha_dev/status/%d" % (2000 + n)) for n in range(RUN_LIMIT_ON_FREE_PLAN)]
         _, status = collect_posts(["alpha_dev"], SETTINGS, NOW, "tok", run=FakeRun(full))
         self.assertEqual(status["capped_runs"], 1)
-        _, status = collect_posts(["alpha_dev"], SETTINGS, NOW, "tok", run=FakeRun(full[:49]))
+        _, status = collect_posts(["alpha_dev"], SETTINGS, NOW, "tok", run=FakeRun(full[:-1]))
         self.assertEqual(status["capped_runs"], 0)
 
     def test_a_run_that_missed_a_page_is_asked_once_more(self):

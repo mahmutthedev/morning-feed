@@ -1247,6 +1247,70 @@
   "x:2134167903968931868": {
    "keep": false,
    "why": "reaction to an anecdote"
+  },
+  "x:2134179540150935869": {
+   "keep": true,
+   "why": "Skydive Windows release"
+  },
+  "x:2134185146978902229": {
+   "keep": false,
+   "why": "vague hype"
+  },
+  "x:2134189154892198156": {
+   "keep": true,
+   "why": "ChatGPT marketing plugin launch"
+  },
+  "x:2134202384939368791": {
+   "keep": false,
+   "why": "vague reaction"
+  },
+  "x:2134404866571399541": {
+   "keep": true,
+   "why": "Skydive Windows, Plus access"
+  },
+  "x:2134439210824421458": {
+   "keep": true,
+   "why": "model demo with data"
+  },
+  "x:2134453103634337838": {
+   "keep": false,
+   "why": "own product poll"
+  },
+  "x:2134454089320923422": {
+   "keep": false,
+   "why": "macOS complaint"
+  },
+  "x:2134455877856022873": {
+   "keep": false,
+   "why": "own product chatter"
+  },
+  "x:2134459705598894566": {
+   "keep": true,
+   "why": "millennium problem proof"
+  },
+  "x:2134459942958780474": {
+   "keep": true,
+   "why": "quotes millennium proof news"
+  },
+  "x:2134463393884967064": {
+   "keep": true,
+   "why": "millennium problem proof"
+  },
+  "x:2134473298998341910": {
+   "keep": false,
+   "why": "vague opinion, no reasoning"
+  },
+  "x:2134498158013300990": {
+   "keep": false,
+   "why": "bare reaction"
+  },
+  "x:2134508887743348885": {
+   "keep": false,
+   "why": "cryptic joke"
+  },
+  "x:2134533506252599345": {
+   "keep": false,
+   "why": "own product audience question"
   }
  }
 }

@@ -427,6 +427,16 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(status["failed_runs"], 1)
         self.assertNotIn("not_checked", status)
 
+    def test_an_update_that_runs_out_of_time_hands_the_rest_on(self):
+        ticks = iter(range(0, 100000, 1000))
+        run = FakeRun(RAW, RAW, RAW)
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}
+        posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run,
+                                      sleep=lambda s: None, clock=lambda: next(ticks), budget_seconds=2500)
+        self.assertLess(len(run.calls), 3)
+        self.assertIn("gamma", status["not_checked"])
+        self.assertTrue(status["ok"])
+
     def test_it_keeps_trying_for_up_to_half_an_hour_in_all(self):
         self.assertGreaterEqual(sum(HELD_RETRY_WAITS), 25 * 60)
         self.assertLessEqual(sum(HELD_RETRY_WAITS), 32 * 60, "must end inside the job's 60 minutes")

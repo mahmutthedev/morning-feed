@@ -593,6 +593,7 @@ def collect_posts(
     progress: Optional[Callable] = None,
     clock: Callable = time.time,
     log: Callable = lambda message: None,
+    budget_seconds: float = 35 * 60,
 ) -> Tuple[List[dict], dict]:
     """Fetch recent posts from the listed handles. Returns (posts, status). Never raises.
 
@@ -664,6 +665,8 @@ def collect_posts(
 
     waits = list(HELD_RETRY_WAITS)
     holds = {"times": 0, "waited_seconds": 0}
+    # The whole X part must end in time for the page to be published inside the job's 60 minutes.
+    begun = clock()
 
     def fetch(precise: bool):
         queries = build_queries(
@@ -676,9 +679,13 @@ def collect_posts(
         if workers == 1:
             results = []
             for query in queries:
+                if clock() - begun > budget_seconds:
+                    log("out of time: the groups left are handed to a follow-up update")
+                    break
                 result = one_run(query, cap)
                 kept = []  # rows from a run that stopped partway are kept when it is asked again
-                while (_held_back(result[0]) or _try_again(result)) and waits:
+                while (_held_back(result[0]) or _try_again(result)) and waits \
+                        and clock() - begun + waits[0] < budget_seconds:
                     kept.extend(result[0] or [])
                     wait = waits.pop(0)
                     holds["times"] += 1
@@ -743,7 +750,8 @@ def collect_posts(
 
         if held:
             missed = names(held)
-            said = next(reason for reason in reasons if reason).split(", or upgrade")[0][:160].replace(token, "***")
+            said = next((reason for reason in reasons if reason), "the update ran out of time before reaching them")
+            said = said.split(", or upgrade")[0][:160].replace(token, "***")
             if len(held) == len(queries):
                 status["error"] = "Apify's free plan held the scraper back before any account was checked. Apify said: %s." % said
             else:

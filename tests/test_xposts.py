@@ -450,6 +450,27 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(len(run.calls), 2)
         self.assertEqual(len(posts), 3)
 
+    def test_busy_searches_are_asked_again_soon_also_when_runs_go_in_parallel(self):
+        part = RunRows(RAW[:1])
+        part.info = {"status_message": "Xquik was busy, so 1 target failed.", "log_tail": []}
+        run = FakeRun(part, RAW)
+        waits = []
+        settings = {"x": dict(SETTINGS["x"], parallel_runs=2)}
+        posts, status = collect_posts(["alpha_dev", "beta_lab"], settings, NOW, "tok", run=run, sleep=waits.append)
+        self.assertEqual(len(run.calls), 2)
+        self.assertEqual(len(posts), 3)
+        self.assertEqual(waits, [20])
+        self.assertNotIn("held", status)
+
+    def test_a_scraper_that_stays_busy_is_asked_three_more_times_at_most(self):
+        def busy():
+            rows = RunRows(RAW[:1])
+            rows.info = {"status_message": "Xquik was busy, so 2 targets failed.", "log_tail": []}
+            return rows
+        run = FakeRun(*[busy() for _ in range(6)])
+        collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=run, sleep=lambda seconds: None)
+        self.assertEqual(len(run.calls), 4)
+
     def test_accounts_whose_runs_kept_failing_count_as_not_checked(self):
         busy = ApifyError("the scraper run ended as FAILED: X data provider did not respond: HTTP 503 no_capacity")
         run = FakeRun(RAW, *[busy for _ in range(len(HELD_RETRY_WAITS) + 1)])

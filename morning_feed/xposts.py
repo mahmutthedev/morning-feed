@@ -569,15 +569,26 @@ def _held_back(rows) -> Optional[str]:
 TRY_AGAIN = re.compile(r"no_capacity|did not respond|temporarily unavailable|HTTP 5\d\d|run stopped|did not finish", re.IGNORECASE)
 
 
+# xquik/x-tweet-scraper ends a run as a success when some of its searches failed because it was busy
+# ("Xquik was busy, so 2 targets failed"). Asking again shortly after usually gets them.
+_BUSY = re.compile(r"was busy, so \d+ targets? failed", re.IGNORECASE)
+BUSY_WAIT = 20
+BUSY_RETRIES = 3
+
+
+def _busy(result) -> bool:
+    rows, error = result
+    info = getattr(rows, "info", None)
+    return not error and isinstance(info, dict) and bool(_BUSY.search(str(info.get("status_message") or "")))
+
+
 def _try_again(result) -> bool:
     """True when a run failed, or stopped partway, for a reason that a later try can fix."""
     rows, error = result
     if error:
         return bool(TRY_AGAIN.search(error))
     info = getattr(rows, "info", None)
-    message = str(info.get("status_message") or "") if isinstance(info, dict) else ""
-    # xquik/x-tweet-scraper ends a run as a success when some searches failed: "Xquik was busy, so 2 targets failed".
-    return "run stopped" in message.lower() or bool(re.search(r"was busy, so \d+ targets? failed", message, re.IGNORECASE))
+    return isinstance(info, dict) and "run stopped" in str(info.get("status_message") or "").lower()
 
 
 def _missed_a_page(info: dict) -> bool:
@@ -683,30 +694,42 @@ def collect_posts(
         per_run = max(1, int(options.get("queries_per_run", 1)))
         queries = ["\n".join(queries[start:start + per_run]) for start in range(0, len(queries), per_run)]
         workers = max(1, min(int(options.get("parallel_runs", 1)), len(queries)))
-        if workers == 1:
-            results = []
-            for query in queries:
-                result = one_run(query, cap)
-                kept = []  # rows from a run that stopped partway are kept when it is asked again
-                while (_held_back(result[0]) or _try_again(result)) and waits:
-                    kept.extend(result[0] or [])
+        def attempt(query, done):
+            result = one_run(query, cap)
+            kept = []  # rows from a run that stopped partway are kept when it is asked again
+            busy_tries = 0
+            while True:
+                if _busy(result) and busy_tries < BUSY_RETRIES:
+                    # Only some searches failed because the scraper was busy: ask again soon.
+                    busy_tries += 1
+                    wait = BUSY_WAIT
+                elif (_held_back(result[0]) or _try_again(result)) and waits:
                     wait = waits.pop(0)
                     holds["times"] += 1
                     holds["waited_seconds"] += wait
                     if progress is not None:
-                        report_progress(queries, cap, results + [result], wait)
-                    sleep(wait)
-                    result = one_run(query, cap)
-                if kept:
-                    merged = RunRows(kept + list(result[0] or []))
-                    merged.info = getattr(result[0], "info", None)
-                    result = (merged, result[1])
+                        report_progress(queries, cap, done + [result], wait)
+                else:
+                    break
+                kept.extend(result[0] or [])
+                sleep(wait)
+                result = one_run(query, cap)
+            if kept:
+                merged = RunRows(kept + list(result[0] or []))
+                merged.info = getattr(result[0], "info", None)
+                result = (merged, result[1])
+            return result
+
+        if workers == 1:
+            results = []
+            for query in queries:
+                result = attempt(query, results)
                 results.append(result)
                 if _held_back(result[0]):
                     break  # the plan is holding runs back, so the rest would come back empty too
         else:
             with ThreadPoolExecutor(max_workers=workers) as pool:
-                results = list(pool.map(lambda query: one_run(query, cap), queries))
+                results = list(pool.map(lambda query: attempt(query, []), queries))
         return queries, cap, results
 
     def report_progress(queries, cap, results, wait):

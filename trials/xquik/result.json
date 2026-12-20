@@ -1,12 +1,12 @@
 {
   "actor": "xquik/x-tweet-scraper",
-  "variant": "one-run-rich",
-  "started": "2026-12-20T06:23:43Z",
-  "github_run": "50590838456",
-  "total_seconds": 743,
+  "variant": "split3-rich",
+  "started": "2026-12-20T06:36:51Z",
+  "github_run": "50592013409",
+  "total_seconds": 122,
   "accounts": 24,
-  "accounts_with_posts": 15,
-  "accounts_returned_anything": 15,
+  "accounts_with_posts": 14,
+  "accounts_returned_anything": 14,
   "not_checked": [],
   "ok": true,
   "error": null,
@@ -14,19 +14,41 @@
   "held": null,
   "scraper_runs": [
     {
-      "terms": 12,
-      "seconds": 743,
-      "rows": 44,
-      "apify_seconds": 739.658,
-      "platform_usd": 0.014852000222391552,
+      "terms": 4,
+      "seconds": 116,
+      "rows": 15,
+      "apify_seconds": 115.098,
+      "platform_usd": 0.0013377868486444157,
       "charged": {
-        "apify-default-dataset-item": 31
+        "apify-default-dataset-item": 0
       },
-      "message": "X could not find 2 targets. 1 account is protected. Xquik was busy, so 2 targets failed. Busy answers are never charged. Available results remain in the dataset. Wrote 1 diagnostic to the diagnostics "
+      "message": "X could not find 1 target. Xquik was busy, so 2 targets failed. Busy answers are never charged. Available results remain in the dataset. Wrote 1 diagnostic to the diagnostics output. Charged for 15 of"
+    },
+    {
+      "terms": 4,
+      "seconds": 119,
+      "rows": 32,
+      "apify_seconds": 117.345,
+      "platform_usd": 0.0053637461379865805,
+      "charged": {
+        "apify-default-dataset-item": 27
+      },
+      "message": "Xquik was busy, so 2 targets failed. Busy answers are never charged. Available results remain in the dataset. Wrote 1 diagnostic to the diagnostics output. Charged for 32 of 32 results. Read 6 targets"
+    },
+    {
+      "terms": 4,
+      "seconds": 122,
+      "rows": 7,
+      "apify_seconds": 120.887,
+      "platform_usd": 0.0013382655736141737,
+      "charged": {
+        "apify-default-dataset-item": 0
+      },
+      "message": "X could not find 1 target. 1 account is protected. Xquik was busy, so 1 target failed. Busy answers are never charged. Available results remain in the dataset. Wrote 1 diagnostic to the diagnostics ou"
     }
   ],
-  "fetched": 44,
-  "kept": 44,
+  "fetched": 54,
+  "kept": 54,
   "dropped": {
     "not_on_list": 0,
     "reply": 0,
@@ -36,16 +58,16 @@
   },
   "per_account": {
     "MatthewBerman": 8,
-    "theo": 0,
+    "theo": 18,
     "AiBreakfast": 1,
     "TheRundownAI": 0,
     "AnthropicAI": 1,
     "claudeai": 1,
     "OpenAI": 3,
-    "OpenAIDevs": 6,
+    "OpenAIDevs": 0,
     "ChatGPTapp": 0,
     "GoogleDeepMind": 2,
-    "GeminiApp": 2,
+    "GeminiApp": 0,
     "GoogleAI": 2,
     "xai": 0,
     "AIatMeta": 1,
@@ -62,16 +84,16 @@
   },
   "returned_per_account": {
     "MatthewBerman": 8,
-    "theo": 0,
+    "theo": 18,
     "AiBreakfast": 1,
     "TheRundownAI": 0,
     "AnthropicAI": 1,
     "claudeai": 1,
     "OpenAI": 3,
-    "OpenAIDevs": 6,
+    "OpenAIDevs": 0,
     "ChatGPTapp": 0,
     "GoogleDeepMind": 2,
-    "GeminiApp": 2,
+    "GeminiApp": 0,
     "GoogleAI": 2,
     "xai": 0,
     "AIatMeta": 1,
@@ -87,13 +109,13 @@
     "alexalbert__": 0
   },
   "rich": {
-    "with_media": 12,
+    "with_media": 15,
     "with_video_file": 0,
     "with_links": 8,
-    "with_quoted": 18,
+    "with_quoted": 30,
     "with_card": 0,
-    "with_avatar": 44,
-    "with_views": 44
+    "with_avatar": 54,
+    "with_views": 54
   },
   "row_shape": {
     "fields": [
@@ -123,7 +145,6 @@
       "viewState"
     ],
     "author": [
-      "affiliatesHighlightedLabel",
       "contactInfo",
       "coverPicture",
       "createdAt",
@@ -164,21 +185,18 @@
       "user_mentions"
     ],
     "media": [
-      "aspectRatio",
       "availabilityStatus",
       "displayUrl",
-      "durationMillis",
       "expandedUrl",
+      "focusRects",
       "height",
       "id",
       "indices",
       "mediaKey",
       "mediaUrl",
-      "monetizable",
       "sizes",
       "type",
       "url",
-      "videoVariants",
       "width"
     ]
   },
@@ -194,12 +212,16 @@
     "edit",
     "entities",
     "id",
+    "inReplyToId",
+    "inReplyToUserId",
+    "inReplyToUsername",
     "isNoteTweet",
     "isPinned",
     "isQuoteStatus",
     "isReply",
     "isRetweet",
     "isTranslatable",
+    "jetfuelAttachment",
     "lang",
     "likeCount",
     "media",
@@ -219,8 +241,8 @@
     "viewState"
   ],
   "media_kinds": {
-    "photo": 11,
-    "video": 17
+    "photo": 19,
+    "video": 16
   },
   "media_fields": {
     "photo": [
@@ -244,8 +266,10 @@
       "allowDownload",
       "aspectRatio",
       "availabilityStatus",
+      "description",
       "displayUrl",
       "durationMillis",
+      "embeddable",
       "expandedUrl",
       "height",
       "id",
@@ -254,16 +278,18 @@
       "mediaUrl",
       "monetizable",
       "sizes",
-      "tags",
+      "title",
       "type",
       "url",
       "videoVariants",
       "width"
     ]
   },
-  "tweet_cost_usd": 0.0066,
-  "platform_usd": 0.0149,
+  "tweet_cost_usd": 0.0081,
+  "platform_usd": 0.008,
   "log": [
-    "  743 s  scraper from:MatthewBerman from:theo from:AiBreakfast from:TheRundownAI from:AnthropicAI from:claudeai from:OpenAI from:OpenAIDevs from:ChatGPTapp from:GoogleDeepMind from:GeminiApp from:GoogleAI from:xai from:AIatMeta from:MistralAI from:huggingface from:cursor_ai from:perplexity_ai from:sama from:DarioAmodei from:demishassabis from:gdb from:karpathy from:alexalbert__: 44 posts in 742 s. X could not find 2 targets. 1 account is protected. Xquik was busy, so 2 targets failed. Busy answers are never charged. Available results remain in the dataset"
+    "  116 s  scraper from:cursor_ai from:perplexity_ai from:sama from:DarioAmodei from:demishassabis from:gdb from:karpathy from:alexalbert__: 15 posts in 116 s. X could not find 1 target. Xquik was busy, so 2 targets failed. Busy answers are never charged. Available results remain in the dataset. Wrote 1 diagnostic to t",
+    "  119 s  scraper from:MatthewBerman from:theo from:AiBreakfast from:TheRundownAI from:AnthropicAI from:claudeai from:OpenAI from:OpenAIDevs: 32 posts in 118 s. Xquik was busy, so 2 targets failed. Busy answers are never charged. Available results remain in the dataset. Wrote 1 diagnostic to the diagnostics output. Char",
+    "  122 s  scraper from:ChatGPTapp from:GoogleDeepMind from:GeminiApp from:GoogleAI from:xai from:AIatMeta from:MistralAI from:huggingface: 7 posts in 121 s. X could not find 1 target. 1 account is protected. Xquik was busy, so 1 target failed. Busy answers are never charged. Available results remain in the dataset. "
   ]
 }

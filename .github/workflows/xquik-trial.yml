@@ -1,0 +1,48 @@
+name: Xquik trial (temporary, branch only)
+
+# Runs only on pushes to this test branch. It never publishes the page or touches gh-pages:
+# it writes trials/xquik/result.json back to this branch.
+on:
+  push:
+    branches: [claude/project-thread-kapf6x]
+    paths:
+      - "trials/xquik/trial.py"
+      - "trials/xquik/variant"
+      - "trials/xquik/go"
+      - ".github/workflows/xquik-trial.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xquik-trial
+  cancel-in-progress: false
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: APIFY_TOKEN
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get the code
+        run: git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+
+      - name: Run the tests
+        run: python3 -m unittest discover -s tests
+
+      - name: Run xquik once with the page's 24 accounts
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: python3 trials/xquik/trial.py
+
+      - name: Save the result on this branch
+        if: always() && hashFiles('trials/xquik/result.json') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add trials/xquik/result.json
+          git commit -q -m "Xquik trial result ($GITHUB_RUN_ID)"
+          git pull -q --rebase origin "$GITHUB_REF_NAME" || true
+          git push -q origin "HEAD:$GITHUB_REF_NAME"

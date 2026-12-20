@@ -28,6 +28,7 @@ DEFAULT_SETTINGS = {
         "max_posts_per_run": 900,
         "handles_per_query": 2,
         "parallel_runs": 1,
+        "queries_per_run": 1,  # searches handed to one scraper run (xquik/x-tweet-scraper takes many)
         "include_replies": False,
         "include_reposts": False,
         "extra_input": {},
@@ -164,6 +165,7 @@ def _check_settings(settings: dict) -> None:
     whole(x.get("max_posts_per_run"), 20, 5000, "x.max_posts_per_run")
     whole(x.get("handles_per_query"), 1, 20, "x.handles_per_query")
     whole(x.get("parallel_runs"), 1, 8, "x.parallel_runs")
+    whole(x.get("queries_per_run"), 1, 50, "x.queries_per_run")
     if not isinstance(x.get("actor"), str) or "/" not in x["actor"]:
         raise ConfigError('settings.json: x.actor must look like "user/actor-name".')
     if not isinstance(x.get("extra_input"), dict):

@@ -646,8 +646,14 @@ def collect_posts(
         return rows, error
 
     def _one_run(query: str, cap: int):
-        actor_input = {"searchTerms": [query], "maxItems": cap, "queryType": "Latest"}
+        # A run can carry several searches, one per line (x.queries_per_run). Each search keeps
+        # its own cap, so one busy account cannot crowd out the others.
+        terms = query.split("\n")
+        actor_input = {"searchTerms": terms, "maxItems": cap * len(terms), "queryType": "Latest"}
+        if len(terms) > 1:
+            actor_input["maxItemsPerTarget"] = cap
         actor_input.update(options.get("extra_input") or {})
+        cap = cap * len(terms)
         try:
             rows = run(options["actor"], actor_input, token, cap)
             rows = rows if isinstance(rows, list) else []
@@ -672,6 +678,8 @@ def collect_posts(
             per_query=options["handles_per_query"], precise=precise,
         )
         cap = max(20, max_items // len(queries))
+        per_run = max(1, int(options.get("queries_per_run", 1)))
+        queries = ["\n".join(queries[start:start + per_run]) for start in range(0, len(queries), per_run)]
         workers = max(1, min(int(options.get("parallel_runs", 1)), len(queries)))
         if workers == 1:
             results = []

@@ -321,6 +321,27 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(status["runs"], 3)
         self.assertEqual(len(posts), 3)
 
+    def test_several_searches_can_share_one_run(self):
+        run = FakeRun(RAW)
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1, queries_per_run=3)}
+        posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run)
+        self.assertEqual(len(run.calls), 1)
+        call = run.calls[0]
+        self.assertEqual(len(call["input"]["searchTerms"]), 3)
+        self.assertTrue(call["input"]["searchTerms"][1].startswith("(from:beta_lab) "))
+        self.assertEqual(call["input"]["maxItemsPerTarget"], 100)
+        self.assertEqual(call["input"]["maxItems"], 300)
+        self.assertEqual(call["max_items"], 300)
+        self.assertEqual(status["runs"], 1)
+        self.assertEqual(len(posts), 3)
+
+    def test_accounts_in_a_shared_run_that_was_held_back_are_all_not_checked(self):
+        run = FakeRun(RAW, *[held_back() for _ in range(len(HELD_RETRY_WAITS) + 1)])
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1, queries_per_run=2)}
+        _, status = collect_posts(["alpha_dev", "beta_lab", "gamma", "delta"], settings, NOW, "tok", run=run,
+                                  sleep=lambda seconds: None)
+        self.assertEqual(status["not_checked"], ["gamma", "delta"])
+
     def test_one_failed_group_does_not_lose_the_others(self):
         run = FakeRun(ApifyError("the scraper run ended as FAILED"), RAW)
         settings = {"x": dict(SETTINGS["x"], handles_per_query=1)}

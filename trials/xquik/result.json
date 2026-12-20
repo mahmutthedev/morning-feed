@@ -1,12 +1,12 @@
 {
   "actor": "xquik/x-tweet-scraper",
   "variant": "split3-rich",
-  "started": "2026-12-20T06:36:51Z",
-  "github_run": "50592013409",
-  "total_seconds": 122,
+  "started": "2026-12-20T06:39:52Z",
+  "github_run": "50592278573",
+  "total_seconds": 749,
   "accounts": 24,
-  "accounts_with_posts": 14,
-  "accounts_returned_anything": 14,
+  "accounts_with_posts": 17,
+  "accounts_returned_anything": 17,
   "not_checked": [],
   "ok": true,
   "error": null,
@@ -15,40 +15,40 @@
   "scraper_runs": [
     {
       "terms": 4,
-      "seconds": 116,
+      "seconds": 605,
       "rows": 15,
-      "apify_seconds": 115.098,
-      "platform_usd": 0.0013377868486444157,
+      "apify_seconds": 604.084,
+      "platform_usd": 0.01065462164046864,
       "charged": {
-        "apify-default-dataset-item": 0
+        "apify-default-dataset-item": 15
       },
-      "message": "X could not find 1 target. Xquik was busy, so 2 targets failed. Busy answers are never charged. Available results remain in the dataset. Wrote 1 diagnostic to the diagnostics output. Charged for 15 of"
+      "message": "Finished. 15 tweets fetched. X could not find 1 target. Wrote 1 diagnostic to the diagnostics output. Charged for 15 of 15 results. Read 7 targets & skipped 1."
     },
     {
       "terms": 4,
-      "seconds": 119,
-      "rows": 32,
-      "apify_seconds": 117.345,
-      "platform_usd": 0.0053637461379865805,
+      "seconds": 615,
+      "rows": 9,
+      "apify_seconds": 613.863,
+      "platform_usd": 0.009248332677842844,
       "charged": {
-        "apify-default-dataset-item": 27
+        "apify-default-dataset-item": 7
       },
-      "message": "Xquik was busy, so 2 targets failed. Busy answers are never charged. Available results remain in the dataset. Wrote 1 diagnostic to the diagnostics output. Charged for 32 of 32 results. Read 6 targets"
+      "message": "Finished. 9 tweets fetched. X could not find 1 target. 1 account is protected. Wrote 1 diagnostic to the diagnostics output. Charged for 9 of 9 results. Read 6 targets & skipped 2."
     },
     {
       "terms": 4,
-      "seconds": 122,
-      "rows": 7,
-      "apify_seconds": 120.887,
-      "platform_usd": 0.0013382655736141737,
+      "seconds": 749,
+      "rows": 41,
+      "apify_seconds": 747.479,
+      "platform_usd": 0.010367640640179317,
       "charged": {
-        "apify-default-dataset-item": 0
+        "apify-default-dataset-item": 26
       },
-      "message": "X could not find 1 target. 1 account is protected. Xquik was busy, so 1 target failed. Busy answers are never charged. Available results remain in the dataset. Wrote 1 diagnostic to the diagnostics ou"
+      "message": "Finished. 41 tweets fetched. Collected every available result. Charged for 41 of 41 results. Read 8 targets. Found this useful? A review helps others find it."
     }
   ],
-  "fetched": 54,
-  "kept": 54,
+  "fetched": 65,
+  "kept": 65,
   "dropped": {
     "not_on_list": 0,
     "reply": 0,
@@ -60,14 +60,14 @@
     "MatthewBerman": 8,
     "theo": 18,
     "AiBreakfast": 1,
-    "TheRundownAI": 0,
+    "TheRundownAI": 3,
     "AnthropicAI": 1,
     "claudeai": 1,
     "OpenAI": 3,
-    "OpenAIDevs": 0,
+    "OpenAIDevs": 6,
     "ChatGPTapp": 0,
     "GoogleDeepMind": 2,
-    "GeminiApp": 0,
+    "GeminiApp": 2,
     "GoogleAI": 2,
     "xai": 0,
     "AIatMeta": 1,
@@ -86,14 +86,14 @@
     "MatthewBerman": 8,
     "theo": 18,
     "AiBreakfast": 1,
-    "TheRundownAI": 0,
+    "TheRundownAI": 3,
     "AnthropicAI": 1,
     "claudeai": 1,
     "OpenAI": 3,
-    "OpenAIDevs": 0,
+    "OpenAIDevs": 6,
     "ChatGPTapp": 0,
     "GoogleDeepMind": 2,
-    "GeminiApp": 0,
+    "GeminiApp": 2,
     "GoogleAI": 2,
     "xai": 0,
     "AIatMeta": 1,
@@ -109,13 +109,13 @@
     "alexalbert__": 0
   },
   "rich": {
-    "with_media": 15,
+    "with_media": 22,
     "with_video_file": 0,
-    "with_links": 8,
-    "with_quoted": 30,
+    "with_links": 9,
+    "with_quoted": 32,
     "with_card": 0,
-    "with_avatar": 54,
-    "with_views": 54
+    "with_avatar": 65,
+    "with_views": 65
   },
   "row_shape": {
     "fields": [
@@ -235,14 +235,15 @@
     "replyCount",
     "retweetCount",
     "text",
+    "textHighlights",
     "type",
     "url",
     "viewCount",
     "viewState"
   ],
   "media_kinds": {
-    "photo": 19,
-    "video": 16
+    "photo": 24,
+    "video": 22
   },
   "media_fields": {
     "photo": [
@@ -278,6 +279,10 @@
       "mediaUrl",
       "monetizable",
       "sizes",
+      "sourceStatusId",
+      "sourceUser",
+      "sourceUserId",
+      "tags",
       "title",
       "type",
       "url",
@@ -285,11 +290,11 @@
       "width"
     ]
   },
-  "tweet_cost_usd": 0.0081,
-  "platform_usd": 0.008,
+  "tweet_cost_usd": 0.0097,
+  "platform_usd": 0.0303,
   "log": [
-    "  116 s  scraper from:cursor_ai from:perplexity_ai from:sama from:DarioAmodei from:demishassabis from:gdb from:karpathy from:alexalbert__: 15 posts in 116 s. X could not find 1 target. Xquik was busy, so 2 targets failed. Busy answers are never charged. Available results remain in the dataset. Wrote 1 diagnostic to t",
-    "  119 s  scraper from:MatthewBerman from:theo from:AiBreakfast from:TheRundownAI from:AnthropicAI from:claudeai from:OpenAI from:OpenAIDevs: 32 posts in 118 s. Xquik was busy, so 2 targets failed. Busy answers are never charged. Available results remain in the dataset. Wrote 1 diagnostic to the diagnostics output. Char",
-    "  122 s  scraper from:ChatGPTapp from:GoogleDeepMind from:GeminiApp from:GoogleAI from:xai from:AIatMeta from:MistralAI from:huggingface: 7 posts in 121 s. X could not find 1 target. 1 account is protected. Xquik was busy, so 1 target failed. Busy answers are never charged. Available results remain in the dataset. "
+    "  605 s  scraper from:cursor_ai from:perplexity_ai from:sama from:DarioAmodei from:demishassabis from:gdb from:karpathy from:alexalbert__: 15 posts in 605 s. Finished. 15 tweets fetched. X could not find 1 target. Wrote 1 diagnostic to the diagnostics output. Charged for 15 of 15 results. Read 7 targets & skipped 1.",
+    "  615 s  scraper from:ChatGPTapp from:GoogleDeepMind from:GeminiApp from:GoogleAI from:xai from:AIatMeta from:MistralAI from:huggingface: 9 posts in 615 s. Finished. 9 tweets fetched. X could not find 1 target. 1 account is protected. Wrote 1 diagnostic to the diagnostics output. Charged for 9 of 9 results. Read 6 ",
+    "  749 s  scraper from:MatthewBerman from:theo from:AiBreakfast from:TheRundownAI from:AnthropicAI from:claudeai from:OpenAI from:OpenAIDevs: 41 posts in 748 s. Finished. 41 tweets fetched. Collected every available result. Charged for 41 of 41 results. Read 8 targets. Found this useful? A review helps others find it."
   ]
 }

@@ -438,7 +438,7 @@ def run_actor(
     actor_input: dict,
     token: str,
     max_items: int,
-    timeout: float = 300.0,
+    timeout: float = 150.0,  # good runs take about 25 seconds
     http: Callable = http_json,
     sleep: Callable = time.sleep,
     clock: Callable = time.monotonic,
@@ -453,7 +453,7 @@ def run_actor(
 
     while run.get("status") not in FINISHED:
         if clock() > deadline:
-            raise ApifyError("the scraper run did not finish within %d seconds" % int(timeout))
+            return _stop_slow_run(run, token, max_items, timeout, http)
         sleep(2)
         polled = http("GET", "%s/actor-runs/%s?waitForFinish=30" % (API, run_id), token)
         run = polled.get("data") if isinstance(polled, dict) else None
@@ -480,6 +480,32 @@ def run_actor(
         "charged": run.get("chargedEventCounts"),
         "log_tail": _log_tail(run_id, token) if http is http_json else [],
     }
+    return result
+
+
+def _stop_slow_run(run: dict, token: str, max_items: int, timeout: float, http: Callable) -> List[dict]:
+    """A run that takes too long is stopped on Apify, so it costs nothing more, and what it saved is kept.
+
+    The new scraper waits by itself when X has no capacity, sometimes for many minutes. Stopping it
+    lets the update try that group again later instead of sitting on one run.
+    """
+    try:
+        http("POST", "%s/actor-runs/%s/abort" % (API, run["id"]), token)
+    except Exception:  # best effort: the run stops by itself in the end
+        pass
+    rows = []
+    dataset = run.get("defaultDatasetId")
+    if dataset:
+        try:
+            got = http("GET", "%s/datasets/%s/items?format=json&clean=true&limit=%d" % (API, dataset, int(max_items)), token)
+            rows = got if isinstance(got, list) else []
+        except Exception:
+            rows = []
+    if not rows:
+        raise ApifyError("the scraper run did not finish within %d seconds and was stopped" % int(timeout))
+    result = RunRows(rows)
+    result.info = {"status_message": "Saved %d tweets, then the run stopped: it did not finish within %d seconds"
+                   % (len(rows), int(timeout)), "log_tail": []}
     return result
 
 
@@ -540,7 +566,7 @@ def _held_back(rows) -> Optional[str]:
 
 
 # Failures worth trying again: X had no capacity, or the scraper's data provider did not answer.
-TRY_AGAIN = re.compile(r"no_capacity|did not respond|temporarily unavailable|HTTP 5\d\d|run stopped", re.IGNORECASE)
+TRY_AGAIN = re.compile(r"no_capacity|did not respond|temporarily unavailable|HTTP 5\d\d|run stopped|did not finish", re.IGNORECASE)
 
 
 def _try_again(result) -> bool:
@@ -566,6 +592,7 @@ def collect_posts(
     sleep: Callable = time.sleep,
     progress: Optional[Callable] = None,
     clock: Callable = time.time,
+    log: Callable = lambda message: None,
 ) -> Tuple[List[dict], dict]:
     """Fetch recent posts from the listed handles. Returns (posts, status). Never raises.
 
@@ -611,6 +638,14 @@ def collect_posts(
         return message.replace(token, "***")
 
     def one_run(query: str, cap: int):
+        started = clock()
+        rows, error = _one_run(query, cap)
+        group = " ".join(re.findall(r"from:\w+", query))
+        said = error or str((getattr(rows, "info", None) or {}).get("status_message") or "")
+        log("scraper %s: %d posts in %d s. %s" % (group, len(rows or []), clock() - started, said[:160]))
+        return rows, error
+
+    def _one_run(query: str, cap: int):
         actor_input = {"searchTerms": [query], "maxItems": cap, "queryType": "Latest"}
         actor_input.update(options.get("extra_input") or {})
         try:

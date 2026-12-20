@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from morning_feed.xposts import HELD_RETRY_WAITS, RUN_LIMIT_ON_FREE_PLAN, ApifyError, RunRows, build_queries, collect_posts, normalise_post, run_actor
+from morning_feed.xposts import HELD_RETRY_WAITS, RUN_LIMIT_ON_FREE_PLAN, TRY_AGAIN, ApifyError, RunRows, build_queries, collect_posts, normalise_post, run_actor
 
 RAW = json.loads((Path(__file__).parent / "fixtures" / "apify_items.json").read_text(encoding="utf-8"))
 NOW = datetime(2026, 12, 16, 6, 0, tzinfo=timezone.utc)
@@ -591,13 +591,25 @@ class RunActorTests(unittest.TestCase):
         self.assertIn("FAILED", str(caught.exception))
         self.assertIn("out of memory", str(caught.exception))
 
-    def test_run_that_never_finishes_times_out(self):
+    def test_run_that_never_finishes_is_stopped_and_counts_as_a_failure_to_try_again(self):
         ticks = iter(range(0, 100000, 100))
-        http = FakeHttp([{"data": {"id": "run1", "status": "RUNNING", "defaultDatasetId": "ds1"}}] * 50)
+        running = {"data": {"id": "run1", "status": "RUNNING", "defaultDatasetId": "ds1"}}
+        http = FakeHttp([running, running, running, running, {"data": {}}, []])
         with self.assertRaises(ApifyError) as caught:
             run_actor("user/actor", {}, "tok", 50, timeout=300.0, http=http, sleep=lambda s: None,
                       clock=lambda: next(ticks))
         self.assertIn("did not finish", str(caught.exception))
+        self.assertIn(("POST", "https://api.apify.com/v2/actor-runs/run1/abort", "tok", None), http.calls)
+        self.assertTrue(TRY_AGAIN.search(str(caught.exception)))
+
+    def test_a_stopped_slow_run_keeps_what_it_saved(self):
+        ticks = iter(range(0, 100000, 100))
+        running = {"data": {"id": "run1", "status": "RUNNING", "defaultDatasetId": "ds1"}}
+        http = FakeHttp([running, running, running, running, {"data": {}}, RAW[:2]])
+        rows = run_actor("user/actor", {}, "tok", 50, timeout=300.0, http=http, sleep=lambda s: None,
+                         clock=lambda: next(ticks))
+        self.assertEqual(len(rows), 2)
+        self.assertIn("run stopped", rows.info["status_message"])
 
     def test_unexpected_start_response_raises(self):
         with self.assertRaises(ApifyError):

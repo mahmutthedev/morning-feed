@@ -162,7 +162,7 @@ def run(
     token = (env.get("APIFY_TOKEN") or "").strip() or None
     dump_rows = env.get("MF_DUMP_RAW") == "1"
     order = missed_first(config.accounts, data_dir / "last_report.json")
-    posts, x_status = collect_posts_safely(order, settings, now, token, run_actor, dump_rows, progress=publish_early)
+    posts, x_status = collect_posts_safely(order, settings, now, token, run_actor, dump_rows, progress=publish_early, log=log)
     raw_rows = x_status.pop("raw_rows", None)
     if token is None and config.accounts and env.get("TOKEN_SAVED_AS_VARIABLE") == "true":
         x_status["error"] = (
@@ -266,8 +266,8 @@ def _load_videos(path: Path):
     return channels if isinstance(channels, list) else []
 
 
-def collect_posts_safely(accounts, settings, now, token, run_actor, keep_rows=False, progress=None):
-    extra = {"progress": progress}
+def collect_posts_safely(accounts, settings, now, token, run_actor, keep_rows=False, progress=None, log=print):
+    extra = {"progress": progress, "log": log}
     if run_actor is not None:
         # Tests stand in for the scraper; they also must not wait for real.
         extra.update(run=run_actor, sleep=lambda seconds: None)

@@ -215,6 +215,13 @@ class RichPostTests(unittest.TestCase):
         self.assertEqual(len(post["media"]), 4)
         self.assertEqual(post["media"][0], {"type": "photo", "url": "https://pbs.twimg.com/media/abc.jpg", "w": 1920, "h": 1848})
 
+    def test_media_in_the_xquik_shape(self):
+        entry = {"type": "photo", "url": "https://t.co/pic", "mediaUrl": "https://pbs.twimg.com/media/q.jpg",
+                 "displayUrl": "pic.x.com/q", "expandedUrl": "https://x.com/a/status/1/photo/1", "width": 800, "height": 600}
+        post = normalise_post(tweet(text="Look https://t.co/pic", media=[entry]))
+        self.assertEqual(post["text"], "Look")
+        self.assertEqual(post["media"], [{"type": "photo", "url": "https://pbs.twimg.com/media/q.jpg", "w": 800, "h": 600}])
+
     def test_link_card(self):
         post = normalise_post(tweet(text="Read more: https://t.co/card", card=CARD, entities=CARD_LINK))
         self.assertEqual(post["card"], {
@@ -283,6 +290,11 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(status["returned_per_account"], {"alpha_dev": 4, "beta_lab": 2})
         self.assertEqual(status["since"], "2026-12-14T18:00:00Z")
 
+    def test_rows_per_account_also_read_a_lower_case_username(self):
+        rows = [dict(row, author={"username": row["author"]["userName"]}) if isinstance(row.get("author"), dict) and "userName" in row["author"] else row for row in RAW]
+        _, status = collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=FakeRun(rows))
+        self.assertEqual(status["returned_per_account"], {"alpha_dev": 4, "beta_lab": 2})
+
     def test_status_describes_the_rows_by_field_name_only(self):
         _, status = collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=FakeRun(RAW))
         shape = status["row_shape"]
@@ -320,6 +332,27 @@ class CollectTests(unittest.TestCase):
         self.assertEqual({call["input"]["maxItems"] for call in run.calls}, {100})
         self.assertEqual(status["runs"], 3)
         self.assertEqual(len(posts), 3)
+
+    def test_several_searches_can_share_one_run(self):
+        run = FakeRun(RAW)
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1, queries_per_run=3)}
+        posts, status = collect_posts(["alpha_dev", "beta_lab", "gamma"], settings, NOW, "tok", run=run)
+        self.assertEqual(len(run.calls), 1)
+        call = run.calls[0]
+        self.assertEqual(len(call["input"]["searchTerms"]), 3)
+        self.assertTrue(call["input"]["searchTerms"][1].startswith("(from:beta_lab) "))
+        self.assertEqual(call["input"]["maxItemsPerTarget"], 100)
+        self.assertEqual(call["input"]["maxItems"], 300)
+        self.assertEqual(call["max_items"], 300)
+        self.assertEqual(status["runs"], 1)
+        self.assertEqual(len(posts), 3)
+
+    def test_accounts_in_a_shared_run_that_was_held_back_are_all_not_checked(self):
+        run = FakeRun(RAW, *[held_back() for _ in range(len(HELD_RETRY_WAITS) + 1)])
+        settings = {"x": dict(SETTINGS["x"], handles_per_query=1, queries_per_run=2)}
+        _, status = collect_posts(["alpha_dev", "beta_lab", "gamma", "delta"], settings, NOW, "tok", run=run,
+                                  sleep=lambda seconds: None)
+        self.assertEqual(status["not_checked"], ["gamma", "delta"])
 
     def test_one_failed_group_does_not_lose_the_others(self):
         run = FakeRun(ApifyError("the scraper run ended as FAILED"), RAW)
@@ -408,6 +441,35 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(len(run.calls), 2)
         self.assertEqual(len(posts), 3)
         self.assertEqual(len(waits), 1)
+
+    def test_a_run_where_xquik_was_busy_for_some_searches_is_asked_again(self):
+        part = RunRows(RAW[:1])
+        part.info = {"status_message": "X could not find 2 targets. Xquik was busy, so 2 targets failed. Busy answers are never charged.", "log_tail": []}
+        run = FakeRun(part, RAW)
+        posts, status = collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=run, sleep=lambda seconds: None)
+        self.assertEqual(len(run.calls), 2)
+        self.assertEqual(len(posts), 3)
+
+    def test_busy_searches_are_asked_again_soon_also_when_runs_go_in_parallel(self):
+        part = RunRows(RAW[:1])
+        part.info = {"status_message": "Xquik was busy, so 1 target failed.", "log_tail": []}
+        run = FakeRun(part, RAW)
+        waits = []
+        settings = {"x": dict(SETTINGS["x"], parallel_runs=2)}
+        posts, status = collect_posts(["alpha_dev", "beta_lab"], settings, NOW, "tok", run=run, sleep=waits.append)
+        self.assertEqual(len(run.calls), 2)
+        self.assertEqual(len(posts), 3)
+        self.assertEqual(waits, [20])
+        self.assertNotIn("held", status)
+
+    def test_a_scraper_that_stays_busy_is_asked_three_more_times_at_most(self):
+        def busy():
+            rows = RunRows(RAW[:1])
+            rows.info = {"status_message": "Xquik was busy, so 2 targets failed.", "log_tail": []}
+            return rows
+        run = FakeRun(*[busy() for _ in range(6)])
+        collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=run, sleep=lambda seconds: None)
+        self.assertEqual(len(run.calls), 4)
 
     def test_accounts_whose_runs_kept_failing_count_as_not_checked(self):
         busy = ApifyError("the scraper run ended as FAILED: X data provider did not respond: HTTP 503 no_capacity")

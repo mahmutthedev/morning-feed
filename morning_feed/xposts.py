@@ -151,7 +151,7 @@ def _media(raw: dict) -> Tuple[List[dict], List[str]]:
             continue
         if not isinstance(entry, dict):
             continue
-        url = _web_url(_first(entry, "media_url_https", "media_url", "thumbnail", "preview_image_url", "url"))
+        url = _web_url(_first(entry, "media_url_https", "media_url", "mediaUrl", "thumbnail", "preview_image_url", "url"))
         short = entry.get("url")
         if isinstance(short, str) and _TCO.fullmatch(short):
             shorts.append(short)
@@ -162,7 +162,7 @@ def _media(raw: dict) -> Tuple[List[dict], List[str]]:
         kind = str(entry.get("type") or "photo").lower()
         kind = "video" if "video" in kind else "gif" if "gif" in kind else "photo"
         item = {"type": kind, "url": url}
-        size = entry.get("original_info") or entry.get("originalInfo")
+        size = entry.get("original_info") or entry.get("originalInfo") or entry
         if isinstance(size, dict):
             width, height = _count(size.get("width")), _count(size.get("height"))
             if width and height:
@@ -569,6 +569,19 @@ def _held_back(rows) -> Optional[str]:
 TRY_AGAIN = re.compile(r"no_capacity|did not respond|temporarily unavailable|HTTP 5\d\d|run stopped|did not finish", re.IGNORECASE)
 
 
+# xquik/x-tweet-scraper ends a run as a success when some of its searches failed because it was busy
+# ("Xquik was busy, so 2 targets failed"). Asking again shortly after usually gets them.
+_BUSY = re.compile(r"was busy, so \d+ targets? failed", re.IGNORECASE)
+BUSY_WAIT = 20
+BUSY_RETRIES = 3
+
+
+def _busy(result) -> bool:
+    rows, error = result
+    info = getattr(rows, "info", None)
+    return not error and isinstance(info, dict) and bool(_BUSY.search(str(info.get("status_message") or "")))
+
+
 def _try_again(result) -> bool:
     """True when a run failed, or stopped partway, for a reason that a later try can fix."""
     rows, error = result
@@ -647,8 +660,14 @@ def collect_posts(
         return rows, error
 
     def _one_run(query: str, cap: int):
-        actor_input = {"searchTerms": [query], "maxItems": cap, "queryType": "Latest"}
+        # A run can carry several searches, one per line (x.queries_per_run). Each search keeps
+        # its own cap, so one busy account cannot crowd out the others.
+        terms = query.split("\n")
+        actor_input = {"searchTerms": terms, "maxItems": cap * len(terms), "queryType": "Latest"}
+        if len(terms) > 1:
+            actor_input["maxItemsPerTarget"] = cap
         actor_input.update(options.get("extra_input") or {})
+        cap = cap * len(terms)
         try:
             rows = run(options["actor"], actor_input, token, cap)
             rows = rows if isinstance(rows, list) else []
@@ -675,35 +694,49 @@ def collect_posts(
             per_query=options["handles_per_query"], precise=precise,
         )
         cap = max(20, max_items // len(queries))
+        per_run = max(1, int(options.get("queries_per_run", 1)))
+        queries = ["\n".join(queries[start:start + per_run]) for start in range(0, len(queries), per_run)]
         workers = max(1, min(int(options.get("parallel_runs", 1)), len(queries)))
-        if workers == 1:
-            results = []
-            for query in queries:
-                if clock() - begun > budget_seconds:
-                    log("out of time: the groups left are handed to a follow-up update")
-                    break
-                result = one_run(query, cap)
-                kept = []  # rows from a run that stopped partway are kept when it is asked again
-                while (_held_back(result[0]) or _try_again(result)) and waits \
+        def attempt(query, done):
+            result = one_run(query, cap)
+            kept = []  # rows from a run that stopped partway are kept when it is asked again
+            busy_tries = 0
+            while True:
+                if _busy(result) and busy_tries < BUSY_RETRIES:
+                    # Only some searches failed because the scraper was busy: ask again soon.
+                    busy_tries += 1
+                    wait = BUSY_WAIT
+                elif (_held_back(result[0]) or _try_again(result)) and waits \
                         and clock() - begun + waits[0] < budget_seconds:
-                    kept.extend(result[0] or [])
                     wait = waits.pop(0)
                     holds["times"] += 1
                     holds["waited_seconds"] += wait
                     if progress is not None:
-                        report_progress(queries, cap, results + [result], wait)
-                    sleep(wait)
-                    result = one_run(query, cap)
-                if kept:
-                    merged = RunRows(kept + list(result[0] or []))
-                    merged.info = getattr(result[0], "info", None)
-                    result = (merged, result[1])
+                        report_progress(queries, cap, done + [result], wait)
+                else:
+                    break
+                kept.extend(result[0] or [])
+                sleep(wait)
+                result = one_run(query, cap)
+            if kept:
+                merged = RunRows(kept + list(result[0] or []))
+                merged.info = getattr(result[0], "info", None)
+                result = (merged, result[1])
+            return result
+
+        if workers == 1:
+            results = []
+            for query in queries:
+                if clock() - begun > budget_seconds:
+                    log("out of time: the groups left are handed on")
+                    break
+                result = attempt(query, results)
                 results.append(result)
                 if _held_back(result[0]):
                     break  # the plan is holding runs back, so the rest would come back empty too
         else:
             with ThreadPoolExecutor(max_workers=workers) as pool:
-                results = list(pool.map(lambda query: one_run(query, cap), queries))
+                results = list(pool.map(lambda query: attempt(query, []), queries))
         return queries, cap, results
 
     def report_progress(queries, cap, results, wait):
@@ -785,7 +818,7 @@ def collect_posts(
         returned = {handle: 0 for handle in handles}  # rows per account before anything is left out
         for row in rows:
             author = (row.get("author") or {}) if isinstance(row, dict) else {}
-            name = str(author.get("userName") or author.get("screen_name") or "").lower() if isinstance(author, dict) else ""
+            name = str(author.get("userName") or author.get("username") or author.get("screen_name") or "").lower() if isinstance(author, dict) else ""
             if name in listed:
                 returned[listed[name]] += 1
         status["returned_per_account"] = returned

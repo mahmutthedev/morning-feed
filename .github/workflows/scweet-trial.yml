@@ -1,0 +1,43 @@
+name: Scweet trial (temporary, branch only)
+
+# Runs only on pushes to this test branch. It never publishes the page or touches gh-pages:
+# it writes trials/scweet/result.json back to this branch.
+on:
+  push:
+    branches: [claude/project-thread-nbaoyy]
+    paths:
+      - "trials/scweet/trial.py"
+      - "trials/scweet/go"
+      - ".github/workflows/scweet-trial.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scweet-trial
+  cancel-in-progress: false
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: APIFY_TOKEN
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Get the code
+        run: git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+
+      - name: Run Scweet once
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: python3 trials/scweet/trial.py
+
+      - name: Save the result on this branch
+        if: always() && hashFiles('trials/scweet/result.json') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add trials/scweet/result.json
+          git commit -q -m "Scweet trial result ($GITHUB_RUN_ID)"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"

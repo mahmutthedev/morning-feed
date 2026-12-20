@@ -44,6 +44,12 @@ def adapt(row):
         return row
     merged = dict(row)
     inner = row.get("tweet")
+    # Scweet's ids look like "tweet-2133985631860846733"; the number is also tweet.rest_id.
+    rest = str((inner or {}).get("rest_id") or row.get("id") or "")
+    merged["id"] = rest.replace("tweet-", "")
+    merged["url"] = row.get("tweet_url")
+    if isinstance(inner, dict) and isinstance(inner.get("media"), list) and inner["media"]:
+        merged["media"] = inner["media"]
     if isinstance(inner, dict):
         legacy = inner.get("legacy") if isinstance(inner.get("legacy"), dict) else inner
         for key in ("extended_entities", "entities", "quoted_status", "retweeted_status", "card"):
@@ -119,6 +125,13 @@ def main():
     result["dropped"] = dropped
     result["row_fields"] = keys(rows[0]) if rows else None
     result["sample_row"] = rows[0] if rows else None
+    result["sample_with_media"] = next((r for r in rows if (r.get("tweet") or {}).get("media")), None)
+    result["sample_quote"] = next((r for r in rows if r.get("is_quote")), None)
+    result["normalised_with_media"] = xposts.normalise_post(adapt(result["sample_with_media"])) if result["sample_with_media"] else None
+    if result["normalised_with_media"]:
+        result["normalised_with_media"].pop("drop", None)
+    result["rows_compact"] = [[r.get("handle"), r.get("created_at"), r.get("is_reply"), r.get("is_quote"),
+                               len((r.get("tweet") or {}).get("media") or [])] for r in rows]
     out = ROOT / "trials" / "scweet" / "result.json"
     out.write_text(json.dumps(result, indent=1, ensure_ascii=False, default=str))
     print(json.dumps({k: v for k, v in result.items() if k not in ("sample_row", "row_fields")}, indent=1, default=str))

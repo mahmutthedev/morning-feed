@@ -1311,6 +1311,22 @@
   "x:2134533506252599345": {
    "keep": false,
    "why": "own product audience question"
+  },
+  "x:2134599510777364765": {
+   "keep": false,
+   "why": "emoji reaction, personal anecdote"
+  },
+  "x:2134700180142424413": {
+   "keep": false,
+   "why": "emoji reaction, personal anecdote"
+  },
+  "x:2134734679341433298": {
+   "keep": false,
+   "why": "personal evening, chess"
+  },
+  "x:2134758004881031382": {
+   "keep": true,
+   "why": "Perplexity import feature launch"
   }
  }
 }

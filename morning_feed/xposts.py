@@ -151,7 +151,7 @@ def _media(raw: dict) -> Tuple[List[dict], List[str]]:
             continue
         if not isinstance(entry, dict):
             continue
-        url = _web_url(_first(entry, "media_url_https", "media_url", "thumbnail", "preview_image_url", "url"))
+        url = _web_url(_first(entry, "media_url_https", "media_url", "mediaUrl", "thumbnail", "preview_image_url", "url"))
         short = entry.get("url")
         if isinstance(short, str) and _TCO.fullmatch(short):
             shorts.append(short)
@@ -162,7 +162,7 @@ def _media(raw: dict) -> Tuple[List[dict], List[str]]:
         kind = str(entry.get("type") or "photo").lower()
         kind = "video" if "video" in kind else "gif" if "gif" in kind else "photo"
         item = {"type": kind, "url": url}
-        size = entry.get("original_info") or entry.get("originalInfo")
+        size = entry.get("original_info") or entry.get("originalInfo") or entry
         if isinstance(size, dict):
             width, height = _count(size.get("width")), _count(size.get("height"))
             if width and height:
@@ -785,7 +785,7 @@ def collect_posts(
         returned = {handle: 0 for handle in handles}  # rows per account before anything is left out
         for row in rows:
             author = (row.get("author") or {}) if isinstance(row, dict) else {}
-            name = str(author.get("userName") or author.get("screen_name") or "").lower() if isinstance(author, dict) else ""
+            name = str(author.get("userName") or author.get("username") or author.get("screen_name") or "").lower() if isinstance(author, dict) else ""
             if name in listed:
                 returned[listed[name]] += 1
         status["returned_per_account"] = returned

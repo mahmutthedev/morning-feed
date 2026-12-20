@@ -32,7 +32,9 @@ def main() -> int:
     settings["x"]["actor"] = ACTOR
     # one-run: all 12 searches (2 accounts each) in a single scraper run.
     # per-group: one run per search, like the page does today.
-    settings["x"]["queries_per_run"] = 12 if variant == "one-run" else 1
+    settings["x"]["queries_per_run"] = 12 if variant.startswith("one-run") else 1
+    if variant.endswith("-rich"):
+        settings["x"]["extra_input"] = {"outputVariant": "rich"}
 
     lines = []
     started = time.time()
@@ -47,7 +49,7 @@ def main() -> int:
     def run(actor, actor_input, tok, max_items):
         t0 = time.time()
         try:
-            rows = xposts.run_actor(actor, actor_input, tok, max_items, timeout=420)
+            rows = xposts.run_actor(actor, actor_input, tok, max_items, timeout=900)
         except Exception as error:
             runs.append({"terms": len(actor_input.get("searchTerms") or []), "seconds": round(time.time() - t0),
                          "error": str(error).replace(tok, "***")[:200]})
@@ -60,7 +62,21 @@ def main() -> int:
         return rows
 
     now = datetime.now(timezone.utc)
-    posts, status = xposts.collect_posts(config.accounts, settings, now, token, run=run, log=log)
+    posts, status = xposts.collect_posts(config.accounts, settings, now, token, run=run, log=log, keep_rows=True)
+    raw = status.pop("raw_rows", [])
+    keys, media_keys, kinds = set(), {}, {}
+    for row in raw:
+        for one in (row, row.get("quoted_tweet") if isinstance(row.get("quoted_tweet"), dict) else {}):
+            keys.update(one)
+            for entry in one.get("media") or []:
+                if isinstance(entry, dict):
+                    kind = str(entry.get("type"))
+                    kinds[kind] = kinds.get(kind, 0) + 1
+                    media_keys.setdefault(kind, set()).update(entry)
+                    for inner in ("videoInfo", "video_info", "variants"):
+                        if isinstance(entry.get(inner), (dict, list)):
+                            media_keys.setdefault(kind + "." + inner, set()).update(
+                                entry[inner] if isinstance(entry[inner], dict) else ["list of %d" % len(entry[inner])])
     total = round(time.time() - started)
 
     rich = {
@@ -91,6 +107,9 @@ def main() -> int:
         "returned_per_account": status.get("returned_per_account"),
         "rich": rich,
         "row_shape": status.get("row_shape"),
+        "all_row_fields": sorted(keys),
+        "media_kinds": kinds,
+        "media_fields": {kind: sorted(names) for kind, names in media_keys.items()},
         "tweet_cost_usd": round(fetched * PRICE_PER_TWEET, 4),
         "platform_usd": round(sum(r.get("platform_usd") or 0 for r in runs), 4),
         "log": lines,

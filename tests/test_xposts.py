@@ -215,6 +215,13 @@ class RichPostTests(unittest.TestCase):
         self.assertEqual(len(post["media"]), 4)
         self.assertEqual(post["media"][0], {"type": "photo", "url": "https://pbs.twimg.com/media/abc.jpg", "w": 1920, "h": 1848})
 
+    def test_media_in_the_xquik_shape(self):
+        entry = {"type": "photo", "url": "https://t.co/pic", "mediaUrl": "https://pbs.twimg.com/media/q.jpg",
+                 "displayUrl": "pic.x.com/q", "expandedUrl": "https://x.com/a/status/1/photo/1", "width": 800, "height": 600}
+        post = normalise_post(tweet(text="Look https://t.co/pic", media=[entry]))
+        self.assertEqual(post["text"], "Look")
+        self.assertEqual(post["media"], [{"type": "photo", "url": "https://pbs.twimg.com/media/q.jpg", "w": 800, "h": 600}])
+
     def test_link_card(self):
         post = normalise_post(tweet(text="Read more: https://t.co/card", card=CARD, entities=CARD_LINK))
         self.assertEqual(post["card"], {
@@ -282,6 +289,11 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(status["per_account"], {"alpha_dev": 1, "beta_lab": 2})
         self.assertEqual(status["returned_per_account"], {"alpha_dev": 4, "beta_lab": 2})
         self.assertEqual(status["since"], "2026-12-14T18:00:00Z")
+
+    def test_rows_per_account_also_read_a_lower_case_username(self):
+        rows = [dict(row, author={"username": row["author"]["userName"]}) if isinstance(row.get("author"), dict) and "userName" in row["author"] else row for row in RAW]
+        _, status = collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=FakeRun(rows))
+        self.assertEqual(status["returned_per_account"], {"alpha_dev": 4, "beta_lab": 2})
 
     def test_status_describes_the_rows_by_field_name_only(self):
         _, status = collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=FakeRun(RAW))

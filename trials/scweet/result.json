@@ -1,20 +1,20 @@
 {
  "actor": "altimis/scweet",
- "started_utc": "2026-12-20T06:05:29.404354+00:00",
+ "started_utc": "2026-12-20T06:08:03.441494+00:00",
  "input": {
   "search_terms": [
-   "(from:MatthewBerman OR from:theo) since:2026-12-18_06:05:29_UTC -filter:replies",
-   "(from:AiBreakfast OR from:TheRundownAI) since:2026-12-18_06:05:29_UTC -filter:replies",
-   "(from:AnthropicAI OR from:claudeai) since:2026-12-18_06:05:29_UTC -filter:replies",
-   "(from:OpenAI OR from:OpenAIDevs) since:2026-12-18_06:05:29_UTC -filter:replies",
-   "(from:ChatGPTapp OR from:GoogleDeepMind) since:2026-12-18_06:05:29_UTC -filter:replies",
-   "(from:GeminiApp OR from:GoogleAI) since:2026-12-18_06:05:29_UTC -filter:replies",
-   "(from:xai OR from:AIatMeta) since:2026-12-18_06:05:29_UTC -filter:replies",
-   "(from:MistralAI OR from:huggingface) since:2026-12-18_06:05:29_UTC -filter:replies",
-   "(from:cursor_ai OR from:perplexity_ai) since:2026-12-18_06:05:29_UTC -filter:replies",
-   "(from:sama OR from:DarioAmodei) since:2026-12-18_06:05:29_UTC -filter:replies",
-   "(from:demishassabis OR from:gdb) since:2026-12-18_06:05:29_UTC -filter:replies",
-   "(from:karpathy OR from:alexalbert__) since:2026-12-18_06:05:29_UTC -filter:replies"
+   "(from:MatthewBerman OR from:theo) since:2026-12-18_06:08:03_UTC -filter:replies",
+   "(from:AiBreakfast OR from:TheRundownAI) since:2026-12-18_06:08:03_UTC -filter:replies",
+   "(from:AnthropicAI OR from:claudeai) since:2026-12-18_06:08:03_UTC -filter:replies",
+   "(from:OpenAI OR from:OpenAIDevs) since:2026-12-18_06:08:03_UTC -filter:replies",
+   "(from:ChatGPTapp OR from:GoogleDeepMind) since:2026-12-18_06:08:03_UTC -filter:replies",
+   "(from:GeminiApp OR from:GoogleAI) since:2026-12-18_06:08:03_UTC -filter:replies",
+   "(from:xai OR from:AIatMeta) since:2026-12-18_06:08:03_UTC -filter:replies",
+   "(from:MistralAI OR from:huggingface) since:2026-12-18_06:08:03_UTC -filter:replies",
+   "(from:cursor_ai OR from:perplexity_ai) since:2026-12-18_06:08:03_UTC -filter:replies",
+   "(from:sama OR from:DarioAmodei) since:2026-12-18_06:08:03_UTC -filter:replies",
+   "(from:demishassabis OR from:gdb) since:2026-12-18_06:08:03_UTC -filter:replies",
+   "(from:karpathy OR from:alexalbert__) since:2026-12-18_06:08:03_UTC -filter:replies"
   ],
   "search_sort": "Latest",
   "max_items": 600,
@@ -26,49 +26,49 @@
    "attempt": 1,
    "ok": true,
    "rows": 64,
-   "wall_seconds": 96.1,
+   "wall_seconds": 187.6,
    "run": {
-    "status_message": "Done! 64/600 tweets collected. Free trial: 64 of 3,000 used, 2,936 remain.",
-    "seconds": 95.264,
+    "status_message": "Done! 64/600 tweets collected. Free trial: 128 of 3,000 used, 2,872 remain.",
+    "seconds": 186.374,
     "cost_usd": 0.0252,
     "charged": {
      "apify-default-dataset-item": 64,
      "run-start": 1
     },
     "log_tail": [
-     "2026-12-20T06:07:00.350Z [apify] INFO    Done! 64/600 tweets collected.  (search: 64)",
-     "2026-12-20T06:07:00.377Z [apify] INFO    page helps us grow and improve the tool."
+     "2026-12-20T06:11:06.532Z [apify] INFO    Done! 64/600 tweets collected.  (search: 64)",
+     "2026-12-20T06:11:06.544Z [apify] INFO    page helps us grow and improve the tool."
     ]
    }
   }
  ],
- "total_wall_seconds": 96.1,
- "kept": 0,
- "kept_with_media": 0,
- "accounts_with_posts": 0,
+ "total_wall_seconds": 187.6,
+ "kept": 64,
+ "kept_with_media": 22,
+ "accounts_with_posts": 17,
  "per_account": {
-  "MatthewBerman": 0,
-  "theo": 0,
-  "AiBreakfast": 0,
-  "TheRundownAI": 0,
-  "AnthropicAI": 0,
-  "claudeai": 0,
-  "OpenAI": 0,
-  "OpenAIDevs": 0,
+  "MatthewBerman": 8,
+  "theo": 17,
+  "AiBreakfast": 1,
+  "TheRundownAI": 3,
+  "AnthropicAI": 1,
+  "claudeai": 1,
+  "OpenAI": 3,
+  "OpenAIDevs": 6,
   "ChatGPTapp": 0,
-  "GoogleDeepMind": 0,
-  "GeminiApp": 0,
-  "GoogleAI": 0,
+  "GoogleDeepMind": 2,
+  "GeminiApp": 2,
+  "GoogleAI": 2,
   "xai": 0,
-  "AIatMeta": 0,
-  "MistralAI": 0,
+  "AIatMeta": 1,
+  "MistralAI": 2,
   "huggingface": 0,
   "cursor_ai": 0,
-  "perplexity_ai": 0,
-  "sama": 0,
+  "perplexity_ai": 2,
+  "sama": 2,
   "DarioAmodei": 0,
-  "demishassabis": 0,
-  "gdb": 0,
+  "demishassabis": 2,
+  "gdb": 9,
   "karpathy": 0,
   "alexalbert__": 0
  },
@@ -77,7 +77,7 @@
   "reply": 0,
   "repost": 0,
   "too_old": 0,
-  "unreadable": 64
+  "unreadable": 0
  },
  "row_fields": {
   "id": "str",
@@ -167,14 +167,14 @@
   "id": "tweet-2133985631860846733",
   "handle": "AnthropicAI",
   "text": "We’ve updated FlashProve, our prototype for provable inference—a tool to help verify that a model provider is running the model it says it is. It’s up to 30x more efficient, can prove that safeguards were applied, and can keep model architecture private.\nhttps://t.co/NZBU1R08mY",
-  "favorite_count": 5070,
+  "favorite_count": 5071,
   "retweet_count": 382,
   "reply_count": 533,
-  "view_count": "844399",
+  "view_count": "844663",
   "tweet_url": "https://x.com/AnthropicAI/status/2133985631860846733",
   "created_at": "Fri Dec 18 17:59:56 +0000 2026",
-  "collected_at_utc": "2026-12-20T06:05:36.845170+00:00",
-  "sort_index": "2134530639792177152",
+  "collected_at_utc": "2026-12-20T06:08:39.728836+00:00",
+  "sort_index": "2134531406859075584",
   "entry_type": "TimelineTimelineItem",
   "tweet_display_type": "Tweet",
   "user": {
@@ -185,7 +185,7 @@
    "verified": false,
    "is_blue_verified": true,
    "verified_type": "Business",
-   "followers_count": 2139462,
+   "followers_count": 2139474,
    "friends_count": 2,
    "favourites_count": 0,
    "statuses_count": 1806,
@@ -202,11 +202,11 @@
   "tweet": {
    "text": "We’ve updated FlashProve, our prototype for provable inference—a tool to help verify that a model provider is running the model it says it is. It’s up to 30x more efficient, can prove that safeguards were applied, and can keep model architecture private.\nhttps://t.co/NZBU1R08mY",
    "tweet_url": "https://x.com/AnthropicAI/status/2133985631860846733",
-   "favorite_count": 5070,
+   "favorite_count": 5071,
    "retweet_count": 382,
    "reply_count": 533,
    "quote_count": 283,
-   "view_count": "844399",
+   "view_count": "844663",
    "bookmark_count": 2232,
    "lang": "en",
    "created_at": "Fri Dec 18 17:59:56 +0000 2026",
@@ -249,8 +249,669 @@
   "is_quote": false,
   "is_reply": false,
   "source_root": "search",
-  "source_value": "(from:AnthropicAI OR from:claudeai) since_time:1797573929 -filter:replies until_time:1797746733",
-  "requested_search": "(from:AnthropicAI OR from:claudeai) since_time:1797573929 -filter:replies until_time:1797746733",
+  "source_value": "(from:AnthropicAI OR from:claudeai) since_time:1797574083 -filter:replies until_time:1797746888",
+  "requested_search": "(from:AnthropicAI OR from:claudeai) since_time:1797574083 -filter:replies until_time:1797746888",
   "search_sort": "Latest"
- }
+ },
+ "sample_with_media": {
+  "id": "tweet-2133949120301912506",
+  "handle": "claudeai",
+  "text": "EINDER is Boris Acket’s ongoing series about the pull between control and surrender. For this edition, Boris used Claude Code to build a 3D simulation, so he could sketch how the fabric might move before it was ever hung. https://t.co/69VvARK85O",
+  "favorite_count": 4896,
+  "retweet_count": 234,
+  "reply_count": 340,
+  "view_count": "416056",
+  "tweet_url": "https://x.com/claudeai/status/2133949120301912506",
+  "created_at": "Fri Dec 18 15:34:51 +0000 2026",
+  "collected_at_utc": "2026-12-20T06:08:39.728836+00:00",
+  "sort_index": "2134531406859075583",
+  "entry_type": "TimelineTimelineItem",
+  "tweet_display_type": "Tweet",
+  "user": {
+   "handle": "claudeai",
+   "name": "Claude",
+   "id": "VXNlcjoxOTQzMzA2ODI4Njk3NTUwODQ4",
+   "rest_id": "1943306828697550848",
+   "verified": false,
+   "is_blue_verified": true,
+   "verified_type": null,
+   "followers_count": 2211473,
+   "friends_count": 2,
+   "favourites_count": 0,
+   "statuses_count": 870,
+   "listed_count": null,
+   "media_count": 0,
+   "description": "Claude is an AI assistant built by @anthropicai to be safe, accurate, and secure. Talk to Claude on https://t.co/ZhTwG8d1e5 or download the app.",
+   "url": null,
+   "urls": [],
+   "location": null,
+   "created_at": null,
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/1950950107937185792/QOfEjFoJ_normal.jpg",
+   "profile_banner_url": null
+  },
+  "tweet": {
+   "text": "EINDER is Boris Acket’s ongoing series about the pull between control and surrender. For this edition, Boris used Claude Code to build a 3D simulation, so he could sketch how the fabric might move before it was ever hung. https://t.co/69VvARK85O",
+   "tweet_url": "https://x.com/claudeai/status/2133949120301912506",
+   "favorite_count": 4896,
+   "retweet_count": 234,
+   "reply_count": 340,
+   "quote_count": 86,
+   "view_count": "416056",
+   "bookmark_count": 906,
+   "lang": "en",
+   "created_at": "Fri Dec 18 15:34:51 +0000 2026",
+   "source": null,
+   "rest_id": "2133949120301912506",
+   "conversation_id": "2133949120301912506",
+   "in_reply_to_status_id": null,
+   "in_reply_to_user_id": null,
+   "in_reply_to_screen_name": null,
+   "quoted_status_id": null,
+   "mentions": [],
+   "hashtags": [],
+   "entities": {
+    "hashtags": [],
+    "mentions": [],
+    "urls": [],
+    "symbols": [],
+    "timestamps": []
+   },
+   "media": [
+    {
+     "id_str": "2133948154248609792",
+     "media_key": "13_2133948154248609792",
+     "type": "video",
+     "media_url": "https://pbs.twimg.com/media/HZ1PfZSWQAA1jwk.jpg",
+     "expanded_url": "https://x.com/claudeai/status/2133949120301912506/video/1",
+     "display_url": "pic.x.com/69VvARK85O",
+     "width": 1858,
+     "height": 1276
+    }
+   ],
+   "is_quote_status": false,
+   "possibly_sensitive": false,
+   "is_translatable": null,
+   "edit_control": null
+  },
+  "quote_count": 86,
+  "bookmark_count": 906,
+  "lang": "en",
+  "conversation_id": "2133949120301912506",
+  "in_reply_to_status_id": null,
+  "in_reply_to_user_id": null,
+  "in_reply_to_screen_name": null,
+  "quoted_status_id": null,
+  "is_quote": false,
+  "is_reply": false,
+  "source_root": "search",
+  "source_value": "(from:AnthropicAI OR from:claudeai) since_time:1797574083 -filter:replies until_time:1797746888",
+  "requested_search": "(from:AnthropicAI OR from:claudeai) since_time:1797574083 -filter:replies until_time:1797746888",
+  "search_sort": "Latest"
+ },
+ "sample_quote": {
+  "id": "tweet-2134062999866581381",
+  "handle": "OpenAIDevs",
+  "text": "Here’s what’s new for OpenAI Developers:",
+  "favorite_count": 533,
+  "retweet_count": 29,
+  "reply_count": 42,
+  "view_count": "55659",
+  "tweet_url": "https://x.com/OpenAIDevs/status/2134062999866581381",
+  "created_at": "Fri Dec 18 23:07:22 +0000 2026",
+  "collected_at_utc": "2026-12-20T06:08:39.827898+00:00",
+  "sort_index": "2134531407274311680",
+  "entry_type": "TimelineTimelineItem",
+  "tweet_display_type": "Tweet",
+  "user": {
+   "handle": "OpenAIDevs",
+   "name": "OpenAI Developers",
+   "id": "VXNlcjoxNjMzODc0OTUxNTA4NzIxNjg2",
+   "rest_id": "1633874951508721686",
+   "verified": false,
+   "is_blue_verified": true,
+   "verified_type": "Business",
+   "followers_count": 507241,
+   "friends_count": 1,
+   "favourites_count": 0,
+   "statuses_count": 3607,
+   "listed_count": null,
+   "media_count": 0,
+   "description": "Official updates for developers building with Codex & the OpenAI Platform • Service status: https://t.co/kZwnwdYYEq",
+   "url": null,
+   "urls": [],
+   "location": null,
+   "created_at": null,
+   "profile_image_url_https": "https://pbs.twimg.com/profile_images/2022002720971096064/l3Kyt4qt_normal.jpg",
+   "profile_banner_url": null
+  },
+  "tweet": {
+   "text": "Here’s what’s new for OpenAI Developers:",
+   "tweet_url": "https://x.com/OpenAIDevs/status/2134062999866581381",
+   "favorite_count": 533,
+   "retweet_count": 29,
+   "reply_count": 42,
+   "quote_count": 0,
+   "view_count": "55659",
+   "bookmark_count": 98,
+   "lang": "en",
+   "created_at": "Fri Dec 18 23:07:22 +0000 2026",
+   "source": null,
+   "rest_id": "2134062999866581381",
+   "conversation_id": "2134062999866581381",
+   "in_reply_to_status_id": null,
+   "in_reply_to_user_id": null,
+   "in_reply_to_screen_name": null,
+   "quoted_status_id": "2134052458259509394",
+   "mentions": [],
+   "hashtags": [],
+   "entities": {
+    "hashtags": [],
+    "mentions": [],
+    "urls": [],
+    "symbols": [],
+    "timestamps": []
+   },
+   "media": [],
+   "is_quote_status": true,
+   "possibly_sensitive": null,
+   "is_translatable": null,
+   "edit_control": null
+  },
+  "quote_count": 0,
+  "bookmark_count": 98,
+  "lang": "en",
+  "conversation_id": "2134062999866581381",
+  "in_reply_to_status_id": null,
+  "in_reply_to_user_id": null,
+  "in_reply_to_screen_name": null,
+  "quoted_status_id": "2134052458259509394",
+  "is_quote": true,
+  "is_reply": false,
+  "source_root": "search",
+  "source_value": "(from:OpenAI OR from:OpenAIDevs) since_time:1797574083 -filter:replies until_time:1797746888",
+  "requested_search": "(from:OpenAI OR from:OpenAIDevs) since_time:1797574083 -filter:replies until_time:1797746888",
+  "search_sort": "Latest"
+ },
+ "normalised_with_media": {
+  "id": "x:2133949120301912506",
+  "kind": "post",
+  "section": "posts",
+  "handle": "claudeai",
+  "name": "Claude",
+  "avatar": "https://pbs.twimg.com/profile_images/1950950107937185792/QOfEjFoJ_x96.jpg",
+  "verified": false,
+  "text": "EINDER is Boris Acket’s ongoing series about the pull between control and surrender. For this edition, Boris used Claude Code to build a 3D simulation, so he could sketch how the fabric might move before it was ever hung. https://t.co/69VvARK85O",
+  "url": "https://x.com/claudeai/status/2133949120301912506",
+  "published": "2026-12-18T15:34:51Z",
+  "metrics": {
+   "likes": 4896,
+   "reposts": 234,
+   "replies": 340,
+   "quotes": 86,
+   "views": 416056
+  },
+  "media": [
+   {
+    "type": "video",
+    "url": "https://pbs.twimg.com/media/HZ1PfZSWQAA1jwk.jpg"
+   }
+  ],
+  "links": [],
+  "quoted": null,
+  "card": null,
+  "poll": null,
+  "article": null,
+  "is_reply": false,
+  "is_repost": false
+ },
+ "rows_compact": [
+  [
+   "AnthropicAI",
+   "Fri Dec 18 17:59:56 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "claudeai",
+   "Fri Dec 18 15:34:51 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "OpenAIDevs",
+   "Fri Dec 18 23:07:22 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "OpenAI",
+   "Fri Dec 18 22:30:17 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "OpenAIDevs",
+   "Fri Dec 18 22:10:59 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "OpenAIDevs",
+   "Fri Dec 18 21:34:30 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "OpenAIDevs",
+   "Fri Dec 18 20:10:29 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "OpenAI",
+   "Fri Dec 18 20:01:49 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "OpenAIDevs",
+   "Fri Dec 18 17:06:41 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "OpenAIDevs",
+   "Fri Dec 18 16:23:18 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "OpenAI",
+   "Fri Dec 18 16:21:59 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "AiBreakfast",
+   "Sun Dec 20 04:39:10 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "TheRundownAI",
+   "Fri Dec 18 17:32:09 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "TheRundownAI",
+   "Fri Dec 18 16:47:09 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "TheRundownAI",
+   "Fri Dec 18 15:31:19 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "GoogleDeepMind",
+   "Fri Dec 18 21:59:11 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "GoogleDeepMind",
+   "Fri Dec 18 16:33:49 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "theo",
+   "Sun Dec 20 03:56:32 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "MatthewBerman",
+   "Sun Dec 20 02:17:45 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "MatthewBerman",
+   "Sun Dec 20 01:24:41 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "theo",
+   "Sun Dec 20 01:08:32 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "theo",
+   "Sun Dec 20 01:01:25 +0000 2026",
+   false,
+   true,
+   1
+  ],
+  [
+   "theo",
+   "Sun Dec 20 00:57:30 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "theo",
+   "Sat Dec 19 06:04:13 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "theo",
+   "Sat Dec 19 06:02:37 +0000 2026",
+   false,
+   true,
+   1
+  ],
+  [
+   "theo",
+   "Sat Dec 19 05:49:55 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "theo",
+   "Sat Dec 19 05:24:20 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "theo",
+   "Sat Dec 19 05:20:48 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "MatthewBerman",
+   "Sat Dec 19 03:58:06 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "theo",
+   "Sat Dec 19 03:43:36 +0000 2026",
+   false,
+   true,
+   1
+  ],
+  [
+   "theo",
+   "Fri Dec 18 21:15:05 +0000 2026",
+   false,
+   true,
+   1
+  ],
+  [
+   "MatthewBerman",
+   "Fri Dec 18 20:30:15 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "theo",
+   "Fri Dec 18 19:46:48 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "MatthewBerman",
+   "Fri Dec 18 19:03:40 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "theo",
+   "Fri Dec 18 13:17:42 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "theo",
+   "Fri Dec 18 11:24:18 +0000 2026",
+   false,
+   true,
+   1
+  ],
+  [
+   "theo",
+   "Fri Dec 18 09:38:14 +0000 2026",
+   false,
+   true,
+   1
+  ],
+  [
+   "theo",
+   "Fri Dec 18 08:18:26 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "theo",
+   "Fri Dec 18 07:21:57 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "MatthewBerman",
+   "Fri Dec 18 07:08:38 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "MatthewBerman",
+   "Fri Dec 18 06:51:16 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "MatthewBerman",
+   "Fri Dec 18 06:49:08 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "MistralAI",
+   "Fri Dec 18 18:58:44 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "MistralAI",
+   "Fri Dec 18 10:30:00 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "AIatMeta",
+   "Fri Dec 18 21:16:08 +0000 2026",
+   false,
+   false,
+   2
+  ],
+  [
+   "perplexity_ai",
+   "Sat Dec 19 00:42:02 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "perplexity_ai",
+   "Fri Dec 18 22:03:39 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "sama",
+   "Sun Dec 20 01:23:44 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "sama",
+   "Sat Dec 19 21:45:50 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "GeminiApp",
+   "Sat Dec 19 01:50:03 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "GoogleAI",
+   "Fri Dec 18 19:16:00 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "GoogleAI",
+   "Fri Dec 18 16:36:39 +0000 2026",
+   false,
+   false,
+   1
+  ],
+  [
+   "GeminiApp",
+   "Fri Dec 18 16:35:55 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "gdb",
+   "Sun Dec 20 01:38:24 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "gdb",
+   "Sun Dec 20 00:02:18 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "gdb",
+   "Sat Dec 19 08:21:14 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "gdb",
+   "Sat Dec 19 07:28:40 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "gdb",
+   "Sat Dec 19 07:12:44 +0000 2026",
+   false,
+   false,
+   0
+  ],
+  [
+   "gdb",
+   "Sat Dec 19 06:50:28 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "gdb",
+   "Sat Dec 19 01:50:32 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "gdb",
+   "Fri Dec 18 20:48:24 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "demishassabis",
+   "Fri Dec 18 18:49:45 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "gdb",
+   "Fri Dec 18 18:30:54 +0000 2026",
+   false,
+   true,
+   0
+  ],
+  [
+   "demishassabis",
+   "Fri Dec 18 16:45:42 +0000 2026",
+   false,
+   true,
+   0
+  ]
+ ]
 }

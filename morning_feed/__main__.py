@@ -40,6 +40,14 @@ def update_url(env: Mapping[str, str]) -> Optional[str]:
     return "https://github.com/" + repo + "/actions/workflows/" + WORKFLOW_FILE
 
 
+def noise_url(env: Mapping[str, str]) -> Optional[str]:
+    """Where the page sends posts marked as noise: a new GitHub issue that the noise filter task reads."""
+    repo = env.get("GITHUB_REPOSITORY") or ""
+    if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+", repo):
+        return None
+    return "https://github.com/" + repo + "/issues/new"
+
+
 def missed_first(accounts, last_report: Path):
     """The accounts, with those Apify held back in the last update moved to the front.
 
@@ -131,6 +139,7 @@ def run(
             "videos": channels,
             "report": report,
             "update_url": update_url(env),
+            "noise_url": noise_url(env),
         })
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(page, encoding="utf-8")
@@ -260,6 +269,7 @@ def refilter(root: Path, data_dir: Path, out_dir: Path, env: Optional[Mapping[st
         "videos": channels,
         "report": report,
         "update_url": update_url(env),
+        "noise_url": noise_url(env),
     })
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(page, encoding="utf-8")

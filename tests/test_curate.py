@@ -69,6 +69,22 @@ class CurateTests(unittest.TestCase):
         self.assertEqual(json.loads(verdicts.read_text())["posts"], {"x:1": {"keep": False, "why": "joke"}})
         self.assertEqual(curate._main(["nonsense"]), 2)
 
+    def test_picks_from_an_issue_body_hide_posts_and_beat_claudes_verdict(self):
+        body = ("Posts I marked as noise\n\n- @someone: p1\n\n<details>\n\n```json\n"
+                '[{"id":"x:1","comment":"plugging his course"},{"id":"x:2","comment":""},{"id":"a:1"},{"nope":1}]'
+                "\n```\n</details>\n")
+        picks = curate.read_picks(body)
+        self.assertEqual(picks, [{"id": "x:1", "comment": "plugging his course"}, {"id": "x:2", "comment": ""}])
+        self.assertEqual(curate.read_picks("no block here ```json\n{broken\n```"), [])
+        folder = Path(tempfile.mkdtemp())
+        (folder / "archive.json").write_text(json.dumps(archive_of(post(1, "p1"), post(2, "p2"))))
+        (folder / "issue.md").write_text(body)
+        verdicts = folder / "verdicts.json"
+        verdicts.write_text(json.dumps({"posts": {"x:1": {"keep": True, "why": "launch"}}}))
+        self.assertEqual(curate._main(["picks", str(folder / "archive.json"), str(verdicts), str(folder / "issue.md")]), 0)
+        self.assertEqual(json.loads(verdicts.read_text())["posts"],
+                         {"x:1": {"keep": False, "why": "your pick: plugging his course"}, "x:2": {"keep": False, "why": "your pick"}})
+
     def test_visible_and_hidden_lists(self):
         keep = post(1, "keep", curation={"keep": True, "why": ""})
         drop = post(2, "drop", curation={"keep": False, "why": "personal"})

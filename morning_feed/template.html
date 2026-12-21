@@ -85,6 +85,24 @@ a { color: inherit; }
   background: var(--accent); color: #fff; box-shadow: var(--shadow-up); font: 700 1rem var(--round);
 }
 
+/* Marking a post as noise, so the filter learns what to hide */
+.noise-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.7rem; border-radius: 999px; border: 1.5px solid transparent; background: none; color: var(--soft); font: 600 0.95rem var(--round); white-space: nowrap; }
+.noise-btn:hover { border-color: var(--line); color: var(--ink); }
+.under .noise-btn { margin-left: auto; }
+.under .noise-btn + .onx { margin-left: -0.6rem; }
+.noise-box { margin-top: 1rem; padding: 1rem 1.05rem 1.05rem; border-radius: 18px; background: var(--tint); }
+.noise-box label { display: block; font: 600 1rem var(--round); }
+.noise-box textarea { display: block; box-sizing: border-box; width: 100%; min-height: 4.5rem; margin-top: 0.55rem; padding: 0.65rem 0.8rem; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; font-size: 1rem; resize: vertical; }
+.noise-box .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.75rem; }
+.noise-box .go, .noise-bar a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.2rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 600 0.98rem var(--round); text-decoration: none; white-space: nowrap; }
+.noise-box .hint { color: var(--soft); font-size: 0.9rem; }
+.card.marked { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; padding: 0.85rem 1.2rem; box-shadow: none; background: var(--tint); color: var(--soft); }
+.card.marked span { flex: 1 1 12rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card.marked button { min-height: 2.5rem; padding: 0 0.9rem; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); font: 600 0.92rem var(--round); }
+.noise-bar { position: fixed; left: 50%; bottom: 1.25rem; z-index: 29; transform: translateX(-50%); display: flex; align-items: center; gap: 0.9rem; max-width: calc(100vw - 2rem); box-sizing: border-box; padding: 0.5rem 0.5rem 0.5rem 1.2rem; border-radius: 999px; background: var(--card); box-shadow: var(--shadow-up); font: 600 1rem var(--round); white-space: nowrap; }
+body.marking .newer { bottom: 5.25rem; }
+body.marking .foot { padding-bottom: 7rem; }
+
 /* What to show */
 .views { position: sticky; top: 0; z-index: 10; padding: 0.75rem 0; transition: background-color 0.2s; }
 .views.stuck { background: rgb(255 249 241 / 0.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); }
@@ -299,6 +317,8 @@ body.viewing { overflow: hidden; }
 <main class="wrap" id="feed"></main>
 
 <footer class="foot wrap" id="foot"></footer>
+
+<div class="noise-bar" id="noise-bar" role="status" hidden></div>
 
 <div class="newer" id="newer" hidden><button type="button" id="newer-go">New update ready. Show it</button></div>
 
@@ -662,8 +682,102 @@ body.viewing { overflow: hidden; }
       pollList(item.poll),
       articleBox(item),
       quotedPost(item.quoted),
-      el("div", { class: "under" }, [el("div", { class: "stats" }, stats), toX])
+      el("div", { class: "under" }, [el("div", { class: "stats" }, stats), noiseButton(item), toX])
     ]);
+  }
+
+  /* ---------- marking posts as noise ----------
+     Picks wait in this browser until "Send to Claude" opens a GitHub issue with them. The noise filter
+     task reads those issues, hides the posts and learns from the comments (docs/noise-filter.md). */
+
+  var NOISE_URL = safeUrl(DATA.noise_url);
+  var picks = load("noise", {});
+  var sentPicks = load("noise-sent", {});
+  if (!picks || typeof picks !== "object") { picks = {}; }
+  if (!sentPicks || typeof sentPicks !== "object") { sentPicks = {}; }
+  (function forgetOld() {
+    var live = {};
+    ITEMS.forEach(function (item) { live[item.id] = true; });
+    Object.keys(sentPicks).forEach(function (id) { if (!live[id]) { delete sentPicks[id]; } });
+    store("noise-sent", sentPicks);
+  })();
+
+  function noiseButton(item) {
+    if (!NOISE_URL || !item.id) { return null; }
+    return el("button", { type: "button", class: "noise-btn", "aria-label": "Mark this post as noise", title: "Mark as noise", text: "Noise", on: { click: function (event) {
+      var card = event.currentTarget.closest(".card");
+      if (card.querySelector(".noise-box")) { card.querySelector("textarea").focus(); return; }
+      var field = el("textarea", { id: "why-" + item.id, maxlength: "400", placeholder: "e.g. he's plugging his own course" });
+      var box = el("div", { class: "noise-box" }, [
+        el("label", { for: "why-" + item.id, text: "Why is it noise? (optional)" }),
+        field,
+        el("div", { class: "row" }, [
+          el("button", { type: "button", class: "go", text: "Mark as noise", on: { click: function () {
+            picks[item.id] = { handle: item.handle || "", text: shorten(item.text || "", 120), comment: field.value.trim().slice(0, 400) };
+            store("noise", picks);
+            card.replaceWith(markedCard(item));
+            renderNoiseBar();
+          } } }),
+          el("button", { type: "button", class: "noise-btn", text: "Cancel", on: { click: function () { box.remove(); } } })
+        ])
+      ]);
+      card.querySelector(".under").before(box);
+      field.focus();
+    } } });
+  }
+
+  function markedCard(item) {
+    var note = picks[item.id] && picks[item.id].comment;
+    return el("div", { class: "card marked" }, [
+      el("span", { text: "Marked as noise: @" + item.handle + (note ? " (" + note + ")" : "") }),
+      el("button", { type: "button", text: "Undo", on: { click: function (event) {
+        delete picks[item.id];
+        store("noise", picks);
+        event.currentTarget.closest(".card").replaceWith(postCard(item));
+        renderNoiseBar();
+      } } })
+    ]);
+  }
+
+  function feedCard(item) {
+    if (item.kind !== "post") { return articleCard(item); }
+    return picks[item.id] ? markedCard(item) : postCard(item);
+  }
+
+  function noiseLink(ids) {
+    var rows = ids.map(function (id) {
+      var pick = picks[id];
+      return { id: id, handle: pick.handle, text: pick.text, comment: pick.comment || "" };
+    });
+    var lines = rows.map(function (row) {
+      return "- @" + row.handle + ": " + row.text.replace(/\s+/g, " ") + (row.comment ? "\n  **Why:** " + row.comment.replace(/\s+/g, " ") : "");
+    });
+    var body = "Posts I marked as noise on the morning feed. The noise filter reads this, hides them and learns from the comments.\n\n" +
+      lines.join("\n") + "\n\n<details><summary>For the filter</summary>\n\n```json\n" +
+      JSON.stringify(rows.map(function (row) { return { id: row.id, comment: row.comment }; })) + "\n```\n</details>\n";
+    return NOISE_URL + "?labels=noise-pick&title=" + encodeURIComponent("Noise picks: " + plural(ids.length, "post")) +
+      "&body=" + encodeURIComponent(body);
+  }
+
+  function renderNoiseBar() {
+    var bar = byId("noise-bar");
+    var ids = Object.keys(picks);
+    clear(bar);
+    bar.hidden = !ids.length || !NOISE_URL;
+    document.body.classList.toggle("marking", !bar.hidden);
+    if (bar.hidden) { return; }
+    var batch = [];
+    ids.forEach(function (id) { if (noiseLink(batch.concat(id)).length < 7000) { batch.push(id); } });
+    if (!batch.length) { batch = [ids[0]]; }
+    bar.appendChild(el("span", { text: plural(ids.length, "post") + " marked as noise" }));
+    bar.appendChild(el("a", { href: noiseLink(batch), target: "_blank", rel: "noopener noreferrer",
+      title: "Opens a GitHub issue (public). Press Create there to send.",
+      text: batch.length < ids.length ? "Send " + batch.length + " to Claude" : "Send to Claude", on: { click: function () {
+        batch.forEach(function (id) { sentPicks[id] = true; delete picks[id]; });
+        store("noise", picks);
+        store("noise-sent", sentPicks);
+        window.setTimeout(function () { renderNoiseBar(); renderFeed(); }, 0);
+      } } }));
   }
 
   /* ---------- photo viewer ---------- */
@@ -745,11 +859,12 @@ body.viewing { overflow: hidden; }
   var shown = PAGE;
 
   function currentList() {
+    var unsent = function (item) { return !sentPicks[item.id]; };
     if (view === "posts") {
-      return person ? posts.filter(function (post) { return post.handle.toLowerCase() === person; }) : posts;
+      return (person ? posts.filter(function (post) { return post.handle.toLowerCase() === person; }) : posts).filter(unsent);
     }
     if (view === "articles") { return stories; }
-    return ITEMS.filter(function (item) { return item !== lead; });
+    return ITEMS.filter(function (item) { return item !== lead && unsent(item); });
   }
 
   /* ---------- videos ---------- */
@@ -866,7 +981,7 @@ body.viewing { overflow: hidden; }
     list.slice(0, shown).forEach(function (item) {
       var key = dayKey(placed(item));
       if (key !== lastDay) { feed.appendChild(el("h2", { class: "day", text: dayName(key) })); lastDay = key; }
-      feed.appendChild(item.kind === "post" ? postCard(item) : articleCard(item));
+      feed.appendChild(feedCard(item));
     });
 
     if (list.length > shown) {
@@ -1126,6 +1241,7 @@ body.viewing { overflow: hidden; }
   renderViews();
   renderFeed();
   renderFoot();
+  renderNoiseBar();
   markStuck();
   checkForNewer();
 })();

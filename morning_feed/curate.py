@@ -6,11 +6,16 @@ docs/noise-filter.md. Every update applies the file; posts without a verdict are
 
     python3 -m morning_feed.curate pending ARCHIVE VERDICTS         # posts that need a verdict, as JSON
     python3 -m morning_feed.curate add ARCHIVE VERDICTS NEW_FILE    # add verdicts, drop ones for old posts
+    python3 -m morning_feed.curate picks ARCHIVE VERDICTS ISSUE_BODY # hide the posts Mahmut marked as noise
+
+Posts marked as noise on the page arrive as GitHub issues labelled noise-pick; the issue body has a
+```json block [{"id": "x:…", "comment": "…"}]. A pick always wins over Claude's own verdict.
 """
 
 from __future__ import annotations
 
 import json
+import re
 import sys
 import urllib.parse
 from pathlib import Path
@@ -101,6 +106,26 @@ def add(archive: dict, verdicts: dict, new: Iterable[dict]) -> dict:
     return {key: merged[key] for key in sorted(merged) if key in present}
 
 
+def read_picks(body: str) -> List[dict]:
+    """The picks in a noise-pick issue body: [{"id", "comment"}]. Anything unreadable is skipped."""
+    picks = []
+    for block in re.findall(r"```json\s*(.*?)```", str(body or ""), re.S):
+        try:
+            rows = json.loads(block)
+        except ValueError:
+            continue
+        for row in rows if isinstance(rows, list) else []:
+            if isinstance(row, dict) and isinstance(row.get("id"), str) and row["id"].startswith("x:"):
+                picks.append({"id": row["id"], "comment": _clip(row.get("comment"), 400)})
+    return picks
+
+
+def pick_verdicts(picks: Iterable[dict]) -> List[dict]:
+    """Verdicts that hide the picked posts; the comment, if any, becomes the reason."""
+    return [{"id": pick["id"], "keep": False, "why": "your pick" + (": " + pick["comment"] if pick.get("comment") else "")}
+            for pick in picks]
+
+
 def visible(item: dict) -> bool:
     verdict = item.get("curation")
     return not (isinstance(verdict, dict) and verdict.get("keep") is False)
@@ -120,14 +145,21 @@ def hidden_summary(items: Iterable[dict]) -> List[dict]:
 
 
 def _main(argv: List[str]) -> int:
-    if len(argv) >= 3 and argv[0] in ("pending", "add"):
+    if len(argv) >= 3 and argv[0] in ("pending", "add", "picks"):
         archive = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
         verdicts = load_verdicts(argv[2])
         if argv[0] == "pending" and len(argv) == 3:
             print(json.dumps(pending(archive, verdicts), ensure_ascii=False, indent=1))
             return 0
-        if argv[0] == "add" and len(argv) == 4:
-            new = json.loads(Path(argv[3]).read_text(encoding="utf-8"))
+        if argv[0] in ("add", "picks") and len(argv) == 4:
+            text = Path(argv[3]).read_text(encoding="utf-8")
+            if argv[0] == "picks":
+                picks = read_picks(text)
+                present = {item.get("id") for item in _posts(archive)}
+                print("%d picks read, %d still in the archive" % (len(picks), sum(1 for pick in picks if pick["id"] in present)))
+                new = pick_verdicts(picks)
+            else:
+                new = json.loads(text)
             merged = add(archive, verdicts, new)
             hidden = sum(1 for value in merged.values() if not value["keep"])
             Path(argv[2]).write_text(json.dumps({"posts": merged}, ensure_ascii=False, indent=1, sort_keys=True) + "\n",

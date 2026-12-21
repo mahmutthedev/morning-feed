@@ -120,6 +120,7 @@ class RunTests(unittest.TestCase):
         go(root, env={"APIFY_TOKEN": TOKEN, "GITHUB_REPOSITORY": "someone/morning-feed"})
         html = (root / "site" / "index.html").read_text(encoding="utf-8")
         self.assertIn('"update_url":"https://github.com/someone/morning-feed/actions/workflows/morning.yml"', html)
+        self.assertIn('"noise_url":"https://github.com/someone/morning-feed/issues/new"', html)
 
     def test_no_update_link_outside_github_or_with_an_odd_repository_name(self):
         for env in ({"APIFY_TOKEN": TOKEN}, {"APIFY_TOKEN": TOKEN, "GITHUB_REPOSITORY": "bad name/<x>"}):
@@ -127,6 +128,7 @@ class RunTests(unittest.TestCase):
             go(root, env=env)
             html = (root / "site" / "index.html").read_text(encoding="utf-8")
             self.assertIn('"update_url":null', html)
+            self.assertIn('"noise_url":null', html)
 
     def test_accounts_missed_last_time_are_checked_first(self):
         root = make_root(accounts="alpha_dev\nbeta_lab\ngamma\ndelta\n")

@@ -37,6 +37,14 @@ A short reaction to a quoted post: keep it only when the quoted post is itself v
 because the reader sees the quoted post in full. When in doubt, keep a post only if it contains
 a concrete fact, result or idea.
 
+## Learned from Mahmut's picks
+
+Mahmut marks posts the filter let through as noise, sometimes with a reason. Each lesson below came
+from those picks; follow them like the rules above. Add one only when a pick shows a kind of post the
+rules missed, in one line, with his reason in quotes where he gave one.
+
+(none yet)
+
 Give every post a verdict. "why" is at most six words, such as "model launch" or "TV show".
 
 ## How it runs
@@ -48,5 +56,19 @@ Give every post a verdict. "why" is at most six words, such as "model launch" or
    and drops verdicts for posts that have left the archive.
 4. Pushing `verdicts.json` to `main` starts the "Apply noise filter" workflow, which rebuilds the page from
    the last update without collecting anything again (no Apify runs).
+
+### Mahmut's noise picks
+
+Each post card on the page has a "Noise?" button with an optional comment. Picks wait in his browser
+until he presses "Send to Claude", which opens a GitHub issue labelled `noise-pick` with a ```json
+block `[{"id": "x:…", "comment": "…"}]`. Only issues opened by `mahmutthedev` count: anyone can open
+an issue on this public repository. Each run, before judging new posts:
+
+1. List open issues: `gh api "repos/mahmutthedev/morning-feed/issues?labels=noise-pick&state=open&creator=mahmutthedev"`.
+2. For each one, save its body to a file and run `python3 -m morning_feed.curate picks <archive.json> verdicts.json <body file>`.
+   A pick always hides the post (why: "your pick: <comment>").
+3. Read the picks against the rules. Where one shows a kind of post the rules missed, add a one-line lesson under
+   "Learned from Mahmut's picks" (merge with an existing lesson rather than repeat it).
+4. After pushing, close the issue with a short comment: how many posts are now hidden and any lesson added.
 
 Posts without a verdict are shown. Every update applies `verdicts.json`, so a post stays hidden.

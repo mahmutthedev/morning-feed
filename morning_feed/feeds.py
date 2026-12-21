@@ -221,10 +221,83 @@ def parse_feed(data: bytes, feed: dict, now: datetime) -> List[dict]:
     return items
 
 
+class _Links(HTMLParser):
+    """Collects every <a href> on a page with the text inside it."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links: List[Tuple[str, str]] = []
+        self._open: List[list] = []
+        self._skipping = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in _SKIPPED_TAGS:
+            self._skipping += 1
+        elif tag == "a":
+            self._open.append([dict(attrs).get("href") or "", []])
+        elif tag in _BLOCK_TAGS:
+            for link in self._open:
+                link[1].append(" ")
+
+    def handle_endtag(self, tag):
+        if tag in _SKIPPED_TAGS:
+            self._skipping = max(0, self._skipping - 1)
+        elif tag == "a" and self._open:
+            href, parts = self._open.pop()
+            self.links.append((href, " ".join("".join(parts).split())))
+        elif tag in _BLOCK_TAGS:
+            for link in self._open:
+                link[1].append(" ")
+
+    def handle_data(self, data):
+        if not self._skipping:
+            for link in self._open:
+                link[1].append(data)
+
+
+_LEADING_DATE = re.compile(
+    r"^(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2},? \d{4}|\d{4}-\d{2}-\d{2})\s*[·|-]?\s*",
+    re.IGNORECASE)
+
+
+def parse_page(data: bytes, feed: dict, now: datetime) -> List[dict]:
+    """Read the article links off a page that has no feed (feed["links"] is the address they start with).
+    Such links carry no date: the archive dates each one by when it first appeared."""
+    parser = _Links()
+    try:
+        parser.feed(data.decode("utf-8", "replace"))
+        parser.close()
+    except Exception:
+        pass
+    prefix = feed["links"]
+    page = feed["url"].split("#")[0].rstrip("/")
+    titles: dict = {}
+    for href, text in parser.links:
+        url = urljoin(feed["url"], href.strip()).split("#")[0]
+        if not url.startswith(prefix) or url.rstrip("/") in (page, prefix.rstrip("/")):
+            continue
+        text = _LEADING_DATE.sub("", text).strip()
+        if len(text) > len(titles.get(url, "")):
+            titles[url] = text
+        else:
+            titles.setdefault(url, text)
+    if not titles:
+        raise FeedError("no links starting with %s on the page" % prefix)
+    items = []
+    for url, text in titles.items():
+        title = _truncate(text, 200) if text else url.rstrip("/").rsplit("/", 1)[-1].replace("-", " ").capitalize()
+        digest = hashlib.sha1((feed["name"] + "\n" + url.rstrip("/")).encode("utf-8")).hexdigest()
+        items.append({
+            "id": "a:" + digest[:16], "kind": "article", "section": feed["section"], "source": feed["name"],
+            "title": title, "url": url, "summary": "", "image": None, "published": None, "from_page": True,
+        })
+    return items
+
+
 def fetch_url(url: str, timeout: float = 20.0) -> bytes:
     request = urllib.request.Request(url, headers={
         "User-Agent": USER_AGENT,
-        "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5",
+        "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, text/html;q=0.7, */*;q=0.5",
         "Accept-Encoding": "gzip",
     })
     try:
@@ -279,7 +352,10 @@ def collect_feeds(
                     raise
                 time.sleep(retry_wait)
                 data = fetch(feed["url"], timeout=timeout)
-            parsed = parse_feed(data, feed, now)
+            parsed = (parse_page if feed.get("type") == "page" else parse_feed)(data, feed, now)
+            if feed.get("match"):
+                wanted = re.compile(feed["match"], re.IGNORECASE)
+                parsed = [item for item in parsed if wanted.search(item["title"] + " " + item["summary"])]
         except FeedError as error:
             status["error"] = str(error)
         except Exception as error:  # one odd feed must not stop the morning's run

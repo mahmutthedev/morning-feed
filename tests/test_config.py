@@ -72,6 +72,18 @@ class LoadConfigTests(unittest.TestCase):
         with self.assertRaises(ConfigError):
             load_config(root)
 
+    def test_page_sources_and_match_are_read(self):
+        root = self.make([{"name": "P", "url": "https://a.example/s/", "section": "articles", "type": "page",
+                           "links": "https://a.example/s/", "match": "AI"}])
+        self.assertEqual(load_config(root).feeds[0], {"name": "P", "url": "https://a.example/s/", "section": "articles",
+                                                      "type": "page", "links": "https://a.example/s/", "match": "AI"})
+
+    def test_page_needs_links_and_match_must_compile(self):
+        for extra in ({"type": "page"}, {"type": "other"}, {"match": "("}):
+            root = self.make([dict({"name": "P", "url": "https://a.example/s/", "section": "articles"}, **extra)])
+            with self.assertRaises(ConfigError):
+                load_config(root)
+
     def test_broken_json_is_a_config_error(self):
         root = self.make([])
         (root / "feeds.json").write_text("{not json", encoding="utf-8")

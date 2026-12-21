@@ -14,7 +14,7 @@ LATE_AFTER = timedelta(hours=48)  # an article that turns up this long after its
 
 
 def _empty() -> dict:
-    return {"version": 1, "items": {}, "seen": {}}
+    return {"version": 1, "items": {}, "seen": {}, "sources": {}}
 
 
 def load_archive(path: Path) -> dict:
@@ -26,7 +26,9 @@ def load_archive(path: Path) -> dict:
     if not isinstance(data, dict) or not isinstance(data.get("items"), dict):
         return _empty()
     seen = data.get("seen")
-    return {"version": 1, "items": data["items"], "seen": seen if isinstance(seen, dict) else {}}
+    sources = data.get("sources")
+    return {"version": 1, "items": data["items"], "seen": seen if isinstance(seen, dict) else {},
+            "sources": sources if isinstance(sources, dict) else {}}
 
 
 def save_archive(path: Path, archive: dict) -> None:
@@ -50,7 +52,8 @@ def merge(archive: dict, items: List[dict], now: datetime, keep_days: int = 14) 
     # Sources that were already being read before this update. A new article from one of them
     # dated days ago was back-dated by its feed (Google DeepMind does this), so it is placed at
     # the moment it appeared instead of sinking below everything already read.
-    known_sources = {entry.get("source") for entry in stored.values() if entry.get("kind") == "article"}
+    sources = archive.setdefault("sources", {})
+    known_sources = set(sources) | {entry.get("source") for entry in stored.values() if entry.get("kind") == "article"}
 
     for item in items:
         if not isinstance(item, dict) or not item.get("id"):
@@ -59,6 +62,7 @@ def merge(archive: dict, items: List[dict], now: datetime, keep_days: int = 14) 
         if item_id in stored:
             first_seen = stored[item_id].get("first_seen") or iso(now)
             refreshed = dict(item, first_seen=first_seen)
+            refreshed.pop("from_page", None)
             if stored[item_id].get("surfaced"):
                 refreshed["surfaced"] = stored[item_id]["surfaced"]
             stored[item_id] = refreshed
@@ -67,15 +71,25 @@ def merge(archive: dict, items: List[dict], now: datetime, keep_days: int = 14) 
         published = parse_date(item.get("published"))
         if published is None and item_id in seen:
             continue  # an undated entry that already had its turn
+        if published is None and item.get("from_page") and item.get("source") not in known_sources:
+            # A source read for the first time, with no dates (a page without a feed): what is on it
+            # now is its back catalogue. Remember it, and show only links that appear from now on.
+            seen[item_id] = iso(now)
+            continue
         if published is not None and published < cutoff:
             continue
         entry = dict(item, first_seen=iso(now))
+        entry.pop("from_page", None)
         if (item.get("kind") == "article" and item.get("source") in known_sources and item_id not in seen
                 and published is not None and published < now - LATE_AFTER):
             entry["surfaced"] = iso(now)
         stored[item_id] = entry
         seen[item_id] = iso(now)
         stats["added"] += 1
+
+    for item in items:
+        if isinstance(item, dict) and item.get("kind") == "article" and item.get("source"):
+            sources.setdefault(item["source"], iso(now))
 
     for item_id in list(stored):
         moment = _when(stored[item_id])

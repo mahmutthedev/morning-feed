@@ -2,7 +2,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from morning_feed.feeds import FeedError, collect_feeds, parse_feed, strip_html
+from morning_feed.feeds import FeedError, collect_feeds, parse_feed, parse_page, strip_html
 
 FIXTURES = Path(__file__).parent / "fixtures"
 NOW = datetime(2026, 12, 16, 6, 0, tzinfo=timezone.utc)
@@ -171,3 +171,41 @@ class CollectTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+PAGE = {"name": "Lab Safety", "section": "articles", "type": "page",
+        "url": "https://lab.example/safety/", "links": "https://lab.example/safety/"}
+PAGE_HTML = b"""<html><body><nav><a href="/safety/">Research and releases</a><a href="/about/">About</a></nav>
+<a href="/safety/goal-drift/"><div>Dec 20, 2026</div><h3>Unexpected goal drift</h3></a>
+<a href="/safety/goal-drift/">Read more</a>
+<a href="https://lab.example/safety/older-report/#top">Older report</a>
+<script>var a = '<a href="/safety/hidden/">x</a>';</script></body></html>"""
+
+
+class PageTests(unittest.TestCase):
+    def test_links_under_the_prefix_become_undated_articles(self):
+        items = parse_page(PAGE_HTML, PAGE, NOW)
+        self.assertEqual([(i["url"], i["title"]) for i in items], [
+            ("https://lab.example/safety/goal-drift/", "Unexpected goal drift"),
+            ("https://lab.example/safety/older-report/", "Older report"),
+        ])
+        self.assertTrue(all(i["published"] is None and i["from_page"] for i in items))
+
+    def test_a_page_without_matching_links_is_an_error(self):
+        with self.assertRaises(FeedError):
+            parse_page(b"<html><a href='/about/'>About</a></html>", PAGE, NOW)
+
+    def test_pages_go_through_collect_feeds(self):
+        items, statuses = collect_feeds([PAGE], NOW, fetch=lambda url, timeout=20.0: PAGE_HTML)
+        self.assertTrue(statuses[0]["ok"])
+        self.assertEqual(statuses[0]["items"], 2)
+
+
+class MatchTests(unittest.TestCase):
+    def test_match_keeps_only_entries_whose_title_or_summary_fits(self):
+        feed = dict(RSS_FEED, match=r"\bAI\b|OpenAI|xyz-not-there")
+        items, statuses = collect_feeds([feed], NOW, fetch=lambda url, timeout=20.0: (
+            b"<rss><channel><item><title>OpenAI report</title><link>https://n.example/1</link></item>"
+            b"<item><title>Bond sale</title><link>https://n.example/2</link></item></channel></rss>"))
+        self.assertEqual([i["title"] for i in items], ["OpenAI report"])
+        self.assertEqual(statuses[0]["items"], 1)

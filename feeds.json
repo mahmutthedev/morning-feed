@@ -19,5 +19,12 @@
   {"name": "TechCrunch AI", "section": "articles", "url": "https://techcrunch.com/category/artificial-intelligence/feed/"},
   {"name": "Import AI", "section": "articles", "url": "https://jack-clark.net/feed/"},
   {"name": "Interconnects", "section": "articles", "url": "https://www.interconnects.ai/feed"},
-  {"name": "One Useful Thing", "section": "articles", "url": "https://www.oneusefulthing.org/feed"}
+  {"name": "One Useful Thing", "section": "articles", "url": "https://www.oneusefulthing.org/feed"},
+
+  {"name": "OpenAI Misalignment Reports", "section": "articles", "type": "page", "url": "https://openai.com/safety-alignment/misalignment-reports/", "links": "https://openai.com/safety-alignment/misalignment-reports/"},
+  {"name": "OpenAI Safety & Alignment", "section": "articles", "type": "page", "url": "https://openai.com/safety-alignment/", "links": "https://openai.com/safety-alignment/"},
+  {"name": "Anthropic Alignment Blog", "section": "articles", "type": "page", "url": "https://alignment.anthropic.com/", "links": "https://alignment.anthropic.com/20"},
+  {"name": "Anthropic Red Team", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_red.xml"},
+  {"name": "Techmeme (AI)", "section": "articles", "url": "https://www.techmeme.com/feed.xml", "match": "\\b(AI|AGI|LLMs?|GPT[-\\w.]*|ChatGPT|OpenAI|Anthropic|Claude|Gemini|DeepMind|Mistral|Llama|Grok|xAI|Copilot|Codex|DeepSeek|Qwen|Hugging ?Face|Perplexity|chatbots?|superintelligence|misalignment|machine learning|neural)\\b"},
+  {"name": "Hacker News (AI, 200+ points)", "section": "articles", "url": "https://hnrss.org/frontpage?points=200", "match": "\\b(AI|AGI|LLMs?|GPT[-\\w.]*|ChatGPT|OpenAI|Anthropic|Claude|Gemini|DeepMind|Mistral|Llama|Grok|xAI|Copilot|Codex|DeepSeek|Qwen|Hugging ?Face|Perplexity|chatbots?|superintelligence|misalignment|machine learning|neural)\\b"}
 ]

@@ -147,7 +147,23 @@ def _check_feeds(feeds) -> List[dict]:
             raise ConfigError('feeds.json entry "%s" needs an http(s) url.' % name)
         if section not in SECTIONS:
             raise ConfigError('feeds.json entry "%s" needs section "briefing" or "articles".' % name)
-        checked.append({"name": name.strip(), "url": url.strip(), "section": section})
+        entry = {"name": name.strip(), "url": url.strip(), "section": section}
+        kind = feed.get("type", "feed")
+        if kind not in ("feed", "page"):
+            raise ConfigError('feeds.json entry "%s": type must be "feed" or "page".' % name)
+        if kind == "page":
+            links = feed.get("links")
+            if not isinstance(links, str) or urlparse(links).scheme not in ("http", "https"):
+                raise ConfigError('feeds.json entry "%s" is a page, so it needs "links": the address its articles start with.' % name)
+            entry.update(type="page", links=links.strip())
+        if "match" in feed:
+            match = feed.get("match")
+            try:
+                re.compile(match)
+            except (TypeError, re.error):
+                raise ConfigError('feeds.json entry "%s": match must be a valid regular expression.' % name)
+            entry["match"] = match
+        checked.append(entry)
     return checked
 
 

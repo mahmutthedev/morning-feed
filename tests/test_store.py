@@ -36,6 +36,17 @@ class MergeTests(unittest.TestCase):
         merge(archive, [article("a:2", "2026-12-06T09:00:00Z")], later + timedelta(hours=1))
         self.assertEqual(archive["items"]["a:2"]["surfaced"], iso(later))
 
+    def test_a_page_source_seen_for_the_first_time_shows_only_what_appears_later(self):
+        archive = empty()
+        old = dict(article("a:p1", None), source="Page", from_page=True)
+        merge(archive, [old], NOW)
+        self.assertEqual(archive["items"], {})
+        self.assertIn("Page", archive["sources"])
+        new = dict(article("a:p2", None), source="Page", from_page=True)
+        merge(archive, [old, new], NOW + timedelta(hours=6))
+        self.assertEqual(list(archive["items"]), ["a:p2"])
+        self.assertNotIn("from_page", archive["items"]["a:p2"])
+
     def test_a_new_sources_older_articles_keep_their_own_dates(self):
         archive = empty()
         merge(archive, [article("a:1", "2026-12-06T09:00:00Z")], NOW)
@@ -93,14 +104,14 @@ class MergeTests(unittest.TestCase):
 
 class LoadSaveTests(unittest.TestCase):
     def test_missing_file_loads_empty(self):
-        self.assertEqual(empty(), {"version": 1, "items": {}, "seen": {}})
+        self.assertEqual(empty(), {"version": 1, "items": {}, "seen": {}, "sources": {}})
 
     def test_corrupt_or_wrong_shaped_file_loads_empty(self):
         folder = Path(tempfile.mkdtemp())
         for name, content in (("a.json", "{not json"), ("b.json", "[1, 2]"), ("c.json", '{"items": []}'), ("d.json", "")):
             path = folder / name
             path.write_text(content, encoding="utf-8")
-            self.assertEqual(load_archive(path), {"version": 1, "items": {}, "seen": {}}, name)
+            self.assertEqual(load_archive(path), {"version": 1, "items": {}, "seen": {}, "sources": {}}, name)
 
     def test_round_trip(self):
         path = Path(tempfile.mkdtemp()) / "nested" / "archive.json"

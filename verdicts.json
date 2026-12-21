@@ -1327,6 +1327,46 @@
   "x:2134758004881031382": {
    "keep": true,
    "why": "Perplexity import feature launch"
+  },
+  "x:2134783114593587486": {
+   "keep": true,
+   "why": "ChatGPT usage and payment data"
+  },
+  "x:2134785460631486482": {
+   "keep": false,
+   "why": "own product video promo"
+  },
+  "x:2134808989376663829": {
+   "keep": false,
+   "why": "sarcasm about IBM Bob"
+  },
+  "x:2134814071832944755": {
+   "keep": true,
+   "why": "quoted OpenAI agent incident news"
+  },
+  "x:2134818701853794493": {
+   "keep": false,
+   "why": "one-liner without context"
+  },
+  "x:2134837737169846592": {
+   "keep": true,
+   "why": "argued opinion on Anthropic safety move"
+  },
+  "x:2134841360981393705": {
+   "keep": false,
+   "why": "YouTube channel banter"
+  },
+  "x:2134855153945903390": {
+   "keep": true,
+   "why": "Gemini memory import how-to"
+  },
+  "x:2134862377690743031": {
+   "keep": true,
+   "why": "ChatGPT advertiser growth data"
+  },
+  "x:2134876213780885931": {
+   "keep": true,
+   "why": "ChatGPT feature: images into products"
   }
  }
 }

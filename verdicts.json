@@ -1551,6 +1551,114 @@
   "x:2135155852067615217": {
    "keep": true,
    "why": "Google year-end research recap"
+  },
+  "x:2135162588564754508": {
+   "keep": false,
+   "why": "pricing wish, no information"
+  },
+  "x:2135163612939587815": {
+   "keep": true,
+   "why": "compiler performance demo"
+  },
+  "x:2135163825662177436": {
+   "keep": true,
+   "why": "Anthropic speed limit results"
+  },
+  "x:2135164718453260372": {
+   "keep": false,
+   "why": "one-liner on praise"
+  },
+  "x:2135171251631165842": {
+   "keep": false,
+   "why": "usage joke"
+  },
+  "x:2135173107208061132": {
+   "keep": true,
+   "why": "model adoption data"
+  },
+  "x:2135174002364805316": {
+   "keep": true,
+   "why": "Opus 5.6 game demo, review"
+  },
+  "x:2135179055028662577": {
+   "keep": true,
+   "why": "cryptography access pilot"
+  },
+  "x:2135203607033344110": {
+   "keep": false,
+   "why": "bare speed complaint"
+  },
+  "x:2135220045676478835": {
+   "keep": true,
+   "why": "Kimi model launch"
+  },
+  "x:2135224274512417104": {
+   "keep": true,
+   "why": "quoted Opus 5.6 agent demo"
+  },
+  "x:2135229615052554645": {
+   "keep": false,
+   "why": "promoting own product"
+  },
+  "x:2135240759611674964": {
+   "keep": true,
+   "why": "quoted GPT-Ada 3D demo"
+  },
+  "x:2135251028174152172": {
+   "keep": false,
+   "why": "own product"
+  },
+  "x:2135252134476283924": {
+   "keep": false,
+   "why": "dictation complaint"
+  },
+  "x:2135258593159164098": {
+   "keep": false,
+   "why": "vague model preference"
+  },
+  "x:2135271907008368828": {
+   "keep": false,
+   "why": "bare reaction"
+  },
+  "x:2135277548028547262": {
+   "keep": false,
+   "why": "one-liner"
+  },
+  "x:2135282394093744486": {
+   "keep": true,
+   "why": "Opus 5.6 review"
+  },
+  "x:2135324653845622826": {
+   "keep": true,
+   "why": "real usage cost figure"
+  },
+  "x:2135340331285754111": {
+   "keep": false,
+   "why": "sarcasm"
+  },
+  "x:2135344261591896449": {
+   "keep": false,
+   "why": "bare praise, no information"
+  },
+  "x:2135351759107469574": {
+   "keep": true,
+   "why": "quoted skills malware warning"
+  },
+  "x:2135363844763697366": {
+   "keep": false,
+   "why": "own product's homepage"
+  },
+  "x:2135379373309960493": {
+   "keep": true,
+   "why": "agent security research"
+  },
+  "x:2135407515081064800": {
+   "keep": true,
+   "why": "Claude feature launch"
+  },
+  "x:2135414645536292892": {
+   "keep": false,
+   "why": "housing musing, not AI news"
   }
  }
 }

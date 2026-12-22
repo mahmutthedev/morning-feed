@@ -163,7 +163,7 @@ def _techmeme_original(children: dict) -> Optional[str]:
             parser.close()
         except Exception:
             pass
-        for href, _ in parser.links:
+        for href, *_ in parser.links:
             parts = urlparse(href.strip())
             if parts.scheme in ("http", "https") and parts.netloc and not parts.netloc.endswith("techmeme.com"):
                 # Sharing links can carry a reader's token, so only a bare address keeps its query.
@@ -245,47 +245,81 @@ def parse_feed(data: bytes, feed: dict, now: datetime) -> List[dict]:
 
 
 class _Links(HTMLParser):
-    """Collects every <a href> on a page with the text inside it."""
+    """Collects every <a href> on a page with the text inside it, and the text of any heading inside it."""
+
+    _HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links: List[Tuple[str, str]] = []
-        self._open: List[list] = []
+        self.links: List[Tuple[str, str, str]] = []
+        self._open: List[dict] = []
         self._skipping = 0
+        self._heading = 0
+
+    def _space(self):
+        for link in self._open:
+            link["text"].append(" ")
+            link["heading"].append(" ")
 
     def handle_starttag(self, tag, attrs):
         if tag in _SKIPPED_TAGS:
             self._skipping += 1
         elif tag == "a":
-            self._open.append([dict(attrs).get("href") or "", []])
-        elif tag in _BLOCK_TAGS:
-            for link in self._open:
-                link[1].append(" ")
+            self._open.append({"href": dict(attrs).get("href") or "", "text": [], "heading": []})
+        else:
+            if tag in self._HEADINGS:
+                self._heading += 1
+            if tag in _BLOCK_TAGS:
+                self._space()
 
     def handle_endtag(self, tag):
         if tag in _SKIPPED_TAGS:
             self._skipping = max(0, self._skipping - 1)
         elif tag == "a" and self._open:
-            href, parts = self._open.pop()
-            self.links.append((href, " ".join("".join(parts).split())))
-        elif tag in _BLOCK_TAGS:
-            for link in self._open:
-                link[1].append(" ")
+            link = self._open.pop()
+            flat = lambda parts: " ".join("".join(parts).split())
+            self.links.append((link["href"], flat(link["text"]), flat(link["heading"])))
+        else:
+            if tag in self._HEADINGS:
+                self._heading = max(0, self._heading - 1)
+            if tag in _BLOCK_TAGS:
+                self._space()
 
     def handle_data(self, data):
         if not self._skipping:
             for link in self._open:
-                link[1].append(data)
+                link["text"].append(data)
+                if self._heading:
+                    link["heading"].append(data)
 
 
-_LEADING_DATE = re.compile(
-    r"^(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2},? \d{4}|\d{4}-\d{2}-\d{2})\s*[·|-]?\s*",
-    re.IGNORECASE)
+# Capitalised month names, also straight after other text ("FeaturedDec 21, 2026" when spans touch).
+_MONTH_DATE = re.compile(r"(?:(?<=[a-z])|\b)(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[a-zA-Z]*\.? (\d{1,2}),? (\d{4})")
+_ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+_READ_TIME = re.compile(r"\b\d+\s*(?:min|mins|minutes?)(?: read)?\b", re.IGNORECASE)
+_MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+
+
+def _date_in(text: str) -> Optional[str]:
+    """The first date written in a link's text ("Dec 21, 2026" or "2026-12-21"), as a day."""
+    found = _MONTH_DATE.search(text)
+    if found:
+        parts = (int(found.group(3)), _MONTHS.index(found.group(1).lower()) + 1, int(found.group(2)))
+    else:
+        found = _ISO_DATE.search(text)
+        if not found:
+            return None
+        parts = (int(found.group(1)), int(found.group(2)), int(found.group(3)))
+    try:
+        return datetime(*parts).strftime("%Y-%m-%dT00:00:00Z")
+    except ValueError:
+        return None
 
 
 def parse_page(data: bytes, feed: dict, now: datetime) -> List[dict]:
     """Read the article links off a page that has no feed (feed["links"] is the address they start with).
-    Such links carry no date: the archive dates each one by when it first appeared."""
+    A link whose text holds a date gets that date. One without a date is dated by when it first appeared,
+    and what is on the page the first time it is read counts as old."""
     parser = _Links()
     try:
         parser.feed(data.decode("utf-8", "replace"))
@@ -294,26 +328,32 @@ def parse_page(data: bytes, feed: dict, now: datetime) -> List[dict]:
         pass
     prefix = feed["links"]
     page = feed["url"].split("#")[0].rstrip("/")
-    titles: dict = {}
-    for href, text in parser.links:
+    found: dict = {}
+    for href, text, heading in parser.links:
         url = urljoin(feed["url"], href.strip()).split("#")[0]
         if not url.startswith(prefix) or url.rstrip("/") in (page, prefix.rstrip("/")):
             continue
-        text = _LEADING_DATE.sub("", text).strip()
-        if len(text) > len(titles.get(url, "")):
-            titles[url] = text
-        else:
-            titles.setdefault(url, text)
-    if not titles:
+        entry = found.setdefault(url, {"title": "", "published": None})
+        entry["published"] = entry["published"] or _date_in(text)
+        title = heading or " ".join(_READ_TIME.sub(" ", _ISO_DATE.sub(" ", _MONTH_DATE.sub(" ", text))).split())
+        if heading and not entry.get("heading"):
+            entry.update(title=heading, heading=True)
+        elif not entry.get("heading") and len(title) > len(entry["title"]):
+            entry["title"] = title
+    if not found:
         raise FeedError("no links starting with %s on the page" % prefix)
     items = []
-    for url, text in titles.items():
+    for url, entry in found.items():
+        text = entry["title"]
         title = _truncate(text, 200) if text else url.rstrip("/").rsplit("/", 1)[-1].replace("-", " ").capitalize()
         digest = hashlib.sha1((feed["name"] + "\n" + url.rstrip("/")).encode("utf-8")).hexdigest()
-        items.append({
+        item = {
             "id": "a:" + digest[:16], "kind": "article", "section": feed["section"], "source": feed["name"],
-            "title": title, "url": url, "summary": "", "image": None, "published": None, "from_page": True,
-        })
+            "title": title, "url": url, "summary": "", "image": None, "published": entry["published"],
+        }
+        if not entry["published"]:
+            item["from_page"] = True
+        items.append(item)
     return items
 
 

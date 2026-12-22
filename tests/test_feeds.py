@@ -198,13 +198,20 @@ PAGE_HTML = b"""<html><body><nav><a href="/safety/">Research and releases</a><a 
 
 
 class PageTests(unittest.TestCase):
-    def test_links_under_the_prefix_become_undated_articles(self):
+    def test_links_under_the_prefix_become_articles(self):
         items = parse_page(PAGE_HTML, PAGE, NOW)
-        self.assertEqual([(i["url"], i["title"]) for i in items], [
-            ("https://lab.example/safety/goal-drift/", "Unexpected goal drift"),
-            ("https://lab.example/safety/older-report/", "Older report"),
+        self.assertEqual([(i["url"], i["title"], i["published"]) for i in items], [
+            ("https://lab.example/safety/goal-drift/", "Unexpected goal drift", "2026-12-20T00:00:00Z"),
+            ("https://lab.example/safety/older-report/", "Older report", None),
         ])
-        self.assertTrue(all(i["published"] is None and i["from_page"] for i in items))
+        self.assertNotIn("from_page", items[0])
+        self.assertTrue(items[1]["from_page"])
+
+    def test_a_card_without_a_heading_loses_its_date_and_read_time_from_the_title(self):
+        html = b'<a href="/safety/opus/"><span>Featured</span><span>Dec 08, 2026</span> Getting the most out of Opus 16 minutes</a>'
+        items = parse_page(html, PAGE, NOW)
+        self.assertEqual((items[0]["title"], items[0]["published"]),
+                         ("Featured Getting the most out of Opus", "2026-12-08T00:00:00Z"))
 
     def test_a_page_without_matching_links_is_an_error(self):
         with self.assertRaises(FeedError):

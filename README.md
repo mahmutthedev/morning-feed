@@ -25,7 +25,7 @@ Edit [`feeds.json`](feeds.json). Each entry has a `name`, the `url` of an RSS or
 Two optional keys:
 
 - `"match"`: a regular expression (case ignored). Only entries whose title or summary fits it are kept. Used to take just the AI stories from broad sources such as Techmeme and Hacker News.
-- `"type": "page"` with `"links"`: for a site that has no feed. The page at `url` is read and every link on it that starts with `links` becomes an article, dated by when it first appeared. What is on the page the first time it is read counts as old and is not shown.
+- `"type": "page"` with `"links"`: for a site that has no feed. The page at `url` is read and every link on it that starts with `links` becomes an article. A link whose text holds a date ("Dec 21, 2026") gets that date; one without is dated by when it first appeared, and undated links on the page the first time it is read count as old and are not shown.
 
 ## Refresh it now
 

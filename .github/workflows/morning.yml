@@ -20,9 +20,10 @@ on:
     paths-ignore:
       - "**.md"
       - "docs/**"
-      # New noise-filter verdicts and the daily brief only rebuild the page (filter.yml), without collecting again.
+      # New noise-filter verdicts, the daily brief and the video topics only rebuild the page (filter.yml), without collecting again.
       - "verdicts.json"
       - "brief.json"
+      - "video_topics.json"
       # How the pages look only needs a rebuild as well.
       - "morning_feed/template*.html"
 

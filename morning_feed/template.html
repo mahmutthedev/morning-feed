@@ -153,6 +153,60 @@ body.watching .wrap { max-width: 76rem; }
 .outlier.big { background: var(--ink); color: #0D0D0E; }
 .vtile .stretch::after { border-radius: 14px; }
 
+/* Topics: the second view inside Videos. What the videos are about, and which ones cover the same thing */
+.tp-head { margin: 3.25rem 0 0; font: 800 clamp(1.6rem, 5.5vw, 2rem)/1.2 var(--round); letter-spacing: -0.015em; scroll-margin-top: 5rem; }
+.tp-head:first-child { margin-top: 1.5rem; }
+.tp-sub { margin: 0.4rem 0 1.2rem; max-width: 46rem; color: var(--soft); font-size: 1.12rem; line-height: 1.5; }
+.tp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(21rem, 100%), 1fr)); gap: 1rem; align-items: start; grid-auto-flow: dense; }
+.tp-group { padding: 1.3rem 1.35rem; background: var(--card); border-radius: 22px; box-shadow: var(--shadow); min-width: 0; }
+.tp-group.open { grid-column: 1 / -1; }
+.tp-group h3 { margin: 0.8rem 0 0; font: 700 1.4rem/1.25 var(--round); }
+.tp-group > p { margin: 0.6rem 0 0; max-width: 46rem; color: var(--body); font-size: 1.12rem; line-height: 1.5; }
+.tp-group:not(.open) > p { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tp-group .idea { padding: 0.9rem 1.1rem; border-radius: 14px; background: var(--tint); }
+.tp-group .idea b { display: block; font: 700 1rem var(--round); }
+.tp-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.7rem; }
+.tp-faces { display: flex; }
+.tp-faces .face { width: 2.1rem; height: 2.1rem; font-size: 0.9rem; box-shadow: 0 0 0 2.5px var(--card); }
+.tp-faces .face + .face { margin-left: -0.45rem; }
+.tp-meta { margin-top: 0.6rem; color: var(--soft); font-size: 1.02rem; }
+.tp-tag { padding: 0.2rem 0.7rem; border-radius: 999px; background: var(--tint); font: 600 0.95rem var(--round); white-space: nowrap; }
+.tp-tag.now { background: var(--ink); color: #0D0D0E; }
+.tp-tag.evergreen { background: none; box-shadow: inset 0 0 0 1.5px #6B6B72; }
+.tp-open { margin-top: 1rem; min-height: 2.75rem; padding: 0 1.2rem; border: 1.5px solid var(--line); border-radius: 999px; background: none; font: 600 1rem var(--round); }
+.tp-open:hover { border-color: #6B6B72; }
+.tp-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 0.8rem; }
+.tp-topics button { display: block; padding: 1rem 1.15rem; text-align: left; border: 1.5px solid var(--line); border-radius: 18px; background: var(--card); }
+.tp-topics button:hover { border-color: #6B6B72; }
+.tp-topics button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #0D0D0E; }
+.tp-topics b { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; font: 700 1.2rem/1.3 var(--round); }
+.tp-topics span.about { display: block; margin-top: 0.25rem; color: var(--soft); font-size: 1rem; line-height: 1.4; }
+.tp-topics [aria-pressed="true"] span.about { color: #48484E; }
+.tp-topics [aria-pressed="true"] .outlier { background: #0D0D0E; color: #FFFFFF; }
+.tp-tools { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.tp-tools .pills { flex: 1 1 100%; min-width: 0; }
+.tp-tools input, .tp-tools select { min-height: 3rem; padding: 0 1.1rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); font: 500 1.05rem var(--round); }
+.tp-tools input { flex: 1 1 15rem; min-width: 0; }
+.tp-tools input::placeholder { color: var(--soft); }
+.tp-rows { margin-top: 0.6rem; }
+.tp-row { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0.3rem 1.4rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.tp-row:first-child { border-top: 0; }
+.tp-row .shot { align-self: start; position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--tint); box-shadow: var(--shadow); }
+.tp-row .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tp-row .shot span { position: absolute; right: 0.45rem; bottom: 0.45rem; padding: 0.05rem 0.45rem; border-radius: 7px; background: rgb(13 13 14 / 0.88); font: 600 0.92rem var(--round); }
+.tp-row h4 { margin: 0; font: 700 1.25rem/1.32 var(--round); }
+.tp-row h4 a { text-decoration: none; }
+.tp-row h4 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.tp-row .sum { margin: 0.5rem 0 0.7rem; color: var(--body); font-size: 1.12rem; line-height: 1.5; }
+.tp-row details { margin-top: 0.6rem; }
+.tp-row summary { display: inline-flex; align-items: center; min-height: 2.75rem; cursor: pointer; font: 600 1.05rem var(--round); text-decoration: underline; text-decoration-color: #7C7C84; text-underline-offset: 4px; }
+.tp-row ol { margin: 0.2rem 0 0; padding: 0; list-style: none; }
+.tp-row li a { display: flex; gap: 0.9rem; padding: 0.55rem 0.7rem; margin: 0 -0.7rem; border-radius: 12px; text-decoration: none; font-size: 1.1rem; line-height: 1.45; }
+.tp-row li a:hover { background: var(--tint); }
+.tp-row li b { flex: none; min-width: 3.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tp-note { margin: 3rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 46rem; color: var(--soft); font-size: 1.05rem; }
+@media (max-width: 44rem) { .tp-row { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; } }
+
 /* The feed */
 main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
 .day { margin: 2.25rem 0 1rem; font: 700 1.5rem var(--round); letter-spacing: -0.005em; }
@@ -853,11 +907,14 @@ body.viewing { overflow: hidden; }
   var lead = null;
   ITEMS.forEach(function (item) { if (!lead && item.section === "briefing") { lead = item; } });
 
-  /* With tabs at the top (newpage.py adds them), the address says what to show: #posts, #videos or #articles. */
+  /* With tabs at the top (newpage.py adds them), the address says what to show: #posts, #videos, #topics (inside Videos) or #articles. */
   var TABS = document.querySelector(".which");
-  function askedFor() { var name = window.location.hash.slice(1); return ["posts", "videos", "articles"].indexOf(name) === -1 ? null : name; }
+  var HAS_TOPICS = !!(DATA.topics && DATA.topics.videos && DATA.topics.videos.length);
+  function topicsAsked() { return HAS_TOPICS && window.location.hash === "#topics"; }
+  function askedFor() { var name = window.location.hash.slice(1); if (name === "topics") { name = "videos"; } return ["posts", "videos", "articles"].indexOf(name) === -1 ? null : name; }
   var view = TABS ? askedFor() || "posts" : load("view", "all");
   if (["all", "articles", "posts", "videos"].indexOf(view) === -1 || (view === "videos" && !CHANNELS.length)) { view = "all"; }
+  var byTopic = view === "videos" && topicsAsked();
   var person = null;
   var channel = null;
   var shown = PAGE;
@@ -950,6 +1007,173 @@ body.viewing { overflow: hidden; }
     feed.appendChild(el("div", { class: "vgrid" }, all.map(function (pair) { return videoTile(pair.video, pair.entry); })));
   }
 
+  /* ---------- videos by topic (topics.py puts video_topics.json and the live numbers together) ---------- */
+
+  var LIVES = {
+    now: ["Time critical", "Tied to a launch or this week's news"],
+    season: ["Good for months", "Useful until the tools change"],
+    evergreen: ["Evergreen", "Still worth watching next year"]
+  };
+  var YOUNG = 7 * 86400000;
+  var picked = { topic: null, life: null, format: "", sort: "new", words: "", shown: 12, groups: 6 };
+  var openGroups = {};
+  var dayMonth = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
+
+  function channelOf(video) {
+    return CHANNELS.filter(function (entry) { return entry.handle === video.channel; })[0] || { handle: video.channel };
+  }
+  function inChannel(video) { return channel === null || String(video.channel).toLowerCase() === channel; }
+  /* The middle score of a set of videos. Videos under a week old are still collecting views, so they don't count. */
+  function usualScore(videos) {
+    var scores = videos.filter(function (video) { return typeof video.score === "number" && GENERATED - new Date(video.published) > YOUNG; })
+      .map(function (video) { return video.score; }).sort(function (a, b) { return a - b; });
+    if (scores.length < 3) { return null; }
+    var middle = Math.floor(scores.length / 2);
+    return scores.length % 2 ? scores[middle] : (scores[middle - 1] + scores[middle]) / 2;
+  }
+  function usualChip(videos) {
+    var chip = outlierChip(usualScore(videos));
+    if (chip) { chip.title = "The middle score of these videos, leaving out those under a week old"; }
+    return chip;
+  }
+  function lifeTag(life) { return LIVES[life] ? el("span", { class: "tp-tag " + life, title: LIVES[life][1], text: LIVES[life][0] }) : null; }
+  function clock(seconds) {
+    var hours = Math.floor(seconds / 3600), minutes = Math.floor(seconds / 60) % 60;
+    return (hours ? hours + ":" + pad(minutes) : minutes) + ":" + pad(Math.floor(seconds % 60));
+  }
+  function topicRow(video) {
+    var entry = channelOf(video);
+    var link = "https://www.youtube.com/watch?v=" + encodeURIComponent(video.id);
+    var image = el("img", { src: "https://i.ytimg.com/vi/" + encodeURIComponent(video.id) + "/hqdefault.jpg", alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+    image.addEventListener("error", function () { image.remove(); });
+    var facts = [entry.name || entry.handle, video.published ? dayMonth.format(new Date(video.published)) : ""];
+    if (typeof video.views === "number") { facts.push(compact(video.views) + " views"); }
+    var topicNames = DATA.topics.topics.filter(function (topic) { return video.topics.indexOf(topic.id) !== -1; }).map(function (topic) { return el("span", { class: "tp-tag", text: topic.name }); });
+    var points = video.points || [];
+    return el("article", { class: "tp-row" }, [
+      el("a", { class: "shot", href: link, target: "_blank", rel: "noopener noreferrer", tabindex: "-1", "aria-hidden": "true" }, [image, video.length ? el("span", { text: clock(video.length) }) : null]),
+      el("div", {}, [
+        el("h4", {}, [el("a", { href: link, target: "_blank", rel: "noopener noreferrer", text: video.title })]),
+        el("div", { class: "tp-line tp-meta" }, [el("span", { text: facts.filter(Boolean).join(" \u00b7 ") }), outlierChip(video.score)]),
+        el("p", { class: "sum", text: video.guessed ? "Not looked at yet. It is placed by its title for now." : video.summary }),
+        el("div", { class: "tp-line" }, [lifeTag(video.life), video.format ? el("span", { class: "tp-tag", text: video.format }) : null].concat(topicNames)),
+        points.length ? el("details", {}, [
+          el("summary", { text: "What's in it" }),
+          el("ol", {}, points.map(function (point) {
+            return el("li", {}, [el("a", { href: link + "&t=" + point[0] + "s", target: "_blank", rel: "noopener noreferrer" }, [el("b", { text: clock(point[0]) }), el("span", { text: point[1] })])]);
+          })),
+          video.look ? el("p", { class: "tp-meta", text: "On screen: " + video.look }) : null
+        ]) : null
+      ])
+    ]);
+  }
+  function groupCard(group, byVideo) {
+    var videos = group.videos.map(function (id) { return byVideo[id]; }).sort(function (a, b) { return (a.published || "").localeCompare(b.published || ""); });
+    var handles = videos.map(function (video) { return video.channel; }).filter(function (handle, index, all) { return all.indexOf(handle) === index; });
+    var first = dayMonth.format(new Date(videos[0].published)), last = dayMonth.format(new Date(videos[videos.length - 1].published));
+    var open = !!openGroups[group.id];
+    var card = el("section", { class: "tp-group" + (open ? " open" : "") }, [
+      el("div", { class: "tp-line" }, [
+        el("span", { class: "tp-faces", "aria-hidden": "true" }, handles.map(function (handle) { var entry = channelOf({ channel: handle }); return face(entry.name || handle, handle, entry.avatar); })),
+        lifeTag(group.life), usualChip(videos)
+      ]),
+      el("h3", { text: group.title }),
+      el("div", { class: "tp-meta", text: plural(handles.length, "channel") + " \u00b7 " + plural(videos.length, "video") + " \u00b7 " + (first === last ? first : first + " to " + last) }),
+      el("p", { text: group.text }),
+      open && group.try ? el("p", { class: "idea" }, [el("b", { text: "Your angle could be" }), group.try]) : null,
+      el("button", { type: "button", class: "tp-open", "aria-expanded": open ? "true" : "false", text: open ? "Close" : "Compare the " + videos.length + " videos", on: { click: function () {
+        openGroups[group.id] = !open;
+        var next = groupCard(group, byVideo);
+        card.replaceWith(next);
+        next.querySelector(".tp-open").focus({ preventScroll: true });
+        if (open || next.getBoundingClientRect().top < 0) { next.scrollIntoView({ block: "nearest" }); }
+      } } }),
+      open ? el("div", { class: "tp-rows" }, videos.map(topicRow)) : null
+    ]);
+    return card;
+  }
+  function renderTopics(feed) {
+    ticking = [];
+    var data = DATA.topics, byVideo = {};
+    data.videos.forEach(function (video) { byVideo[video.id] = video; });
+    var mine = data.videos.filter(inChannel);
+    var redraw = function () { var y = window.scrollY; renderFeed(); window.scrollTo(0, y); };
+
+    var groups = data.groups.filter(function (group) { return group.videos.some(function (id) { return inChannel(byVideo[id]); }); });
+    if (groups.length) {
+      feed.appendChild(el("h2", { class: "tp-head", text: "Same idea, several channels" }));
+      feed.appendChild(el("p", { class: "tp-sub", text: "Who made the same video, how each one did it, and an angle you could take. A score of 2.0\u00d7 means twice the views the channel normally gets." }));
+      feed.appendChild(el("div", { class: "tp-grid" }, groups.slice(0, picked.groups).map(function (group) { return groupCard(group, byVideo); })));
+      if (groups.length > picked.groups) {
+        feed.appendChild(el("button", { class: "more", type: "button", text: "Show all " + groups.length, on: { click: function () { picked.groups = 999; redraw(); } } }));
+      }
+    }
+
+    feed.appendChild(el("h2", { class: "tp-head", text: "Topics" }));
+    feed.appendChild(el("p", { class: "tp-sub", text: "Tap one to see its videos. The score shows how videos on it usually do." }));
+    feed.appendChild(el("div", { class: "tp-topics" }, data.topics.map(function (topic) {
+      var videos = mine.filter(function (video) { return video.topics.indexOf(topic.id) !== -1; });
+      if (!videos.length) { return null; }
+      return el("button", { type: "button", "aria-pressed": picked.topic === topic.id ? "true" : "false", on: { click: function () {
+        picked.topic = picked.topic === topic.id ? null : topic.id; picked.shown = 12;
+        redraw();
+        if (picked.topic) { byId("tp-videos").scrollIntoView(); }
+      } } }, [
+        el("b", {}, [topic.name, usualChip(videos)]),
+        el("span", { class: "about", text: plural(videos.length, "video") + ". " + topic.about + "." })
+      ]);
+    })));
+
+    var chosen = data.topics.filter(function (topic) { return topic.id === picked.topic; })[0];
+    feed.appendChild(el("h2", { class: "tp-head", id: "tp-videos", text: chosen ? chosen.name : "Every video" }));
+    var pool = chosen ? mine.filter(function (video) { return video.topics.indexOf(chosen.id) !== -1; }) : mine;
+    var results = el("div", {});
+    var lifeRow = el("div", { class: "pills" });
+    function drawResults() {
+      var words = picked.words.toLowerCase().split(/\s+/).filter(Boolean);
+      var list = pool.filter(function (video) {
+        if (picked.life && video.life !== picked.life) { return false; }
+        if (picked.format && video.format !== picked.format) { return false; }
+        if (!words.length) { return true; }
+        var text = [video.title, video.summary, channelOf(video).name].concat((video.points || []).map(function (point) { return point[1]; })).join(" ").toLowerCase();
+        return words.every(function (word) { return text.indexOf(word) !== -1; });
+      });
+      if (picked.sort === "score") { list.sort(function (a, b) { return (b.score || 0) - (a.score || 0); }); }
+      clear(results);
+      results.appendChild(el("div", { class: "tp-meta", role: "status", text: list.length ? plural(list.length, "video") : "No videos match. Try fewer filters." }));
+      results.appendChild(el("div", { class: "tp-rows" }, list.slice(0, picked.shown).map(topicRow)));
+      if (list.length > picked.shown) {
+        results.appendChild(el("button", { class: "more", type: "button", text: "Show more", on: { click: function () { picked.shown += 24; drawResults(); } } }));
+      }
+    }
+    function drawLives() {
+      clear(lifeRow);
+      [null, "now", "season", "evergreen"].forEach(function (life) {
+        var count = pool.filter(function (video) { return !life || video.life === life; }).length;
+        if (!count) { return; }
+        lifeRow.appendChild(el("button", { type: "button", title: life ? LIVES[life][1] : "", "aria-pressed": picked.life === life ? "true" : "false", text: (life ? LIVES[life][0] : "All") + " " + count, on: { click: function () {
+          picked.life = life; picked.shown = 12; drawLives(); drawResults();
+        } } }));
+      });
+    }
+    function select(label, key, options) {
+      return el("select", { "aria-label": label, on: { change: function (event) { picked[key] = event.target.value; picked.shown = 12; drawResults(); } } },
+        options.map(function (option) { return el("option", { value: option[0], text: option[1], selected: picked[key] === option[0] }); }));
+    }
+    var formats = mine.map(function (video) { return video.format; }).filter(function (name, index, all) { return name && all.indexOf(name) === index; }).sort();
+    if (picked.format && formats.indexOf(picked.format) === -1) { picked.format = ""; }
+    var search = el("input", { type: "search", placeholder: "Search what they cover", "aria-label": "Search the videos", on: { input: function (event) { picked.words = event.target.value; picked.shown = 12; drawResults(); } } });
+    search.value = picked.words;
+    if (picked.life && !pool.some(function (video) { return video.life === picked.life; })) { picked.life = null; }
+    drawLives(); drawResults();
+    feed.appendChild(el("div", { class: "tp-tools" }, [lifeRow, search,
+      select("Kind of video", "format", [["", "Every kind of video"]].concat(formats.map(function (name) { return [name, name]; }))),
+      select("Order", "sort", [["new", "Newest first"], ["score", "Best score first"]])]));
+    feed.appendChild(results);
+    feed.appendChild(el("p", { class: "tp-note", text: (data.written_at ? "Last sorted on " + dayMonth.format(new Date(data.written_at)) + ". " : "")
+      + "Claude sorts each video from its transcript, and writes the summaries and moments in its own words. Tap a time to hear that part on YouTube. Scores leave out videos under a week old where several are combined." }));
+  }
+
   function renderFeed() {
     var feed = byId("feed");
     document.body.classList.toggle("watching", view === "videos");
@@ -963,7 +1187,7 @@ body.viewing { overflow: hidden; }
         "It last updated on " + shortDay.format(GENERATED) + " at " + clockTime.format(GENERATED) + ". It should refresh every morning. Check the Morning feed run under Actions in the GitHub repository."));
     }
 
-    if (view === "videos") { renderVideos(feed); return; }
+    if (view === "videos") { if (byTopic) { renderTopics(feed); } else { renderVideos(feed); } return; }
 
     if (view === "posts") {
       if (!ACCOUNTS.length) {
@@ -1010,7 +1234,8 @@ body.viewing { overflow: hidden; }
     });
   }
   function openTab() {
-    view = askedFor() || "posts"; person = null; channel = null; shown = PAGE;
+    var stay = view === "videos" && askedFor() === "videos";   // between the list and the topics, the chosen channel stays
+    view = askedFor() || "posts"; byTopic = topicsAsked(); person = null; channel = stay ? channel : null; shown = PAGE;
     renderViews(); renderFeed(); backToTop();
   }
 
@@ -1018,7 +1243,15 @@ body.viewing { overflow: hidden; }
     var bar = byId("views");
     clear(bar);
     bar.hidden = !!TABS;
-    if (TABS) { renderTabs(); renderPeople(); return; }
+    if (TABS) {
+      if (view === "videos" && HAS_TOPICS) {
+        bar.hidden = false;
+        [["videos", "Latest", false], ["topics", "Topics", true]].forEach(function (pair) {
+          bar.appendChild(el("button", { type: "button", "aria-pressed": byTopic === pair[2] ? "true" : "false", text: pair[1], on: { click: function () { window.location.hash = pair[0]; } } }));
+        });
+      }
+      renderTabs(); renderPeople(); return;
+    }
     [["all", "Everything"], ["articles", "Articles"], ["posts", "Posts"]].forEach(function (pair) {
       bar.appendChild(el("button", { type: "button", "aria-pressed": view === pair[0] ? "true" : "false", text: pair[1], on: { click: function () {
         if (view === pair[0]) { return; }

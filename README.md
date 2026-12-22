@@ -6,6 +6,8 @@ One page, rebuilt every morning: the day's AI briefing, new articles from the la
 
 The latest briefing sits at the top. Three buttons switch between Everything, Articles and Posts, and under Posts you can pick one account. Set apart from those, Videos is one list of the latest 20 uploads from each YouTube channel in `youtube.json`, newest first, or one channel at a time. Each video shows its views, its outlier score (its views over the median of the channel's last 20, so 3× means three times the channel's usual), the channel's photo and subscriber count, and how long ago it went up, which the page keeps counting by itself.
 
+Inside Videos, Latest is that list and Topics sorts the same videos: ideas several channels covered, topics, how long a video stays useful, its kind, and short timed notes on what is in it. The sorting and the notes come from [`video_topics.json`](video_topics.json), written by Claude after reading each video's transcript (rules in [`docs/video-topics.md`](docs/video-topics.md)). The transcripts themselves are not published. A video that hasn't been read yet is placed by the words in its title.
+
 - An article card is one big link: tap it to open the article.
 - A post is read in full on the page: the whole text, the quoted post, photos (tap one to see it full size and swipe through the set) and video, which plays in place. The one button that leaves for X is "comments on X".
 - Every card carries a label saying where it comes from: Post (X), Article (a site's blog) or Briefing (the daily newsletter).
@@ -104,6 +106,7 @@ Tests: `python3 -m unittest discover -s tests`
 |---|---|
 | `morning_feed/feeds.py` | Fetch RSS and Atom feeds |
 | `morning_feed/xposts.py` | Run the Apify scraper, keep only posts from listed accounts |
+| `morning_feed/topics.py` | Sorts the videos by topic for the Topics view, from `video_topics.json` |
 | `morning_feed/youtube.py` | Latest videos from the channels in `youtube.json` |
 | `morning_feed/curate.py` | The noise filter: applies `verdicts.json`, lists posts that need a verdict |
 | `morning_feed/store.py` | The 14-day archive |

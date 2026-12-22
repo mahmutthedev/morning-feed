@@ -20,7 +20,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable, Mapping, Optional
 
-from . import curate, xapi, xposts, youtube
+from . import curate, topics, xapi, xposts, youtube
 from .config import ConfigError, load_config
 from .dates import iso, utc_now
 from .feeds import collect_feeds, fetch_url
@@ -140,6 +140,7 @@ def run(
             "accounts": config.accounts,
             "items": items,
             "videos": channels,
+            "topics": topics.check(topics.load(root / topics.FILE), channels, now),
             "report": report,
             "update_url": update_url(env),
             "noise_url": noise_url(env),
@@ -271,6 +272,7 @@ def refilter(root: Path, data_dir: Path, out_dir: Path, env: Optional[Mapping[st
         "accounts": config.accounts,
         "items": curate.shown(all_items),
         "videos": channels,
+        "topics": topics.check(topics.load(root / topics.FILE), channels, utc_now()),
         "report": report,
         "update_url": update_url(env),
         "noise_url": noise_url(env),

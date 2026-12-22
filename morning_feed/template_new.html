@@ -267,7 +267,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     var happened = story.happened ? "Happened " + story.happened + ". " : "";
     if (!first) { return happened || "Date not given"; }
     var last = dates.concat(first).reduce(function (a, b) { return new Date(b) > new Date(a) ? b : a; });
-    return happened + "Came out " + when(first) + (new Date(last) - new Date(first) > 36 * HOUR ? ". Latest update " + agoWords(last) : "");
+    return happened + "Came out " + when(first) + (dates.length > 1 && new Date(last) - new Date(first) > 36 * HOUR ? ". Latest update " + agoWords(last) : "");
   }
 
   /* ---------- reading a source without leaving ---------- */

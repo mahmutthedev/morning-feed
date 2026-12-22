@@ -3,7 +3,8 @@
 Mahmut asked on 22 Dec 2026 for a redesign that helps him follow AI news and plan videos and writing,
 kept apart so it is easy to undo. Twenty reviewers (ten Fable 5.2, ten Opus 5.6) looked at the page first.
 
-- `index.html` is the original page, with the tabs "Today | What to make | Original" at the top, in the same dark look since 22 Dec 2026.
+- `index.html` holds the tabs Posts and Videos, and the full list of articles (`#articles`). Mahmut dropped the
+  "Original" tab on 22 Dec 2026.
 - `new.html` is the New page: **Today** (grouped stories with an end) and **What to make** (video ideas,
   writing ideas, what is working on YouTube). Built by `morning_feed/newpage.py` from `template_new.html`.
 - **To undo it:** set `"new_page": false` in `settings.json`. The original is then published without the tabs.

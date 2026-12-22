@@ -231,3 +231,21 @@ class MatchTests(unittest.TestCase):
             b"<item><title>Bond sale</title><link>https://n.example/2</link></item></channel></rss>"))
         self.assertEqual([i["title"] for i in items], ["OpenAI report"])
         self.assertEqual(statuses[0]["items"], 1)
+
+
+class DigestTests(unittest.TestCase):
+    def test_a_days_entries_become_one_article(self):
+        feed = dict(RSS_FEED, digest=True)
+        xml = (b"<rss><channel>"
+               b"<item><title>One</title><link>https://c.example/log/one</link><pubDate>Mon, 14 Dec 2026 10:00:00 GMT</pubDate></item>"
+               b"<item><title>Two</title><link>https://c.example/log/two</link><pubDate>Mon, 14 Dec 2026 09:00:00 GMT</pubDate></item>"
+               b"<item><title>Three</title><link>https://c.example/log/three</link><pubDate>Mon, 14 Dec 2026 08:00:00 GMT</pubDate></item>"
+               b"<item><title>Solo</title><link>https://c.example/log/solo</link><pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate></item>"
+               b"</channel></rss>")
+        items, statuses = collect_feeds([feed], NOW, fetch=lambda url, timeout=20.0: xml)
+        self.assertEqual([(i["title"], i["url"]) for i in items], [
+            ("3 updates, 14 Dec: One; Two and 1 more", "https://c.example/log/"),
+            ("Solo", "https://c.example/log/solo"),
+        ])
+        self.assertEqual(items[0]["summary"], "One · Two · Three")
+        self.assertEqual(items[0]["published"], "2026-12-14T10:00:00Z")

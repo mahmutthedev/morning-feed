@@ -357,6 +357,34 @@ def parse_page(data: bytes, feed: dict, now: datetime) -> List[dict]:
     return items
 
 
+def digest_by_day(items: List[dict], feed: dict) -> List[dict]:
+    """Fold a busy feed (a changelog with ten small entries a day) into one article per day."""
+    days: dict = {}
+    for item in items:
+        if item.get("published"):
+            days.setdefault(item["published"][:10], []).append(item)
+    digests = []
+    for day, entries in days.items():
+        titles = [entry["title"] for entry in entries]
+        label = datetime.strptime(day, "%Y-%m-%d").strftime("%-d %b")
+        if len(titles) == 1:
+            title = titles[0]
+        else:
+            title = "%d updates, %s: %s" % (len(titles), label, "; ".join(titles[:2]))
+            if len(titles) > 2:
+                title += " and %d more" % (len(titles) - 2)
+        digest = hashlib.sha1((feed["name"] + "\n" + day).encode("utf-8")).hexdigest()
+        digests.append({
+            "id": "a:" + digest[:16], "kind": "article", "section": feed["section"], "source": feed["name"],
+            "title": title,
+            "url": entries[0]["url"] if len(entries) == 1 else entries[0]["url"].rstrip("/").rsplit("/", 1)[0] + "/",
+            "summary": _truncate(" · ".join(titles)),
+            "image": None,
+            "published": max(entry["published"] for entry in entries),
+        })
+    return digests
+
+
 def fetch_url(url: str, timeout: float = 20.0) -> bytes:
     request = urllib.request.Request(url, headers={
         "User-Agent": USER_AGENT,
@@ -419,6 +447,8 @@ def collect_feeds(
             if feed.get("match"):
                 wanted = re.compile(feed["match"], re.IGNORECASE)
                 parsed = [item for item in parsed if wanted.search(item["title"] + " " + item["summary"])]
+            if feed.get("digest"):
+                parsed = digest_by_day(parsed, feed)
         except FeedError as error:
             status["error"] = str(error)
         except Exception as error:  # one odd feed must not stop the morning's run

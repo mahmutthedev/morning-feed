@@ -5,6 +5,7 @@
   {"name": "Anthropic Engineering", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml"},
   {"name": "Anthropic Research", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml"},
   {"name": "claude.dev Blog", "section": "articles", "type": "page", "url": "https://claude.dev/", "links": "https://claude.dev/blog/"},
+  {"name": "Claude changelog", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude_changelog.xml", "digest": true},
   {"name": "Claude Blog", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude.xml"},
   {"name": "OpenAI", "section": "articles", "url": "https://openai.com/news/rss.xml"},
   {"name": "Google DeepMind", "section": "articles", "url": "https://deepmind.google/blog/rss.xml"},

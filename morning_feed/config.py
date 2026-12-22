@@ -164,6 +164,8 @@ def _check_feeds(feeds) -> List[dict]:
             except (TypeError, re.error):
                 raise ConfigError('feeds.json entry "%s": match must be a valid regular expression.' % name)
             entry["match"] = match
+        if feed.get("digest") is True:
+            entry["digest"] = True
         checked.append(entry)
     return checked
 

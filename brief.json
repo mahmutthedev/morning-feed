@@ -91,7 +91,8 @@
      "id": "x:2134814071832944755",
      "note": "The viral retelling"
     }
-   ]
+   ],
+   "happened": "17 to 19 December"
   },
   {
    "id": "voyager-gpt-ada",
@@ -219,7 +220,8 @@
      "id": "a:e598d48ca02bc6d6",
      "note": "The mid-2027 expectation"
     }
-   ]
+   ],
+   "happened": "over 14 days from 3 December"
   },
   {
    "id": "kimi-k3-2-flash",
@@ -354,7 +356,8 @@
      "id": "a:979efdda456ffa38",
      "note": "The resignation and the reasons"
     }
-   ]
+   ],
+   "happened": "in the week of 14 December"
   },
   {
    "id": "entry-level-jobs",
@@ -367,7 +370,8 @@
      "id": "a:c9e87ea45289103c",
      "note": "The data"
     }
-   ]
+   ],
+   "came_out": "2026-12-21"
   },
   {
    "id": "antigravity-mobile",
@@ -380,7 +384,8 @@
      "id": "a:550568ecc8742870",
      "note": "The launch, and where it is missing"
     }
-   ]
+   ],
+   "came_out": "2026-12-21"
   }
  ],
  "also": [
@@ -388,7 +393,7 @@
    "line": "Claimed, not confirmed here: a proof of the Birch and Swinnerton-Dyer conjecture",
    "sources": [
     {
-     "id": "x:2134463393884967064",
+     "id": "x:2134459705598894566",
      "note": ""
     }
    ]
@@ -400,7 +405,8 @@
      "id": "a:712b089814dbb72b",
      "note": ""
     }
-   ]
+   ],
+   "came_out": "2026-12-20"
   },
   {
    "line": "Micro1 agrees to buy the coding startup OpenHands for more than $100 million",
@@ -674,6 +680,7 @@
   "a:979efdda456ffa38": "Nanda led the team that studies what happens inside models, and is moving to METR. Nanda wants governments to set the pace of frontier AI and praised California's SB 27. One reason for the hurry: reading a model's written reasoning to catch problems may only stay useful for another 6 to 12 months.",
   "a:712b089814dbb72b": "Terence Tao writes after AI settled a famous question about the Navier-Stokes equations. His view is that mathematics has no end, so there will always be more for people to do. He keeps some of his own work free of AI, and is most concerned about what this means for graduate students.",
   "a:69ad05f12847e2ef": "In October Anthropic had about 43,000 agents running at once, against about 5,300 employees. Jobs lasting more than a week grew from 4% to 70% of the work, and teams of ten or more agents from 1% to 72%. The most active 10% of researchers peaked at 50 or more agents in a day. Bigger teams help, but not in proportion: a team of 20 sped work up 1.9 times, and a team of five 1.5 times.",
-  "a:f7956ab90b110c32": "Anthropic's advice for long Claude Code sessions: keep CLAUDE.md to things Claude can't learn from the code, and put firm rules in permissions, hooks and automatic checks instead. Run it in a sandbox, give it tests that define done, and have a fresh agent review the result. There is also a command that checks your instructions for leftovers."
+  "a:f7956ab90b110c32": "Anthropic's advice for long Claude Code sessions: keep CLAUDE.md to things Claude can't learn from the code, and put firm rules in permissions, hooks and automatic checks instead. Run it in a sandbox, give it tests that define done, and have a fresh agent review the result. There is also a command that checks your instructions for leftovers.",
+  "a:550568ecc8742870": "Google released the Antigravity app on Monday 21 December. From the phone you can start jobs on agents that run in the cloud, or connect to the version on your computer to review code, approve commands and comment on plans. Google had opened its cloud agents to free users a day earlier. Its separate coding agent, Jules, is being folded in and closes on December 31. Google has not said why Europe is left out."
  }
 }

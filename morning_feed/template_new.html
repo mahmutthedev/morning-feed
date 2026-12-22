@@ -259,13 +259,15 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     return plural(Math.floor(hours), "hour") + " ago";
   }
   function when(value) { return value && !isNaN(new Date(value)) ? dateWords(value) + ", " + agoWords(value) : ""; }
-  /* The first dated source is the event itself; a much later one means the story is still moving. */
-  function storyWhen(sources) {
-    var dates = sources.map(function (source) { return (CITED[source.id] || {}).date; }).filter(Boolean);
-    if (!dates.length) { return "Date not given"; }
-    var last = dates.reduce(function (a, b) { return new Date(b) > new Date(a) ? b : a; });
-    return new Date(last) - new Date(dates[0]) > 36 * HOUR
-      ? "Started " + dateWords(dates[0]) + ", latest news " + agoWords(last) : when(dates[0]);
+  /* When the news came out: the day the brief gives, or else the date of its first dated source. A much
+     later source means the story is still moving. "Happened" is for events reported some time afterwards. */
+  function storyWhen(story) {
+    var dates = story.sources.map(function (source) { return (CITED[source.id] || {}).date; }).filter(Boolean);
+    var first = story.came_out || dates[0];
+    var happened = story.happened ? "Happened " + story.happened + ". " : "";
+    if (!first) { return happened || "Date not given"; }
+    var last = dates.concat(first).reduce(function (a, b) { return new Date(b) > new Date(a) ? b : a; });
+    return happened + "Came out " + when(first) + (new Date(last) - new Date(first) > 36 * HOUR ? ". Latest update " + agoWords(last) : "");
   }
 
   /* ---------- reading a source without leaving ---------- */
@@ -422,7 +424,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       storyPicture(story.sources),
       first ? el("div", { class: "label", text: "Biggest story" }) : null,
       el("h3", { text: story.headline }),
-      el("span", { class: "when", text: storyWhen(story.sources) }),
+      el("span", { class: "when", text: storyWhen(story) }),
       el("p", { text: story.what }),
       fact("Why it matters:", story.why),
       fact("Keep in mind:", story.caveat),
@@ -445,7 +447,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
         holder.appendChild(panel);
       } else { panel.hidden = !panel.hidden; }
       button.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
-    } }, [el("span", {}, [el("b", { text: row.line }), el("span", { class: "when", text: [item.from, storyWhen(sources)].filter(Boolean).join(". ") })]),
+    } }, [el("span", {}, [el("b", { text: row.line }), el("span", { class: "when", text: [item.from, storyWhen(row)].filter(Boolean).join(". ") })]),
       el("span", { class: "mark", "aria-hidden": "true" })]);
     holder.appendChild(button);
     return holder;

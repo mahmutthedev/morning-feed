@@ -467,6 +467,12 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
         ]));
       }
     }
+    if (DATA.devlog && DATA.devlog.length) {
+      main.appendChild(el("section", {}, [
+        el("h2", { text: "From Claude's dev log" }),
+        el("ul", { class: "lines" }, DATA.devlog.map(function (item) { return lineLink(item, item.title || firstLine(item.text)); }))
+      ]));
+    }
     var gaps = DATA.posts_failed ? "X posts didn't load in the last update, so something may be missing."
       : DATA.missing_accounts ? plural(DATA.missing_accounts, "X account") + " couldn't be checked, so something may be missing." : "";
     var newer = brief && DATA.newer ? plural(DATA.newer, "newer item") + " came in after this was written." : "";

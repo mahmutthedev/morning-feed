@@ -166,6 +166,8 @@ def _check_feeds(feeds) -> List[dict]:
             entry["match"] = match
         if feed.get("digest") is True:
             entry["digest"] = True
+        if feed.get("devlog") is True:
+            entry["devlog"] = True
         checked.append(entry)
     return checked
 

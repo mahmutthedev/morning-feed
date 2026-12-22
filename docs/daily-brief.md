@@ -13,6 +13,10 @@ What the reviewers agreed on: one card per story instead of a card per post; a c
 sources; undated articles never count as today's news; no scores for new videos; nothing saved, timed, exported
 or charted.
 
+Today also lists the six newest entries from sources marked `"devlog": true` in `feeds.json` (Claude's changelog,
+the claude.dev blog) under "From Claude's dev log", whatever the brief says, so small releases are never missed.
+The brief can still make a story of one.
+
 ## How the brief gets there
 
 The scheduled Claude task that runs the noise filter each morning also writes `brief.json`. Pushing it starts

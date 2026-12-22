@@ -147,7 +147,17 @@ def coverage(words: List[str], rows: List[dict]) -> Optional[dict]:
     return {"channels": len(found), "of": len(channels), "words": words}
 
 
-def build_data(page_data: dict, brief: Optional[dict], preview: Callable[[List[dict]], dict] = lambda items: {}) -> dict:
+def devlog_sources(root: Path) -> set:
+    """Names of the sources marked "devlog": true in feeds.json (Claude's changelog, the claude.dev blog)."""
+    try:
+        feeds = json.loads((Path(root) / "feeds.json").read_text(encoding="utf-8"))
+        return {feed["name"] for feed in feeds if isinstance(feed, dict) and feed.get("devlog") is True and feed.get("name")}
+    except (OSError, ValueError, TypeError, KeyError):
+        return set()
+
+
+def build_data(page_data: dict, brief: Optional[dict], preview: Callable[[List[dict]], dict] = lambda items: {},
+               devlog: Optional[set] = None) -> dict:
     """preview takes the articles to be shown and returns {item id: {"image", "description"}}."""
     items = {item.get("id"): item for item in page_data.get("items") or [] if isinstance(item, dict)}
     now = parse_date(page_data.get("generated_at"))
@@ -180,6 +190,9 @@ def build_data(page_data: dict, brief: Optional[dict], preview: Callable[[List[d
         "newer": newer,
         "latest": [slim(item) for item in sorted(dated, key=lambda i: str(i["published"]), reverse=True)
                    if item.get("kind") == "article"][:8],
+        # The newest dev log entries show on Today whatever the brief says, so small releases are never missed.
+        "devlog": [slim(item) for item in sorted(dated, key=lambda i: str(i["published"]), reverse=True)
+                   if item.get("kind") == "article" and item.get("source") in (devlog or set())][:6],
         "youtube": best_videos(scored),
         "missing_accounts": len(x.get("not_checked") or []),
         "posts_failed": bool(x.get("configured") and not x.get("ok")),
@@ -218,7 +231,7 @@ def add_new_page(page: str, page_data: dict, settings: dict, root: Path, data_di
             return {ref: {"image": images.get(url), "description": (cache.get(url) or {}).get("description")}
                     for ref, url in address.items()}
 
-        data = build_data(page_data, briefs.load(Path(root) / briefs.FILE), preview)
+        data = build_data(page_data, briefs.load(Path(root) / briefs.FILE), preview, devlog_sources(root))
         switched = add_switch(page)
         target.write_text(render_new_page(data), encoding="utf-8")
         return switched

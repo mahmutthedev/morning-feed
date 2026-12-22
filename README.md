@@ -28,6 +28,7 @@ Two optional keys:
 
 - `"match"`: a regular expression (case ignored). Only entries whose title or summary fits it are kept. Used to take just the AI stories from broad sources such as Techmeme and Hacker News.
 - `"digest": true`: folds a busy feed into one article per day ("9 updates, 21 Dec: …"), so a changelog does not crowd out the articles.
+- `"devlog": true`: the newest entries also show on the New page's Today, under "From Claude's dev log".
 - `"type": "page"` with `"links"`: for a site that has no feed. The page at `url` is read and every link on it that starts with `links` becomes an article. A link whose text holds a date ("Dec 21, 2026") gets that date; one without is dated by when it first appeared, and undated links on the page the first time it is read count as old and are not shown.
 
 ## Refresh it now

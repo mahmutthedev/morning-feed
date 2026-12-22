@@ -240,6 +240,23 @@ class VideoTests(unittest.TestCase):
         self.assertEqual(newpage.coverage(["Opus"], rows), {"channels": 1, "of": 2, "words": ["Opus"]})
 
 
+class DevlogTests(unittest.TestCase):
+    def test_newest_dev_log_entries_show_on_today_whatever_the_brief_says(self):
+        def art(ident, source, day):
+            return {"id": ident, "kind": "article", "source": source, "title": ident, "url": "https://a.example/" + ident,
+                    "published": "2026-12-%02dT00:00:00Z" % day}
+        items = [art("a:log%d" % n, "Claude changelog", 8 + n) for n in range(8)] + [art("a:other", "OpenAI", 15)]
+        data = newpage.build_data({"generated_at": "2026-12-16T06:00:00Z", "items": items}, None,
+                                  devlog={"Claude changelog"})
+        self.assertEqual([row["id"] for row in data["devlog"]], ["a:log7", "a:log6", "a:log5", "a:log4", "a:log3", "a:log2"])
+
+    def test_devlog_sources_come_from_feeds_json(self):
+        root = Path(tempfile.mkdtemp())
+        (root / "feeds.json").write_text(json.dumps([{"name": "Log", "devlog": True}, {"name": "News"}]), encoding="utf-8")
+        self.assertEqual(newpage.devlog_sources(root), {"Log"})
+        self.assertEqual(newpage.devlog_sources(root / "missing"), set())
+
+
 class TemplateTests(unittest.TestCase):
     def test_new_page_is_self_contained_and_locked_down(self):
         page = newpage.TEMPLATE.read_text(encoding="utf-8")

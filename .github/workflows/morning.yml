@@ -20,8 +20,9 @@ on:
     paths-ignore:
       - "**.md"
       - "docs/**"
-      # New noise-filter verdicts only rebuild the page (filter.yml), without collecting again.
+      # New noise-filter verdicts and the daily brief only rebuild the page (filter.yml), without collecting again.
       - "verdicts.json"
+      - "brief.json"
 
 permissions:
   contents: write

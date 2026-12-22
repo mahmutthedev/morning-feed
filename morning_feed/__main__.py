@@ -24,6 +24,7 @@ from . import curate, xapi, xposts, youtube
 from .config import ConfigError, load_config
 from .dates import iso, utc_now
 from .feeds import collect_feeds, fetch_url
+from .newpage import add_new_page
 from .site import render_page
 from .store import items_newest_first, load_archive, merge, save_archive
 
@@ -130,7 +131,7 @@ def run(
             "filter": filter_status,
             "archive": dict(stats, total=len(all_items)),
         }
-        page = render_page({
+        page_data = {
             "title": settings["title"],
             "generated_at": iso(now),
             "published_at": report["published_at"],
@@ -140,8 +141,9 @@ def run(
             "report": report,
             "update_url": update_url(env),
             "noise_url": noise_url(env),
-        })
+        }
         out_dir.mkdir(parents=True, exist_ok=True)
+        page = add_new_page(render_page(page_data), page_data, settings, root, out_dir, log)
         (out_dir / "index.html").write_text(page, encoding="utf-8")
         (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         (out_dir / ".nojekyll").write_text("", encoding="utf-8")
@@ -260,7 +262,7 @@ def refilter(root: Path, data_dir: Path, out_dir: Path, env: Optional[Mapping[st
     report["published_at"] = iso(utc_now())
     generated = report.get("generated_at") or report["published_at"]
     channels = _load_videos(data_dir / "youtube.json")
-    page = render_page({
+    page_data = {
         "title": config.settings["title"],
         "generated_at": generated,
         "published_at": report["published_at"],
@@ -270,8 +272,9 @@ def refilter(root: Path, data_dir: Path, out_dir: Path, env: Optional[Mapping[st
         "report": report,
         "update_url": update_url(env),
         "noise_url": noise_url(env),
-    })
+    }
     out_dir.mkdir(parents=True, exist_ok=True)
+    page = add_new_page(render_page(page_data), page_data, config.settings, root, out_dir, log)
     (out_dir / "index.html").write_text(page, encoding="utf-8")
     (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")

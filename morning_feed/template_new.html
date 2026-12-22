@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFDDBA">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FFE3C2'/%3E%3Ccircle cx='16' cy='17' r='7' fill='%23FF8A3D'/%3E%3C/svg%3E">
+<title>__PAGE_TITLE__</title>
+<script>try { localStorage.setItem("mf:page", "new"); } catch (error) { /* not remembered */ }</script>
+<style>
+:root {
+  --bg: #FFF9F1; --card: #FFFFFF; --ink: #2A211A; --body: #54463A; --soft: #75695E; --line: #EFE4D5; --tint: #FBF4EA;
+  --link: #1F6FEB; --warm: #A8420A;
+  --round: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --plain: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow: 0 1px 2px rgb(74 48 20 / 0.05), 0 8px 24px rgb(74 48 20 / 0.07);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); background-color: var(--bg);
+  background-image: linear-gradient(180deg, #FFD7B0 0%, #FFEFC8 46%, #FFF9F1 100%); background-repeat: no-repeat; background-size: 100% 27rem;
+  font: 400 1.0625rem/1.55 var(--plain); overflow-wrap: break-word; -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+.wrap { max-width: 66rem; margin: 0 auto; padding: 0 1rem; }
+
+.which { padding-top: 1rem; }
+.which div { display: inline-flex; gap: 0.2rem; padding: 0.25rem; border-radius: 999px; background: rgb(255 255 255 / 0.62); }
+.which a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.15rem; border-radius: 999px; font: 600 1rem var(--round); text-decoration: none; }
+.which a[aria-current] { background: var(--ink); color: #fff; }
+
+.hello { padding-top: 2.25rem; padding-bottom: 1.25rem; }
+.hello h1 { font: 800 clamp(2.4rem, 8vw, 3.4rem)/1.05 var(--round); letter-spacing: -0.02em; }
+.hello p { margin-top: 0.6rem; font-size: 1.1rem; color: #6A5846; }
+
+.tabs { position: sticky; top: 0; z-index: 10; padding: 0.75rem 0; }
+.tabs.stuck { background: rgb(255 249 241 / 0.94); box-shadow: 0 1px 0 var(--line); }
+.tabs .wrap { display: flex; gap: 0.6rem; }
+.tabs button { min-height: 3rem; padding: 0 1.4rem; border-radius: 999px; border: 1.5px solid var(--line); background: var(--card); font: 600 1.06rem var(--round); white-space: nowrap; }
+.tabs button:hover { border-color: #D9C8B2; }
+.tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+main { min-height: 60vh; padding-bottom: 3rem; }
+section { margin-top: 3.25rem; }
+section:first-child { margin-top: 1.25rem; }
+section > h2 { font: 700 1.55rem/1.25 var(--round); letter-spacing: -0.01em; }
+section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 44rem; }
+.say { margin-top: 1rem; padding: 1.1rem 1.35rem; border-radius: 18px; background: #FFF2D6; color: #5D4E3E; }
+
+.card { background: var(--card); border-radius: 22px; box-shadow: var(--shadow); padding: 1.6rem 1.6rem 1.35rem; min-width: 0; }
+.card h3 { font: 700 1.35rem/1.28 var(--round); letter-spacing: -0.012em; }
+.card p { margin-top: 0.6rem; color: var(--body); max-width: 44rem; }
+.card p b { color: var(--ink); font-weight: 600; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; margin-top: 1.25rem; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: start; margin-top: 1.25rem; }
+
+/* The one thing to read if there is only time for one */
+.big { background: linear-gradient(135deg, #FFF3CC 0%, #FFE0C4 100%); padding: 2.1rem 2.1rem 1.6rem; }
+.big .label { color: #7A3608; font: 700 1rem var(--round); }
+.big h3 { margin-top: 0.4rem; font: 800 clamp(1.7rem, 5vw, 2.4rem)/1.14 var(--round); letter-spacing: -0.02em; max-width: 21em; }
+.big p { font-size: 1.12rem; color: #4C3F33; }
+
+.acts { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin-top: 0.75rem; }
+.acts button { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font: 600 1rem var(--round); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: #D9B48F; }
+.acts button:hover { text-decoration-color: currentColor; }
+
+.sources { list-style: none; margin-top: 0.35rem; border-top: 1.5px solid rgb(120 80 40 / 0.14); }
+.sources li + li { border-top: 1px solid rgb(120 80 40 / 0.1); }
+.sources a { display: block; min-height: 2.75rem; padding: 0.7rem 0; text-decoration: none; line-height: 1.4; }
+.sources a:hover b { text-decoration: underline; text-underline-offset: 2px; }
+.sources b { font-weight: 600; }
+.sources span { color: var(--soft); }
+.big .sources span { color: #6A5846; }
+
+.lines { list-style: none; margin-top: 0.75rem; }
+.lines li + li { border-top: 1px solid var(--line); }
+.lines a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.25rem; padding: 0.85rem 0; text-decoration: none; font-size: 1.08rem; }
+.lines a:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.lines b { font-weight: 500; }
+.lines span { color: var(--soft); font-size: 0.97rem; }
+
+.end { margin-top: 3.5rem; text-align: center; }
+.end h2 { font: 700 1.55rem/1.25 var(--round); }
+.end p { margin-top: 0.4rem; color: var(--soft); }
+.end .go { display: inline-flex; align-items: center; min-height: 3rem; margin-top: 1.1rem; padding: 0 1.5rem; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font: 600 1.05rem var(--round); text-decoration: none; }
+
+.end .full { display: inline-block; padding: 0.6rem; text-underline-offset: 3px; }
+
+/* Ideas */
+.idea .gap { margin-top: 0.9rem; color: #1E6B30; font-weight: 600; }
+.idea .gap.some { color: var(--soft); font-weight: 500; }
+.idea .form { color: #7A5600; font: 700 0.97rem var(--round); }
+.idea .form + h3 { margin-top: 0.3rem; }
+.closest { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0.9rem; align-items: center; margin-top: 1rem; text-decoration: none; }
+.closest small { display: block; color: var(--soft); font-size: 0.95rem; }
+.closest b { font-weight: 600; line-height: 1.35; display: block; }
+.closest:hover b, .tile:hover b { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Videos on the followed channels */
+.shot { display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #F4E8D8; }
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tile { display: block; text-decoration: none; min-width: 0; }
+.tile .shot { border-radius: 16px; box-shadow: var(--shadow); }
+.tile .score { display: block; margin-top: 0.75rem; color: #1E6B30; font: 700 1.15rem var(--round); }
+.tile b { display: block; margin-top: 0.15rem; font: 600 1.06rem/1.35 var(--round); }
+.tile small { display: block; margin-top: 0.25rem; color: var(--soft); font-size: 0.95rem; }
+.sub { margin-top: 2rem; font: 700 1.15rem var(--round); }
+
+@media (max-width: 56rem) { .three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 44rem) {
+  .pair, .three { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 1.35rem 1.25rem 1.05rem; }
+  .big { padding: 1.5rem 1.35rem 1.15rem; }
+  .hello { padding-top: 1.75rem; }
+  .tiles { gap: 1rem; }
+  .tiles .tile { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0 0.95rem; align-items: start; }
+  .tiles .tile .score { margin-top: 0; }
+}
+</style>
+</head>
+<body>
+
+<nav class="which wrap" aria-label="Page version"><div><a href="./?page=original">Original</a><a href="new.html" aria-current="page">New</a></div></nav>
+
+<header class="hello wrap">
+  <h1 id="greeting">Good morning</h1>
+  <p id="status"></p>
+</header>
+
+<nav class="tabs" aria-label="What to show"><div class="wrap" id="tabs"></div></nav>
+
+<main class="wrap" id="main"><noscript>This page needs JavaScript. The original page is one tap away, above.</noscript></main>
+
+<script id="feed-data" type="application/json">__FEED_DATA__</script>
+<script>
+(function () {
+  "use strict";
+
+  var DATA = JSON.parse(document.getElementById("feed-data").textContent);
+  var CITED = DATA.cited || {};
+  var YOUTUBE = DATA.youtube || { rising: [], proven: [] };
+  var NOW = new Date();
+  var HOUR = 3600000;
+  var FRESH_HOURS = 26, KEEP_HOURS = 60;   // a brief older than that is shown with a warning, then not at all
+
+  function byId(id) { return document.getElementById(id); }
+  function el(tag, props, children) {
+    var node = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (key) {
+      var value = props[key];
+      if (value === null || value === undefined || value === false) { return; }
+      if (key === "text") { node.textContent = value; }
+      else if (key === "class") { node.className = value; }
+      else if (key === "click") { node.addEventListener("click", value); }
+      else { node.setAttribute(key, value === true ? "" : value); }
+    });
+    (children || []).forEach(function (child) {
+      if (child) { node.appendChild(typeof child === "string" ? document.createTextNode(child) : child); }
+    });
+    return node;
+  }
+  function safeUrl(value) {
+    try {
+      var parsed = new URL(value);
+      return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : null;
+    } catch (error) { return null; }
+  }
+  function out(href, className, children, label) {
+    var safe = safeUrl(href);
+    return safe ? el("a", { class: className, href: safe, target: "_blank", rel: "noopener noreferrer", "aria-label": label }, children)
+      : el("span", { class: className }, children);
+  }
+  function plural(count, one, many) { return count + " " + (count === 1 ? one : many || one + "s"); }
+  function compact(number) {
+    if (number >= 1e6) { return (number / 1e6).toFixed(1).replace(/\.0$/, "") + "M"; }
+    if (number >= 1e3) { return Math.round(number / 1e3) + "K"; }
+    return String(number);
+  }
+
+  var longDay = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  var weekday = new Intl.DateTimeFormat("en-GB", { weekday: "long" });
+  var clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" });
+  function dayStart(date) { return new Date(date.getFullYear(), date.getMonth(), date.getDate()); }
+  function dayWord(date) {
+    var days = Math.round((dayStart(NOW) - dayStart(date)) / (24 * HOUR));
+    return days <= 0 ? "today" : days === 1 ? "yesterday" : days < 7 ? "on " + weekday.format(date) : "on " + longDay.format(date);
+  }
+
+  var brief = DATA.brief;
+  var written = brief ? new Date(brief.written_at) : null;
+  var age = brief ? (NOW - written) / HOUR : Infinity;
+  if (age > KEEP_HOURS) { brief = null; }
+  var late = !!brief && age > FRESH_HOURS;
+
+  /* ---------- shared pieces ---------- */
+
+  function sourceList(sources) {
+    return el("ul", { class: "sources" }, sources.map(function (source) {
+      var item = CITED[source.id];
+      if (!item) { return null; }
+      return el("li", {}, [out(item.url, null, [
+        el("b", { text: item.from || "Source" }), " ",
+        el("span", { text: source.note || item.text })
+      ])]);
+    }));
+  }
+
+  /* A line of text buttons; each opens its own part right below. */
+  function opener(label, closeLabel, build) {
+    var panel = null;
+    var button = el("button", { type: "button", "aria-expanded": "false", text: label, click: function () {
+      if (!panel) { panel = build(); button.parentNode.after(panel); }
+      else { panel.hidden = !panel.hidden; }
+      button.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
+      button.textContent = panel.hidden ? label : closeLabel;
+    } });
+    return button;
+  }
+  function fact(label, text) { return text ? el("p", {}, [el("b", { text: label + " " }), text]) : null; }
+
+  function picture(url) {
+    var frame = el("span", { class: "shot" });
+    var safe = safeUrl(url);
+    if (safe) {
+      var image = el("img", { src: safe, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+      image.addEventListener("error", function () { image.remove(); });
+      frame.appendChild(image);
+    }
+    return frame;
+  }
+  function times(score) { return (score >= 10 ? Math.round(score) : score.toFixed(1).replace(/\.0$/, "")) + "×"; }
+  function scoreWords(video) {
+    if (typeof video.score !== "number") { return ""; }
+    if (video.young && video.score < 1.5) { return "Too early to score"; }
+    return times(video.score) + " the channel's usual views";
+  }
+  function videoAge(days) {
+    if (typeof days !== "number") { return ""; }
+    if (days < 1) { return "less than a day old"; }
+    return days < 14 ? plural(days, "day") + " old" : plural(Math.floor(days / 7), "week") + " old";
+  }
+
+  /* ---------- Today ---------- */
+
+  function ideasFrom(story) {
+    return brief.videos.concat(brief.writing).filter(function (idea) { return story.id && idea.story === story.id; }).length;
+  }
+  function storyCard(story, first) {
+    var ideas = ideasFrom(story);
+    return el("article", { class: "card" + (first ? " big" : "") }, [
+      first ? el("div", { class: "label", text: "Biggest story" }) : null,
+      el("h3", { text: story.headline }),
+      el("p", { text: story.what }),
+      fact("Why it matters:", story.why),
+      fact("Keep in mind:", story.caveat),
+      el("div", { class: "acts" }, [
+        opener("Read the " + plural(story.sources.length, "source"), "Hide the sources", function () { return sourceList(story.sources); }),
+        ideas ? el("button", { type: "button", text: "See " + (ideas === 1 ? "the idea" : "the " + ideas + " ideas") + " from this", click: function () { show("make"); } }) : null
+      ])
+    ]);
+  }
+  function lineLink(item, text) {
+    return el("li", {}, [out(item.url, null, [el("b", { text: text }), el("span", { text: item.from || "" })])]);
+  }
+
+  function renderToday(main) {
+    if (!brief) {
+      main.appendChild(el("section", {}, [
+        el("p", { class: "say", text: "Today's stories haven't been written yet. Until they are, here are the newest articles, as they came in." }),
+        el("ul", { class: "lines" }, DATA.latest.map(function (item) { return lineLink(item, item.text); }))
+      ]));
+    } else {
+      main.appendChild(el("section", {}, [
+        late ? el("p", { class: "say", style: "margin-bottom:1.25rem", text: "Today's stories aren't ready yet. These were written " + dayWord(written) + "." }) : null,
+        brief.stories.length ? storyCard(brief.stories[0], true) : null,
+        el("div", { class: "pair" }, brief.stories.slice(1).map(function (story) { return storyCard(story, false); }))
+      ]));
+      if (brief.also.length) {
+        main.appendChild(el("section", {}, [
+          el("h2", { text: "Also worth knowing" }),
+          el("ul", { class: "lines" }, brief.also.map(function (row) { return lineLink(CITED[row.sources[0].id] || {}, row.line); }))
+        ]));
+      }
+    }
+    var gaps = DATA.posts_failed ? "X posts didn't load in the last update, so something may be missing."
+      : DATA.missing_accounts ? plural(DATA.missing_accounts, "X account") + " couldn't be checked, so something may be missing." : "";
+    var newer = brief && DATA.newer ? plural(DATA.newer, "newer item") + " came in after this was written." : "";
+    main.appendChild(el("div", { class: "end" }, [
+      el("h2", { text: brief && !late ? "That's the important news" : "The full feed has everything" }),
+      gaps || newer ? el("p", { text: [gaps, newer].filter(Boolean).join(" ") }) : null,
+      el("button", { type: "button", class: "go", text: "See what you could make", click: function () { show("make"); } }),
+      el("p", {}, [el("a", { class: "full", href: "./?page=original", text: "Open the full feed" })])
+    ]));
+  }
+
+  /* ---------- What to make ---------- */
+
+  function gapLine(coverage) {
+    if (!coverage) { return null; }
+    var none = coverage.channels === 0;
+    return el("p", { class: "gap" + (none ? "" : " some"), text: none
+      ? "None of the " + coverage.of + " channels you follow has this in a title yet"
+      : coverage.channels + " of the " + coverage.of + " channels you follow " + (coverage.channels === 1 ? "has" : "have") + " this in a title" });
+  }
+  function closest(id) {
+    var video = CITED[id];
+    if (!video) { return null; }
+    return out(video.url, "closest", [picture(video.thumb), el("span", {}, [
+      el("small", { text: "Closest video so far" }), el("b", { text: video.title }),
+      el("small", { text: video.channel + (scoreWords(video) ? ". " + scoreWords(video) : "") })
+    ])]);
+  }
+  function videoIdea(idea, first) {
+    return el("article", { class: "card idea" + (first ? " big" : "") }, [
+      first ? el("div", { class: "label", text: "Make this one first" }) : null,
+      el("h3", { text: idea.title }),
+      el("p", { text: idea.angle }),
+      fact("Why now:", idea.why_now),
+      gapLine(idea.coverage),
+      el("div", { class: "acts" }, [opener("Sources and risks", "Hide sources and risks", function () {
+        return el("div", {}, [fact("Watch out:", idea.risk), idea.like ? closest(idea.like) : null, el("div", { style: "height:1rem" }), sourceList(idea.sources)]);
+      })])
+    ]);
+  }
+  function writingIdea(idea) {
+    return el("article", { class: "card idea" }, [
+      el("div", { class: "form", text: idea.format }),
+      el("h3", { text: idea.claim }),
+      el("p", { text: idea.angle }),
+      el("div", { class: "acts" }, [opener("Sources and the other side", "Hide", function () {
+        return el("div", {}, [fact("Why now:", idea.why_now), fact("Best argument against:", idea.objection), fact("Check first:", idea.check),
+          el("div", { style: "height:1rem" }), sourceList(idea.sources)]);
+      })])
+    ]);
+  }
+  function tile(video) {
+    var facts = [video.channel, typeof video.views === "number" ? compact(video.views) + " views" : "", videoAge(video.days)].filter(Boolean).join(", ");
+    return out(video.url, "tile", [picture(video.thumb), el("span", {}, [
+      el("span", { class: "score", text: typeof video.score === "number" ? times(video.score) + " usual views" : "" }),
+      el("b", { text: video.title }), el("small", { text: facts })
+    ])]);
+  }
+
+  function renderMake(main) {
+    if (!brief || (!brief.videos.length && !brief.writing.length)) {
+      main.appendChild(el("section", {}, [el("p", { class: "say", text: "No new ideas yet. They are written each morning after the news comes in. What is working on YouTube is below." })]));
+    } else {
+      if (brief.videos.length) {
+        main.appendChild(el("section", {}, [
+          el("h2", { text: "Videos you could make" }),
+          late ? el("p", { class: "say", text: "Today's ideas aren't ready yet. These were written " + dayWord(written) + "." }) : null,
+          el("div", { style: "margin-top:1.1rem" }, [videoIdea(brief.videos[0], true)]),
+          el("div", { class: "pair" }, brief.videos.slice(1).map(function (idea) { return videoIdea(idea, false); }))
+        ]));
+      }
+      if (brief.writing.length) {
+        main.appendChild(el("section", {}, [
+          el("h2", { text: "Things you could write" }),
+          el("p", { class: "under", text: "Each one is a claim somebody could disagree with." }),
+          el("div", { class: "three" }, brief.writing.map(writingIdea))
+        ]));
+      }
+    }
+    if (YOUTUBE.rising.length || YOUTUBE.proven.length) {
+      var pattern = brief && brief.pattern;
+      main.appendChild(el("section", {}, [
+        el("h2", { text: "What is working on YouTube" }),
+        el("p", { class: "under", text: "From the channels you follow, compared with each channel's usual views." }),
+        YOUTUBE.rising.length ? el("h3", { class: "sub", text: "Taking off this week" }) : null,
+        YOUTUBE.rising.length ? el("div", { class: "three tiles" }, YOUTUBE.rising.map(tile)) : null,
+        YOUTUBE.proven.length ? el("h3", { class: "sub", text: "Biggest hits of the last two months" }) : null,
+        YOUTUBE.proven.length ? el("div", { class: "three tiles" }, YOUTUBE.proven.map(tile)) : null,
+        pattern ? el("div", { class: "card", style: "margin-top:1.75rem" }, [
+          el("h3", { text: "A pattern worth borrowing" }), el("p", { text: pattern.text }),
+          el("div", { class: "acts" }, [opener("See the " + pattern.videos.length + " videos", "Hide the videos", function () {
+            return el("ul", { class: "sources" }, pattern.videos.map(function (id) {
+              var video = CITED[id];
+              return video ? el("li", {}, [out(video.url, null, [el("b", { text: video.title }), " ", el("span", { text: video.channel + ", " + scoreWords(video) })])]) : null;
+            }));
+          })])
+        ]) : null
+      ]));
+    }
+  }
+
+  /* ---------- the page ---------- */
+
+  var VIEWS = [["today", "Today"], ["make", "What to make"]];
+  var view = "today";
+  try { if (window.sessionStorage.getItem("mf:new-view") === "make") { view = "make"; } } catch (error) { /* starts on Today */ }
+
+  function render() {
+    var main = byId("main"), tabs = byId("tabs");
+    main.textContent = ""; tabs.textContent = "";
+    VIEWS.forEach(function (pair) {
+      tabs.appendChild(el("button", { type: "button", "aria-pressed": view === pair[0] ? "true" : "false", text: pair[1], click: function () { show(pair[0]); } }));
+    });
+    if (view === "make") { renderMake(main); } else { renderToday(main); }
+  }
+  function show(next) {
+    view = next;
+    try { window.sessionStorage.setItem("mf:new-view", next); } catch (error) { /* not remembered */ }
+    render();
+    window.scrollTo(0, 0);
+    byId("tabs").querySelector("[aria-pressed=true]").focus({ preventScroll: true });
+  }
+
+  var hour = NOW.getHours();
+  byId("greeting").textContent = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  var collected = new Date(DATA.generated_at);
+  byId("status").textContent = longDay.format(NOW) + ". " + (brief && !late
+    ? "Written " + dayWord(written) + " at " + clock.format(written) + ", from news up to " + clock.format(new Date(brief.covers_until)) + "."
+    : "News last collected " + dayWord(collected) + " at " + clock.format(collected) + ".");
+
+  var bar = document.querySelector(".tabs");
+  window.addEventListener("scroll", function () { bar.classList.toggle("stuck", window.scrollY > 0 && bar.getBoundingClientRect().top <= 0); }, { passive: true });
+  render();
+
+  /* Shows a newer build when the page is opened again, but never while it is being read. */
+  function checkForNewer() {
+    if (!window.fetch || window.location.protocol !== "https:" || window.scrollY > 200) { return; }
+    window.fetch("report.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (report) {
+        var stamp = report && (report.published_at || report.generated_at);
+        if (typeof stamp !== "string" || !(new Date(stamp) > new Date(DATA.published_at || DATA.generated_at))) { return; }
+        if (new URLSearchParams(window.location.search).get("v") === stamp || window.scrollY > 200 || document.querySelector("[aria-expanded=true]")) { return; }
+        window.location.replace("new.html?v=" + encodeURIComponent(stamp));
+      })
+      .catch(function () { /* offline: keep what is shown */ });
+  }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { checkForNewer(); } });
+  checkForNewer();
+})();
+</script>
+</body>
+</html>

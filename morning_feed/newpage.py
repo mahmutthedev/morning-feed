@@ -1,0 +1,195 @@
+"""The New tab: a second page, new.html, next to the original one.
+
+The original page is built first and stays exactly as it was. This module then writes new.html and
+adds a small "Original | New" switch to the original, between <!--new-tab--> markers. Anything that
+goes wrong here is logged and leaves the original page untouched. To switch it all off, set
+"new_page": false in settings.json.
+
+The words on the page come from brief.json, written by a scheduled Claude task (docs/daily-brief.md).
+Everything that can be counted (links, dates, video scores, which channels mention a topic) is
+worked out here from the collected data, never taken from the brief.
+"""
+
+from __future__ import annotations
+
+import html
+import statistics
+from datetime import datetime, timedelta
+from pathlib import Path
+from typing import Callable, List, Optional
+
+from . import brief as briefs
+from .dates import parse_date
+from .site import embed_json
+
+TEMPLATE = Path(__file__).with_name("template_new.html")
+OPEN, CLOSE = "<!--new-tab-->", "<!--/new-tab-->"
+
+# Remembers which page was chosen. ?page=original always wins, so there is a way back from anywhere.
+HEAD = OPEN + """<style>
+.which { position: relative; max-width: 44rem; margin: 0 auto; padding: 1rem 1rem 0; }
+.which div { display: inline-flex; gap: 0.2rem; padding: 0.25rem; border-radius: 999px; background: rgb(255 255 255 / 0.62); }
+.which a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.15rem; border-radius: 999px; color: #2A211A; font: 600 1rem ui-rounded, "SF Pro Rounded", system-ui, sans-serif; text-decoration: none; }
+.which a[aria-current] { background: #2A211A; color: #fff; }
+</style><script>(function () {
+  try {
+    if (new URLSearchParams(location.search).get("page") === "original") { localStorage.setItem("mf:page", "original"); }
+    else if (localStorage.getItem("mf:page") === "new") { location.replace("new.html"); }
+  } catch (error) { /* no storage: the original page simply shows */ }
+})();</script>""" + CLOSE
+SWITCH = OPEN + """<nav class="which" aria-label="Page version"><div><a href="./?page=original" aria-current="page">Original</a><a href="new.html">New</a></div></nav>""" + CLOSE
+
+YOUNG_DAYS = 7        # a younger video is still collecting views, so a low score says nothing yet
+USUAL_DAYS = 60       # older videos no longer say what is usual for the channel
+MIN_FOR_USUAL = 5
+
+
+def _clip(text, limit: int) -> str:
+    text = " ".join(html.unescape(str(text or "")).split())
+    return text if len(text) <= limit else text[: limit - 1].rsplit(" ", 1)[0] + "…"
+
+
+def slim(item: dict) -> dict:
+    """What the New page shows of one collected item."""
+    is_post = item.get("kind") == "post"
+    picture = item.get("image")
+    if is_post:
+        photos = [m.get("url") for m in item.get("media") or [] if isinstance(m, dict) and m.get("url")]
+        picture = photos[0] if photos else (item.get("card") or {}).get("image")
+    return {
+        "id": item.get("id"),
+        "kind": "post" if is_post else "article",
+        "from": (item.get("name") or item.get("handle")) if is_post else item.get("source"),
+        "text": _clip(item.get("text") if is_post else item.get("title"), 220),
+        "url": item.get("url"),
+        "date": item.get("published"),
+        "image": picture,
+    }
+
+
+def channel_videos(channels) -> List[dict]:
+    """Every video of the channels that loaded, with its channel."""
+    rows = []
+    for channel in channels or []:
+        if not isinstance(channel, dict) or channel.get("error"):
+            continue
+        for video in channel.get("videos") or []:
+            if isinstance(video, dict) and video.get("id") and video.get("title"):
+                rows.append(dict(video, channel=channel.get("name") or channel.get("handle"), handle=channel.get("handle")))
+    return rows
+
+
+def score_videos(rows: List[dict], now: datetime) -> List[dict]:
+    """Adds "age" in days and "score": views against what is usual for that channel.
+
+    Usual is the median of the channel's other videos that are 7 to 60 days old. The score on the
+    original page also counts videos posted hours ago, which makes new videos look like failures
+    and flatters channels that post every day.
+    """
+    scored = []
+    for row in rows:
+        when = parse_date(row.get("published"))
+        scored.append(dict(row, age=max(0.0, (now - when) / timedelta(days=1)) if when else None))
+    for row in scored:
+        others = [o["views"] for o in scored
+                  if o["handle"] == row["handle"] and o["id"] != row["id"] and o["age"] is not None
+                  and YOUNG_DAYS <= o["age"] <= USUAL_DAYS and isinstance(o.get("views"), int)]
+        usual = statistics.median(others) if len(others) >= MIN_FOR_USUAL else 0
+        row["score"] = round(row["views"] / usual, 2) if usual and isinstance(row.get("views"), int) else None
+    return scored
+
+
+def tile(row: dict) -> dict:
+    return {
+        "id": row["id"], "title": row["title"], "url": row.get("url"), "thumb": row.get("thumb"),
+        "channel": row["channel"], "views": row.get("views"), "score": row.get("score"),
+        "days": None if row.get("age") is None else int(row["age"]),
+        "young": row.get("age") is not None and row["age"] < YOUNG_DAYS,
+    }
+
+
+def best_videos(scored: List[dict]) -> dict:
+    ranked = sorted((r for r in scored if r["score"] is not None and r["age"] is not None),
+                    key=lambda r: r["score"], reverse=True)
+    rising = [r for r in ranked if r["age"] < YOUNG_DAYS and r["score"] >= 1.5][:3]
+    proven, per_channel = [], {}
+    for row in ranked:
+        if not YOUNG_DAYS <= row["age"] <= USUAL_DAYS or row["score"] < 2 or per_channel.get(row["handle"], 0) >= 2:
+            continue
+        per_channel[row["handle"]] = per_channel.get(row["handle"], 0) + 1
+        proven.append(row)
+    return {"rising": [tile(r) for r in rising], "proven": [tile(r) for r in proven[:6]]}
+
+
+def coverage(words: List[str], rows: List[dict]) -> Optional[dict]:
+    """How many of the followed channels have one of these words in a recent title."""
+    channels = {row["handle"] for row in rows}
+    if not words or not channels:
+        return None
+    lowered = [word.lower() for word in words]
+    found = {row["handle"] for row in rows if any(word in row["title"].lower() for word in lowered)}
+    return {"channels": len(found), "of": len(channels), "words": words}
+
+
+def build_data(page_data: dict, brief: Optional[dict]) -> dict:
+    items = {item.get("id"): item for item in page_data.get("items") or [] if isinstance(item, dict)}
+    now = parse_date(page_data.get("generated_at"))
+    if now is None:
+        raise ValueError("the update has no date")
+    scored = score_videos(channel_videos(page_data.get("videos")), now)
+    videos = {row["id"]: row for row in scored}
+    checked = briefs.check(brief, set(items), set(videos)) if brief else None
+
+    cited = {}
+    if checked:
+        for video in checked["videos"]:
+            video["coverage"] = coverage(video.pop("words"), scored)
+        for ref in briefs.references(checked):
+            cited[ref] = tile(videos[ref[2:]]) if ref.startswith("v:") else slim(items[ref])
+
+    covers = parse_date(checked["covers_until"]) if checked else None
+    dated = [item for item in items.values() if item.get("published")]
+    newer = sum(1 for item in dated if covers and (parse_date(item.get("first_seen")) or covers) > covers)
+    x = (page_data.get("report") or {}).get("x") or {}
+    return {
+        "title": page_data.get("title"),
+        "generated_at": page_data.get("generated_at"),
+        "published_at": page_data.get("published_at"),
+        "brief": checked,
+        "cited": cited,
+        "newer": newer,
+        "latest": [slim(item) for item in sorted(dated, key=lambda i: str(i["published"]), reverse=True)
+                   if item.get("kind") == "article"][:8],
+        "youtube": best_videos(scored),
+        "missing_accounts": len(x.get("not_checked") or []),
+        "posts_failed": bool(x.get("configured") and not x.get("ok")),
+    }
+
+
+def render_new_page(data: dict) -> str:
+    title = html.escape(str(data.get("title") or "Morning feed"), quote=True)
+    return TEMPLATE.read_text(encoding="utf-8").replace("__PAGE_TITLE__", title).replace("__FEED_DATA__", embed_json(data))
+
+
+def add_switch(page: str) -> str:
+    for anchor in ("</head>", "<body>"):
+        if page.count(anchor) != 1:
+            raise ValueError("the original page has no single %s" % anchor)
+    return page.replace("</head>", HEAD + "</head>").replace("<body>", "<body>" + SWITCH)
+
+
+def add_new_page(page: str, page_data: dict, settings: dict, root: Path, out_dir: Path, log: Callable = print) -> str:
+    """Writes new.html and returns the original page with the switch, or untouched if anything fails."""
+    target = Path(out_dir) / "new.html"
+    if not settings.get("new_page"):
+        target.unlink(missing_ok=True)
+        return page
+    try:
+        data = build_data(page_data, briefs.load(Path(root) / briefs.FILE))
+        switched = add_switch(page)
+        target.write_text(render_new_page(data), encoding="utf-8")
+        return switched
+    except Exception as error:  # the original page must come out whatever happens here
+        log("warning: the New page was not built: %s: %s" % (type(error).__name__, error))
+        target.unlink(missing_ok=True)
+        return page

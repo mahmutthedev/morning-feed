@@ -1,13 +1,15 @@
 name: Apply noise filter
 
-# Claude writes its verdicts on X posts into verdicts.json (see docs/noise-filter.md).
-# Pushing that file rebuilds the page from the last update with the new verdicts.
+# Claude writes its verdicts on X posts into verdicts.json (see docs/noise-filter.md) and the day's
+# stories and ideas for the New tab into brief.json (see docs/daily-brief.md).
+# Pushing either file rebuilds the pages from the last update.
 # Nothing is collected again, so no Apify runs.
 on:
   push:
     branches: [main]
     paths:
       - "verdicts.json"
+      - "brief.json"
   workflow_dispatch:
 
 permissions:

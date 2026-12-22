@@ -15,6 +15,7 @@ SECTIONS = ("briefing", "articles")
 DEFAULT_SETTINGS = {
     "title": "Morning feed",
     "keep_days": 14,
+    "new_page": True,  # the New tab (newpage.py); false publishes only the original page
     "feeds": {
         "max_items_per_feed": 30,
         "timeout_seconds": 20,
@@ -173,6 +174,8 @@ def _check_settings(settings: dict) -> None:
             raise ConfigError("settings.json: %s must be a whole number from %d to %d." % (label, low, high))
 
     whole(settings.get("keep_days"), 1, 90, "keep_days")
+    if not isinstance(settings.get("new_page"), bool):
+        raise ConfigError("settings.json: new_page must be true or false.")
     whole(settings["feeds"].get("max_items_per_feed"), 1, 200, "feeds.max_items_per_feed")
     whole(settings["youtube"].get("videos_per_channel"), 1, 30, "youtube.videos_per_channel")
     whole(settings["feeds"].get("timeout_seconds"), 1, 120, "feeds.timeout_seconds")

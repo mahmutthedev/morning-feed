@@ -1,6 +1,7 @@
 {
   "title": "Morning feed",
   "keep_days": 14,
+  "new_page": true,
   "x": {
     "lookback_hours": 48,
     "handles_per_query": 2,

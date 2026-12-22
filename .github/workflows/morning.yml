@@ -23,6 +23,8 @@ on:
       # New noise-filter verdicts and the daily brief only rebuild the page (filter.yml), without collecting again.
       - "verdicts.json"
       - "brief.json"
+      # The New page's look only needs a rebuild as well.
+      - "morning_feed/template_new.html"
 
 permissions:
   contents: write

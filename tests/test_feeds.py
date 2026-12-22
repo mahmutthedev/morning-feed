@@ -208,10 +208,11 @@ class PageTests(unittest.TestCase):
         self.assertTrue(items[1]["from_page"])
 
     def test_a_card_without_a_heading_loses_its_date_and_read_time_from_the_title(self):
-        html = b'<a href="/safety/opus/"><span>Featured</span><span>Dec 08, 2026</span> Getting the most out of Opus 16 minutes</a>'
+        html = (b'<a href="/safety/getting-the-most-out-of-opus-5-6/"><span>Featured</span><span>Playbooks</span>'
+                b'<span>Dec 21, 2026</span><span>16 minutes</span> Getting the most out of Opus 5.6 <span>Addy Osmani</span></a>')
         items = parse_page(html, PAGE, NOW)
         self.assertEqual((items[0]["title"], items[0]["published"]),
-                         ("Featured Getting the most out of Opus", "2026-12-08T00:00:00Z"))
+                         ("Getting the most out of Opus 5.6", "2026-12-21T00:00:00Z"))
 
     def test_a_page_without_matching_links_is_an_error(self):
         with self.assertRaises(FeedError):

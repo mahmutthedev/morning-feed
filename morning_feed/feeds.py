@@ -316,6 +316,21 @@ def _date_in(text: str) -> Optional[str]:
         return None
 
 
+def _title_from_slug(text: str, url: str) -> str:
+    """A card with no heading mixes its labels and author into the title ("Featured Getting the most out of
+    Opus 5.6 Addy Osmani"). Keep the run of words that the link's own address spells out."""
+    slug = [word for word in re.split(r"[^a-z0-9]+", url.rstrip("/").rsplit("/", 1)[-1].lower()) if word]
+    tokens = text.split()
+    if len(slug) < 2 or not tokens:
+        return text
+    joined = {"".join(slug[i:j]) for i in range(len(slug)) for j in range(i + 1, min(len(slug), i + 3) + 1)}
+    hits = [index for index, token in enumerate(tokens) if re.sub(r"[^a-z0-9]", "", token.lower()) in joined]
+    if len(hits) * 2 < len(slug):
+        return text
+    end = hits[-1] + 1 if len(tokens) - hits[-1] - 1 <= 3 else len(tokens)  # a name after it, not a subtitle
+    return " ".join(tokens[hits[0]:end])
+
+
 def parse_page(data: bytes, feed: dict, now: datetime) -> List[dict]:
     """Read the article links off a page that has no feed (feed["links"] is the address they start with).
     A link whose text holds a date gets that date. One without a date is dated by when it first appeared,
@@ -335,7 +350,8 @@ def parse_page(data: bytes, feed: dict, now: datetime) -> List[dict]:
             continue
         entry = found.setdefault(url, {"title": "", "published": None})
         entry["published"] = entry["published"] or _date_in(text)
-        title = heading or " ".join(_READ_TIME.sub(" ", _ISO_DATE.sub(" ", _MONTH_DATE.sub(" ", text))).split())
+        title = heading or _title_from_slug(
+            " ".join(_READ_TIME.sub(" ", _ISO_DATE.sub(" ", _MONTH_DATE.sub(" ", text))).split()), url)
         if heading and not entry.get("heading"):
             entry.update(title=heading, heading=True)
         elif not entry.get("heading") and len(title) > len(entry["title"]):

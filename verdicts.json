@@ -1367,6 +1367,190 @@
   "x:2134876213780885931": {
    "keep": true,
    "why": "ChatGPT feature: images into products"
+  },
+  "x:2134877488446890280": {
+   "keep": false,
+   "why": "joke about own project"
+  },
+  "x:2134914460645228552": {
+   "keep": true,
+   "why": "OpenAI Skydive desktop demo"
+  },
+  "x:2134914688219857226": {
+   "keep": false,
+   "why": "bare reaction"
+  },
+  "x:2134980144779661364": {
+   "keep": false,
+   "why": "cryptic remark"
+  },
+  "x:2135014448427565210": {
+   "keep": true,
+   "why": "OpenAI Voyager, GPT-Ada launch"
+  },
+  "x:2135015329130844295": {
+   "keep": true,
+   "why": "Gemini in scientific research"
+  },
+  "x:2135018874408239401": {
+   "keep": true,
+   "why": "OpenAI Voyager, GPT-Ada program"
+  },
+  "x:2135039666764259504": {
+   "keep": true,
+   "why": "OpenAI Voyager, GPT-Ada program"
+  },
+  "x:2135053639202844831": {
+   "keep": true,
+   "why": "Mistral 5 benchmark results"
+  },
+  "x:2135070130212159638": {
+   "keep": true,
+   "why": "Anthropic alignment training overviews"
+  },
+  "x:2135077809072832854": {
+   "keep": false,
+   "why": "joke about prediction market"
+  },
+  "x:2135078885977133080": {
+   "keep": true,
+   "why": "GPT-Ada for game development"
+  },
+  "x:2135080508904329337": {
+   "keep": true,
+   "why": "Astra Fast mode speed data"
+  },
+  "x:2135084753930068110": {
+   "keep": true,
+   "why": "OpenRouter developer spend data"
+  },
+  "x:2135097185549070631": {
+   "keep": true,
+   "why": "Claude model launch"
+  },
+  "x:2135097340235219289": {
+   "keep": true,
+   "why": "GPT-6.3 Astra demos"
+  },
+  "x:2135097431272693850": {
+   "keep": true,
+   "why": "Claude model launch"
+  },
+  "x:2135097713289232403": {
+   "keep": true,
+   "why": "early tester on Opus 5.6"
+  },
+  "x:2135098607560991200": {
+   "keep": true,
+   "why": "Claude model launch"
+  },
+  "x:2135098939296923754": {
+   "keep": true,
+   "why": "Opus 5.6 outlook for 2027"
+  },
+  "x:2135099444387520717": {
+   "keep": true,
+   "why": "detailed Opus 5.6 review"
+  },
+  "x:2135099803445100665": {
+   "keep": true,
+   "why": "Claude 2x usage offer"
+  },
+  "x:2135100311656366451": {
+   "keep": false,
+   "why": "teaser with no information"
+  },
+  "x:2135100921264971953": {
+   "keep": true,
+   "why": "Opus 4.5 vs 5.6 comparison"
+  },
+  "x:2135103842979295693": {
+   "keep": false,
+   "why": "bare reaction"
+  },
+  "x:2135108086570577952": {
+   "keep": false,
+   "why": "empty repost of own post"
+  },
+  "x:2135108477278454176": {
+   "keep": true,
+   "why": "game built with Opus 5.6"
+  },
+  "x:2135108664730222832": {
+   "keep": true,
+   "why": "Opus 5.6 ant sim demo"
+  },
+  "x:2135109365401309225": {
+   "keep": true,
+   "why": "prompt for better 3D output"
+  },
+  "x:2135110060615356871": {
+   "keep": true,
+   "why": "Voxtral 3.1 launch"
+  },
+  "x:2135111257858650139": {
+   "keep": true,
+   "why": "detailed Opus 5.6 observations"
+  },
+  "x:2135112875991805995": {
+   "keep": true,
+   "why": "claude.md tip for Opus 5.6"
+  },
+  "x:2135114423237067215": {
+   "keep": true,
+   "why": "TypeScript compiler rewrite with Opus"
+  },
+  "x:2135114759423078503": {
+   "keep": true,
+   "why": "GPT-6.2 Cyber launch"
+  },
+  "x:2135114843250389067": {
+   "keep": false,
+   "why": "vague anecdote, no detail"
+  },
+  "x:2135115179168072052": {
+   "keep": true,
+   "why": "Opus 5.6 racing sim demo"
+  },
+  "x:2135116259197145310": {
+   "keep": true,
+   "why": "Opus 5.6 weaknesses"
+  },
+  "x:2135118522393239953": {
+   "keep": false,
+   "why": "own app won an award"
+  },
+  "x:2135120625090040103": {
+   "keep": true,
+   "why": "Muse Network early hands-on"
+  },
+  "x:2135121554786975876": {
+   "keep": true,
+   "why": "GPT-6.2 Cyber launch details"
+  },
+  "x:2135124030265098310": {
+   "keep": true,
+   "why": "Google AI year in review"
+  },
+  "x:2135145195868155910": {
+   "keep": true,
+   "why": "Opus 5.6 physics demo"
+  },
+  "x:2135146531926003938": {
+   "keep": true,
+   "why": "Perplexity adds models, benchmarks"
+  },
+  "x:2135154833195995227": {
+   "keep": false,
+   "why": "joke about switching models"
+  },
+  "x:2135155756668477687": {
+   "keep": true,
+   "why": "Opus 5.6 effort level tips"
+  },
+  "x:2135155852067615217": {
+   "keep": true,
+   "why": "Google year-end research recap"
   }
  }
 }

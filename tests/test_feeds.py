@@ -245,7 +245,7 @@ class DigestTests(unittest.TestCase):
                b"</channel></rss>")
         items, statuses = collect_feeds([feed], NOW, fetch=lambda url, timeout=20.0: xml)
         self.assertEqual([(i["title"], i["url"]) for i in items], [
-            ("3 updates, 14 Dec: One; Two and 1 more", "https://c.example/log/"),
+            ("3 updates, 14 Dec: One; Two and 1 more", "https://c.example/log/#2026-12-14"),
             ("Solo", "https://c.example/log/solo"),
         ])
         self.assertEqual(items[0]["summary"], "One · Two · Three")

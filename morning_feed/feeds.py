@@ -393,7 +393,8 @@ def digest_by_day(items: List[dict], feed: dict) -> List[dict]:
         digests.append({
             "id": "a:" + digest[:16], "kind": "article", "section": feed["section"], "source": feed["name"],
             "title": title,
-            "url": entries[0]["url"] if len(entries) == 1 else entries[0]["url"].rstrip("/").rsplit("/", 1)[0] + "/",
+            # Every day's digest needs its own address: links are de-duplicated by address.
+            "url": entries[0]["url"] if len(entries) == 1 else entries[0]["url"].rstrip("/").rsplit("/", 1)[0] + "/#" + day,
             "summary": _truncate(" · ".join(titles)),
             "image": None,
             "published": max(entry["published"] for entry in entries),

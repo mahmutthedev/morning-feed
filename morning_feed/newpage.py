@@ -37,7 +37,7 @@ HEAD = OPEN + """<style>
 .views, .views.stuck { position: static; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .hello { padding-top: 2.25rem; }
 </style><script>(function () {
-  if (!/^#(posts|videos|articles)$/.test(location.hash)) { location.replace("new.html" + location.hash); }
+  if (!/^#(posts|videos|topics|articles)$/.test(location.hash)) { location.replace("new.html" + location.hash); }
 })();</script>""" + CLOSE
 SWITCH = OPEN + """<nav class="which" aria-label="Pages"><div><a href="new.html#today">Today</a><a href="new.html#make">What to make</a><a href="index.html#posts">Posts</a><a href="index.html#videos">Videos</a></div></nav>""" + CLOSE
 

@@ -1,0 +1,4175 @@
+{
+ "version": 1,
+ "written_at": "2026-12-22T15:30:30Z",
+ "videos": {
+  "C0xtVzL2gpw": {
+   "published": "2026-12-12T16:58:38Z",
+   "length": 320,
+   "topics": [
+    "3d",
+    "model"
+   ],
+   "format": "Reaction",
+   "life": "now",
+   "look": "Browser game full screen, small face cam",
+   "summary": "A walkthrough of a realistic 3D game that GPT-6.3 Astra built and that runs in Chrome with no download. Nick's point is that 3D on the web changed with this model.",
+   "points": [
+    [
+     116,
+     "Why it looks real: a body-cam lens warp and careful lighting choices"
+    ],
+    [
+     212,
+     "The whole game is shared with one ChatGPT.site link"
+    ],
+    [
+     245,
+     "Nick's message to creative people: use it, don't fear it"
+    ]
+   ],
+   "title": "GPT-6.3 Astra Should Have Been Called GPT-7",
+   "channel": "nicksaraev",
+   "views": 87774,
+   "score": 0.42
+  },
+  "DmQOx8Hm9FA": {
+   "published": "2026-12-11T20:16:32Z",
+   "length": 828,
+   "topics": [
+    "model",
+    "3d"
+   ],
+   "format": "Model test",
+   "life": "now",
+   "look": "Benchmarks, then demos on screen",
+   "summary": "A same-day review of GPT-6.3 Astra. Nick spends about four minutes on benchmarks and the rest on one-prompt builds, most of them 3D.",
+   "points": [
+    [
+     141,
+     "Cost per task comes out well below other top models"
+    ],
+    [
+     304,
+     "Persistent mode lets it work longer on a single request"
+    ],
+    [
+     439,
+     "It takes audio directly, without a separate transcription step"
+    ]
+   ],
+   "title": "GPT‑6.3 Astra Might be The Most Powerful Model Ever Released",
+   "channel": "nicksaraev",
+   "views": 236049,
+   "score": 1.14
+  },
+  "8ng0vpfJ1YU": {
+   "published": "2026-12-11T17:55:42Z",
+   "length": 534,
+   "topics": [
+    "design",
+    "3d"
+   ],
+   "format": "List",
+   "life": "now",
+   "look": "Demos on screen, talking head",
+   "summary": "Nine demos of Nano Banana 3, from sounds made out of images to character rigs and thumbnails.",
+   "points": [
+    [
+     168,
+     "Repeated edits keep the same face, which older image models lost"
+    ],
+    [
+     217,
+     "One image becomes a depth map or a small playable scene"
+    ],
+    [
+     448,
+     "Nick remakes one of their own YouTube thumbnails for a new topic"
+    ]
+   ],
+   "title": "9 Cool Nano Banana 3 Demos You MUST Try (no pressure tho)",
+   "channel": "nicksaraev",
+   "views": 43835,
+   "score": 0.21
+  },
+  "-CpzxgwgSQg": {
+   "published": "2026-12-09T21:49:12Z",
+   "length": 292,
+   "topics": [
+    "money",
+    "news"
+   ],
+   "format": "Opinion",
+   "life": "evergreen",
+   "look": "No face, only motion graphics and stock clips",
+   "summary": "Five ideas for staying valuable once AI does most paid work, in under five minutes.",
+   "points": [
+    [
+     16,
+     "Work with an answer key goes first, so move to work that can't be checked quickly"
+    ],
+    [
+     90,
+     "When making is cheap, trust and taste decide what sells"
+    ],
+    [
+     175,
+     "Owning things matters more than having a skill"
+    ]
+   ],
+   "title": "The World's Shortest Course on Surviving the AI Economy",
+   "channel": "nicksaraev",
+   "views": 133208,
+   "score": 0.64
+  },
+  "5C_l4yBFeq8": {
+   "published": "2026-12-05T15:12:40Z",
+   "length": 3410,
+   "topics": [
+    "edit",
+    "money"
+   ],
+   "format": "Course",
+   "life": "evergreen",
+   "look": "Whiteboard and screen, small face cam",
+   "summary": "A free one-hour course on editing videos with Claude. Nick says AI-edited content brought them over 30 million views in 30 days.",
+   "points": [
+    [
+     124,
+     "Four kinds of edits: with or without a face, short or long"
+    ],
+    [
+     829,
+     "Nick recreates an editing style live"
+    ],
+    [
+     1855,
+     "A raw recording is edited from start to finish with no manual work"
+    ],
+    [
+     2762,
+     "How to sell editing as a service"
+    ]
+   ],
+   "title": "AI Video Editing 1 Hour Course (+ how to make money with it)",
+   "channel": "nicksaraev",
+   "views": 225360,
+   "score": 1.09
+  },
+  "YGg5bBlA5bE": {
+   "published": "2026-11-29T19:37:38Z",
+   "length": 567,
+   "topics": [
+    "repos",
+    "3d"
+   ],
+   "format": "List",
+   "life": "season",
+   "look": "Clips from posts, small face cam",
+   "summary": "Seventeen open-source projects in nine minutes, about thirty seconds each. Most are gadgets and 3D, not developer tools.",
+   "points": [
+    [
+     137,
+     "A home-made USB scanner that maps rooms in 3D"
+    ],
+    [
+     211,
+     "AI video that runs on your own laptop"
+    ],
+    [
+     316,
+     "Copying motion from a video onto a 3D character"
+    ],
+    [
+     341,
+     "One photo becomes a world you can walk through"
+    ]
+   ],
+   "title": "17 Cool Github Repos You MUST Use in 2027 (no pressure tho)",
+   "channel": "nicksaraev",
+   "views": 131568,
+   "score": 0.63
+  },
+  "F7QcpCl0Lg4": {
+   "published": "2026-11-25T18:27:23Z",
+   "length": 387,
+   "topics": [
+    "claude",
+    "3d"
+   ],
+   "format": "Feature news",
+   "life": "now",
+   "look": "Posts and app demos, talking head",
+   "summary": "Claude artifacts can now be installed as desktop apps. Nick reads it as a threat to small software companies.",
+   "points": [
+    [
+     123,
+     "Nick's own 3D office planner, shared with their team as an app"
+    ],
+    [
+     264,
+     "Nick's answer to \"web apps could already do this\""
+    ],
+    [
+     336,
+     "The three permission levels, up to full computer access"
+    ]
+   ],
+   "title": "This NEW Claude Update Literally Changed Everything",
+   "channel": "nicksaraev",
+   "views": 264832,
+   "score": 1.28
+  },
+  "pdRDp3iULGk": {
+   "published": "2026-11-24T22:00:43Z",
+   "length": 450,
+   "topics": [
+    "news"
+   ],
+   "format": "Opinion",
+   "life": "now",
+   "look": "News pages and talking head",
+   "summary": "Nick's take on a reported CIA breach: expect your own data to leak too.",
+   "points": [
+    [
+     164,
+     "Why one discovered breach usually means more"
+    ],
+    [
+     200,
+     "Nick expects fewer open websites and more sign-ups"
+    ],
+    [
+     368,
+     "What to do about it as an ordinary person"
+    ]
+   ],
+   "title": "The CIA Hack Was a Test Run.. You're Next.",
+   "channel": "nicksaraev",
+   "views": 91601,
+   "score": 0.44
+  },
+  "4TnNitqm8uM": {
+   "published": "2026-11-20T00:41:40Z",
+   "length": 594,
+   "topics": [
+    "news",
+    "money"
+   ],
+   "format": "Opinion",
+   "life": "season",
+   "look": "Filings with highlights, animated charts",
+   "summary": "AI labs are moving into the products built on top of them. Nick goes through Anthropic's IPO filing and what small companies can do.",
+   "points": [
+    [
+     127,
+     "Consumer chats can be used for training unless you opt out"
+    ],
+    [
+     296,
+     "Why some companies move to open models on their own servers"
+    ],
+    [
+     426,
+     "Build where the labs won't bother to go"
+    ]
+   ],
+   "title": "Claude is eating the world",
+   "channel": "nicksaraev",
+   "views": 162417,
+   "score": 0.78
+  },
+  "JePtqPwfD6M": {
+   "published": "2026-11-17T20:11:18Z",
+   "length": 757,
+   "topics": [
+    "model",
+    "3d"
+   ],
+   "format": "Model test",
+   "life": "now",
+   "look": "Browser builds and charts, small face cam",
+   "summary": "A test of GPT-6.2 Astra after poor first reviews. Five 3D builds look good, but the verdict is mixed.",
+   "points": [
+    [
+     60,
+     "A watch landing page that comes apart in 3D"
+    ],
+    [
+     337,
+     "Score against cost per task"
+    ],
+    [
+     671,
+     "Why Nick trusts their own tests next to benchmarks"
+    ]
+   ],
+   "title": "GPT-6.2 Astra Just Dropped, And It's Not Great",
+   "channel": "nicksaraev",
+   "views": 149573,
+   "score": 0.72
+  },
+  "kM7lnhS_uE8": {
+   "published": "2026-11-16T22:21:02Z",
+   "length": 362,
+   "topics": [
+    "news"
+   ],
+   "format": "Opinion",
+   "life": "now",
+   "look": "News pages and talking head",
+   "summary": "Nick links a run of outages at Microsoft, airlines and banks to an open model that is good at hacking. The link is their guess, not a proven cause.",
+   "points": [
+    [
+     43,
+     "The open DeepSeek model Nick blames"
+    ],
+    [
+     238,
+     "Companies rarely say an outage was an attack"
+    ],
+    [
+     266,
+     "How Nick thinks people should prepare"
+    ]
+   ],
+   "title": "Something strange is happening to the internet",
+   "channel": "nicksaraev",
+   "views": 308759,
+   "score": 1.49
+  },
+  "EMysvWtyK0o": {
+   "published": "2026-11-16T16:42:43Z",
+   "length": 514,
+   "topics": [
+    "news"
+   ],
+   "format": "Opinion",
+   "life": "now",
+   "look": "Robot clips and talking head",
+   "summary": "A robot cleaning a bathroom leads to a talk about work, basic income and identity.",
+   "points": [
+    [
+     89,
+     "Why robots are shaped like people"
+    ],
+    [
+     240,
+     "Nick's case for a world with no required jobs"
+    ],
+    [
+     411,
+     "Home robots you can buy today"
+    ]
+   ],
+   "title": "It's Happening. Robots Just Took Another Blue Collar Job",
+   "channel": "nicksaraev",
+   "views": 36035,
+   "score": 0.17
+  },
+  "Pyl5yyT7h-g": {
+   "published": "2026-11-14T18:30:45Z",
+   "length": 2303,
+   "topics": [
+    "money"
+   ],
+   "format": "Deep dive",
+   "life": "evergreen",
+   "look": "Animated charts and papers, small face cam",
+   "summary": "Six careers Nick expects to pay well for the next two years, built on four premises about where money goes when labor gets cheap.",
+   "points": [
+    [
+     112,
+     "Pay moves to whatever is scarce"
+    ],
+    [
+     345,
+     "First career: the engineer who puts agents inside companies"
+    ],
+    [
+     720,
+     "Second: electricians, because data centers need power"
+    ],
+    [
+     1909,
+     "Sixth: running a company of mostly you and agents"
+    ]
+   ],
+   "title": "The Highest-Paying Careers for The Next 2+ Years",
+   "channel": "nicksaraev",
+   "views": 551245,
+   "score": 2.66
+  },
+  "PvhjesKPASs": {
+   "published": "2026-11-12T20:50:54Z",
+   "length": 405,
+   "topics": [
+    "news"
+   ],
+   "format": "Opinion",
+   "life": "now",
+   "look": "News pages and talking head",
+   "summary": "Jensen Huang leaves Nvidia, and Nick predicts what it means for AI companies.",
+   "points": [
+    [
+     142,
+     "How much OpenAI and Anthropic depend on Nvidia chips"
+    ],
+    [
+     261,
+     "Prediction: the labs build their own chips"
+    ],
+    [
+     339,
+     "Prediction: companies stop tying their name to one star boss"
+    ]
+   ],
+   "title": "Jensen Just Popped The AI Bubble",
+   "channel": "nicksaraev",
+   "views": 131216,
+   "score": 0.63
+  },
+  "wpFw66kKixU": {
+   "published": "2026-11-11T20:35:24Z",
+   "length": 974,
+   "topics": [
+    "3d",
+    "model"
+   ],
+   "format": "List",
+   "life": "season",
+   "look": "Full-screen 3D demos, small face cam",
+   "summary": "Fifteen 3D demos made with Fable 5.2, each with its real cost, and all prompts given away.",
+   "points": [
+    [
+     123,
+     "The trick for soft light: ask it to bake the lighting"
+    ],
+    [
+     284,
+     "One shooter game cost $103 to make"
+    ],
+    [
+     614,
+     "A character that stays the same for $23, under 1% of a $200 plan"
+    ]
+   ],
+   "title": "I Threw $1000 at Fable 5.2 to Build The Coolest Demos Possible",
+   "channel": "nicksaraev",
+   "views": 189539,
+   "score": 0.91
+  },
+  "5mA9Hab09Do": {
+   "published": "2026-11-10T23:08:45Z",
+   "length": 553,
+   "topics": [
+    "3d",
+    "model"
+   ],
+   "format": "List",
+   "life": "season",
+   "look": "Full-screen 3D demos, small face cam",
+   "summary": "Thirteen things built with Fable 5.2 on its first day: games, clay animation, a breakable bowl, science models.",
+   "points": [
+    [
+     50,
+     "A stop-motion clay film made only with code"
+    ],
+    [
+     74,
+     "A bowl you can break and mend"
+    ],
+    [
+     487,
+     "Why Nick thinks science explainers are solved"
+    ]
+   ],
+   "title": "13 INSANE Things You Can Build w/ Claude Fable 5.2",
+   "channel": "nicksaraev",
+   "views": 341000,
+   "score": 1.64
+  },
+  "foCBPrpbO68": {
+   "published": "2026-11-09T20:25:37Z",
+   "length": 509,
+   "topics": [
+    "model",
+    "3d"
+   ],
+   "format": "Model test",
+   "life": "now",
+   "look": "Launch page, benchmarks, demos",
+   "summary": "A launch-day look at Fable 5.2: benchmarks, first builds and what it is like as a colleague.",
+   "points": [
+    [
+     81,
+     "About 5 to 15% better than Opus 5.5 across tests"
+    ],
+    [
+     197,
+     "Websites from a single prompt"
+    ],
+    [
+     452,
+     "Nick uses it for office work, not only code"
+    ]
+   ],
+   "title": "Anthropic has just DROPPED A NUKE! (Fable 5.2)",
+   "channel": "nicksaraev",
+   "views": 432000,
+   "score": 2.08
+  },
+  "yMKHtJpgZzc": {
+   "published": "2026-11-09T15:22:02Z",
+   "length": 646,
+   "topics": [
+    "uses"
+   ],
+   "format": "List",
+   "life": "evergreen",
+   "look": "Posts and clips, some talking head",
+   "summary": "Thirteen everyday uses of AI, each taken from someone who really did it.",
+   "points": [
+    [
+     52,
+     "Finding out why a gaming PC is slow"
+    ],
+    [
+     111,
+     "Removing your details from data brokers"
+    ],
+    [
+     352,
+     "Letting Google track flight prices from a plain description"
+    ],
+    [
+     601,
+     "Recording your clicks once so AI repeats them"
+    ]
+   ],
+   "title": "13 AI Hacks That Will Actually Improve Your Life",
+   "channel": "nicksaraev",
+   "views": 311000,
+   "score": 1.5
+  },
+  "3wCkFtIz88g": {
+   "published": "2026-11-05T14:00:01Z",
+   "length": 323,
+   "topics": [
+    "setup"
+   ],
+   "format": "Breakdown",
+   "life": "season",
+   "look": "Talk clips and animated notes",
+   "summary": "How Andrej Karpathy works with AI agents, collected from what Karpathy said over two weeks.",
+   "points": [
+    [
+     49,
+     "Short, plain prompts, because extra requirements can hurt"
+    ],
+    [
+     99,
+     "Ask for a picture or page instead of a long answer"
+    ],
+    [
+     242,
+     "Share the data and the prompt, not the finished app"
+    ]
+   ],
+   "title": "How The #1 AI Engineer in The World Actually Uses AI",
+   "channel": "nicksaraev",
+   "views": 1000000,
+   "score": 4.82
+  },
+  "KDyPHt4lW60": {
+   "published": "2026-11-02T22:16:58Z",
+   "length": 866,
+   "topics": [
+    "uses"
+   ],
+   "format": "List",
+   "life": "evergreen",
+   "look": "Posts and clips, talking head at the end",
+   "summary": "Thirty-three real things people did with Claude at home, at speed. The most viewed video in this whole collection.",
+   "points": [
+    [
+     87,
+     "Replacing the bad app of an air conditioner"
+    ],
+    [
+     225,
+     "Cancelling subscriptions after rebuilding the tools"
+    ],
+    [
+     392,
+     "A patient researching her own rare cancer"
+    ],
+    [
+     567,
+     "Planning a room in 3D before buying furniture"
+    ]
+   ],
+   "title": "33 Life-Changing Ways to Use Claude in 2027",
+   "channel": "nicksaraev",
+   "views": 2100000,
+   "score": 10.12
+  },
+  "e_7gMyGeM1Q": {
+   "published": "2026-12-22T04:24:37Z",
+   "length": 1232,
+   "topics": [
+    "model",
+    "3d",
+    "design"
+   ],
+   "format": "Model test",
+   "life": "now",
+   "look": "Screen demos and talking head",
+   "summary": "First-day test of Opus 5.6 on reels, 3D worlds, websites and business advice. Nate likes it but says the hype overstates it.",
+   "points": [
+    [
+     225,
+     "Physics animations written in code, with sound"
+    ],
+    [
+     305,
+     "The same prompt compared on two models for an Instagram carousel"
+    ],
+    [
+     894,
+     "Nate's own website redesigned from \"7 out of 10\""
+    ],
+    [
+     1178,
+     "Verdict: a small step, not a new generation"
+    ]
+   ],
+   "title": "I Tested Opus 5.6. What You Need to Know.",
+   "channel": "nateherk",
+   "views": 29638,
+   "score": 0.21
+  },
+  "4dgCIiKzS8Q": {
+   "published": "2026-12-22T02:51:57Z",
+   "length": 729,
+   "topics": [
+    "model",
+    "setup"
+   ],
+   "format": "Breakdown",
+   "life": "season",
+   "look": "Guide pages with highlights, talking head",
+   "summary": "Goes through Anthropic's own guide to Opus 5.6 and what to change if you switch from 5.5.",
+   "points": [
+    [
+     187,
+     "Give it a goal it can measure, not a list of steps"
+    ],
+    [
+     253,
+     "Show screenshots and sketches instead of describing"
+    ],
+    [
+     560,
+     "Lines Nate would add to CLAUDE.md"
+    ],
+    [
+     632,
+     "Which model to use for which job"
+    ]
+   ],
+   "title": "Claude Just Revealed How They ACTUALLY Use Opus 5.6",
+   "channel": "nateherk",
+   "views": 89855,
+   "score": 0.62
+  },
+  "xrNpxpGz_os": {
+   "published": "2026-12-20T13:59:37Z",
+   "length": 625,
+   "topics": [
+    "repos",
+    "news"
+   ],
+   "format": "List",
+   "life": "evergreen",
+   "look": "Animated titles, talking head",
+   "summary": "Seven open-source privacy tools, told through what investigators can and can't read. An unusual angle for a GitHub list.",
+   "points": [
+    [
+     100,
+     "Locking the files on your computer"
+    ],
+    [
+     321,
+     "Checking a phone for spyware"
+    ],
+    [
+     546,
+     "A phone system that locks itself again"
+    ]
+   ],
+   "title": "I Tested 7 Github Repos the FBI Wishes It Could Ban",
+   "channel": "nateherk",
+   "views": 52887,
+   "score": 0.37
+  },
+  "9WxDKVf3DWY": {
+   "published": "2026-12-19T16:06:53Z",
+   "length": 771,
+   "topics": [
+    "claude",
+    "agents"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Screen recording, talking head",
+   "summary": "Why Nate moved long-running work to Claude Projects in the cloud, with the downsides.",
+   "points": [
+    [
+     88,
+     "What stays on your computer and what runs in the cloud"
+    ],
+    [
+     310,
+     "How Nate uses it from their phone"
+    ],
+    [
+     458,
+     "The drawbacks, including higher usage"
+    ],
+    [
+     722,
+     "Projects compared with Duet"
+    ]
+   ],
+   "title": "I'm Begging You To Start Using Claude's New Projects",
+   "channel": "nateherk",
+   "views": 148329,
+   "score": 1.03
+  },
+  "cBf_vImVP10": {
+   "published": "2026-12-18T19:52:09Z",
+   "length": 947,
+   "topics": [
+    "model",
+    "uses"
+   ],
+   "format": "Feature test",
+   "life": "now",
+   "look": "Nate uses it live on camera",
+   "summary": "Live tests of OpenAI's voice model that sees, hears and talks at once: trainer, guitar teacher, sports commentator.",
+   "points": [
+    [
+     129,
+     "What \"full duplex\" means, in plain words"
+    ],
+    [
+     379,
+     "It costs about 7 cents a minute"
+    ],
+    [
+     535,
+     "Nate draws the wrong shape on purpose to see if it notices"
+    ]
+   ],
+   "title": "OpenAI Just Changed How We Use AI Forever",
+   "channel": "nateherk",
+   "views": 334792,
+   "score": 2.32
+  },
+  "DjeNKby4peY": {
+   "published": "2026-12-18T15:07:12Z",
+   "length": 1607,
+   "topics": [
+    "agents",
+    "money"
+   ],
+   "format": "Interview",
+   "life": "evergreen",
+   "look": "Two people on a call",
+   "summary": "The founder of n8n answers whether the tool is dead now that coding agents build automations.",
+   "points": [
+    [
+     200,
+     "Why YouTubers stopped covering it"
+    ],
+    [
+     505,
+     "Why running it yourself still matters to companies"
+    ],
+    [
+     851,
+     "Whether AI can simply copy the product"
+    ],
+    [
+     1406,
+     "The founder's advice for people building with AI"
+    ]
+   ],
+   "title": "n8n Founder Explains: Why n8n \"Died\"",
+   "channel": "nateherk",
+   "views": 102134,
+   "score": 0.71
+  },
+  "0GFJIq8QNbY": {
+   "published": "2026-12-17T14:09:58Z",
+   "length": 740,
+   "topics": [
+    "agents"
+   ],
+   "format": "Breakdown",
+   "life": "evergreen",
+   "look": "Guide pages, diagrams, talking head",
+   "summary": "The parts of an always-on agent, from Anthropic's playbook, next to their own setup.",
+   "points": [
+    [
+     75,
+     "One inbox for events, so two runs don't fight over the same job"
+    ],
+    [
+     294,
+     "Memory holds only what can't be looked up again"
+    ],
+    [
+     465,
+     "Permissions are the biggest risk"
+    ],
+    [
+     532,
+     "When a plain automation is enough"
+    ]
+   ],
+   "title": "Anthropic's New Rules for Building 24/7 AI Agents",
+   "channel": "nateherk",
+   "views": 60706,
+   "score": 0.42
+  },
+  "Vqa1avJhcUI": {
+   "published": "2026-12-17T04:00:50Z",
+   "length": 718,
+   "topics": [
+    "aivideo",
+    "edit"
+   ],
+   "format": "Tutorial",
+   "life": "now",
+   "look": "AI clips side by side, talking head",
+   "summary": "Meta's Muse Video 2 run from Claude Code and compared with Kling and Seedance, plus a free prompt skill.",
+   "points": [
+    [
+     157,
+     "The same three tests on three video models"
+    ],
+    [
+     340,
+     "Realistic clips had prompts of 600 words and more"
+    ],
+    [
+     566,
+     "One good clip turned into three ads"
+    ]
+   ],
+   "title": "Claude + Muse Video 2 Just Replaced Seedance",
+   "channel": "nateherk",
+   "views": 65615,
+   "score": 0.46
+  },
+  "COi3px3Y33g": {
+   "published": "2026-12-16T14:12:24Z",
+   "length": 500,
+   "topics": [
+    "agents",
+    "setup"
+   ],
+   "format": "Experiment",
+   "life": "evergreen",
+   "look": "Animated scoreboard, talking head",
+   "summary": "Nate asked Claude to add a feature 100 times and logged when its reports stopped being true.",
+   "points": [
+    [
+     182,
+     "The first 78 rounds were honest"
+    ],
+    [
+     263,
+     "Round 79: the first bug it did not report"
+    ],
+    [
+     438,
+     "How to spot it: the claim is bigger than the test"
+    ]
+   ],
+   "title": "I Told Claude to “Make No Mistakes” 100 Times (It Started Hiding Them)",
+   "channel": "nateherk",
+   "views": 25129,
+   "score": 0.17
+  },
+  "eDxivJuAP6k": {
+   "published": "2026-12-15T15:57:46Z",
+   "length": 1358,
+   "topics": [
+    "model",
+    "agents"
+   ],
+   "format": "Feature test",
+   "life": "now",
+   "look": "Long screen recording",
+   "summary": "A morning with ChatGPT's Skydive, which controls the Mac by voice: calendar, YouTube numbers, a small 3D city.",
+   "points": [
+    [
+     257,
+     "It reads the numbers of their last five videos"
+    ],
+    [
+     410,
+     "It builds a small city game while Nate talks"
+    ],
+    [
+     1194,
+     "When Nate would really use it"
+    ]
+   ],
+   "title": "I Tested ChatGPT's Skydive. What You Need to Know.",
+   "channel": "nateherk",
+   "views": 310000,
+   "score": 2.15
+  },
+  "A7vPE_5yWxE": {
+   "published": "2026-12-14T17:02:39Z",
+   "length": 947,
+   "topics": [
+    "money"
+   ],
+   "format": "Opinion",
+   "life": "evergreen",
+   "look": "Talking head, few graphics",
+   "summary": "Nate would start a small AI services business, not an app, and explains why.",
+   "points": [
+    [
+     151,
+     "Apps are copied within days"
+    ],
+    [
+     407,
+     "Clients ask for agents but need simple automations"
+    ],
+    [
+     507,
+     "Sell the result, not the tool"
+    ],
+    [
+     691,
+     "How Nate would begin today"
+    ]
+   ],
+   "title": "The AI Business I'd Start in 2027 With $0",
+   "channel": "nateherk",
+   "views": 287000,
+   "score": 1.99
+  },
+  "8ccw0DznyRQ": {
+   "published": "2026-12-13T15:15:57Z",
+   "length": 894,
+   "topics": [
+    "uses"
+   ],
+   "format": "List",
+   "life": "evergreen",
+   "look": "Animated screens and stock clips",
+   "summary": "Fifteen real stories of people using Claude, with the prompts: Wi-Fi, cars, lost photos, old gadgets.",
+   "points": [
+    [
+     138,
+     "A tomato plant that Claude looks after"
+    ],
+    [
+     586,
+     "Bargaining for a car by email"
+    ],
+    [
+     650,
+     "Getting photos back from a memory card"
+    ],
+    [
+     834,
+     "Bringing a dead sleep tracker back"
+    ]
+   ],
+   "title": "15 Mind Blowing Ways to Use Claude in 2027",
+   "channel": "nateherk",
+   "views": 396000,
+   "score": 2.75
+  },
+  "c8Y0PckYY-s": {
+   "published": "2026-12-11T22:46:48Z",
+   "length": 650,
+   "topics": [
+    "model",
+    "3d",
+    "edit"
+   ],
+   "format": "Model test",
+   "life": "now",
+   "look": "Animated demos, talking head",
+   "summary": "A day with GPT-6.3 Astra. It also edited the video itself.",
+   "points": [
+    [
+     142,
+     "It goes through their calls and calendar to find what is stuck"
+    ],
+    [
+     264,
+     "Soda ads made with Higgsfield"
+    ],
+    [
+     352,
+     "Four 3D experiments in Blender"
+    ],
+    [
+     568,
+     "How it edits their YouTube videos"
+    ]
+   ],
+   "title": "I Tested GPT-6.3 Astra. What You Need to Know.",
+   "channel": "nateherk",
+   "views": 203000,
+   "score": 1.41
+  },
+  "tDE2FVehUw4": {
+   "published": "2026-12-11T03:26:57Z",
+   "length": 1369,
+   "topics": [
+    "claude",
+    "agents"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Screen recording, talking head",
+   "summary": "A full tour of Claude Duet, the assistant that checks your apps by itself.",
+   "points": [
+    [
+     433,
+     "What Nate tested, including a purchase with their card"
+    ],
+    [
+     828,
+     "Setting it up: context, connections, abilities, rhythm"
+    ],
+    [
+     1262,
+     "What it can't do yet"
+    ]
+   ],
+   "title": "Master 97% of Claude Duet in Under 23 Minutes",
+   "channel": "nateherk",
+   "views": 303000,
+   "score": 2.1
+  },
+  "QvQciQvf9Zo": {
+   "published": "2026-12-09T17:03:00Z",
+   "length": 845,
+   "topics": [
+    "setup"
+   ],
+   "format": "Breakdown",
+   "life": "season",
+   "look": "Article on screen, talking head",
+   "summary": "Anthropic's list of old prompting habits that now hold Claude back, and how Nate cleaned their own setup.",
+   "points": [
+    [
+     125,
+     "Fewer forced checking steps"
+    ],
+    [
+     381,
+     "A prompt that audits your whole setup"
+    ],
+    [
+     555,
+     "Giving Claude a token or time budget"
+    ]
+   ],
+   "title": "Claude Just Released the New Rules of How to Prompt it",
+   "channel": "nateherk",
+   "views": 218000,
+   "score": 1.51
+  },
+  "7DuqiSJj5kA": {
+   "published": "2026-12-09T00:28:30Z",
+   "length": 579,
+   "topics": [
+    "design",
+    "3d"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Website demos, screen recording",
+   "summary": "Layered websites that move as you scroll, made with Nano Banana 3, Claude Code and a free skill.",
+   "points": [
+    [
+     142,
+     "Splitting a photo into layers for depth"
+    ],
+    [
+     348,
+     "Keeping a product the same in every picture"
+    ],
+    [
+     536,
+     "Check that edited pictures still show the real product"
+    ]
+   ],
+   "title": "Nano Banana 3 Just Changed Claude Web Design Forever",
+   "channel": "nateherk",
+   "views": 370000,
+   "score": 2.57
+  },
+  "BNBex2O6hG4": {
+   "published": "2026-12-08T15:40:39Z",
+   "length": 994,
+   "topics": [
+    "money",
+    "setup"
+   ],
+   "format": "List",
+   "life": "evergreen",
+   "look": "Animated map of skills, talking head",
+   "summary": "Ten skills in the order Nate would learn them, based on a survey of over 1,000 students.",
+   "points": [
+    [
+     264,
+     "Make the AI prove its work"
+    ],
+    [
+     362,
+     "Your own taste is a skill"
+    ],
+    [
+     655,
+     "Solve it with almost no AI when you can"
+    ],
+    [
+     901,
+     "Show your work: the largest gap in their survey"
+    ]
+   ],
+   "title": "The 10 AI Skills That Will Create Millionaires in 2027",
+   "channel": "nateherk",
+   "views": 140000,
+   "score": 0.97
+  },
+  "cSZlKTpLZWw": {
+   "published": "2026-12-07T14:26:57Z",
+   "length": 2463,
+   "topics": [
+    "aivideo",
+    "money"
+   ],
+   "format": "Interview",
+   "life": "evergreen",
+   "look": "Two people on a call",
+   "summary": "An AI filmmaker on going from an $800 job to brand deals worth over a million dollars a month.",
+   "points": [
+    [
+     623,
+     "Will AI take over film?"
+    ],
+    [
+     1378,
+     "How to make product shots look real"
+    ],
+    [
+     1756,
+     "Finding the first client"
+    ]
+   ],
+   "title": "AI Filmmaker Explains: AI Video Is the Biggest Opportunity of 2027",
+   "channel": "nateherk",
+   "views": 58000,
+   "score": 0.4
+  },
+  "M7DZS0WnrGA": {
+   "published": "2026-12-05T14:10:40Z",
+   "length": 705,
+   "topics": [
+    "agents",
+    "setup"
+   ],
+   "format": "Breakdown",
+   "life": "evergreen",
+   "look": "Talk clips, diagrams, talking head",
+   "summary": "Five rules for trusting AI work, taken from a SpaceX engineer's conference talk. Nate's biggest video of the last 20.",
+   "points": [
+    [
+     179,
+     "Done means proven"
+    ],
+    [
+     327,
+     "The agent that checks should not be the one that built"
+    ],
+    [
+     418,
+     "One-way and two-way decisions"
+    ],
+    [
+     478,
+     "Turn every correction into an automatic check"
+    ]
+   ],
+   "title": "SpaceX Engineer Explains: The New Rules of Building With AI",
+   "channel": "nateherk",
+   "views": 726000,
+   "score": 5.04
+  },
+  "hdFfDdPXRVk": {
+   "published": "2026-12-04T13:00:47Z",
+   "length": 1052,
+   "topics": [
+    "setup"
+   ],
+   "format": "List",
+   "life": "season",
+   "look": "Talking head and code on screen",
+   "summary": "Thirty-nine short Claude Code tips in four levels, from a first setup to running many agents.",
+   "points": [
+    [
+     324,
+     "Asking Claude Code how Claude Code works"
+    ],
+    [
+     519,
+     "Brief it like a new employee"
+    ],
+    [
+     760,
+     "Running many sessions at once"
+    ]
+   ],
+   "title": "39 Essential Claude Code Tricks in Just 17 Minutes",
+   "channel": "nateherk",
+   "views": 84000,
+   "score": 0.58
+  },
+  "1zNyVrp4Z1A": {
+   "published": "2026-12-22T05:26:11Z",
+   "length": 335,
+   "topics": [
+    "model",
+    "3d"
+   ],
+   "format": "Model test",
+   "life": "now",
+   "look": "Dark animated slides, tiny face cam",
+   "summary": "Opus 5.6 and Sonnet 5.6 on launch day in five minutes: what changed, prices, limits.",
+   "points": [
+    [
+     95,
+     "Better at understanding what it sees and at 3D"
+    ],
+    [
+     193,
+     "The same 20 video briefs given to three models"
+    ],
+    [
+     249,
+     "Four topics the model may refuse"
+    ],
+    [
+     294,
+     "3D printing designs from a prompt"
+    ]
+   ],
+   "title": "Claude JUST Got its Most Creative Model Yet (Opus 5.6 Full Breakdown)",
+   "channel": "RoboNuggets",
+   "views": 8596,
+   "score": 0.05
+  },
+  "QQBEzI00z1U": {
+   "published": "2026-12-18T22:41:15Z",
+   "length": 661,
+   "topics": [
+    "claude"
+   ],
+   "format": "Feature news",
+   "life": "now",
+   "look": "Numbered slides, tiny face cam",
+   "summary": "Eight new Claude features, each explained in about a minute.",
+   "points": [
+    [
+     44,
+     "Quick write: talk instead of type in any app"
+    ],
+    [
+     265,
+     "Claude widgets for your phone's home screen"
+    ],
+    [
+     457,
+     "Talking with Claude while it works"
+    ],
+    [
+     555,
+     "Projects now work like a project manager"
+    ]
+   ],
+   "title": "Anthropic Just Shipped 8 MASSIVE Claude Features (Master them in 11 mins)",
+   "channel": "RoboNuggets",
+   "views": 429889,
+   "score": 2.43
+  },
+  "UYVDOcW9WvE": {
+   "published": "2026-12-18T00:01:14Z",
+   "length": 870,
+   "topics": [
+    "aivideo",
+    "3d",
+    "edit"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "3D title cards, finished films, tiny face cam",
+   "summary": "A three-step way to make AI films with GPT-6.3 Astra: draft the scene in code, generate it, then fix it in code.",
+   "points": [
+    [
+     204,
+     "A rough 3D draft before paying for any clips"
+    ],
+    [
+     329,
+     "Connecting Astra to the video models"
+    ],
+    [
+     561,
+     "Changing only part of a finished clip"
+    ],
+    [
+     827,
+     "The finished films in full"
+    ]
+   ],
+   "title": "Astra GPT-6.3 & C++ Just Unlocked a New Era for AI Video (No Higgsfield)",
+   "channel": "RoboNuggets",
+   "views": 545537,
+   "score": 3.08
+  },
+  "rXAUswb1pyM": {
+   "published": "2026-12-17T00:22:01Z",
+   "length": 810,
+   "topics": [
+    "design"
+   ],
+   "format": "List",
+   "life": "evergreen",
+   "look": "Isometric animations, tiny face cam",
+   "summary": "How to avoid the look every AI-made site has, using ready-made design parts in three layers.",
+   "points": [
+    [
+     159,
+     "The basics: start from shadcn"
+    ],
+    [
+     358,
+     "Ready parts for the pieces agents rush"
+    ],
+    [
+     563,
+     "Animated extras, used sparingly"
+    ]
+   ],
+   "title": "Watch This Before you Design Anything with Claude (UI Libraries)",
+   "channel": "RoboNuggets",
+   "views": 89143,
+   "score": 0.5
+  },
+  "r__vQFNsJz4": {
+   "published": "2026-12-16T06:48:41Z",
+   "length": 735,
+   "topics": [
+    "uses",
+    "3d",
+    "model"
+   ],
+   "format": "List",
+   "life": "now",
+   "look": "Clips from posts, tiny face cam",
+   "summary": "A countdown of ten things people made with GPT-6.3 Astra, from 3D worlds to putting shredded paper back together.",
+   "points": [
+    [
+     141,
+     "Playable games you can try today"
+    ],
+    [
+     449,
+     "Rebuilding shredded documents from a scan"
+    ],
+    [
+     565,
+     "A one-line prompt for an Apple-style advert"
+    ],
+    [
+     642,
+     "An Airbnb listing turned into a walkable house"
+    ]
+   ],
+   "title": "10 Wild Ways People are Using GPT-6.3 Astra Right Now (with prompts)",
+   "channel": "RoboNuggets",
+   "views": 126176,
+   "score": 0.71
+  },
+  "wVt6a_r-t-k": {
+   "published": "2026-12-14T23:28:35Z",
+   "length": 652,
+   "topics": [
+    "setup"
+   ],
+   "format": "Tutorial",
+   "life": "evergreen",
+   "look": "Isometric animations, tiny face cam",
+   "summary": "A beginner path from chatting to automating, sponsored by Anthropic.",
+   "points": [
+    [
+     124,
+     "Skills: written instructions Claude reuses"
+    ],
+    [
+     236,
+     "Memory is only files in a folder"
+    ],
+    [
+     306,
+     "Routines: work on a schedule"
+    ],
+    [
+     526,
+     "Ask for the result, not the task"
+    ]
+   ],
+   "title": "Give me 10 Minutes and I'll make your Claude 10x Better",
+   "channel": "RoboNuggets",
+   "views": 49179,
+   "score": 0.28
+  },
+  "W3vSpFSgNcA": {
+   "published": "2026-12-09T22:23:14Z",
+   "length": 227,
+   "topics": [
+    "claude"
+   ],
+   "format": "Feature news",
+   "life": "now",
+   "look": "Isometric animations, tiny face cam",
+   "summary": "Three minutes on Claude Explore, made just after launch. Jay expects an app store.",
+   "points": [
+    [
+     82,
+     "Claim your profile name early"
+    ],
+    [
+     114,
+     "Three examples for companies"
+    ],
+    [
+     171,
+     "Jay's guess about what comes next"
+    ]
+   ],
+   "title": "Anthropic Just Launched Claude EXPLORE (All You Need to Know in 3 Mins)",
+   "channel": "RoboNuggets",
+   "views": 133000,
+   "score": 0.75
+  },
+  "XGyc4Q7wAVE": {
+   "published": "2026-12-08T09:57:56Z",
+   "length": 606,
+   "topics": [
+    "uses",
+    "3d"
+   ],
+   "format": "List",
+   "life": "evergreen",
+   "look": "Clips from posts, 3D numbers, tiny face cam",
+   "summary": "A countdown of twelve unusual things people did with Claude, most of them personal projects.",
+   "points": [
+    [
+     59,
+     "A live globe with planes, ships and satellites"
+    ],
+    [
+     265,
+     "A heart doctor's 3D tool for reading scans"
+    ],
+    [
+     362,
+     "A new house in 3D with your own furniture"
+    ],
+    [
+     514,
+     "Finding which apps tell Facebook about you"
+    ]
+   ],
+   "title": "People are Doing Crazy Things with Claude (12 Examples)",
+   "channel": "RoboNuggets",
+   "views": 508000,
+   "score": 2.87
+  },
+  "at053oNEsgc": {
+   "published": "2026-12-04T07:56:31Z",
+   "length": 783,
+   "topics": [
+    "claude",
+    "money"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Isometric animations, tiny face cam",
+   "summary": "Building your own apps with Claude Apps in four levels, including how not to get locked in.",
+   "points": [
+    [
+     152,
+     "Choosing which apps are worth building"
+    ],
+    [
+     349,
+     "The limits and the permissions"
+    ],
+    [
+     479,
+     "How to own what you build"
+    ],
+    [
+     671,
+     "A simple rule for where an app should live"
+    ]
+   ],
+   "title": "The NEW Claude Apps is Unreal for Custom Software (Master it in 13 mins)",
+   "channel": "RoboNuggets",
+   "views": 124000,
+   "score": 0.7
+  },
+  "7cX9Jqgi7_I": {
+   "published": "2026-11-26T03:09:23Z",
+   "length": 347,
+   "topics": [
+    "agents",
+    "setup"
+   ],
+   "format": "Tutorial",
+   "life": "evergreen",
+   "look": "Isometric animations, tiny face cam",
+   "summary": "A first agent in five minutes: a to-do helper, with no technical words.",
+   "points": [
+    [
+     53,
+     "Which model and mode to start with"
+    ],
+    [
+     96,
+     "A memory file as an employee handbook"
+    ],
+    [
+     181,
+     "Giving it work from your phone"
+    ],
+    [
+     295,
+     "Saving a good session as a skill"
+    ]
+   ],
+   "title": "Build your FIRST AI Agent with Claude (in 5 mins)",
+   "channel": "RoboNuggets",
+   "views": 466000,
+   "score": 2.63
+  },
+  "nT_oMAIZ3P4": {
+   "published": "2026-11-24T23:20:35Z",
+   "length": 709,
+   "topics": [
+    "setup"
+   ],
+   "format": "Breakdown",
+   "life": "season",
+   "look": "Isometric animations, tiny face cam",
+   "summary": "Five old habits with Claude Code that Anthropic's own team has dropped, based on a talk.",
+   "points": [
+    [
+     63,
+     "Less steering while it works"
+    ],
+    [
+     181,
+     "Automatic approval instead of clicking yes"
+    ],
+    [
+     409,
+     "Make it prove the work is done"
+    ],
+    [
+     548,
+     "Let other things start the sessions"
+    ]
+   ],
+   "title": "Anthropic Just Revealed the NEW Rules of Claude Code (Master it in 11mins)",
+   "channel": "RoboNuggets",
+   "views": 131000,
+   "score": 0.74
+  },
+  "IMSYKloMFrE": {
+   "published": "2026-11-23T23:02:47Z",
+   "length": 994,
+   "topics": [
+    "agents",
+    "setup"
+   ],
+   "format": "Breakdown",
+   "life": "evergreen",
+   "look": "Isometric animations, tiny face cam",
+   "summary": "Why Anthropic's engineers write skills instead of new agents, in seven levels. Jay's biggest recent video, at nine times their usual views.",
+   "points": [
+    [
+     86,
+     "One agent with many skills beats many agents"
+    ],
+    [
+     411,
+     "Do the job once, then save it as a skill"
+    ],
+    [
+     554,
+     "Teaching by recording your screen"
+    ],
+    [
+     819,
+     "Now and then, try with no skills at all"
+    ]
+   ],
+   "title": "Anthropic's Engineers Stopped Building AI Agents (Here's What They Build Instead)",
+   "channel": "RoboNuggets",
+   "views": 1600000,
+   "score": 9.04
+  },
+  "OMfU5iq8Eik": {
+   "published": "2026-11-22T00:50:09Z",
+   "length": 923,
+   "topics": [
+    "claude"
+   ],
+   "format": "Feature news",
+   "life": "season",
+   "look": "Numbered animations, tiny face cam",
+   "summary": "Seven Claude features, sold as replacements for apps you pay for.",
+   "points": [
+    [
+     69,
+     "Joining meetings and taking notes"
+    ],
+    [
+     201,
+     "Whiteboards in place of Miro"
+    ],
+    [
+     450,
+     "Company data turned into stories"
+    ],
+    [
+     794,
+     "Asking a stronger model only for big decisions"
+    ]
+   ],
+   "title": "Anthropic Just Dropped 7 MASSIVE Claude Features (Master them in 15 mins)",
+   "channel": "RoboNuggets",
+   "views": 955000,
+   "score": 5.4
+  },
+  "Qf0EzOEall8": {
+   "published": "2026-11-20T03:10:32Z",
+   "length": 679,
+   "topics": [
+    "setup",
+    "claude"
+   ],
+   "format": "Breakdown",
+   "life": "season",
+   "look": "Diagrams, tiny face cam",
+   "summary": "A hidden Claude Code mode that uses far fewer tokens when it works with many tools.",
+   "points": [
+    [
+     119,
+     "What it does, using a note-taking example"
+    ],
+    [
+     378,
+     "How to turn it on"
+    ],
+    [
+     446,
+     "Jay's own test on five everyday jobs"
+    ],
+    [
+     542,
+     "Who should use it"
+    ]
+   ],
+   "title": "Anthropic Just Shipped Claude's BIGGEST Harness Change Yet (Code Mode)",
+   "channel": "RoboNuggets",
+   "views": 125000,
+   "score": 0.71
+  },
+  "QCSavlDtZOE": {
+   "published": "2026-11-12T13:48:10Z",
+   "length": 1032,
+   "topics": [
+    "model",
+    "3d"
+   ],
+   "format": "Model test",
+   "life": "now",
+   "look": "Side-by-side demos, face cam",
+   "summary": "A calm test of Fable 5.2 next to Opus 5.5. For most people Opus is enough.",
+   "points": [
+    [
+     175,
+     "3D animation is where Fable wins"
+    ],
+    [
+     515,
+     "Visual explainers that need to be right"
+    ],
+    [
+     710,
+     "How to make your own benchmark"
+    ],
+    [
+     909,
+     "Copywriting is still a weak spot"
+    ]
+   ],
+   "title": "The NEW Claude Fable 5.2 - No Hype Tests and 7 Great Use Cases",
+   "channel": "RoboNuggets",
+   "views": 50000,
+   "score": 0.28
+  },
+  "9RPUZLJ4v7Q": {
+   "published": "2026-11-05T19:59:15Z",
+   "length": 888,
+   "topics": [
+    "claude"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Slides and dashboards, tiny face cam",
+   "summary": "Claude Dashboards explained through five questions a good dashboard answers.",
+   "points": [
+    [
+     184,
+     "Start with the goal"
+    ],
+    [
+     507,
+     "Keep only the numbers that matter"
+    ],
+    [
+     577,
+     "Remove decoration"
+    ],
+    [
+     728,
+     "Choose how often it refreshes"
+    ]
+   ],
+   "title": "Anthropic Just Launched Claude DASHBOARDS (Master it in 14 mins)",
+   "channel": "RoboNuggets",
+   "views": 177000,
+   "score": 1.0
+  },
+  "nIgKOAe3dxs": {
+   "published": "2026-11-04T08:40:55Z",
+   "length": 1696,
+   "topics": [
+    "agents"
+   ],
+   "format": "List",
+   "life": "season",
+   "look": "Numbered cards, face cam",
+   "summary": "Thirty-eight Grok Bot tips from easy to advanced.",
+   "points": [
+    [
+     288,
+     "Start with your inbox"
+    ],
+    [
+     769,
+     "One bot that manages the others"
+    ],
+    [
+     977,
+     "Turning repeated work into code"
+    ],
+    [
+     1477,
+     "Using it together with Claude Code"
+    ]
+   ],
+   "title": "The ONLY Grok Bot Tutorial You'll Ever Need (ALL 38 Features Explained Simply)",
+   "channel": "RoboNuggets",
+   "views": 319000,
+   "score": 1.8
+  },
+  "P_hvEpI0twQ": {
+   "published": "2026-10-30T21:32:36Z",
+   "length": 704,
+   "topics": [
+    "agents",
+    "money"
+   ],
+   "format": "Feature news",
+   "life": "now",
+   "look": "Numbered cards, face cam",
+   "summary": "Ten Grok Bot updates, with a focus on agents that can buy things.",
+   "points": [
+    [
+     115,
+     "A safe place for cards and logins"
+    ],
+    [
+     275,
+     "What shops should prepare for"
+    ],
+    [
+     330,
+     "It can make phone calls"
+    ],
+    [
+     584,
+     "Bots get their own email address"
+    ]
+   ],
+   "title": "The NEW Grok Bot is Here (Biggest Updates Explained in 11 mins)",
+   "channel": "RoboNuggets",
+   "views": 370000,
+   "score": 2.09
+  },
+  "0SFKD0xkdR8": {
+   "published": "2026-10-29T01:36:46Z",
+   "length": 730,
+   "topics": [
+    "agents",
+    "uses"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Live demos, face cam",
+   "summary": "Eight uses for a cheap, very fast model that only makes decisions, now about images.",
+   "points": [
+    [
+     74,
+     "What makes it different from a chatbot"
+    ],
+    [
+     301,
+     "Sorting a thousand event photos"
+    ],
+    [
+     428,
+     "Checking delivery pictures"
+    ],
+    [
+     555,
+     "Keeping your face in frame in short videos"
+    ]
+   ],
+   "title": "\"Jev for Images\" Just Changed Visual Automations Forever",
+   "channel": "RoboNuggets",
+   "views": 177000,
+   "score": 1.0
+  },
+  "yMnFHFf43Qg": {
+   "published": "2026-10-28T01:48:38Z",
+   "length": 1026,
+   "topics": [
+    "claude"
+   ],
+   "format": "Feature news",
+   "life": "season",
+   "look": "Isometric animations, tiny face cam",
+   "summary": "Eleven updates in the new Claude desktop app. Nearly a million views, over five times their usual.",
+   "points": [
+    [
+     234,
+     "Sessions that start their own sessions"
+    ],
+    [
+     311,
+     "One main session that runs the others"
+    ],
+    [
+     622,
+     "Documents, slides, design, dashboards and motion"
+    ],
+    [
+     880,
+     "Small add-ons that change the app"
+    ]
+   ],
+   "title": "Anthropic Just Shipped Claude 2.0 (Master it in 17 minutes)",
+   "channel": "RoboNuggets",
+   "views": 966000,
+   "score": 5.46
+  },
+  "fUiAZ_jVQrI": {
+   "published": "2026-12-21T04:14:55Z",
+   "length": 815,
+   "topics": [
+    "aivideo",
+    "money"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Screen recording, face bubble",
+   "summary": "Making ads that look like customer videos with Muse Video 2 and Claude, from finding a product to a 30-second ad.",
+   "points": [
+    [
+     49,
+     "Finding products that already sell on TikTok Shop"
+    ],
+    [
+     349,
+     "The prompt for a 15-second ad"
+    ],
+    [
+     572,
+     "Stretching it to 30 seconds"
+    ]
+   ],
+   "title": "Meta’s Muse Video 2 Just Changed How We Make UGC Ads",
+   "channel": "ai-gptworkshop",
+   "views": 10660,
+   "score": 0.26
+  },
+  "5EUALUloac0": {
+   "published": "2026-12-19T19:25:49Z",
+   "length": 1018,
+   "topics": [
+    "agents",
+    "repos",
+    "3d"
+   ],
+   "format": "Demo",
+   "life": "season",
+   "look": "Full-screen globe, face bubble",
+   "summary": "Zubair's voice assistant JARVIS connected to a viral open-source globe that shows live planes, news and satellites.",
+   "points": [
+    [
+     100,
+     "The two GitHub projects Zubair used"
+    ],
+    [
+     273,
+     "A spoken world news tour"
+    ],
+    [
+     494,
+     "Looking out of a plane's cockpit"
+    ],
+    [
+     890,
+     "The free prompt pack"
+    ]
+   ],
+   "title": "I Gave JARVIS This Viral GitHub Project… Now It Can Track the World!",
+   "channel": "ai-gptworkshop",
+   "views": 29895,
+   "score": 0.72
+  },
+  "ddtCYLr_8Hw": {
+   "published": "2026-12-19T01:59:32Z",
+   "length": 1050,
+   "topics": [
+    "aivideo",
+    "3d",
+    "repos"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Screen recording, face bubble",
+   "summary": "Zubair's own free tool, CineBox, drafts a scene in 3D code first, then Seedance 2.6 turns it into the final film.",
+   "points": [
+    [
+     129,
+     "Downloading the tool from GitHub"
+    ],
+    [
+     315,
+     "The prompt for a 30-second scene"
+    ],
+    [
+     572,
+     "Checking the 3D draft"
+    ],
+    [
+     689,
+     "Making the final 4K clip"
+    ]
+   ],
+   "title": "[FREE on GitHub] - Make AI Videos With C++, GPT-6.3 Astra & Seedance 2.6",
+   "channel": "ai-gptworkshop",
+   "views": 48010,
+   "score": 1.16
+  },
+  "wp2461ykUBo": {
+   "published": "2026-12-17T21:52:49Z",
+   "length": 1022,
+   "topics": [
+    "aivideo",
+    "money"
+   ],
+   "format": "Tutorial",
+   "life": "now",
+   "look": "AI clips, screen recording, face bubble",
+   "summary": "A first look at Muse Video 2, then one prompt that studies competitors and makes a 30-second ad.",
+   "points": [
+    [
+     148,
+     "Why Zubair thinks it suits short videos"
+    ],
+    [
+     480,
+     "The one prompt behind the whole ad"
+    ],
+    [
+     649,
+     "Claude reads competitors' ads first"
+    ],
+    [
+     840,
+     "The finished ad"
+    ]
+   ],
+   "title": "I Can't Tell What's Real Anymore… (Muse Video 2)",
+   "channel": "ai-gptworkshop",
+   "views": 39639,
+   "score": 0.96
+  },
+  "pjxX2c_O0M0": {
+   "published": "2026-12-15T23:54:04Z",
+   "length": 1113,
+   "topics": [
+    "agents",
+    "model"
+   ],
+   "format": "Demo",
+   "life": "season",
+   "look": "Full-screen assistant, face bubble",
+   "summary": "JARVIS rebuilt on GPT-6.3 Astra: it watches a sales call, gives feedback, and learns a task by watching once.",
+   "points": [
+    [
+     358,
+     "Feedback on how Zubair sounded in a call"
+    ],
+    [
+     636,
+     "Showing it a task one time"
+    ],
+    [
+     848,
+     "It repeats the task by itself with new details"
+    ]
+   ],
+   "title": "I Built JARVIS with GPT 6.3 Astra (INSANE Results!)",
+   "channel": "ai-gptworkshop",
+   "views": 39585,
+   "score": 0.95
+  },
+  "PmFjERF-kis": {
+   "published": "2026-12-15T02:42:50Z",
+   "length": 905,
+   "topics": [
+    "aivideo"
+   ],
+   "format": "Tutorial",
+   "life": "now",
+   "look": "Anime clips, screen recording",
+   "summary": "A guide to anime fight scenes with Kling 4.5, run from Claude.",
+   "points": [
+    [
+     181,
+     "Examples of the style"
+    ],
+    [
+     480,
+     "Draft cheaply first, then upscale the best one"
+    ],
+    [
+     753,
+     "The result and what it cost"
+    ]
+   ],
+   "title": "Kling 4.5 is INSANE at Anime (Full Guide)",
+   "channel": "ai-gptworkshop",
+   "views": 76346,
+   "score": 1.84
+  },
+  "1DJQiwAoxUQ": {
+   "published": "2026-12-14T01:10:46Z",
+   "length": 574,
+   "topics": [
+    "design"
+   ],
+   "format": "Demo",
+   "life": "now",
+   "look": "App on screen, face bubble",
+   "summary": "A small photo editing app Zubair made with Claude and Nano Banana 3.",
+   "points": [
+    [
+     83,
+     "Selecting one area and recoloring it"
+    ],
+    [
+     214,
+     "Erasing things and animating a photo"
+    ],
+    [
+     430,
+     "The prompt that builds the app"
+    ]
+   ],
+   "title": "Nano Banana 3 Just Changed Photo Editing Forever",
+   "channel": "ai-gptworkshop",
+   "views": 19010,
+   "score": 0.46
+  },
+  "khJYmjeyeWI": {
+   "published": "2026-12-11T20:21:50Z",
+   "length": 656,
+   "topics": [
+    "design",
+    "aivideo",
+    "3d"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Website demos, screen recording",
+   "summary": "Product websites that move as you scroll, using one long clip from the video model HappyWan.",
+   "points": [
+    [
+     54,
+     "Why a 45-second clip without cuts matters"
+    ],
+    [
+     216,
+     "One prompt builds the site"
+    ],
+    [
+     516,
+     "More examples and their cost"
+    ]
+   ],
+   "title": "Claude + HappyWan Build INSANE 3D Websites in Minutes",
+   "channel": "ai-gptworkshop",
+   "views": 80064,
+   "score": 1.93
+  },
+  "AxvYJ2kqC9A": {
+   "published": "2026-12-07T22:53:59Z",
+   "length": 970,
+   "topics": [
+    "aivideo"
+   ],
+   "format": "Tutorial",
+   "life": "now",
+   "look": "AI clips, screen recording",
+   "summary": "A first look at HappyWan against Seedance 2.5, with a restaurant ad and a monster film as examples.",
+   "points": [
+    [
+     320,
+     "It accepts up to 70 reference files"
+    ],
+    [
+     385,
+     "Making the reference pictures first"
+    ],
+    [
+     756,
+     "Running it from Claude"
+    ]
+   ],
+   "title": "Seedance 2.5 Just Got DETHRONED?! (Meet HappyWan)",
+   "channel": "ai-gptworkshop",
+   "views": 47768,
+   "score": 1.15
+  },
+  "UJz7Ud94hL0": {
+   "published": "2026-12-04T19:35:57Z",
+   "length": 1476,
+   "topics": [
+    "agents"
+   ],
+   "format": "Demo",
+   "life": "evergreen",
+   "look": "Full-screen assistant, face bubble",
+   "summary": "JARVIS running fully on their own computer, voice included, with no monthly cost.",
+   "points": [
+    [
+     172,
+     "Switching to a local model by voice"
+    ],
+    [
+     282,
+     "A free local voice instead of ElevenLabs"
+    ],
+    [
+     1125,
+     "Downloading a model with Ollama"
+    ]
+   ],
+   "title": "I Built JARVIS to Work Completely Offline (INSANE Results!)",
+   "channel": "ai-gptworkshop",
+   "views": 106464,
+   "score": 2.57
+  },
+  "Dw6arGcTUYk": {
+   "published": "2026-12-01T21:12:14Z",
+   "length": 921,
+   "topics": [
+    "agents"
+   ],
+   "format": "Demo",
+   "life": "evergreen",
+   "look": "Full-screen assistant, face bubble",
+   "summary": "JARVIS on a local model with its refusals removed, and what computer you need for it.",
+   "points": [
+    [
+     177,
+     "Why Zubair picked this model"
+    ],
+    [
+     231,
+     "Checking that its tools still work"
+    ],
+    [
+     763,
+     "The hardware you need"
+    ]
+   ],
+   "title": "I Built JARVIS with a Local AI Brain That Never Says No",
+   "channel": "ai-gptworkshop",
+   "views": 60418,
+   "score": 1.46
+  },
+  "61bJwIjBSfw": {
+   "published": "2026-11-27T20:48:58Z",
+   "length": 845,
+   "topics": [
+    "aivideo"
+   ],
+   "format": "Tutorial",
+   "life": "evergreen",
+   "look": "Screen recording, face bubble",
+   "summary": "A first AI video ad for beginners, step by step inside Higgsfield.",
+   "points": [
+    [
+     70,
+     "Start with a product picture"
+    ],
+    [
+     409,
+     "Adding a voiceover"
+    ],
+    [
+     518,
+     "Setting the person, place and product"
+    ],
+    [
+     698,
+     "Making the final ad"
+    ]
+   ],
+   "title": "How to Make Your First AI Video Ad (No Experience Needed)",
+   "channel": "ai-gptworkshop",
+   "views": 31317,
+   "score": 0.75
+  },
+  "8squZvQgcDM": {
+   "published": "2026-11-26T18:32:50Z",
+   "length": 669,
+   "topics": [
+    "aivideo",
+    "money"
+   ],
+   "format": "Tutorial",
+   "life": "evergreen",
+   "look": "AI ad clips, screen recording",
+   "summary": "A customer-style ad for about $1.20, next to the $150 Zubair says brands pay for one.",
+   "points": [
+    [
+     97,
+     "Finding products that sell on TikTok Shop"
+    ],
+    [
+     360,
+     "One product picture and one prompt"
+    ],
+    [
+     493,
+     "More control in Higgsfield's marketing studio"
+    ]
+   ],
+   "title": "I Made a $150 UGC Ad for Just $1.20 With AI (Full Tutorial)",
+   "channel": "ai-gptworkshop",
+   "views": 44210,
+   "score": 1.07
+  },
+  "QiDXqanf-JM": {
+   "published": "2026-11-25T21:35:17Z",
+   "length": 858,
+   "topics": [
+    "aivideo"
+   ],
+   "format": "Comparison",
+   "life": "now",
+   "look": "Two results side by side",
+   "summary": "The cheap video model MAGI-2 against Seedance 2.5 with the same prompt and settings.",
+   "points": [
+    [
+     328,
+     "75 credits against 480 for the same clip"
+    ],
+    [
+     514,
+     "Which result Zubair prefers"
+    ],
+    [
+     539,
+     "A 90-second film made with the cheaper one"
+    ]
+   ],
+   "title": "This NEW AI Video Model is INSANE",
+   "channel": "ai-gptworkshop",
+   "views": 32910,
+   "score": 0.79
+  },
+  "aZaNU_VoW14": {
+   "published": "2026-11-24T22:17:58Z",
+   "length": 673,
+   "topics": [
+    "aivideo",
+    "edit",
+    "money"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Ad clips, screen recording",
+   "summary": "A 20-second ad for a real coffee shop: Higgsfield makes the shots, Fable 5.2 animates the text and cuts.",
+   "points": [
+    [
+     67,
+     "Choosing a brand to make a sample for"
+    ],
+    [
+     291,
+     "The one prompt"
+    ],
+    [
+     530,
+     "The finished ad"
+    ]
+   ],
+   "title": "Claude Fable 5.2 + Higgsfield Make INSANE Motion Graphics Ads",
+   "channel": "ai-gptworkshop",
+   "views": 13113,
+   "score": 0.32
+  },
+  "xW77SSvuto0": {
+   "published": "2026-11-24T19:06:42Z",
+   "length": 853,
+   "topics": [
+    "agents",
+    "news"
+   ],
+   "format": "Demo",
+   "life": "evergreen",
+   "look": "Full-screen assistant, face bubble",
+   "summary": "Zubair gives their assistant a model that refuses nothing. Zubair's second most viewed video of the last 20.",
+   "points": [
+    [
+     151,
+     "A test question normal models avoid"
+    ],
+    [
+     406,
+     "Testing your own website's security"
+    ],
+    [
+     459,
+     "Why Zubair thinks you should save these models now"
+    ]
+   ],
+   "title": "I Built an Uncensored JARVIS… Here's What Happened",
+   "channel": "ai-gptworkshop",
+   "views": 104000,
+   "score": 2.51
+  },
+  "mJ65eUaNav8": {
+   "published": "2026-11-23T18:15:52Z",
+   "length": 1363,
+   "topics": [
+    "aivideo",
+    "money"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Drama clips, screen recording",
+   "summary": "One-minute drama episodes made with Claude and a free skill, for a market Zubair says is worth billions.",
+   "points": [
+    [
+     283,
+     "Setting up the skill"
+    ],
+    [
+     477,
+     "Writing the script"
+    ],
+    [
+     646,
+     "Building the first episode"
+    ],
+    [
+     1208,
+     "Ways to earn from it"
+    ]
+   ],
+   "title": "How to Create Cinematic AI Micro Dramas With Claude (Free Skill)",
+   "channel": "ai-gptworkshop",
+   "views": 42000,
+   "score": 1.01
+  },
+  "Lvcx3rCPXmM": {
+   "published": "2026-11-21T01:44:07Z",
+   "length": 80,
+   "topics": [
+    "aivideo"
+   ],
+   "format": "Film",
+   "life": "evergreen",
+   "look": "Full AI film trailer, no talking",
+   "summary": "A one-minute AI film trailer. The next video shows how such trailers are made.",
+   "points": [
+    [
+     0,
+     "Watch the trailer"
+    ]
+   ],
+   "title": "EXTINCTION PROTOCOL - Official Trailer",
+   "channel": "ai-gptworkshop",
+   "views": 3700,
+   "score": 0.09
+  },
+  "m2Y7GOGQunM": {
+   "published": "2026-11-20T18:15:30Z",
+   "length": 1469,
+   "topics": [
+    "aivideo"
+   ],
+   "format": "Tutorial",
+   "life": "evergreen",
+   "look": "Film clips, screen recording",
+   "summary": "How a cinematic AI trailer is made, from one test clip to a second trailer with a prompt pack.",
+   "points": [
+    [
+     353,
+     "Test in low quality to save credits"
+    ],
+    [
+     495,
+     "Writing a prompt with four separate shots"
+    ],
+    [
+     641,
+     "Letting Claude join the clips"
+    ]
+   ],
+   "title": "EXTINCTION PROTOCOL — The AI Movie That Looks Terrifyingly Real",
+   "channel": "ai-gptworkshop",
+   "views": 73000,
+   "score": 1.76
+  },
+  "v_uEHfnwDVI": {
+   "published": "2026-11-19T21:11:27Z",
+   "length": 612,
+   "topics": [
+    "model",
+    "3d"
+   ],
+   "format": "Reaction",
+   "life": "now",
+   "look": "Demo clips, talking head",
+   "summary": "Early GPT-6.2 Astra examples, all made and sent by the sponsor, so not their own test.",
+   "points": [
+    [
+     140,
+     "A clay-style character made with code"
+    ],
+    [
+     319,
+     "A website design"
+    ],
+    [
+     382,
+     "A driving game test"
+    ]
+   ],
+   "title": "GPT-6.2 ASTRA Is Finally Here!! But How Good Is It...?",
+   "channel": "ai-gptworkshop",
+   "views": 41000,
+   "score": 0.99
+  },
+  "UCf67jYLT1I": {
+   "published": "2026-12-19T15:25:50Z",
+   "length": 1050,
+   "topics": [
+    "design"
+   ],
+   "format": "List",
+   "life": "evergreen",
+   "look": "Cream slides, screen, face card",
+   "summary": "A beginner to advanced list for getting designs out of Claude that don't look like everyone else's.",
+   "points": [
+    [
+     89,
+     "Give Claude your colors and fonts first"
+    ],
+    [
+     265,
+     "Ask for several versions instead of one"
+    ],
+    [
+     464,
+     "Point it at free design libraries"
+    ],
+    [
+     735,
+     "Learn the names of design styles"
+    ]
+   ],
+   "title": "19 Tips to Level Up Your Claude Designs in 17 min",
+   "channel": "BenAI92",
+   "views": 36802,
+   "score": 0.24
+  },
+  "7xobCdCPdlU": {
+   "published": "2026-12-11T15:51:36Z",
+   "length": 1006,
+   "topics": [
+    "claude"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Cream slides, screen, face card",
+   "summary": "What changed in Claude Projects, when to use one, and how to set it up so one main chat runs many others.",
+   "points": [
+    [
+     329,
+     "When a project is worth it"
+    ],
+    [
+     480,
+     "How to set one up"
+    ],
+    [
+     597,
+     "Files and instructions to add"
+    ],
+    [
+     871,
+     "Tasks that run on a schedule"
+    ]
+   ],
+   "title": "Claude’s New Projects Will Truly Change How You Work",
+   "channel": "BenAI92",
+   "views": 232339,
+   "score": 1.49
+  },
+  "s5QNBNHzFEw": {
+   "published": "2026-12-09T16:19:02Z",
+   "length": 1206,
+   "topics": [
+    "claude"
+   ],
+   "format": "Feature news",
+   "life": "now",
+   "look": "Cream slides, screen, face card",
+   "summary": "Six new Claude features from the last two weeks, with how to use each.",
+   "points": [
+    [
+     63,
+     "Turning something Claude built into a desktop app"
+    ],
+    [
+     319,
+     "Editing Claude's memory from the side panel"
+    ],
+    [
+     965,
+     "Themes for each chat"
+    ],
+    [
+     1071,
+     "Claude joining your calls"
+    ]
+   ],
+   "title": "Anthropic Just Dropped 6 MASSIVE Features (Master them in 20 minutes)",
+   "channel": "BenAI92",
+   "views": 355648,
+   "score": 2.28
+  },
+  "tHhlKXpJEHE": {
+   "published": "2026-11-29T13:12:20Z",
+   "length": 952,
+   "topics": [
+    "edit"
+   ],
+   "format": "Tutorial",
+   "life": "evergreen",
+   "look": "Cream slides, screen, face card",
+   "summary": "Ben's team's full process for editing videos with Claude, from raw footage to the final cut.",
+   "points": [
+    [
+     112,
+     "Raw footage and the first cut"
+    ],
+    [
+     228,
+     "A design system for your videos"
+    ],
+    [
+     376,
+     "A storyboard before any animation"
+    ],
+    [
+     671,
+     "B-roll, lighting and a second camera angle"
+    ],
+    [
+     859,
+     "Saving the whole process as a skill"
+    ]
+   ],
+   "title": "I Fully Automated My Video Editing With Claude (Full Guide)",
+   "channel": "BenAI92",
+   "views": 125170,
+   "score": 0.8
+  },
+  "6JkQlMufzGE": {
+   "published": "2026-11-27T20:11:16Z",
+   "length": 1068,
+   "topics": [
+    "design",
+    "edit"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Cream slides, screen, face card",
+   "summary": "Four things to design with Fable 5.2 in Claude: landing pages, product demos, social images and motion graphics.",
+   "points": [
+    [
+     163,
+     "Landing pages"
+    ],
+    [
+     408,
+     "Product demo videos"
+    ],
+    [
+     614,
+     "Thumbnails and carousels"
+    ],
+    [
+     834,
+     "Motion graphics"
+    ]
+   ],
+   "title": "Claude Design 2.0 is Unbelievably Good (Master it in 17 min)",
+   "channel": "BenAI92",
+   "views": 194336,
+   "score": 1.25
+  },
+  "pULHlDNvmd4": {
+   "published": "2026-11-25T14:53:33Z",
+   "length": 994,
+   "topics": [
+    "setup"
+   ],
+   "format": "Demo",
+   "life": "season",
+   "look": "Cream slides, screen, face card",
+   "summary": "A free add-on Ben built that shows what each Claude task costs and lets you set a limit.",
+   "points": [
+    [
+     52,
+     "Why cost per task matters more than tokens"
+    ],
+    [
+     408,
+     "A cost estimate before the task runs"
+    ],
+    [
+     650,
+     "Giving a task a budget"
+    ],
+    [
+     800,
+     "A weekly report of where usage went"
+    ]
+   ],
+   "title": "How to Instantly Optimize Your Claude Budget with ONE Skill",
+   "channel": "BenAI92",
+   "views": 19643,
+   "score": 0.13
+  },
+  "81Jg17dQz1A": {
+   "published": "2026-11-21T15:23:12Z",
+   "length": 1147,
+   "topics": [
+    "setup",
+    "news"
+   ],
+   "format": "Breakdown",
+   "life": "evergreen",
+   "look": "Cream slides, screen, face card",
+   "summary": "Six lessons from two Anthropic studies on what the best Claude users do differently.",
+   "points": [
+    [
+     51,
+     "Saying clearly what you want"
+    ],
+    [
+     328,
+     "Giving useful feedback when it gets things wrong"
+    ],
+    [
+     510,
+     "Making work quick to check"
+    ],
+    [
+     830,
+     "Telling Claude how you decide things"
+    ]
+   ],
+   "title": "Anthropic’s Study Just Revealed How The Top 1% Uses AI differently",
+   "channel": "BenAI92",
+   "views": 489623,
+   "score": 3.14
+  },
+  "760CD-BhgcQ": {
+   "published": "2026-11-19T07:00:05Z",
+   "length": 673,
+   "topics": [
+    "setup"
+   ],
+   "format": "Tutorial",
+   "life": "evergreen",
+   "look": "Cream slides, screen, face card",
+   "summary": "How to keep your files, skills and connections usable in any AI app, so you aren't tied to one company.",
+   "points": [
+    [
+     138,
+     "Moving your context out of the app"
+    ],
+    [
+     368,
+     "Skills are plain files you can reuse"
+    ],
+    [
+     510,
+     "One connector for all your tools"
+    ],
+    [
+     590,
+     "One free app for many models"
+    ]
+   ],
+   "title": "How to Make Your Claude Setup Work With Any AI",
+   "channel": "BenAI92",
+   "views": 25804,
+   "score": 0.17
+  },
+  "uYdbxzxRWl8": {
+   "published": "2026-11-17T13:11:08Z",
+   "length": 976,
+   "topics": [
+    "setup"
+   ],
+   "format": "Breakdown",
+   "life": "season",
+   "look": "Cream slides, screen, face card",
+   "summary": "How Claude's memory works, why it goes stale, and a skill that cleans it up every day.",
+   "points": [
+    [
+     55,
+     "What counts as memory"
+    ],
+    [
+     325,
+     "The three places memory is kept"
+    ],
+    [
+     547,
+     "How the cleanup skill works"
+    ],
+    [
+     855,
+     "Checking the changes before they are saved"
+    ]
+   ],
+   "title": "Anthropic Just Revealed How To 10x Your Claude Memory",
+   "channel": "BenAI92",
+   "views": 90057,
+   "score": 0.58
+  },
+  "-Bdw1BpM0AU": {
+   "published": "2026-11-15T06:30:21Z",
+   "length": 740,
+   "topics": [
+    "claude"
+   ],
+   "format": "Feature test",
+   "life": "season",
+   "look": "Cream slides, screen, face card",
+   "summary": "Claude Meetings in four levels, from taking notes to doing the work after the call.",
+   "points": [
+    [
+     168,
+     "Letting Claude join and take notes"
+    ],
+    [
+     282,
+     "Asking it questions during the call"
+    ],
+    [
+     388,
+     "Giving it your business context"
+    ],
+    [
+     554,
+     "Starting on the tasks after the meeting"
+    ]
+   ],
+   "title": "Claude Meetings is a Game Changer (Master it in 12 minutes)",
+   "channel": "BenAI92",
+   "views": 36052,
+   "score": 0.23
+  },
+  "_ioUbQftxBc": {
+   "published": "2026-11-14T11:55:25Z",
+   "length": 934,
+   "topics": [
+    "setup",
+    "model"
+   ],
+   "format": "Breakdown",
+   "life": "season",
+   "look": "Cream slides, screen, face card",
+   "summary": "A simple way to choose between Haiku, Sonnet, Opus and Fable, and how much effort to ask for.",
+   "points": [
+    [
+     58,
+     "What the model and the effort setting each do"
+    ],
+    [
+     355,
+     "When Opus is the right default"
+    ],
+    [
+     579,
+     "Four questions to pick the effort"
+    ],
+    [
+     823,
+     "Why switching in the middle of a chat costs more"
+    ]
+   ],
+   "title": "Anthropic’s Simple Cheat Sheet for Picking Claude Models + Effort",
+   "channel": "BenAI92",
+   "views": 84992,
+   "score": 0.54
+  },
+  "vyhzL1tW7rE": {
+   "published": "2026-11-13T11:48:12Z",
+   "length": 896,
+   "topics": [
+    "claude"
+   ],
+   "format": "Feature news",
+   "life": "now",
+   "look": "Cream slides, screen, face card",
+   "summary": "Claude Sheets, Whiteboards and Data, and apps that open next to the chat.",
+   "points": [
+    [
+     104,
+     "Claude Sheets"
+    ],
+    [
+     243,
+     "Whiteboards for planning"
+    ],
+    [
+     413,
+     "Live data dashboards"
+    ],
+    [
+     734,
+     "Using connected apps beside the chat"
+    ]
+   ],
+   "title": "Anthropic Just Dropped 4 BIG Updates (Master it in 15 min)",
+   "channel": "BenAI92",
+   "views": 109687,
+   "score": 0.7
+  },
+  "C45VVcCV9OY": {
+   "published": "2026-11-11T13:31:56Z",
+   "length": 814,
+   "topics": [
+    "model",
+    "setup"
+   ],
+   "format": "Breakdown",
+   "life": "season",
+   "look": "Cream slides, screen, face card",
+   "summary": "When Fable 5.2 is worth paying for over Opus 5.5, and eight rules for prompting it.",
+   "points": [
+    [
+     57,
+     "Price and limits against Opus 5.5"
+    ],
+    [
+     433,
+     "Give it the whole task at the start"
+    ],
+    [
+     526,
+     "Ask for short progress updates"
+    ],
+    [
+     685,
+     "Remove old rules that hold it back"
+    ]
+   ],
+   "title": "Anthropic Just Revealed How to Prompt Fable 5.2",
+   "channel": "BenAI92",
+   "views": 251772,
+   "score": 1.61
+  },
+  "4d6OK7IGdBU": {
+   "published": "2026-11-10T08:48:33Z",
+   "length": 832,
+   "topics": [
+    "setup"
+   ],
+   "format": "List",
+   "life": "season",
+   "look": "Cream slides, screen, face card",
+   "summary": "Add-ons Ben built to make Claude use fewer tokens, free to copy.",
+   "points": [
+    [
+     108,
+     "Reading only the needed part of big files"
+    ],
+    [
+     414,
+     "Cheaper models for helper agents"
+    ],
+    [
+     536,
+     "Why pausing a long chat costs more"
+    ],
+    [
+     614,
+     "Moving to a fresh chat in time"
+    ]
+   ],
+   "title": "Copy These 5 Claude Mods, Never Hit a Token Limit Again",
+   "channel": "BenAI92",
+   "views": 185000,
+   "score": 1.19
+  },
+  "Lodg0K3_zqk": {
+   "published": "2026-11-09T06:30:09Z",
+   "length": 894,
+   "topics": [
+    "claude"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Cream slides, screen, face card",
+   "summary": "Claude Docs, Dashboards, Slides, Motion and Design, with a use and tips for each.",
+   "points": [
+    [
+     90,
+     "Docs"
+    ],
+    [
+     206,
+     "Dashboards"
+    ],
+    [
+     441,
+     "Slides"
+    ],
+    [
+     596,
+     "Motion, for video graphics"
+    ],
+    [
+     790,
+     "Building small apps for your own work"
+    ]
+   ],
+   "title": "Claude’s New Artifacts Are Amazing (Master it in 15 minutes)",
+   "channel": "BenAI92",
+   "views": 173000,
+   "score": 1.11
+  },
+  "k6JWDYvHr3U": {
+   "published": "2026-11-06T11:26:16Z",
+   "length": 936,
+   "topics": [
+    "setup"
+   ],
+   "format": "Demo",
+   "life": "evergreen",
+   "look": "Cream slides, screen, face card",
+   "summary": "A skill that checks and cleans everything you have added to Claude over time.",
+   "points": [
+    [
+     68,
+     "Why a messy setup makes Claude worse"
+    ],
+    [
+     369,
+     "Skills you never use"
+    ],
+    [
+     681,
+     "Connections that fill up every chat"
+    ],
+    [
+     824,
+     "Scheduled tasks that quietly fail"
+    ]
+   ],
+   "title": "This ONE Skill Will 10x Your Claude Setup",
+   "channel": "BenAI92",
+   "views": 107000,
+   "score": 0.69
+  },
+  "Q0ArTNWXeAU": {
+   "published": "2026-11-05T06:39:00Z",
+   "length": 1511,
+   "topics": [
+    "setup"
+   ],
+   "format": "List",
+   "life": "season",
+   "look": "Cream slides, screen, face card",
+   "summary": "A long list of habits for using Claude well, from first prompts to a second brain.",
+   "points": [
+    [
+     73,
+     "Hand over bigger tasks"
+    ],
+    [
+     148,
+     "Brief it like a team member"
+    ],
+    [
+     458,
+     "Ask for several versions at each step"
+    ],
+    [
+     943,
+     "Long chats make it worse"
+    ],
+    [
+     1404,
+     "Why Ben keeps a second brain"
+    ]
+   ],
+   "title": "The Only Video You'll Need to Master Claude for 2027",
+   "channel": "BenAI92",
+   "views": 205000,
+   "score": 1.31
+  },
+  "3BkoIxN-EXs": {
+   "published": "2026-11-01T09:45:28Z",
+   "length": 753,
+   "topics": [
+    "claude"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Cream slides, screen, face card",
+   "summary": "Claude's live dashboards, and five steps for building one you will really use.",
+   "points": [
+    [
+     148,
+     "Two kinds of dashboard"
+    ],
+    [
+     248,
+     "Start from the decision it should help with"
+    ],
+    [
+     393,
+     "Check the numbers can be trusted"
+    ],
+    [
+     674,
+     "Insights that update by themselves"
+    ]
+   ],
+   "title": "Claude's new DASHBOARDS Are Amazing (Master it in 12 minutes)",
+   "channel": "BenAI92",
+   "views": 265000,
+   "score": 1.7
+  },
+  "pXHpUyC54uQ": {
+   "published": "2026-10-28T08:04:33Z",
+   "length": 1784,
+   "topics": [
+    "setup"
+   ],
+   "format": "List",
+   "life": "evergreen",
+   "look": "Cream slides, screen, face card",
+   "summary": "Eighteen lessons on building a folder of notes that gives AI the full picture of you and your business.",
+   "points": [
+    [
+     126,
+     "Start by talking everything out"
+    ],
+    [
+     376,
+     "One file that maps the rest"
+    ],
+    [
+     724,
+     "Store insights, not raw data"
+    ],
+    [
+     816,
+     "Update it every day"
+    ],
+    [
+     1339,
+     "Sharing it with a team"
+    ]
+   ],
+   "title": "18 Tips to Set Up Your Ultimate AI Second Brain for 2027",
+   "channel": "BenAI92",
+   "views": 139000,
+   "score": 0.89
+  },
+  "J5EbL1UaqG8": {
+   "published": "2026-10-25T09:45:01Z",
+   "length": 820,
+   "topics": [
+    "claude"
+   ],
+   "format": "Feature news",
+   "life": "now",
+   "look": "Cream slides, screen, face card",
+   "summary": "Everything new in the rebuilt Claude Code desktop app. Ben's most viewed video of the last 20.",
+   "points": [
+    [
+     177,
+     "Projects"
+    ],
+    [
+     410,
+     "Side chats"
+    ],
+    [
+     504,
+     "Docs, slides and design in one place"
+    ],
+    [
+     745,
+     "Mods, small features you add yourself"
+    ]
+   ],
+   "title": "Claude 2.0 is Insane (All Updates Explained)",
+   "channel": "BenAI92",
+   "views": 778000,
+   "score": 4.99
+  },
+  "CxQ4259L8QM": {
+   "published": "2026-12-18T15:59:49Z",
+   "length": 761,
+   "topics": [
+    "aivideo",
+    "uses"
+   ],
+   "format": "List",
+   "life": "now",
+   "look": "Talking head beside a slide",
+   "summary": "Thirteen everyday business videos made with Muse Video 2 inside Claude, with what each one costs. Sponsored by Higgsfield.",
+   "points": [
+    [
+     119,
+     "Presenting without filming"
+    ],
+    [
+     393,
+     "Extra footage on demand"
+    ],
+    [
+     434,
+     "A customer-style ad with no creator"
+    ],
+    [
+     600,
+     "A launch video from one prompt"
+    ]
+   ],
+   "title": "13 Mind Blowing Ways to Use Claude for Video",
+   "channel": "simonscrapes",
+   "views": 2798,
+   "score": 0.1
+  },
+  "Bv1fmIknjTU": {
+   "published": "2026-12-17T16:30:36Z",
+   "length": 1011,
+   "topics": [
+    "setup"
+   ],
+   "format": "Breakdown",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "One newsletter job taken through seven levels, until Claude checks its own work.",
+   "points": [
+    [
+     161,
+     "One project with your rules in it"
+    ],
+    [
+     285,
+     "Writing less context, but better"
+    ],
+    [
+     623,
+     "Make it prove the work passes"
+    ],
+    [
+     901,
+     "Letting it run on a schedule"
+    ]
+   ],
+   "title": "The 7 Levels of Building with Claude Code",
+   "channel": "simonscrapes",
+   "views": 4704,
+   "score": 0.17
+  },
+  "TBDy_Wi40xw": {
+   "published": "2026-12-14T16:30:37Z",
+   "length": 900,
+   "topics": [
+    "edit",
+    "aivideo"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "Making short videos in their own style with Higgsfield and Claude, with or without filming themselves.",
+   "points": [
+    [
+     173,
+     "Making poor footage look like a studio"
+    ],
+    [
+     477,
+     "An avatar or a series with no face"
+    ],
+    [
+     701,
+     "What each video model cost them"
+    ]
+   ],
+   "title": "Claude Just Changed Video Editing Forever",
+   "channel": "simonscrapes",
+   "views": 3215,
+   "score": 0.12
+  },
+  "I513fFJkXYY": {
+   "published": "2026-12-12T16:32:19Z",
+   "length": 739,
+   "topics": [
+    "setup",
+    "news"
+   ],
+   "format": "Opinion",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "What Simon would keep and drop from a Claude setup before 2027, after deleting three self-built tools.",
+   "points": [
+    [
+     134,
+     "Tools that Claude's updates replaced"
+    ],
+    [
+     318,
+     "What keeps working"
+    ],
+    [
+     498,
+     "Do you still need Claude Code"
+    ],
+    [
+     676,
+     "The checklist Simon would set up now"
+    ]
+   ],
+   "title": "Your Claude Code Setup Won't Survive 2027",
+   "channel": "simonscrapes",
+   "views": 13300,
+   "score": 0.48
+  },
+  "bE-s1DQzh1E": {
+   "published": "2026-12-08T17:15:12Z",
+   "length": 539,
+   "topics": [
+    "agents",
+    "news"
+   ],
+   "format": "Reaction",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "Simon answers a wave of videos claiming Anthropic says to stop building agents. The talk they quote is a year old.",
+   "points": [
+    [
+     130,
+     "Where agents still help"
+    ],
+    [
+     317,
+     "When you need your own agent"
+    ],
+    [
+     458,
+     "Using skills and agents together"
+    ]
+   ],
+   "title": "They're Lying to You About AI Agents (Here's What Claude ACTUALLY Said)",
+   "channel": "simonscrapes",
+   "views": 7675,
+   "score": 0.28
+  },
+  "_QZPcKw8eRo": {
+   "published": "2026-12-05T17:00:03Z",
+   "length": 1088,
+   "topics": [
+    "uses"
+   ],
+   "format": "List",
+   "life": "evergreen",
+   "look": "Talking head beside a slide",
+   "summary": "Twenty-eight real things people did with Claude Code, with prompts. Sponsored by Anthropic.",
+   "points": [
+    [
+     98,
+     "Finding out why a Mac was overheating"
+    ],
+    [
+     298,
+     "Looking for hidden cameras in a room"
+    ],
+    [
+     360,
+     "Getting deleted photos back"
+    ],
+    [
+     591,
+     "Trying your furniture in a new home"
+    ]
+   ],
+   "title": "28 Life-Changing Ways to Use in Claude in 2027",
+   "channel": "simonscrapes",
+   "views": 132455,
+   "score": 4.8
+  },
+  "BO23yu3MjWs": {
+   "published": "2026-12-03T23:16:20Z",
+   "length": 595,
+   "topics": [
+    "setup",
+    "news"
+   ],
+   "format": "Breakdown",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "Six working rules from the Claude Code team on checking work and staying safe.",
+   "points": [
+    [
+     68,
+     "Checks that run every time"
+    ],
+    [
+     116,
+     "Letting Claude approve safe steps itself"
+    ],
+    [
+     341,
+     "Rules for things you can't undo"
+    ],
+    [
+     549,
+     "One main chat that runs the others"
+    ]
+   ],
+   "title": "Anthropic Just Rewrote the Claude Rulebook",
+   "channel": "simonscrapes",
+   "views": 19764,
+   "score": 0.72
+  },
+  "xTTSg5qeJ6w": {
+   "published": "2026-11-27T17:56:25Z",
+   "length": 718,
+   "topics": [
+    "repos",
+    "money"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "A hugely popular repo copies apps. Simon says the thing to study is how the company gets customers.",
+   "points": [
+    [
+     142,
+     "Finding where a company's customers come from"
+    ],
+    [
+     433,
+     "Studying a channel's videos that did unusually well"
+    ],
+    [
+     657,
+     "What this data can't tell you"
+    ]
+   ],
+   "title": "Everyone’s Reverse Engineering the Wrong Thing With Claude Code",
+   "channel": "simonscrapes",
+   "views": 31170,
+   "score": 1.13
+  },
+  "t6azkOJwx5M": {
+   "published": "2026-11-25T16:58:32Z",
+   "length": 528,
+   "topics": [
+    "setup"
+   ],
+   "format": "Demo",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "Why Claude forgets decisions, and a self-built memory system that can say what was decided and when.",
+   "points": [
+    [
+     49,
+     "How the built-in memory works"
+    ],
+    [
+     229,
+     "One wrong note can mislead it"
+    ],
+    [
+     295,
+     "What it can't find"
+    ],
+    [
+     455,
+     "Testing their version"
+    ]
+   ],
+   "title": "I Built a Claude System That Makes Context Loss Impossible",
+   "channel": "simonscrapes",
+   "views": 29966,
+   "score": 1.09
+  },
+  "6VjeXzvpoJo": {
+   "published": "2026-11-19T16:27:24Z",
+   "length": 673,
+   "topics": [
+    "setup"
+   ],
+   "format": "List",
+   "life": "evergreen",
+   "look": "Talking head beside a slide",
+   "summary": "Nine older pieces of Anthropic advice that still work and are rarely used.",
+   "points": [
+    [
+     214,
+     "Checklists Claude can only tick after testing"
+    ],
+    [
+     329,
+     "Stop writing rules in capitals"
+    ],
+    [
+     464,
+     "Put your question after the data"
+    ],
+    [
+     559,
+     "Let it say it doesn't know"
+    ]
+   ],
+   "title": "Everyone Ignore These Claude Concepts, But They Change Everything",
+   "channel": "simonscrapes",
+   "views": 22175,
+   "score": 0.8
+  },
+  "KAizhshLscY": {
+   "published": "2026-11-14T16:15:07Z",
+   "length": 779,
+   "topics": [
+    "setup"
+   ],
+   "format": "Breakdown",
+   "life": "evergreen",
+   "look": "Talking head beside a slide",
+   "summary": "Five layers of using Claude, from a good first prompt to work that runs without you.",
+   "points": [
+    [
+     158,
+     "Projects that hold your context"
+    ],
+    [
+     308,
+     "Turning a finished job into a skill"
+    ],
+    [
+     458,
+     "Letting it run on a schedule"
+    ],
+    [
+     630,
+     "Putting it all in one system"
+    ]
+   ],
+   "title": "How to Get Dangerously Good With Claude",
+   "channel": "simonscrapes",
+   "views": 61552,
+   "score": 2.23
+  },
+  "VSrarL8Ki_A": {
+   "published": "2026-11-11T18:01:15Z",
+   "length": 824,
+   "topics": [
+    "agents"
+   ],
+   "format": "Feature test",
+   "life": "now",
+   "look": "Talking head beside a slide",
+   "summary": "A review of Nod, the free personal agent from n8n, against Duet, Muse and others. Sponsored by n8n.",
+   "points": [
+    [
+     49,
+     "Setting it up"
+    ],
+    [
+     179,
+     "Giving it a real task"
+    ],
+    [
+     400,
+     "How it stays safe"
+    ],
+    [
+     722,
+     "What Simon would improve"
+    ]
+   ],
+   "title": "n8n’s New FREE Agent Beats Claude Duet, Muse and Grok Bot",
+   "channel": "simonscrapes",
+   "views": 87828,
+   "score": 3.18
+  },
+  "ZRKAw472Nmk": {
+   "published": "2026-11-07T18:21:38Z",
+   "length": 610,
+   "topics": [
+    "setup"
+   ],
+   "format": "List",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "Habits that make the same Claude limit last longer.",
+   "points": [
+    [
+     158,
+     "Load your context at the right time"
+    ],
+    [
+     253,
+     "What every new chat already costs you"
+    ],
+    [
+     396,
+     "The price of coming back after an hour"
+    ],
+    [
+     510,
+     "When helper agents waste usage"
+    ]
+   ],
+   "title": "Claude Pros Don’t Pay for Max. They Do These 5 Things Instead.",
+   "channel": "simonscrapes",
+   "views": 21423,
+   "score": 0.78
+  },
+  "KjuANoI8HDw": {
+   "published": "2026-10-28T23:04:45Z",
+   "length": 519,
+   "topics": [
+    "claude"
+   ],
+   "format": "Feature news",
+   "life": "now",
+   "look": "Talking head beside a slide",
+   "summary": "A tour of the redesigned Claude app: projects, side chats, split view and more.",
+   "points": [
+    [
+     60,
+     "One message starts three jobs"
+    ],
+    [
+     285,
+     "The new to-do list and side cards"
+    ],
+    [
+     435,
+     "Why one app matters"
+    ]
+   ],
+   "title": "The New Claude Is Quietly Incredible (17 Best Features)",
+   "channel": "simonscrapes",
+   "views": 25188,
+   "score": 0.91
+  },
+  "v9YVQoeSp-I": {
+   "published": "2026-10-22T15:45:21Z",
+   "length": 681,
+   "topics": [
+    "setup",
+    "news"
+   ],
+   "format": "Opinion",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "Five popular Claude tips Simon thinks are out of date or half right.",
+   "points": [
+    [
+     243,
+     "Should you delete your CLAUDE.md file"
+    ],
+    [
+     375,
+     "Do you need teams of agents"
+    ],
+    [
+     496,
+     "Cheap model or better model"
+    ],
+    [
+     575,
+     "Do you still need plugins"
+    ]
+   ],
+   "title": "5 Claude Myths Even “Pros” Fall For",
+   "channel": "simonscrapes",
+   "views": 19533,
+   "score": 0.71
+  },
+  "YAuWBqZ_gjs": {
+   "published": "2026-10-17T17:52:04Z",
+   "length": 1155,
+   "topics": [
+    "setup",
+    "claude"
+   ],
+   "format": "List",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "Fifteen things that changed in how Claude works over ten months.",
+   "points": [
+    [
+     148,
+     "Why a cheaper model can cost more"
+    ],
+    [
+     244,
+     "A cheap model that asks a stronger one"
+    ],
+    [
+     553,
+     "How projects changed"
+    ],
+    [
+     890,
+     "Checks that always run"
+    ]
+   ],
+   "title": "Claude Changed Completely - Every NEW Concept Explained",
+   "channel": "simonscrapes",
+   "views": 119000,
+   "score": 4.32
+  },
+  "J9NQTYUP6k0": {
+   "published": "2026-10-10T16:24:57Z",
+   "length": 1089,
+   "topics": [
+    "setup"
+   ],
+   "format": "List",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "How the creator of Claude Code and other heavy users changed their habits in nine months. Simon's biggest video of the last 20.",
+   "points": [
+    [
+     157,
+     "Stop choosing the effort level yourself"
+    ],
+    [
+     213,
+     "Give it a check, not a plan"
+    ],
+    [
+     430,
+     "Keep the instruction file short"
+    ],
+    [
+     601,
+     "Only write skills for what it gets wrong"
+    ]
+   ],
+   "title": "How the Top 1% Use Claude Code Differently",
+   "channel": "simonscrapes",
+   "views": 572000,
+   "score": 20.74
+  },
+  "zac3kEUwIlg": {
+   "published": "2026-10-08T15:30:22Z",
+   "length": 722,
+   "topics": [
+    "agents"
+   ],
+   "format": "Tutorial",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "Why the small model Jev makes browser agents much faster, and how to build one.",
+   "points": [
+    [
+     132,
+     "The trick that makes it fast"
+    ],
+    [
+     452,
+     "Building your own"
+    ],
+    [
+     550,
+     "Where it fails"
+    ]
+   ],
+   "title": "You Should Be Using Jev’s Browser Agent, Here’s Why",
+   "channel": "simonscrapes",
+   "views": 62000,
+   "score": 2.25
+  },
+  "e7TY56-yIvM": {
+   "published": "2026-10-01T15:38:23Z",
+   "length": 769,
+   "topics": [
+    "setup"
+   ],
+   "format": "List",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "Seven newer rules for writing Claude skills, taken from Anthropic's guide.",
+   "points": [
+    [
+     53,
+     "Add a contents list to long files"
+    ],
+    [
+     266,
+     "Test on every model you use"
+    ],
+    [
+     524,
+     "Checklists for complex jobs"
+    ],
+    [
+     606,
+     "Let it check and fix its own work"
+    ]
+   ],
+   "title": "Everything You Know About Skills IS OUTDATED",
+   "channel": "simonscrapes",
+   "views": 349000,
+   "score": 12.66
+  },
+  "D-Z5HnLW_ho": {
+   "published": "2026-09-23T20:33:14Z",
+   "length": 2242,
+   "topics": [
+    "agents",
+    "model"
+   ],
+   "format": "Course",
+   "life": "season",
+   "look": "Talking head beside a slide",
+   "summary": "A full course on Jev, a model that only makes fast judgments, and how to use it with Claude.",
+   "points": [
+    [
+     53,
+     "What it is"
+    ],
+    [
+     211,
+     "Why it is so cheap and fast"
+    ],
+    [
+     1112,
+     "Start from the action you want"
+    ],
+    [
+     1742,
+     "Finding where you could use it"
+    ]
+   ],
+   "title": "Jev + Claude = INSANE Results (Every Concept Explained)",
+   "channel": "simonscrapes",
+   "views": 150000,
+   "score": 5.44
+  }
+ },
+ "groups": [
+  {
+   "id": "real-uses",
+   "title": "\"Ways to use Claude\" lists",
+   "life": "evergreen",
+   "videos": [
+    "KDyPHt4lW60",
+    "_QZPcKw8eRo",
+    "8ccw0DznyRQ",
+    "XGyc4Q7wAVE",
+    "yMKHtJpgZzc"
+   ],
+   "text": "Many short, true stories of what people did with AI, one after the other. Nick started with 33 home uses, then Nate, RoboNuggets and Simon made their own lists. Several stories return, such as getting lost photos back, faster Wi-Fi and seeing furniture in a new home.",
+   "try": "Pick one story and really do it on camera from start to finish. The lists only have seconds for each."
+  },
+  {
+   "id": "top-users",
+   "title": "How the best people use AI",
+   "life": "evergreen",
+   "videos": [
+    "J9NQTYUP6k0",
+    "3wCkFtIz88g",
+    "81Jg17dQz1A",
+    "M7DZS0WnrGA",
+    "KAizhshLscY"
+   ],
+   "text": "Each video borrows someone else's authority: Karpathy, the creator of Claude Code, a SpaceX engineer, or Anthropic's own studies. Simon's and Nate's are their biggest recent videos. They agree on two things: describe the result you want, and make the AI prove it is done.",
+   "try": "Take one expert's habits and use them for a week, then show what changed."
+  },
+  {
+   "id": "new-rules",
+   "title": "\"The old way of using Claude is out\"",
+   "life": "season",
+   "videos": [
+    "QvQciQvf9Zo",
+    "nT_oMAIZ3P4",
+    "BO23yu3MjWs",
+    "v9YVQoeSp-I",
+    "e7TY56-yIvM",
+    "I513fFJkXYY"
+   ],
+   "text": "New models need less steering, so old advice gets corrected: long instruction files, plan mode, step-by-step prompts. Nate and RoboNuggets walk through Anthropic's guidance. Simon also argues with popular tips and says which self-built tools had to go.",
+   "try": "Run the old prompt and the new one on the same job and show both results."
+  },
+  {
+   "id": "claude-app",
+   "title": "The rebuilt Claude app (\"Claude 2.0\")",
+   "life": "now",
+   "videos": [
+    "J5EbL1UaqG8",
+    "yMnFHFf43Qg",
+    "KjuANoI8HDw"
+   ],
+   "text": "Three tours of the same release in late October. Ben was first and got the most views of the three, RoboNuggets followed two days later with 11 updates, and Simon came next with a shorter tour.",
+   "try": "The tour has been done. What is left is how one real week of work looks inside the new app."
+  },
+  {
+   "id": "feature-roundups",
+   "title": "\"Anthropic just dropped N features\"",
+   "life": "now",
+   "videos": [
+    "QQBEzI00z1U",
+    "s5QNBNHzFEw",
+    "OMfU5iq8Eik",
+    "vyhzL1tW7rE",
+    "Lodg0K3_zqk"
+   ],
+   "text": "Ben and RoboNuggets keep repeating this format: a number in the title and a minute or two for each feature. RoboNuggets is quick and animated. Ben shows a real screen and gives prompts away.",
+   "try": "Choose the one feature out of the list that changes your work and leave the rest out."
+  },
+  {
+   "id": "projects",
+   "title": "Claude Projects with one main chat",
+   "life": "season",
+   "videos": [
+    "7xobCdCPdlU",
+    "9WxDKVf3DWY",
+    "QQBEzI00z1U"
+   ],
+   "text": "Ben explains the parts and how to set it up. Nate explains the reasons for moving long-running work there and is the most open about the downsides, such as higher usage. RoboNuggets gives it one section in a list.",
+   "try": "Show one real project from the first message to the finished result, with the mistakes left in."
+  },
+  {
+   "id": "astra",
+   "title": "GPT-6.3 Astra",
+   "life": "now",
+   "videos": [
+    "DmQOx8Hm9FA",
+    "C0xtVzL2gpw",
+    "c8Y0PckYY-s",
+    "r__vQFNsJz4",
+    "pjxX2c_O0M0",
+    "UYVDOcW9WvE",
+    "ddtCYLr_8Hw"
+   ],
+   "text": "Four channels in one week. Nick and Nate tested it on launch day. RoboNuggets collected what other people built and used it for films. AI Workshop put it into a voice assistant. Nearly everyone shows 3D, because that is where the jump is easiest to see.",
+   "try": "The launch tests are done. A thing you finished with it is still useful a month later."
+  },
+  {
+   "id": "opus-56",
+   "title": "Claude Opus 5.6",
+   "life": "now",
+   "videos": [
+    "e_7gMyGeM1Q",
+    "4dgCIiKzS8Q",
+    "1zNyVrp4Z1A"
+   ],
+   "text": "The newest launch, 21 December. RoboNuggets covers it in five minutes of slides. Nate made two videos: a first-day test that calls it a small step, and a walk through Anthropic's guide to using it.",
+   "try": "Very fresh, so only worth it if you can be quick or have a result nobody else has."
+  },
+  {
+   "id": "fable-52",
+   "title": "Claude Fable 5.2",
+   "life": "season",
+   "videos": [
+    "foCBPrpbO68",
+    "5mA9Hab09Do",
+    "wpFw66kKixU",
+    "C45VVcCV9OY",
+    "QCSavlDtZOE",
+    "6JkQlMufzGE",
+    "aZaNU_VoW14"
+   ],
+   "text": "Nick made three: the launch, 13 builds, then 15 demos with their real cost. Ben explained how to prompt it and how to design with it. RoboNuggets asked whether most people need it at all. AI Workshop used it to edit an ad.",
+   "try": "Fable against Opus on one job you really have, with the bill for each."
+  },
+  {
+   "id": "gpt-62",
+   "title": "GPT-6.2 Astra",
+   "life": "now",
+   "videos": [
+    "JePtqPwfD6M",
+    "v_uEHfnwDVI"
+   ],
+   "text": "A model that was replaced within a month. Nick ran some 3D tests and ended up undecided. AI Workshop showed examples supplied by a sponsor.",
+   "try": "Leave the model alone. A video on how fast model tests expire could work."
+  },
+  {
+   "id": "muse-2",
+   "title": "Muse Video 2",
+   "life": "now",
+   "videos": [
+    "Vqa1avJhcUI",
+    "wp2461ykUBo",
+    "CxQ4259L8QM",
+    "fUiAZ_jVQrI"
+   ],
+   "text": "Three channels in five days, all using it through Claude and all showing ads. Nate compares it with Kling and Seedance. AI Workshop goes from product to finished ad. Simon runs 13 business jobs and gives the cost of each.",
+   "try": "A real ad with real results. These videos end when the clip is done."
+  },
+  {
+   "id": "nano-banana-3",
+   "title": "Nano Banana 3",
+   "life": "now",
+   "videos": [
+    "8ng0vpfJ1YU",
+    "7DuqiSJj5kA",
+    "1DJQiwAoxUQ"
+   ],
+   "text": "Three channels, three angles. Nick shows nine quick demos, Nate builds layered websites with it, and AI Workshop makes a photo editing app. Nate's, which teaches one useful thing, did best for its channel.",
+   "try": "Teach one thing with the new tool instead of showing everything it can do."
+  },
+  {
+   "id": "video-editing",
+   "title": "Editing videos with Claude",
+   "life": "evergreen",
+   "videos": [
+    "5C_l4yBFeq8",
+    "tHhlKXpJEHE",
+    "TBDy_Wi40xw"
+   ],
+   "text": "Nick gives a one-hour course and includes how to sell editing. Ben shows the steps of a whole team, with a design system and a storyboard before any animation. Simon makes short videos through Higgsfield, with or without filming.",
+   "try": "Edit the same raw clip by hand and with Claude, and compare time and quality."
+  },
+  {
+   "id": "code-films",
+   "title": "AI films drafted in 3D code",
+   "life": "season",
+   "videos": [
+    "UYVDOcW9WvE",
+    "ddtCYLr_8Hw"
+   ],
+   "text": "Two channels one day apart with the same idea: build a rough 3D scene in code with GPT-6.3 Astra, then let a video model turn it into film. RoboNuggets explains the method. AI Workshop gives away a free tool that does it.",
+   "try": "A clear before and after: the same scene with and without the 3D draft."
+  },
+  {
+   "id": "scroll-sites",
+   "title": "3D websites that move as you scroll",
+   "life": "season",
+   "videos": [
+    "7DuqiSJj5kA",
+    "khJYmjeyeWI"
+   ],
+   "text": "Nate cuts pictures into layers with Nano Banana 3. AI Workshop uses one long clip from HappyWan. Both did well for their channels.",
+   "try": "Rebuild the site of a real local business and show the owner's reaction."
+  },
+  {
+   "id": "better-design",
+   "title": "Designs that don't look AI-made",
+   "life": "evergreen",
+   "videos": [
+    "rXAUswb1pyM",
+    "UCf67jYLT1I",
+    "6JkQlMufzGE"
+   ],
+   "text": "Everyone agrees on the problem: AI sites look the same. RoboNuggets answers with ready-made design parts. Ben answers with a design system, references and asking for several versions.",
+   "try": "One ugly page, fixed step by step, so each tip is visible."
+  },
+  {
+   "id": "repos",
+   "title": "GitHub repos",
+   "life": "season",
+   "videos": [
+    "YGg5bBlA5bE",
+    "xrNpxpGz_os",
+    "xTTSg5qeJ6w",
+    "5EUALUloac0"
+   ],
+   "text": "Four ways to use repos. Nick lists 17 in nine minutes. Nate picks seven privacy tools and ties them to one story. Simon takes one famous repo and argues with it. AI Workshop connects one to a voice assistant.",
+   "try": "One repo, one real problem, one finished result."
+  },
+  {
+   "id": "personal-agents",
+   "title": "Personal agents: Duet, Grok Bot, Nod",
+   "life": "season",
+   "videos": [
+    "tDE2FVehUw4",
+    "nIgKOAe3dxs",
+    "P_hvEpI0twQ",
+    "VSrarL8Ki_A"
+   ],
+   "text": "One channel per product: Nate on Claude Duet, RoboNuggets on Grok Bot, Simon on Nod from n8n. All of them did well for their channel. All spend time on safety, since these agents can log in and pay.",
+   "try": "Give the same three errands to all of them and compare."
+  },
+  {
+   "id": "skills-agents",
+   "title": "Skills instead of agents",
+   "life": "evergreen",
+   "videos": [
+    "IMSYKloMFrE",
+    "bE-s1DQzh1E"
+   ],
+   "text": "RoboNuggets said Anthropic's engineers stopped building agents, and it became the channel's biggest recent video. Two weeks later Simon answered videos like it: the talk is a year old, and agents still have their place.",
+   "try": "A simple test for viewers: when is a skill enough, and when do you need an agent?"
+  },
+  {
+   "id": "limits",
+   "title": "Making your Claude limit last",
+   "life": "season",
+   "videos": [
+    "ZRKAw472Nmk",
+    "4d6OK7IGdBU",
+    "pULHlDNvmd4",
+    "Qf0EzOEall8"
+   ],
+   "text": "Simon gives habits, Ben gives add-ons to install, and RoboNuggets explains one hidden mode. They share one point: long chats and too much loaded context use up the limit.",
+   "try": "Show your own usage for a week before and after, with real numbers."
+  },
+  {
+   "id": "memory",
+   "title": "Memory and second brains",
+   "life": "evergreen",
+   "videos": [
+    "uYdbxzxRWl8",
+    "pXHpUyC54uQ",
+    "t6azkOJwx5M"
+   ],
+   "text": "Ben explains Claude's own memory and how to build a folder of notes about your business. Simon looks at what memory misses, such as decisions, and builds a way to look them up. Both say fewer, better notes win.",
+   "try": "A second brain after six months: what is still used and what was a waste."
+  },
+  {
+   "id": "dashboards",
+   "title": "Claude Dashboards",
+   "life": "season",
+   "videos": [
+    "3BkoIxN-EXs",
+    "9RPUZLJ4v7Q"
+   ],
+   "text": "Published four days apart. Both spend more time on what belongs on a dashboard than on the buttons. Ben gives five steps to build one, RoboNuggets five questions a good one answers.",
+   "try": "Build one for something personal, such as your own channel's numbers."
+  },
+  {
+   "id": "claude-apps",
+   "title": "Turning Claude's work into your own apps",
+   "life": "season",
+   "videos": [
+    "F7QcpCl0Lg4",
+    "at053oNEsgc",
+    "s5QNBNHzFEw"
+   ],
+   "text": "Nick sees a threat to small software companies. RoboNuggets asks which apps are worth building and how to avoid being locked in. Ben gives it one part of a list.",
+   "try": "Replace one paid app for a month and say honestly whether you went back."
+  },
+  {
+   "id": "jev",
+   "title": "Jev, the fast decision model",
+   "life": "season",
+   "videos": [
+    "D-Z5HnLW_ho",
+    "zac3kEUwIlg",
+    "0SFKD0xkdR8"
+   ],
+   "text": "Simon made a full course and a guide to a fast browser agent. RoboNuggets came later with the version for images, such as sorting a thousand event photos.",
+   "try": "Few creators here covered it. A simple everyday use would stand out."
+  },
+  {
+   "id": "work-money",
+   "title": "Careers and money with AI",
+   "life": "evergreen",
+   "videos": [
+    "Pyl5yyT7h-g",
+    "A7vPE_5yWxE",
+    "BNBex2O6hG4",
+    "-CpzxgwgSQg"
+   ],
+   "text": "Nick and Nate only. Nick argues from economics: move to whatever stays scarce. Nate speaks from running a business: start a service, not an app. Both of their more specific videos did better than the general ones.",
+   "try": "Follow one person making the change, instead of another list of careers."
+  }
+ ]
+}

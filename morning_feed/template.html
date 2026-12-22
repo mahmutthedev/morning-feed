@@ -853,7 +853,10 @@ body.viewing { overflow: hidden; }
   var lead = null;
   ITEMS.forEach(function (item) { if (!lead && item.section === "briefing") { lead = item; } });
 
-  var view = load("view", "all");
+  /* With tabs at the top (newpage.py adds them), the address says what to show: #posts, #videos or #articles. */
+  var TABS = document.querySelector(".which");
+  function askedFor() { var name = window.location.hash.slice(1); return ["posts", "videos", "articles"].indexOf(name) === -1 ? null : name; }
+  var view = TABS ? askedFor() || "posts" : load("view", "all");
   if (["all", "articles", "posts", "videos"].indexOf(view) === -1 || (view === "videos" && !CHANNELS.length)) { view = "all"; }
   var person = null;
   var channel = null;
@@ -996,13 +999,26 @@ body.viewing { overflow: hidden; }
   }
 
   function backToTop() {
+    if (TABS) { window.scrollTo(0, 0); return; }
     var top = byId("feed").getBoundingClientRect().top + window.scrollY - document.querySelector(".views").offsetHeight;
     if (window.scrollY > top) { window.scrollTo(0, top); }
+  }
+
+  function renderTabs() {
+    TABS.querySelectorAll("a").forEach(function (tab) {
+      if (tab.hash === "#" + view) { tab.setAttribute("aria-current", "page"); } else { tab.removeAttribute("aria-current"); }
+    });
+  }
+  function openTab() {
+    view = askedFor() || "posts"; person = null; channel = null; shown = PAGE;
+    renderViews(); renderFeed(); backToTop();
   }
 
   function renderViews() {
     var bar = byId("views");
     clear(bar);
+    bar.hidden = !!TABS;
+    if (TABS) { renderTabs(); renderPeople(); return; }
     [["all", "Everything"], ["articles", "Articles"], ["posts", "Posts"]].forEach(function (pair) {
       bar.appendChild(el("button", { type: "button", "aria-pressed": view === pair[0] ? "true" : "false", text: pair[1], on: { click: function () {
         if (view === pair[0]) { return; }
@@ -1021,6 +1037,10 @@ body.viewing { overflow: hidden; }
       } } }, [el("span", { class: "dot", "aria-hidden": "true" }), "Videos"]));
     }
 
+    renderPeople();
+  }
+
+  function renderPeople() {
     var people = byId("people");
     clear(people);
     if (view === "videos") {
@@ -1148,7 +1168,7 @@ body.viewing { overflow: hidden; }
   }
 
   function showNewest(stamp) {
-    window.location.replace(window.location.pathname + "?v=" + encodeURIComponent(stamp));
+    window.location.replace(window.location.pathname + "?v=" + encodeURIComponent(stamp) + window.location.hash);
   }
 
   function checkForNewer() {
@@ -1235,6 +1255,17 @@ body.viewing { overflow: hidden; }
   var bar = document.querySelector(".views");
   function markStuck() { bar.classList.toggle("stuck", window.scrollY > 0 && bar.getBoundingClientRect().top <= 0); }
   window.addEventListener("scroll", markStuck, { passive: true });
+
+  if (TABS) {
+    /* Posts and Videos live on this same page, so moving between them never reloads it. */
+    TABS.addEventListener("click", function (event) {
+      var tab = event.target.closest("a");
+      if (!tab || !/index\.html#/.test(tab.getAttribute("href")) || event.metaKey || event.ctrlKey || event.shiftKey) { return; }
+      event.preventDefault();
+      if (tab.hash !== window.location.hash) { window.location.hash = tab.hash; }
+    });
+    window.addEventListener("hashchange", openTab);
+  }
 
   renderHello();
   renderUpdated();

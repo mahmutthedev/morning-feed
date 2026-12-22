@@ -1,7 +1,7 @@
 """The New tab: a second page, new.html, next to the original one.
 
 The original page is built first and stays exactly as it was. This module then writes new.html and
-adds a small "Original | New" switch to the original, between <!--new-tab--> markers. Anything that
+adds the tabs "Today | What to make | Original" to the original, between <!--new-tab--> markers. Anything that
 goes wrong here is logged and leaves the original page untouched. To switch it all off, set
 "new_page": false in settings.json.
 
@@ -30,17 +30,18 @@ OPEN, CLOSE = "<!--new-tab-->", "<!--/new-tab-->"
 
 # Remembers which page was chosen. ?page=original always wins, so there is a way back from anywhere.
 HEAD = OPEN + """<style>
-.which { position: relative; max-width: 44rem; margin: 0 auto; padding: 1rem 1rem 0; }
-.which div { display: inline-flex; gap: 0.2rem; padding: 0.25rem; border-radius: 999px; background: rgb(255 255 255 / 0.62); }
-.which a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.15rem; border-radius: 999px; color: #2A211A; font: 600 1rem ui-rounded, "SF Pro Rounded", system-ui, sans-serif; text-decoration: none; }
-.which a[aria-current] { background: #2A211A; color: #fff; }
+.which { padding: 1rem 0.75rem 0; text-align: center; }
+.which div { display: inline-flex; gap: 0.2rem; padding: 0.25rem; border-radius: 999px; background: #19191B; box-shadow: 0 0 0 1px #29292C; }
+.which a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 999px; color: #FFFFFF; font: 600 1.1rem ui-rounded, "SF Pro Rounded", system-ui, sans-serif; text-decoration: none; white-space: nowrap; }
+.which a[aria-current] { background: #FFFFFF; color: #0D0D0E; }
+@media (max-width: 30rem) { .which a { padding: 0 1rem; font-size: 1.05rem; } }
 </style><script>(function () {
   try {
     if (new URLSearchParams(location.search).get("page") === "original") { localStorage.setItem("mf:page", "original"); }
     else if (localStorage.getItem("mf:page") === "new") { location.replace("new.html"); }
   } catch (error) { /* no storage: the original page simply shows */ }
 })();</script>""" + CLOSE
-SWITCH = OPEN + """<nav class="which" aria-label="Page version"><div><a href="./?page=original" aria-current="page">Original</a><a href="new.html">New</a></div></nav>""" + CLOSE
+SWITCH = OPEN + """<nav class="which" aria-label="Pages"><div><a href="new.html#today">Today</a><a href="new.html#make">What to make</a><a href="./?page=original" aria-current="page">Original</a></div></nav>""" + CLOSE
 
 YOUNG_DAYS = 7        # a younger video is still collecting views, so a low score says nothing yet
 USUAL_DAYS = 60       # older videos no longer say what is usual for the channel

@@ -106,7 +106,7 @@ class OriginalPageTests(unittest.TestCase):
         self.assertEqual(refilter(root, last, root / "out", env={}, log=lambda *a: None), 0)
         data = embedded((root / "out" / "new.html").read_text(encoding="utf-8"))
         self.assertEqual(data["brief"]["stories"][0]["headline"], "A headline")
-        self.assertIn('href="new.html"', (root / "out" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="new.html#today"', (root / "out" / "index.html").read_text(encoding="utf-8"))
 
 
 class BriefTests(unittest.TestCase):

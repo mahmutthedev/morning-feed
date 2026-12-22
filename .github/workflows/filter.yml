@@ -10,8 +10,8 @@ on:
     paths:
       - "verdicts.json"
       - "brief.json"
-      # The New page's look only needs a rebuild as well.
-      - "morning_feed/template_new.html"
+      # How the pages look only needs a rebuild as well.
+      - "morning_feed/template*.html"
   workflow_dispatch:
 
 permissions:

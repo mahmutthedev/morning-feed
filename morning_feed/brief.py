@@ -169,7 +169,7 @@ def problems(data: Optional[dict], items: dict, videos: dict) -> List[str]:
             if row.get("like") and str(row["like"])[2:] not in videos:
                 found.append("%s: %s is not a known video" % (where, row["like"]))
             body = " ".join(_item_text(items[ref]) + " " + _plain(str(reads.get(ref) or "")) for ref in refs if ref in items)
-            fields = [("text", v) for k, v in row.items() if isinstance(v, str) and k not in ("id", "story", "like", "format", "came_out")]
+            fields = [("text", v) for k, v in row.items() if isinstance(v, str) and k not in ("id", "story", "like", "format", "came_out", "happened")]
             fields += [("note", s.get("note") or "") for s in _entries(row, "sources")]
             shown = checked[key][number - 1] if len(checked[key]) >= number else {}
             for name, value in shown.items():

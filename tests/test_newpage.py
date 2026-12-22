@@ -151,6 +151,18 @@ class BriefTests(unittest.TestCase):
         self.assertIn("45", found)
         self.assertIn("the best ever", found)
 
+    def test_a_story_can_say_when_it_came_out_and_when_it_happened(self):
+        data = make_brief(["a:1"])
+        data["stories"][0].update(came_out="2026-12-15", happened="between the 1st and the 3rd")
+        data["also"][0]["came_out"] = "2026-12-14T19:36:00Z"
+        checked = brief.check(data, {"a:1"}, set())
+        self.assertEqual(checked["stories"][0]["came_out"], "2026-12-15T00:00:00Z")
+        self.assertEqual(checked["stories"][0]["happened"], "between the 1st and the 3rd")
+        self.assertEqual(checked["also"][0]["came_out"], "2026-12-14T19:36:00Z")
+        for wrong in ("last week", "2027-01-01"):
+            data["stories"][0]["came_out"] = wrong
+            self.assertIn("came_out", " ".join(brief.problems(data, {"a:1": {"title": "1st 3rd"}}, {})))
+
     def test_reads_belong_to_articles_in_the_brief_and_count_as_evidence(self):
         data = make_brief(["a:1"], reads={"a:1": "It sold 4,321 copies. " + "word " * 400, "a:2": "Not cited", "x:1": "A post"})
         checked = brief.check(data, {"a:1", "a:2", "x:1"}, set())

@@ -16,6 +16,8 @@ import sys
 from pathlib import Path
 from typing import List, Optional, Set
 
+from .dates import iso, parse_date
+
 FILE = "brief.json"
 LIMITS = {"stories": 25, "also": 15, "videos": 3, "writing": 3}   # stories: as many as matter, 25 is only a safety net
 READ_LIMIT = 900
@@ -37,6 +39,17 @@ def _text(entry: dict, key: str, limit: int) -> str:
         return ""
     value = " ".join(value.split())
     return value if len(value) <= limit else value[: limit - 1].rsplit(" ", 1)[0] + "…"
+
+
+def _dates(entry: dict) -> dict:
+    """When the news came out, if its sources don't show it, and when it really happened, in words."""
+    out = {}
+    value = parse_date(entry.get("came_out")) if isinstance(entry.get("came_out"), str) else None
+    if value:
+        out["came_out"] = iso(value)
+    if _text(entry, "happened", 60):
+        out["happened"] = _text(entry, "happened", 60)
+    return out
 
 
 def _entries(data: dict, key: str) -> List[dict]:
@@ -68,11 +81,11 @@ def check(data: Optional[dict], item_ids: Set[str], video_ids: Set[str]) -> Opti
 
     for row in _entries(data, "stories"):
         story = {"id": _text(row, "id", 60), "headline": _text(row, "headline", 120), "what": _text(row, "what", 420),
-                 "why": _text(row, "why", 260), "caveat": _text(row, "caveat", 260), "sources": _sources(row, item_ids)}
+                 "why": _text(row, "why", 260), "caveat": _text(row, "caveat", 260), "sources": _sources(row, item_ids), **_dates(row)}
         if story["headline"] and story["what"] and story["sources"]:
             out["stories"].append(story)
     for row in _entries(data, "also"):
-        line = {"line": _text(row, "line", 160), "sources": _sources(row, item_ids)[:1]}
+        line = {"line": _text(row, "line", 160), "sources": _sources(row, item_ids)[:1], **_dates(row)}
         if line["line"] and line["sources"]:
             out["also"].append(line)
     for row in _entries(data, "videos"):
@@ -147,10 +160,16 @@ def problems(data: Optional[dict], items: dict, videos: dict) -> List[str]:
             for ref in refs:
                 if ref not in items:
                     found.append("%s: %s is not an item shown in the feed" % (where, ref))
+            if row.get("came_out"):
+                came_out = _dates(row).get("came_out")
+                if not came_out:
+                    found.append("%s: came_out must be a day (2026-12-21) or a time (2026-12-21T19:36:00Z)" % where)
+                elif came_out > str(data.get("written_at")):
+                    found.append("%s: came_out is in the future" % where)
             if row.get("like") and str(row["like"])[2:] not in videos:
                 found.append("%s: %s is not a known video" % (where, row["like"]))
             body = " ".join(_item_text(items[ref]) + " " + _plain(str(reads.get(ref) or "")) for ref in refs if ref in items)
-            fields = [("text", v) for k, v in row.items() if isinstance(v, str) and k not in ("id", "story", "like", "format")]
+            fields = [("text", v) for k, v in row.items() if isinstance(v, str) and k not in ("id", "story", "like", "format", "came_out")]
             fields += [("note", s.get("note") or "") for s in _entries(row, "sources")]
             shown = checked[key][number - 1] if len(checked[key]) >= number else {}
             for name, value in shown.items():

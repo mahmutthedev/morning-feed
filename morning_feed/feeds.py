@@ -119,6 +119,8 @@ def _https_picture(base: str, value) -> Optional[str]:
     if not isinstance(value, str) or not value.strip():
         return None
     url = urljoin(base, value.strip())
+    if url.startswith("http://www.techmeme.com/"):
+        url = "https" + url[4:]  # the feed still writes http, the site serves both
     parts = urlparse(url)
     return url if parts.scheme == "https" and parts.netloc else None
 
@@ -149,6 +151,23 @@ def _entry_image(entry, children: dict, base: str) -> Optional[str]:
                 picture = _https_picture(base, source.group(1)) if source else None
                 if picture:
                     return picture
+    return None
+
+
+def _techmeme_original(children: dict) -> Optional[str]:
+    """Techmeme entries link to Techmeme; the article itself is the first other link in the text."""
+    for element in children.get("description", []):
+        parser = _Links()
+        try:
+            parser.feed(_text(element))
+            parser.close()
+        except Exception:
+            pass
+        for href, _ in parser.links:
+            parts = urlparse(href.strip())
+            if parts.scheme in ("http", "https") and parts.netloc and not parts.netloc.endswith("techmeme.com"):
+                # Sharing links can carry a reader's token, so only a bare address keeps its query.
+                return parts._replace(query="" if len(parts.path) > 1 else parts.query, fragment="").geturl()
     return None
 
 
@@ -218,6 +237,10 @@ def parse_feed(data: bytes, feed: dict, now: datetime) -> List[dict]:
             "image": _entry_image(entry, children, feed["url"]),
             "published": iso(published) if published else None,
         })
+        if (urlparse(url).netloc or "").endswith("techmeme.com"):
+            original = _techmeme_original(children)
+            if original:
+                items[-1]["original"] = original
     return items
 
 

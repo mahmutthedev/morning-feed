@@ -122,6 +122,21 @@ class ImageTests(unittest.TestCase):
         self.assertIsNone(one_item("<description>Just words</description>")["image"])
 
 
+class TechmemeTests(unittest.TestCase):
+    def test_the_article_behind_the_entry_is_kept_without_its_sharing_token(self):
+        xml = b"""<rss version="2.0"><channel><item><title>A story (Someone/Outlet)</title><link>http://www.techmeme.com/261221/p1#a1</link>
+        <description><![CDATA[<a href="https://news.example/a?token=secret"><img src="http://www.techmeme.com/261221/i1.jpg"></a>
+        <a href="http://www.techmeme.com/261221/p1#a1">#</a> <a href="https://news.example/a?token=secret">A story</a>]]></description>
+        </item></channel></rss>"""
+        item = parse_feed(xml, dict(RSS_FEED, name="Techmeme"), NOW)[0]
+        self.assertEqual(item["original"], "https://news.example/a")
+        self.assertEqual(item["image"], "https://www.techmeme.com/261221/i1.jpg")
+        self.assertIn("techmeme.com", item["url"])
+
+    def test_other_feeds_have_no_original(self):
+        self.assertNotIn("original", parse_feed((FIXTURES / "rss.xml").read_bytes(), RSS_FEED, NOW)[0])
+
+
 class SafetyTests(unittest.TestCase):
     def test_entity_declarations_are_refused(self):
         bomb = b'<?xml version="1.0"?><!DOCTYPE lolz [<!ENTITY lol "lol">]><rss><channel/></rss>'

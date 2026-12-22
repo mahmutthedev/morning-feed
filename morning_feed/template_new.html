@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFDDBA">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src https: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src https: data:; media-src https:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FFE3C2'/%3E%3Ccircle cx='16' cy='17' r='7' fill='%23FF8A3D'/%3E%3C/svg%3E">
 <title>__PAGE_TITLE__</title>
 <script>try { localStorage.setItem("mf:page", "new"); } catch (error) { /* not remembered */ }</script>
@@ -73,13 +73,54 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 44rem; }
 .acts button { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font: 600 1rem var(--round); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: #D9B48F; }
 .acts button:hover { text-decoration-color: currentColor; }
 
-.sources { list-style: none; margin-top: 0.35rem; border-top: 1.5px solid rgb(120 80 40 / 0.14); }
-.sources li + li { border-top: 1px solid rgb(120 80 40 / 0.1); }
-.sources a { display: block; min-height: 2.75rem; padding: 0.7rem 0; text-decoration: none; line-height: 1.4; }
-.sources a:hover b { text-decoration: underline; text-underline-offset: 2px; }
+.when { color: var(--soft); font-size: 0.97rem; font-weight: 500; }
+.card .when { display: block; margin-top: 0.45rem; }
+.big .when { color: #7A5232; }
+
+/* A story's picture. It goes away by itself when it can't be loaded. */
+.lead { display: block; overflow: hidden; border-radius: 16px; background: #F4E8D8; }
+.lead img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pair .lead { margin: -0.6rem -0.6rem 1.15rem; aspect-ratio: 16 / 9; }
+.big .lead { float: right; width: 42%; margin: 0 0 1rem 1.75rem; aspect-ratio: 4 / 3; }
+.big .acts { clear: both; }
+
+/* Sources open in place */
+.sources { list-style: none; margin-top: 0.35rem; border-top: 1.5px solid rgb(120 80 40 / 0.14); clear: both; }
+.sources > li + li { border-top: 1px solid rgb(120 80 40 / 0.1); }
+.sources > li > button, .sources > li > a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.9rem; align-items: center; width: 100%; min-height: 3.25rem; padding: 0.7rem 0; border: 0; background: none; text-align: left; text-decoration: none; line-height: 1.4; }
+.sources > li > button:hover b, .sources > li > a:hover b { text-decoration: underline; text-underline-offset: 2px; }
 .sources b { font-weight: 600; }
-.sources span { color: var(--soft); }
-.big .sources span { color: #6A5846; }
+.sources .note, .sources .when { color: var(--soft); }
+.sources .when { display: block; margin-top: 0.1rem; font-size: 0.93rem; }
+.big .sources .note, .big .sources .when { color: #6A5846; }
+.sources .mark { width: 0.6rem; height: 0.6rem; margin: 0 0.3rem 0.25rem 0; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.sources [aria-expanded=true] .mark { margin-bottom: -0.25rem; transform: rotate(225deg); }
+
+.rows { margin-top: 0.75rem; }
+.rows b { font-weight: 500; font-size: 1.08rem; }
+
+.reader { margin: 0.1rem 0 1.1rem; padding: 1.2rem 1.25rem 0.8rem; border-radius: 16px; background: var(--tint); }
+.big .reader { background: rgb(255 255 255 / 0.72); }
+.reader .who { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.8rem; line-height: 1.3; }
+.reader .who img { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #F4E8D8; }
+.reader .who small { display: block; color: var(--soft); font-size: 0.95rem; }
+.reader h4 { margin: 0; font: 700 1.15rem/1.35 var(--round); }
+.reader .text { margin: 0; font-size: 1.05rem; color: var(--ink); white-space: pre-wrap; }
+.reader h4 + .text { margin-top: 0.6rem; }
+.reader .text a { color: var(--link); text-decoration: none; }
+.reader .text a:hover { text-decoration: underline; }
+.reader .origin { margin: 0.6rem 0 0; color: var(--soft); font-size: 0.95rem; }
+.reader .pics { display: grid; gap: 0.5rem; margin-top: 0.95rem; }
+.reader .pics.many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reader .pics img, .reader .pics video { display: block; width: 100%; max-height: 32rem; object-fit: contain; border-radius: 12px; background: #F4E8D8; }
+.reader .pics.many img { aspect-ratio: 4 / 3; object-fit: cover; }
+.reader .film { position: relative; display: block; }
+.reader .film span { position: absolute; left: 0.7rem; bottom: 0.7rem; padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--ink); color: #fff; font: 600 0.95rem var(--round); }
+.reader .quote, .reader .link { display: block; margin-top: 0.95rem; padding: 0.95rem 1.05rem; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; text-decoration: none; }
+.reader .link b, .reader .link small { display: block; }
+.reader .link small { margin-top: 0.2rem; color: var(--soft); font-size: 0.95rem; }
+.reader .link img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: 0.7rem; border-radius: 10px; background: #F4E8D8; }
+.reader .open { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 0.4rem; color: var(--link); font-weight: 600; text-underline-offset: 3px; }
 
 .lines { list-style: none; margin-top: 0.75rem; }
 .lines li + li { border-top: 1px solid var(--line); }
@@ -120,6 +161,8 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 44rem; }
   .pair, .three { grid-template-columns: minmax(0, 1fr); }
   .card { padding: 1.35rem 1.25rem 1.05rem; }
   .big { padding: 1.5rem 1.35rem 1.15rem; }
+  .big .lead { float: none; width: auto; margin: 0 0 1.1rem; aspect-ratio: 16 / 9; }
+  .reader { margin-left: -0.5rem; margin-right: -0.5rem; padding: 1.05rem 1rem 0.65rem; }
   .hello { padding-top: 1.75rem; }
   .tiles { gap: 1rem; }
   .tiles .tile { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0 0.95rem; align-items: start; }
@@ -203,14 +246,115 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 44rem; }
 
   /* ---------- shared pieces ---------- */
 
+  /* ---------- dates ---------- */
+
+  var shortDay = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  var shortDayUtc = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  function dayOnly(value) { return /T00:00:00(\.0+)?Z$/.test(value); }   // the source gave a day without a time
+  function dateWords(value) { return (dayOnly(value) ? shortDayUtc : shortDay).format(new Date(value)).replace(",", ""); }
+  function agoWords(value) {
+    var date = new Date(value), hours = (NOW - date) / HOUR;
+    var day = dayOnly(value) ? new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()) : dayStart(date);
+    var days = Math.round((dayStart(NOW) - day) / (24 * HOUR));
+    if (dayOnly(value) || hours >= 24) { return days <= 0 ? "today" : days === 1 ? "yesterday" : days + " days ago"; }
+    if (hours < 1) { return "less than an hour ago"; }
+    return plural(Math.floor(hours), "hour") + " ago";
+  }
+  function when(value) { return value && !isNaN(new Date(value)) ? dateWords(value) + ", " + agoWords(value) : ""; }
+  /* The first dated source is the event itself; a much later one means the story is still moving. */
+  function storyWhen(sources) {
+    var dates = sources.map(function (source) { return (CITED[source.id] || {}).date; }).filter(Boolean);
+    if (!dates.length) { return "Date not given"; }
+    var last = dates.reduce(function (a, b) { return new Date(b) > new Date(a) ? b : a; });
+    return new Date(last) - new Date(dates[0]) > 36 * HOUR
+      ? "Started " + dateWords(dates[0]) + ", latest news " + agoWords(last) : when(dates[0]);
+  }
+
+  /* ---------- reading a source without leaving ---------- */
+
+  function sized(url, name) {
+    var match = /^https:\/\/pbs\.twimg\.com\/media\/([\w-]+)\.(jpg|jpeg|png|webp)$/i.exec(url || "");
+    return match ? "https://pbs.twimg.com/media/" + match[1] + "?format=" + match[2].toLowerCase() + "&name=" + name : url;
+  }
+  function image(url, alt, whenBroken) {
+    var safe = safeUrl(url);
+    if (!safe) { return null; }
+    var node = el("img", { src: safe, alt: alt || "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+    node.addEventListener("error", function () { if (whenBroken) { whenBroken(node); } else { node.remove(); } });
+    return node;
+  }
+  function richText(text, links) {
+    var holder = el("p", { class: "text" }), known = {}, position = 0, match;
+    var pattern = /(https?:\/\/[^\s]+)|(@[A-Za-z0-9_]{1,15})\b/g;
+    (links || []).forEach(function (link) { known[link.short] = link; });
+    while ((match = pattern.exec(text)) !== null) {
+      holder.appendChild(document.createTextNode(text.slice(position, match.index)));
+      var raw = match[1] ? match[1].replace(/[.,;:!?)\]]+$/, "") : match[2];
+      var entry = known[raw];
+      var label = entry && entry.display || raw.replace(/^https?:\/\/(www\.)?/, "");
+      holder.appendChild(out(match[1] ? entry && entry.url || raw : "https://x.com/" + raw.slice(1), null, [label.length > 44 ? label.slice(0, 43) + "…" : label]));
+      position = match.index + raw.length;
+      pattern.lastIndex = position;
+    }
+    holder.appendChild(document.createTextNode(text.slice(position)));
+    return holder;
+  }
+  function gallery(media, postUrl) {
+    if (!media || !media.length) { return null; }
+    return el("div", { class: "pics" + (media.length > 1 ? " many" : "") }, media.map(function (row) {
+      if (row.type === "photo") { return out(row.url, null, [image(sized(row.url, "medium"), "Photo from the post")], "Open the photo"); }
+      if (safeUrl(row.video)) {
+        return el("video", { src: safeUrl(row.video), poster: safeUrl(row.url), controls: true, playsinline: true, preload: "none", loop: row.type === "gif" });
+      }
+      return out(postUrl, "film", [image(sized(row.url, "medium"), ""), el("span", { text: "Watch on X" })], "Watch the video on X");
+    }));
+  }
+  function readPost(item) {
+    var quoted = item.quoted, card = item.card;
+    return el("div", { class: "reader" }, [
+      el("div", { class: "who" }, [image(item.avatar, ""), el("div", {}, [el("b", { text: item.from }), item.handle ? el("small", { text: "@" + item.handle }) : null])]),
+      item.text ? richText(item.text, item.links) : null,
+      gallery(item.media, item.url),
+      quoted ? el("div", { class: "quote" }, [
+        el("div", { class: "who" }, [el("div", {}, [el("b", { text: quoted.from || "Quoted post" }), quoted.handle ? el("small", { text: "@" + quoted.handle }) : null])]),
+        richText(quoted.text, []), gallery(quoted.media, item.url)
+      ]) : null,
+      card ? out(card.url, "link", [card.image ? image(card.image, "") : null, el("b", { text: card.title }), card.description ? el("small", { text: card.description }) : null]) : null,
+      out(item.url, "open", ["Open on X"])
+    ]);
+  }
+  function readArticle(item) {
+    return el("div", { class: "reader" }, [
+      el("h4", { text: item.title }),
+      item.text ? el("p", { class: "text", text: item.text }) : null,
+      item.read ? el("p", { class: "origin", text: "A summary of the article, written by Claude." })
+        : el("p", { class: "origin", text: item.text ? "This is all the source shares here. The rest is in the article." : "This source only shares its headline here." }),
+      item.image ? el("div", { class: "pics" }, [image(item.image, "")]) : null,
+      out(item.url, "open", ["Open the article"])
+    ]);
+  }
+  function firstLine(text) {
+    var line = String(text || "").split("\n")[0];
+    return line.length > 90 ? line.slice(0, 89).trim() + "…" : line;
+  }
   function sourceList(sources) {
     return el("ul", { class: "sources" }, sources.map(function (source) {
       var item = CITED[source.id];
       if (!item) { return null; }
-      return el("li", {}, [out(item.url, null, [
-        el("b", { text: item.from || "Source" }), " ",
-        el("span", { text: source.note || item.text })
-      ])]);
+      var row = el("li"), panel = null;
+      var button = el("button", { type: "button", "aria-expanded": "false", click: function () {
+        if (!panel) { panel = item.kind === "post" ? readPost(item) : readArticle(item); row.appendChild(panel); }
+        else { panel.hidden = !panel.hidden; }
+        button.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
+        if (panel.hidden) { panel.querySelectorAll("video").forEach(function (video) { video.pause(); }); }
+      } }, [
+        el("span", {}, [el("b", { text: item.from || "Source" }), " ",
+          el("span", { class: "note", text: source.note || firstLine(item.title || item.text) }),
+          el("span", { class: "when", text: when(item.date) || "Date not given" })]),
+        el("span", { class: "mark", "aria-hidden": "true" })
+      ]);
+      row.appendChild(button);
+      return row;
     }));
   }
 
@@ -224,6 +368,26 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 44rem; }
       button.textContent = panel.hidden ? label : closeLabel;
     } });
     return button;
+  }
+  /* The first source picture that loads and that no story above has used. */
+  var shown = {};
+  function storyPicture(sources) {
+    var urls = [];
+    sources.forEach(function (source) {
+      var item = CITED[source.id] || {}, media = (item.media || [])[0] || ((item.quoted || {}).media || [])[0];
+      [media && sized(media.url, "medium"), item.image, (item.card || {}).image].forEach(function (url) {
+        if (safeUrl(url) && !shown[url] && urls.indexOf(url) < 0) { urls.push(url); }
+      });
+    });
+    if (!urls.length) { return null; }
+    shown[urls[0]] = true;
+    var frame = el("div", { class: "lead" });
+    (function next() {
+      var url = urls.shift();
+      if (!url) { frame.remove(); return; }
+      frame.appendChild(image(url, "", function (node) { node.remove(); next(); }));
+    })();
+    return frame;
   }
   function fact(label, text) { return text ? el("p", {}, [el("b", { text: label + " " }), text]) : null; }
 
@@ -257,8 +421,10 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 44rem; }
   function storyCard(story, first) {
     var ideas = ideasFrom(story);
     return el("article", { class: "card" + (first ? " big" : "") }, [
+      storyPicture(story.sources),
       first ? el("div", { class: "label", text: "Biggest story" }) : null,
       el("h3", { text: story.headline }),
+      el("span", { class: "when", text: storyWhen(story.sources) }),
       el("p", { text: story.what }),
       fact("Why it matters:", story.why),
       fact("Keep in mind:", story.caveat),
@@ -269,14 +435,29 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 44rem; }
     ]);
   }
   function lineLink(item, text) {
-    return el("li", {}, [out(item.url, null, [el("b", { text: text }), el("span", { text: item.from || "" })])]);
+    return el("li", {}, [out(item.url, null, [el("b", { text: text }), el("span", { text: [item.from, when(item.date)].filter(Boolean).join(", ") })])]);
+  }
+  /* A one-line story opens in place too. */
+  function lineStory(row) {
+    var sources = row.sources.map(function (source) { return { id: source.id, note: source.note }; });
+    var item = CITED[sources[0].id] || {}, panel = null, holder = el("li");
+    var button = el("button", { type: "button", "aria-expanded": "false", click: function () {
+      if (!panel) {
+        panel = sources.length > 1 ? sourceList(sources) : item.kind === "post" ? readPost(item) : readArticle(item);
+        holder.appendChild(panel);
+      } else { panel.hidden = !panel.hidden; }
+      button.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
+    } }, [el("span", {}, [el("b", { text: row.line }), el("span", { class: "when", text: [item.from, storyWhen(sources)].filter(Boolean).join(". ") })]),
+      el("span", { class: "mark", "aria-hidden": "true" })]);
+    holder.appendChild(button);
+    return holder;
   }
 
   function renderToday(main) {
     if (!brief) {
       main.appendChild(el("section", {}, [
         el("p", { class: "say", text: "Today's stories haven't been written yet. Until they are, here are the newest articles, as they came in." }),
-        el("ul", { class: "lines" }, DATA.latest.map(function (item) { return lineLink(item, item.text); }))
+        el("ul", { class: "lines" }, DATA.latest.map(function (item) { return lineLink(item, item.title || firstLine(item.text)); }))
       ]));
     } else {
       main.appendChild(el("section", {}, [
@@ -287,7 +468,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 44rem; }
       if (brief.also.length) {
         main.appendChild(el("section", {}, [
           el("h2", { text: "Also worth knowing" }),
-          el("ul", { class: "lines" }, brief.also.map(function (row) { return lineLink(CITED[row.sources[0].id] || {}, row.line); }))
+          el("ul", { class: "sources rows" }, brief.also.map(lineStory))
         ]));
       }
     }
@@ -400,7 +581,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 44rem; }
 
   function render() {
     var main = byId("main"), tabs = byId("tabs");
-    main.textContent = ""; tabs.textContent = "";
+    main.textContent = ""; tabs.textContent = ""; shown = {};
     VIEWS.forEach(function (pair) {
       tabs.appendChild(el("button", { type: "button", "aria-pressed": view === pair[0] ? "true" : "false", text: pair[1], click: function () { show(pair[0]); } }));
     });

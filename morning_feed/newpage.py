@@ -13,13 +13,16 @@ worked out here from the collected data, never taken from the brief.
 from __future__ import annotations
 
 import html
+import json
+import re
 import statistics
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Callable, List, Optional
 
 from . import brief as briefs
-from .dates import parse_date
+from . import previews
+from .dates import parse_date, utc_now
 from .site import embed_json
 
 TEMPLATE = Path(__file__).with_name("template_new.html")
@@ -49,22 +52,36 @@ def _clip(text, limit: int) -> str:
     return text if len(text) <= limit else text[: limit - 1].rsplit(" ", 1)[0] + "…"
 
 
-def slim(item: dict) -> dict:
-    """What the New page shows of one collected item."""
-    is_post = item.get("kind") == "post"
-    picture = item.get("image")
-    if is_post:
-        photos = [m.get("url") for m in item.get("media") or [] if isinstance(m, dict) and m.get("url")]
-        picture = photos[0] if photos else (item.get("card") or {}).get("image")
-    return {
-        "id": item.get("id"),
-        "kind": "post" if is_post else "article",
-        "from": (item.get("name") or item.get("handle")) if is_post else item.get("source"),
-        "text": _clip(item.get("text") if is_post else item.get("title"), 220),
-        "url": item.get("url"),
-        "date": item.get("published"),
-        "image": picture,
-    }
+def _media(rows) -> List[dict]:
+    keep = ("type", "url", "video", "w", "h")
+    return [{key: row.get(key) for key in keep if row.get(key)} for row in rows or []
+            if isinstance(row, dict) and row.get("url")][:4]
+
+
+# Hacker News puts only addresses and counts in its summaries.
+_HN_LINES = re.compile(r"(?:Article URL|Comments URL): \S+|Points: \d+|# Comments: \d+")
+
+
+def slim(item: dict, read: str = "", preview: Optional[dict] = None) -> dict:
+    """What the New page shows of one collected item, enough to read it without leaving."""
+    if item.get("kind") == "post":
+        out = {"id": item.get("id"), "kind": "post", "from": item.get("name") or item.get("handle"), "handle": item.get("handle"),
+               "avatar": item.get("avatar"), "text": str(item.get("text") or "")[:6000], "url": item.get("url"),
+               "date": item.get("published"), "media": _media(item.get("media")),
+               "links": [{key: link.get(key) for key in ("short", "url", "display")} for link in item.get("links") or [] if isinstance(link, dict)]}
+        quoted, card = item.get("quoted"), item.get("card")
+        if isinstance(quoted, dict) and quoted.get("text"):
+            out["quoted"] = {"from": quoted.get("name") or quoted.get("handle"), "handle": quoted.get("handle"),
+                             "text": str(quoted["text"])[:4000], "media": _media(quoted.get("media"))}
+        if isinstance(card, dict) and card.get("title"):
+            out["card"] = {key: card.get(key) for key in ("title", "description", "url", "image")}
+        return out
+    preview = preview or {}
+    summary = " ".join(_HN_LINES.sub(" ", str(item.get("summary") or "")).split())
+    return {"id": item.get("id"), "kind": "article", "from": item.get("source"), "title": _clip(item.get("title"), 300),
+            "text": read or _clip(summary or preview.get("description"), 500), "read": bool(read),
+            "url": item.get("original") or item.get("url"), "date": item.get("published"),
+            "image": preview.get("image") or item.get("image")}   # a page's own picture is larger than a feed's
 
 
 def channel_videos(channels) -> List[dict]:
@@ -131,7 +148,8 @@ def coverage(words: List[str], rows: List[dict]) -> Optional[dict]:
     return {"channels": len(found), "of": len(channels), "words": words}
 
 
-def build_data(page_data: dict, brief: Optional[dict]) -> dict:
+def build_data(page_data: dict, brief: Optional[dict], preview: Callable[[List[dict]], dict] = lambda items: {}) -> dict:
+    """preview takes the articles to be shown and returns {item id: {"image", "description"}}."""
     items = {item.get("id"): item for item in page_data.get("items") or [] if isinstance(item, dict)}
     now = parse_date(page_data.get("generated_at"))
     if now is None:
@@ -144,8 +162,11 @@ def build_data(page_data: dict, brief: Optional[dict]) -> dict:
     if checked:
         for video in checked["videos"]:
             video["coverage"] = coverage(video.pop("words"), scored)
-        for ref in briefs.references(checked):
-            cited[ref] = tile(videos[ref[2:]]) if ref.startswith("v:") else slim(items[ref])
+        refs = briefs.references(checked)
+        found = preview([items[ref] for ref in refs if ref.startswith("a:")])
+        reads = checked.pop("reads")
+        for ref in refs:
+            cited[ref] = tile(videos[ref[2:]]) if ref.startswith("v:") else slim(items[ref], reads.get(ref, ""), found.get(ref))
 
     covers = parse_date(checked["covers_until"]) if checked else None
     dated = [item for item in items.values() if item.get("published")]
@@ -178,14 +199,27 @@ def add_switch(page: str) -> str:
     return page.replace("</head>", HEAD + "</head>").replace("<body>", "<body>" + SWITCH)
 
 
-def add_new_page(page: str, page_data: dict, settings: dict, root: Path, out_dir: Path, log: Callable = print) -> str:
-    """Writes new.html and returns the original page with the switch, or untouched if anything fails."""
+def add_new_page(page: str, page_data: dict, settings: dict, root: Path, data_dir: Path, out_dir: Path,
+                 fetch: Optional[Callable] = None, log: Callable = print) -> str:
+    """Writes new.html and returns the original page with the switch, or untouched if anything fails.
+
+    fetch reads article pages for their preview pictures; without it only pictures already known are used.
+    """
     target = Path(out_dir) / "new.html"
     if not settings.get("new_page"):
         target.unlink(missing_ok=True)
         return page
     try:
-        data = build_data(page_data, briefs.load(Path(root) / briefs.FILE))
+        def preview(articles: List[dict]) -> dict:
+            address = {item["id"]: item.get("original") or item.get("url") for item in articles}
+            cache = previews.refresh(previews.load(Path(data_dir) / previews.FILE), address.values(), fetch, utc_now(), log)
+            for folder in (Path(data_dir), Path(out_dir)):
+                (folder / previews.FILE).write_text(json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+            images = previews.pictures(cache)
+            return {ref: {"image": images.get(url), "description": (cache.get(url) or {}).get("description")}
+                    for ref, url in address.items()}
+
+        data = build_data(page_data, briefs.load(Path(root) / briefs.FILE), preview)
         switched = add_switch(page)
         target.write_text(render_new_page(data), encoding="utf-8")
         return switched

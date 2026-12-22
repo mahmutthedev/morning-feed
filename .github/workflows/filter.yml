@@ -36,6 +36,7 @@ jobs:
           git show FETCH_HEAD:archive.json > data/archive.json
           git show FETCH_HEAD:youtube.json > data/youtube.json 2>/dev/null || rm -f data/youtube.json
           git show FETCH_HEAD:report.json > data/last_report.json 2>/dev/null || rm -f data/last_report.json
+          git show FETCH_HEAD:previews.json > data/previews.json 2>/dev/null || rm -f data/previews.json
 
       - name: Rebuild the page with the verdicts
         run: python3 -m morning_feed --refilter --data data --out site

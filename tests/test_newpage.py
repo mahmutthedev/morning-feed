@@ -133,10 +133,11 @@ class BriefTests(unittest.TestCase):
 
     def test_limits(self):
         data = make_brief(["a:1"])
-        data["stories"] = data["stories"] * 9
+        data["stories"] = data["stories"] * 40
         data["stories"][0] = dict(data["stories"][0], what="word " * 500)
         checked = brief.check(data, {"a:1"}, set())
-        self.assertEqual(len(checked["stories"]), 5)
+        self.assertEqual(len(checked["stories"]), brief.LIMITS["stories"])
+        self.assertGreaterEqual(brief.LIMITS["stories"], 20)   # as many stories as there are, not a fixed five
         self.assertLessEqual(len(checked["stories"][0]["what"]), 420)
 
     def test_writer_is_told_about_unsupported_numbers_and_quotations(self):
@@ -149,6 +150,54 @@ class BriefTests(unittest.TestCase):
         found = " ".join(brief.problems(bad, items, {}))
         self.assertIn("45", found)
         self.assertIn("the best ever", found)
+
+    def test_reads_belong_to_articles_in_the_brief_and_count_as_evidence(self):
+        data = make_brief(["a:1"], reads={"a:1": "It sold 4,321 copies. " + "word " * 400, "a:2": "Not cited", "x:1": "A post"})
+        checked = brief.check(data, {"a:1", "a:2", "x:1"}, set())
+        self.assertEqual(list(checked["reads"]), ["a:1"])
+        self.assertLessEqual(len(checked["reads"]["a:1"]), brief.READ_LIMIT)
+        data["stories"][0]["what"] = "It sold 4,321 copies."
+        items = {"a:1": {"title": "A game"}}
+        found = " ".join(brief.problems(data, items, {}))
+        self.assertNotIn("4,321", found)
+        self.assertIn("longer than", found)
+        self.assertIn("a:2 is not an article", found)
+        self.assertEqual(brief.unread(make_brief(["a:1"]), items), ["a:1"])
+
+
+class SourceTests(unittest.TestCase):
+    def test_a_post_can_be_read_in_full_with_its_pictures(self):
+        text = "First line\n\n" + "long " * 400
+        row = newpage.slim({"id": "x:1", "kind": "post", "name": "Someone", "handle": "some1", "text": text, "published": "2026-12-16T05:00:00Z",
+                            "url": "https://x.com/1", "media": [{"type": "photo", "url": "https://pbs.twimg.com/media/a.jpg", "video": None}, {"type": "video"}],
+                            "quoted": {"handle": "other", "text": "Quoted words", "media": []}, "metrics": {"likes": 3}})
+        self.assertEqual(row["text"], text)
+        self.assertEqual(row["media"], [{"type": "photo", "url": "https://pbs.twimg.com/media/a.jpg"}])
+        self.assertEqual(row["quoted"]["text"], "Quoted words")
+        self.assertEqual(row["date"], "2026-12-16T05:00:00Z")
+        self.assertNotIn("metrics", row)
+
+    def test_an_article_shows_its_summary_and_its_own_page(self):
+        item = {"id": "a:1", "kind": "article", "source": "Techmeme", "title": "T", "summary": "From the feed", "url": "https://www.techmeme.com/1",
+                "original": "https://news.example/story", "image": "https://small.example/i.jpg", "published": None}
+        plain = newpage.slim(item)
+        self.assertEqual((plain["text"], plain["read"], plain["url"], plain["image"]),
+                         ("From the feed", False, "https://news.example/story", "https://small.example/i.jpg"))
+        read = newpage.slim(item, "Own words", {"image": "https://big.example/i.jpg"})
+        self.assertEqual((read["text"], read["read"], read["image"]), ("Own words", True, "https://big.example/i.jpg"))
+
+    def test_hacker_news_addresses_are_not_shown_as_a_summary(self):
+        row = newpage.slim({"kind": "article", "summary": "Article URL: https://a.example/x Comments URL: https://b.example/y Points: 541 # Comments: 111"})
+        self.assertEqual(row["text"], "")
+
+    def test_pictures_are_only_looked_up_on_github(self):
+        root = make_root()
+        go(root)
+        (root / "brief.json").write_text(json.dumps(make_brief(item_ids(root))))
+        with mock.patch.object(newpage.previews, "refresh", wraps=newpage.previews.refresh) as refresh:
+            go(root)
+        self.assertIsNone(refresh.call_args.args[2])
+        self.assertTrue((root / "site" / "previews.json").exists())
 
 
 class VideoTests(unittest.TestCase):

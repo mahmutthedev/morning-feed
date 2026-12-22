@@ -107,6 +107,8 @@ def run(
     videos_path.write_text(json.dumps(videos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     verdicts = curate.load_verdicts(root / VERDICTS_FILE)
+    # Article pages are only read for their pictures on GitHub, never in tests or on someone's computer.
+    page_fetch = (fetch or fetch_url) if env.get("GITHUB_ACTIONS") == "true" else None
 
     def write_site(posts, x_status, final):
         """Writes the page. A page written before the end (final=False) leaves data/ untouched."""
@@ -143,7 +145,7 @@ def run(
             "noise_url": noise_url(env),
         }
         out_dir.mkdir(parents=True, exist_ok=True)
-        page = add_new_page(render_page(page_data), page_data, settings, root, out_dir, log)
+        page = add_new_page(render_page(page_data), page_data, settings, root, data_dir, out_dir, page_fetch, log)
         (out_dir / "index.html").write_text(page, encoding="utf-8")
         (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         (out_dir / ".nojekyll").write_text("", encoding="utf-8")
@@ -274,7 +276,8 @@ def refilter(root: Path, data_dir: Path, out_dir: Path, env: Optional[Mapping[st
         "noise_url": noise_url(env),
     }
     out_dir.mkdir(parents=True, exist_ok=True)
-    page = add_new_page(render_page(page_data), page_data, config.settings, root, out_dir, log)
+    page = add_new_page(render_page(page_data), page_data, config.settings, root, data_dir, out_dir,
+                        fetch_url if env.get("GITHUB_ACTIONS") == "true" else None, log)
     (out_dir / "index.html").write_text(page, encoding="utf-8")
     (out_dir / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")

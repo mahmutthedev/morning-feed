@@ -17,7 +17,8 @@ from pathlib import Path
 from typing import List, Optional, Set
 
 FILE = "brief.json"
-LIMITS = {"stories": 5, "also": 6, "videos": 3, "writing": 3}
+LIMITS = {"stories": 25, "also": 15, "videos": 3, "writing": 3}   # stories: as many as matter, 25 is only a safety net
+READ_LIMIT = 900
 FORMATS = ("Post", "Newsletter", "Essay")
 
 
@@ -97,7 +98,11 @@ def check(data: Optional[dict], item_ids: Set[str], video_ids: Set[str]) -> Opti
 
     for key, limit in LIMITS.items():
         out[key] = out[key][:limit]
-    return out if any(out[key] for key in LIMITS) else None
+    if not any(out[key] for key in LIMITS):
+        return None
+    reads = data.get("reads") if isinstance(data.get("reads"), dict) else {}
+    out["reads"] = {ref: _text(reads, ref, READ_LIMIT) for ref in references(out) if _text(reads, ref, READ_LIMIT)}
+    return out
 
 
 def references(checked: dict) -> List[str]:
@@ -130,6 +135,7 @@ def problems(data: Optional[dict], items: dict, videos: dict) -> List[str]:
     if checked is None:
         return ["the brief is empty, or version, written_at or covers_until is wrong"]
     found = []
+    reads = data.get("reads") if isinstance(data.get("reads"), dict) else {}   # what the articles say, so evidence too
     for key, limit in LIMITS.items():
         written = len(data.get(key) or [])
         if written != len(checked[key]):
@@ -143,7 +149,7 @@ def problems(data: Optional[dict], items: dict, videos: dict) -> List[str]:
                     found.append("%s: %s is not an item shown in the feed" % (where, ref))
             if row.get("like") and str(row["like"])[2:] not in videos:
                 found.append("%s: %s is not a known video" % (where, row["like"]))
-            body = " ".join(_item_text(items[ref]) for ref in refs if ref in items)
+            body = " ".join(_item_text(items[ref]) + " " + _plain(str(reads.get(ref) or "")) for ref in refs if ref in items)
             fields = [("text", v) for k, v in row.items() if isinstance(v, str) and k not in ("id", "story", "like", "format")]
             fields += [("note", s.get("note") or "") for s in _entries(row, "sources")]
             shown = checked[key][number - 1] if len(checked[key]) >= number else {}
@@ -160,7 +166,19 @@ def problems(data: Optional[dict], items: dict, videos: dict) -> List[str]:
                 for number_text in re.findall(r"\d[\d.,]*\d|\d{2,}", plain):
                     if number_text.strip(".,") not in body:
                         found.append("%s: the number %s is not in its sources" % (where, number_text))
+    for ref, text in reads.items():
+        if ref not in items or not ref.startswith("a:"):
+            found.append("reads: %s is not an article shown in the feed" % ref)
+        elif len(" ".join(str(text).split())) > READ_LIMIT:
+            found.append("reads: %s is longer than %d characters" % (ref, READ_LIMIT))
     return list(dict.fromkeys(found))
+
+
+def unread(data: dict, items: dict) -> List[str]:
+    """Articles in the brief without a summary of their own. Fine when the page can't be opened."""
+    checked = check(data, set(items), set())
+    refs = references(checked) if checked else []
+    return [ref for ref in refs if ref.startswith("a:") and ref not in checked["reads"]]
 
 
 def _main(argv: List[str]) -> int:
@@ -176,6 +194,9 @@ def _main(argv: List[str]) -> int:
     for line in found:
         print("- " + line)
     print("%d things to fix" % len(found) if found else "The brief is ready.")
+    if not found:
+        for ref in unread(load(argv[3] if len(argv) == 4 else FILE), items):
+            print("  no summary yet: %s %s" % (ref, items[ref].get("original") or items[ref].get("url")))
     return 1 if found else 0
 
 

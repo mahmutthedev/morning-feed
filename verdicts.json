@@ -1656,9 +1656,57 @@
    "keep": true,
    "why": "Claude feature launch"
   },
+  "x:2135411818650534072": {
+   "keep": true,
+   "why": "Mistral science team launch"
+  },
   "x:2135414645536292892": {
    "keep": false,
    "why": "housing musing, not AI news"
+  },
+  "x:2135433803820892562": {
+   "keep": true,
+   "why": "Claude in physics research"
+  },
+  "x:2135442804109418978": {
+   "keep": true,
+   "why": "cyber benchmark result"
+  },
+  "x:2135455971493441626": {
+   "keep": true,
+   "why": "OpenAI safety case process"
+  },
+  "x:2135463296618938651": {
+   "keep": true,
+   "why": "Perplexity GPU feature"
+  },
+  "x:2135465779999195210": {
+   "keep": true,
+   "why": "Opus 5.6 3D demo"
+  },
+  "x:2135466129850249397": {
+   "keep": true,
+   "why": "ChatGPT finance update"
+  },
+  "x:2135495906405532006": {
+   "keep": true,
+   "why": "GPT-Ada game demo"
+  },
+  "x:2135497794446372898": {
+   "keep": true,
+   "why": "Claude 3D Builds demo"
+  },
+  "x:2135505813435519244": {
+   "keep": false,
+   "why": "personal usage joke"
+  },
+  "x:2135517108444488034": {
+   "keep": true,
+   "why": "ChatGPT finance update"
+  },
+  "x:2135517696414621905": {
+   "keep": false,
+   "why": "own product feedback banter"
   }
  }
 }

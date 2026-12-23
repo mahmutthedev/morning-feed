@@ -582,6 +582,20 @@ def _busy(result) -> bool:
     return not error and isinstance(info, dict) and bool(_BUSY.search(str(info.get("status_message") or "")))
 
 
+# A scraper that will not run for this account at all ("requires a paid Apify plan", a used-up trial,
+# a discontinued actor). Its empty answer is a refusal, not "nobody posted", so the next scraper is asked.
+REFUSED = re.compile(r"requires a paid|paid (apify )?plan|upgrade to|not available on (the )?free|trial (has )?(ended|expired)"
+                     r"|trial.{0,20}used up|permanently discontinued|410 gone|subscribe to", re.IGNORECASE)
+
+
+def _refused(rows) -> Optional[str]:
+    info = getattr(rows, "info", None)
+    if rows or not isinstance(info, dict):
+        return None
+    message = str(info.get("status_message") or "")
+    return message if REFUSED.search(message) else None
+
+
 SKIPPED = re.compile(r"skipped \d+|could not find \d+ target", re.IGNORECASE)
 
 
@@ -815,9 +829,14 @@ def collect_posts(
             if not error and isinstance(info, dict) and SKIPPED.search(str(info.get("status_message") or "")):
                 authors = {str(_author(row)[0] or "").lower() for row in group if isinstance(row, dict)}
                 skipped += [name for name in names([index]) if name.lower() not in authors]
-        if held or failed or skipped:
-            missing = set(names(set(held) | set(failed))) | set(skipped)
+        refused = [index for index, (group, error) in enumerate(results)
+                   if _refused(group) or (error and REFUSED.search(error))]
+        if held or failed or skipped or refused:
+            missing = set(names(set(held) | set(failed) | set(refused))) | set(skipped)
             status["not_checked"] = [handle for handle in handles if handle in missing]
+        if refused and len(refused) == len(results):
+            said = _refused(results[refused[0]][0]) or results[refused[0]][1]
+            status["error"] = "The scraper refused to run: %s" % said[:200].replace(token, "***")
 
         errors = [error for _rows, error in results if error]
         status["failed_runs"] = len(errors)
@@ -894,7 +913,7 @@ def collect_posts(
         return posts, status
 
     queries, cap, results = fetch(precise=True)
-    if all(rows == [] and not _held_back(rows) for rows, _error in results):
+    if all(rows == [] and not _held_back(rows) and not _refused(rows) for rows, _error in results):
         # Some scrapers ignore the time-of-day form of "since:". The plain date always works.
         queries, cap, results = fetch(precise=False)
     return summarise(queries, cap, results)

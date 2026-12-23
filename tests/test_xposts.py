@@ -823,3 +823,32 @@ class SkippedTargetTests(unittest.TestCase):
         self.assertNotIn("from:alpha_dev", second[0]["searchTerms"][0])
         self.assertEqual(len(posts), 2)
         self.assertNotIn("not_checked", status)
+
+
+class RefusedTests(unittest.TestCase):
+    def refused(self):
+        rows = RunRows([])
+        rows.info = {"status_message": "Xquik, the Actor developer, requires a paid Apify plan to run this Actor.",
+                     "log_tail": []}
+        return rows
+
+    def test_a_scraper_that_requires_a_paid_plan_hands_every_account_on(self):
+        run = ByActor(first=[self.refused(), self.refused()],
+                      second=[rows_for("alpha_dev", "7001"), rows_for("beta_lab", "7002")])
+        posts, status = collect_from_sources(["alpha_dev", "beta_lab"], chain_settings(), NOW, "tok", run=run,
+                                             sleep=lambda s: None)
+        self.assertEqual(len(posts), 2)
+        self.assertEqual(status["sources"][0]["missed"], 2)
+        self.assertIn("paid Apify plan", status["sources"][0]["error"])
+        self.assertTrue(status["ok"])
+        self.assertNotIn("not_checked", status)
+
+    def test_a_refusal_is_not_mistaken_for_nobody_posting_and_is_not_retried(self):
+        run = ByActor(first=[self.refused()])
+        waits = []
+        settings = {"x": dict(SETTINGS["x"], actor="first/actor")}
+        _, status = collect_posts(["alpha_dev"], settings, NOW, "tok", run=run, sleep=waits.append)
+        self.assertFalse(status["ok"])
+        self.assertEqual(status["not_checked"], ["alpha_dev"])
+        self.assertEqual(waits, [])
+        self.assertEqual(len(run.calls), 1)

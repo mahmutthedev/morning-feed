@@ -1,109 +1,5 @@
 {
  "posts": {
-  "x:2130939077767712911": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130988483019714793": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131026645905551768": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131048833165459864": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131049150938845451": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131052223035810213": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131060501098721387": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131062331207569431": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131074195765227562": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131074264480526708": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131077830750732795": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131078184087281837": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2131081761778213191": {
-   "keep": false,
-   "why": "TV show"
-  },
-  "x:2131090969177334183": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131092825039061403": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131094096110362712": {
-   "keep": false,
-   "why": "event promo"
-  },
-  "x:2131098252389085307": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131102053875544569": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131109732467515533": {
-   "keep": false,
-   "why": "congratulations"
-  },
-  "x:2131110500176113741": {
-   "keep": false,
-   "why": "bare reaction"
-  },
-  "x:2131129311134650805": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131145670371270857": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131151204839477470": {
-   "keep": false,
-   "why": "own company brag"
-  },
-  "x:2131152413277266196": {
-   "keep": false,
-   "why": "chess"
-  },
-  "x:2131154399095644408": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131158384716235261": {
-   "keep": false,
-   "why": "drama"
-  },
   "x:2131166475012743399": {
    "keep": false,
    "why": "joke"
@@ -1767,6 +1663,158 @@
   "x:2135929071980949553": {
    "keep": false,
    "why": "stream promo"
+  },
+  "x:2135977917020881190": {
+   "keep": false,
+   "why": "one-liner without content"
+  },
+  "x:2135980731465961951": {
+   "keep": true,
+   "why": "product feature news"
+  },
+  "x:2135984626216890509": {
+   "keep": false,
+   "why": "vague hype"
+  },
+  "x:2135993285911183824": {
+   "keep": false,
+   "why": "vague remark"
+  },
+  "x:2135993987949641836": {
+   "keep": false,
+   "why": "promotes own video"
+  },
+  "x:2135994456889549041": {
+   "keep": false,
+   "why": "provocation without reasoning"
+  },
+  "x:2136006809534206275": {
+   "keep": true,
+   "why": "Codex game demo"
+  },
+  "x:2136007649280012340": {
+   "keep": false,
+   "why": "cryptic remark"
+  },
+  "x:2136009978444173352": {
+   "keep": true,
+   "why": "reasoned view on AI code"
+  },
+  "x:2136019536705200493": {
+   "keep": true,
+   "why": "effort level test result"
+  },
+  "x:2136023804824727953": {
+   "keep": false,
+   "why": "cryptic remark"
+  },
+  "x:2136044839057961353": {
+   "keep": false,
+   "why": "joke about own team"
+  },
+  "x:2136045514093482118": {
+   "keep": false,
+   "why": "complaint about another user"
+  },
+  "x:2136080788412367261": {
+   "keep": false,
+   "why": "complaint about scam ad"
+  },
+  "x:2136096955923390930": {
+   "keep": false,
+   "why": "bare reaction"
+  },
+  "x:2136113685974421903": {
+   "keep": true,
+   "why": "product update with scores"
+  },
+  "x:2136114693060313461": {
+   "keep": true,
+   "why": "prompt tip for Claude videos"
+  },
+  "x:2136144985380864079": {
+   "keep": true,
+   "why": "robot plugin demo"
+  },
+  "x:2136163636779642958": {
+   "keep": false,
+   "why": "bare reaction"
+  },
+  "x:2136165877812953337": {
+   "keep": false,
+   "why": "one-liner without content"
+  },
+  "x:2136169498571165746": {
+   "keep": false,
+   "why": "nostalgia"
+  },
+  "x:2136174455386992741": {
+   "keep": true,
+   "why": "concrete agent workflow"
+  },
+  "x:2136175494228033739": {
+   "keep": true,
+   "why": "webhook tip for coding agents"
+  },
+  "x:2136178267589939254": {
+   "keep": false,
+   "why": "banter, own product"
+  },
+  "x:2136178998392803736": {
+   "keep": true,
+   "why": "open versus closed model data"
+  },
+  "x:2136186595611230427": {
+   "keep": false,
+   "why": "personal habit, own product"
+  },
+  "x:2136186618751193346": {
+   "keep": false,
+   "why": "promotes own video"
+  },
+  "x:2136187959221305353": {
+   "keep": false,
+   "why": "vague hype"
+  },
+  "x:2136193752117252340": {
+   "keep": true,
+   "why": "Claude reset deadline, prompts"
+  },
+  "x:2136194325327577088": {
+   "keep": false,
+   "why": "promotes own thread"
+  },
+  "x:2136195685477486879": {
+   "keep": true,
+   "why": "model simulation demo"
+  },
+  "x:2136202748957995491": {
+   "keep": false,
+   "why": "cryptic remark"
+  },
+  "x:2136212147373998177": {
+   "keep": false,
+   "why": "own business chatter"
+  },
+  "x:2136214009191989415": {
+   "keep": false,
+   "why": "own product promotion"
+  },
+  "x:2136219259483435125": {
+   "keep": true,
+   "why": "concrete CI speedup result"
+  },
+  "x:2136219979637027321": {
+   "keep": false,
+   "why": "asks for testers, own product"
+  },
+  "x:2136224719729045822": {
+   "keep": false,
+   "why": "personal rate limit chatter"
+  },
+  "x:2136233260065882174": {
+   "keep": false,
+   "why": "vague hype"
   }
  }
 }

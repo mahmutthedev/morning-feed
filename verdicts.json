@@ -1,73 +1,5 @@
 {
  "posts": {
-  "x:2130626080272761023": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130691360202039340": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130698932653363576": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130701692882534741": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130710782535249963": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130714340986888661": {
-   "keep": false,
-   "why": "TV show"
-  },
-  "x:2130718761158357054": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130728393855398019": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130733362352689210": {
-   "keep": false,
-   "why": "engagement question"
-  },
-  "x:2130738235211129256": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130767693049643369": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130769417336394219": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130769873542205743": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130777910625915293": {
-   "keep": false,
-   "why": "TV show"
-  },
-  "x:2130790798488994004": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130834282784636951": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2130849643588436446": {
-   "keep": false,
-   "why": "personal"
-  },
   "x:2130939077767712911": {
    "keep": true,
    "why": "useful AI news"
@@ -1707,6 +1639,134 @@
   "x:2135517696414621905": {
    "keep": false,
    "why": "own product feedback banter"
+  },
+  "x:2135580910250787013": {
+   "keep": false,
+   "why": "jab without context"
+  },
+  "x:2135597773458407836": {
+   "keep": false,
+   "why": "personal usage joke"
+  },
+  "x:2135608145460572430": {
+   "keep": false,
+   "why": "bare reaction"
+  },
+  "x:2135612240413990955": {
+   "keep": true,
+   "why": "Claude terms for third-party apps"
+  },
+  "x:2135616800926908834": {
+   "keep": false,
+   "why": "own product banter"
+  },
+  "x:2135627345537249341": {
+   "keep": false,
+   "why": "sarcastic reaction"
+  },
+  "x:2135635288143909067": {
+   "keep": true,
+   "why": "dots can join meetings"
+  },
+  "x:2135636807824126178": {
+   "keep": false,
+   "why": "teaser, no information"
+  },
+  "x:2135646884492714155": {
+   "keep": true,
+   "why": "Mistral Max plan launch"
+  },
+  "x:2135654155276734762": {
+   "keep": false,
+   "why": "personal I told you so"
+  },
+  "x:2135747863733047612": {
+   "keep": false,
+   "why": "thanks"
+  },
+  "x:2135754506176516497": {
+   "keep": true,
+   "why": "Gemini video analysis demo"
+  },
+  "x:2135760612936556810": {
+   "keep": false,
+   "why": "own video promo"
+  },
+  "x:2135783414573801548": {
+   "keep": true,
+   "why": "Gemini research results"
+  },
+  "x:2135793003688288338": {
+   "keep": true,
+   "why": "GPT-Ada animation demo"
+  },
+  "x:2135806633389523194": {
+   "keep": false,
+   "why": "bare praise, no information"
+  },
+  "x:2135813347052536029": {
+   "keep": true,
+   "why": "AI research uses in 2026"
+  },
+  "x:2135824420178682339": {
+   "keep": true,
+   "why": "Agents API prebuilt agents"
+  },
+  "x:2135828725987987575": {
+   "keep": true,
+   "why": "Claude widgets update"
+  },
+  "x:2135839812766884200": {
+   "keep": false,
+   "why": "own product teaser"
+  },
+  "x:2135841878721589325": {
+   "keep": true,
+   "why": "AI policy proposal in full"
+  },
+  "x:2135842641875284434": {
+   "keep": true,
+   "why": "product launch"
+  },
+  "x:2135847190467641383": {
+   "keep": true,
+   "why": "research on formal maths"
+  },
+  "x:2135867948967629061": {
+   "keep": false,
+   "why": "joke"
+  },
+  "x:2135869445746946246": {
+   "keep": false,
+   "why": "team shout-out"
+  },
+  "x:2135876756930523586": {
+   "keep": false,
+   "why": "emoji only"
+  },
+  "x:2135891929061863631": {
+   "keep": false,
+   "why": "own product update"
+  },
+  "x:2135893530501685493": {
+   "keep": true,
+   "why": "ChatGPT and Codex sound update"
+  },
+  "x:2135898327145386390": {
+   "keep": false,
+   "why": "stream notice"
+  },
+  "x:2135899342976512427": {
+   "keep": true,
+   "why": "where models failed at optimizing"
+  },
+  "x:2135905294995873813": {
+   "keep": false,
+   "why": "own unreleased product"
+  },
+  "x:2135929071980949553": {
+   "keep": false,
+   "why": "stream promo"
   }
  }
 }

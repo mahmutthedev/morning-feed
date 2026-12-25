@@ -36,5 +36,18 @@
   {"name": "The Decoder", "section": "articles", "url": "https://the-decoder.com/feed/"},
   {"name": "The Verge AI", "section": "articles", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"},
   {"name": "Dwarkesh Patel", "section": "articles", "url": "https://www.dwarkesh.com/feed"},
-  {"name": "The Pragmatic Engineer", "section": "articles", "url": "https://newsletter.pragmaticengineer.com/feed"}
+  {"name": "The Pragmatic Engineer", "section": "articles", "url": "https://newsletter.pragmaticengineer.com/feed"},
+  {"name": "Model Context Protocol", "section": "articles", "url": "https://blog.modelcontextprotocol.io/index.xml"},
+  {"name": "GitHub AI", "section": "articles", "url": "https://github.blog/ai-and-ml/feed/"},
+  {"name": "METR", "section": "articles", "url": "https://metr.org/feed.xml"},
+  {"name": "Hamel Husain", "section": "articles", "url": "https://hamel.dev/index.xml"},
+  {"name": "Ahead of AI", "section": "articles", "url": "https://magazine.sebastianraschka.com/feed"},
+  {"name": "Armin Ronacher", "section": "articles", "url": "https://lucumr.pocoo.org/feed.xml"},
+  {"name": "Mitchell Hashimoto", "section": "articles", "url": "https://mitchellh.com/feed.xml"},
+  {"name": "Mario Zechner", "section": "articles", "url": "https://mariozechner.at/rss.xml"},
+  {"name": "Addy Osmani", "section": "articles", "url": "https://addyosmani.com/rss.xml"},
+  {"name": "Remotion", "section": "articles", "url": "https://www.remotion.dev/blog/rss.xml"},
+  {"name": "Platformer", "section": "articles", "url": "https://www.platformer.news/rss/"},
+  {"name": "Ben's Bites", "section": "articles", "url": "https://www.bensbites.com/feed"},
+  {"name": "GitHub Trending (AI)", "section": "articles", "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml", "match": "\\b(AI|LLMs?|agents?|agentic|Claude|Codex|GPT|MCP|skills?)\\b"}
 ]

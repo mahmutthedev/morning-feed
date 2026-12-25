@@ -479,7 +479,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     main.appendChild(el("section", {}, [
       el("h2", { text: title }), el("p", { class: "under", text: about }),
       el("div", { class: "three tiles" }, videos.map(function (video) { return tile(video, true); })),
-      el("p", {}, [el("a", { class: "more-link", href: "index.html#" + target, text: more })])
+      target ? el("p", {}, [el("a", { class: "more-link", href: "index.html#" + target, text: more })]) : null
     ]));
   }
   function renderToday(main) {
@@ -516,6 +516,18 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       ]));
     }
     videoRow(main, "Interviews and talks", "What the people behind AI said on video this week.", DATA.talks, "talks", "See all interviews");
+    videoRow(main, "Popular this week, from channels you don't follow", "The most watched videos on your topics, one per channel.", DATA.popular);
+    if (DATA.new_people && DATA.new_people.length) {
+      var row = function (one) {
+        return el("li", {}, [out(one.link, null, [el("b", { text: one.name }), el("span", { text: one.who + ". " + one.why })])]);
+      }, rest = DATA.new_people.slice(8);
+      main.appendChild(el("section", {}, [
+        el("h2", { text: "People to know" }),
+        el("p", { class: "under", text: "Found in the last few days, because they build or explain what you follow." }),
+        el("ul", { class: "lines people" }, DATA.new_people.slice(0, 8).map(row)),
+        rest.length ? el("div", { class: "acts" }, [opener("Show " + rest.length + " more", "Show fewer", function () { return el("ul", { class: "lines people" }, rest.map(row)); })]) : null
+      ]));
+    }
     videoRow(main, "New from the channels you follow", "Uploaded in the last two days.", DATA.fresh, "videos", "See all videos");
     if (DATA.devlog && DATA.devlog.length) {
       main.appendChild(el("section", {}, [

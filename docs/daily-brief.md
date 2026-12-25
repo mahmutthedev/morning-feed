@@ -41,7 +41,7 @@ more than 26 hours old and stops showing it after 60 hours. YouTube sections don
 4. Write `brief.json` in the shape below. `covers_until` is `generated_at` from `report.json`.
 5. Run `python3 -m morning_feed.brief check <archive.json> <youtube.json>` and fix everything it lists. It also names the
    articles without a summary, which is fine when their page can't be opened.
-6. Commit it together with `verdicts.json`, `people.json` and `docs/gaps.md` when they changed, in one push.
+6. Commit it together with `verdicts.json`, `people.json`, `feeds.json`, `talks.json`, `discover.json` and `docs/gaps.md` when they changed, in one push.
 
 ```json
 {"version": 1, "written_at": "2026-12-22T00:00:00Z", "covers_until": "2026-12-21T23:44:55Z",
@@ -99,8 +99,27 @@ use, make a video about or write about. So each morning, after reading the feed:
 5. Add one line per find to `docs/gaps.md`: day, what it was, and the account, channel or site that would have
    brought it in. When the same one is there twice, say so in the final summary, so it can be added as a source.
 
-**Interviews on Today.** Look at the titles in `talks` and `finds`. The YouTube search also brings videos about a person that
-are gossip, reactions or re-uploads. List those in `skip_talks` (`["v:…"]`), so Today shows the real interviews.
+**Discovery** (every day)
+Mahmut, 25 Dec 2026: "You need to find those things, like those pages, to find things that are important, that could be
+important. I didn't know he was a creator. You should have found it for me." He should never have to know who matters.
+1. Run `python3 -m morning_feed.discover <archive.json> <youtube.json>`. It lists X names, sites and channels that keep
+   coming up but are in none of the files. Its lists hold noise: judge each one.
+2. For every product, tool or project in today's stories, and for one more area each day (coding agents, AI video and
+   editing, 3D and design, GitHub projects, AI for small businesses, research labs, writers and newsletters), search who
+   makes it, leads it or explains it best. Is that person in `people.json`?
+3. Add who matters to `people.json` with `why` (at most 200 characters: what Mahmut gets from them), `added` today and,
+   if they have one, `link` (their blog, channel or project). Today then shows them under "People to know" for three
+   days. At most 8 a day, and only people who build, lead or explain something he can use. No filler.
+4. Follow them without X: a blog or newsletter with a feed goes in `feeds.json`, an interview or lab channel in
+   `talks.json`, `"watch": true` for the few whose interviews matter most (at most 25 in all), a new topic in
+   `discover.json` (at most 15 searches; replace one that brings nothing). At most 3 new feeds a day. In the next brief,
+   check in `report.json` that a new feed is `ok`, and remove it if it isn't.
+5. Do not add X accounts to `accounts.txt`: each one uses up a limited free plan. If one is really worth it, name it in
+   the final summary and leave the choice to Mahmut.
+6. Take out what brings nothing: a feed that failed for a week, or a search that found nothing useful for a week.
+
+**Interviews on Today.** Look at the titles in `talks`, `finds` and `popular` (popular videos from channels he doesn't follow). The YouTube search also brings videos about a person that
+are gossip, reactions, empty hype or re-uploads. List those in `skip_talks` (`["v:…"]`), so Today shows the good ones.
 
 **Who people are.** Mahmut wants to know who everybody is. Labels come from `people.json` and are added by the page
 to posts, videos, stories and finds. So in the text use a person's full name, as written there, and don't repeat the

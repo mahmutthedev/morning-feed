@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import timedelta
 from pathlib import Path
 from typing import List
 
@@ -22,6 +23,7 @@ from .dates import parse_date
 
 FILE = "people.json"
 WHO_LIMIT = 90
+WHY_LIMIT = 200
 
 
 def _words(value) -> List[str]:
@@ -47,6 +49,10 @@ def problems(data) -> List[str]:
             found.append("%s needs a source, the https page the role was read on" % name)
         if not isinstance(row.get("checked"), str) or not parse_date(row["checked"]):
             found.append("%s needs the day it was checked" % name)
+        if row.get("why") is not None and (not isinstance(row["why"], str) or len(row["why"]) > WHY_LIMIT):
+            found.append("%s needs a why of at most %d characters" % (name, WHY_LIMIT))
+        if row.get("link") is not None and not str(row["link"]).startswith("https://"):
+            found.append("%s needs an https link" % name)
         for handle in _words(row.get("x")):
             if handle.lower() in handles:
                 found.append("@%s is listed twice" % handle)
@@ -65,13 +71,21 @@ def load(path) -> List[dict]:
         if isinstance(row, dict) and not problems([row]):
             out.append({"name": " ".join(row["name"].split()), "who": " ".join(row["who"].split()), "x": _words(row.get("x")),
                         "youtube": _words(row.get("youtube")), "also": _words(row.get("also")), "watch": row.get("watch") is True,
-                        "org": row.get("org") is True, "videos": _words(row.get("videos"))})
+                        "org": row.get("org") is True, "videos": _words(row.get("videos")),
+                        "why": " ".join(str(row.get("why") or "").split()), "link": str(row.get("link") or row["source"]),
+                        "added": row.get("added") if parse_date(row.get("added")) else None})
     return out
 
 
 def labels(people: List[dict]) -> dict:
     """{"x": {handle: who}, "youtube": {handle: who}}, handles in lower case."""
     return {kind: {handle.lower(): row["who"] for row in people for handle in row[kind]} for kind in ("x", "youtube")}
+
+
+def newest(people: List[dict], now, days: int = 3) -> List[dict]:
+    """Who was found lately and why they matter, for Today: the latest day first, each day in the file's order."""
+    rows = [row for row in people if row.get("why") and row.get("added") and timedelta(0) <= now - parse_date(row["added"]) <= timedelta(days=days)]
+    return [{key: row[key] for key in ("name", "who", "why", "link")} for row in sorted(rows, key=lambda row: row["added"], reverse=True)]
 
 
 def _plain(text) -> str:

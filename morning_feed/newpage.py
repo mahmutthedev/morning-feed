@@ -46,6 +46,7 @@ SWITCH = OPEN + """<nav class="which" aria-label="Pages"><div><a href="new.html#
 YOUNG_DAYS = 7        # a younger video is still collecting views, so a low score says nothing yet
 USUAL_DAYS = 60       # older videos no longer say what is usual for the channel
 MIN_FOR_USUAL = 5
+POPULAR_VIDEOS = 9
 FRESH_VIDEO_DAYS = 2  # how long a followed channel's new video shows on Today
 
 
@@ -175,7 +176,8 @@ def build_data(page_data: dict, brief: Optional[dict], preview: Callable[[List[d
     for row in scored:
         row["people"] = who.mentioned(row["title"], known, video=row["id"], channel=str(row["handle"] or ""))
     talks = [dict(row, age=max(0.0, (now - parse_date(row["published"])) / timedelta(days=1))) for row in page_data.get("talks") or []]
-    videos = {row["id"]: row for row in talks + scored}
+    popular = [dict(row, age=max(0.0, (now - parse_date(row["published"])) / timedelta(days=1))) for row in page_data.get("popular") or []]
+    videos = {row["id"]: row for row in popular + talks + scored}
     checked = briefs.check(brief, set(items), set(videos)) if brief else None
 
     cited = {}
@@ -209,6 +211,8 @@ def build_data(page_data: dict, brief: Optional[dict], preview: Callable[[List[d
         "devlog": [slim(item) for item in sorted(dated, key=lambda i: str(i["published"]), reverse=True)
                    if item.get("kind") == "article" and item.get("source") in (devlog or set())][:6],
         "talks": [tile(row) for row in talking.best([row for row in talks if "v:" + row["id"] not in ((checked or {}).get("skip_talks") or [])], now)],
+        "popular": [tile(row) for row in popular if "v:" + row["id"] not in ((checked or {}).get("skip_talks") or [])][:POPULAR_VIDEOS],
+        "new_people": who.newest(known, now),
         "fresh": [tile(row) for row in sorted((row for row in scored if row["age"] is not None and row["age"] <= FRESH_VIDEO_DAYS),
                                               key=lambda row: row["age"])][:9],
         "youtube": best_videos(scored),

@@ -1,44 +1,32 @@
 """Throwaway: what loads from GitHub's servers. Never merged."""
-import sys, json, time, urllib.parse
+import sys, json, time, re
 sys.path.insert(0, ".")
-from datetime import datetime
 from morning_feed import youtube as y, feeds as f
 from morning_feed.dates import utc_now
 now = utc_now()
-H = """anthropic-ai claude OpenAI GoogleDeepMind Google GoogleDevelopers DwarkeshPatel LatentSpaceTV NoPriorsPodcast lexfridman LennysPodcast ycombinator sequoiacapital RedpointAI howiaipodcast EveryInc aiDotEngineer MachineLearningStreetTalk CognitiveRevolutionPodcast hardfork a16z pragmaticengineer GregIsenberg Alex.kantrowitz TBPNLive TheMADPodcast PeterDiamandis AIDailyBrief aiexplained-official cursor_ai machinegodspod mattpocockuk indydevdan ColeMedin AndrejKarpathy t3dotgg matthew_berman mreflow NateBJones CatherineWu""".split()
-print("== channels")
-for h in H:
+for h in "nicksaraev nateherk RoboNuggets ai-gptworkshop BenAI92 simonscrapes anthropic-ai claude LatentSpacePod CleoAbram RyanLPeterman PeterYangYT hyperfixation AIEngineerSummit".split():
     try:
-        p = y.parse_channel_page(y.fetch_page("https://www.youtube.com/@%s/videos" % h), now)
-        print("OK", h, "|", p["name"], "|", p["channel_id"], "|", p["subscribers"], "|", len(p["videos"]))
-        for v in p["videos"][:4]: print("     ", v.get("published"), v.get("views"), v["id"], v["title"][:95])
-    except Exception as e: print("NO", h, e)
+        t = y.fetch_page("https://www.youtube.com/@%s/videos" % h).decode("utf-8", "replace")
+        m = y._DATA_START.search(t); d, _ = json.JSONDecoder().raw_decode(t, m.end())
+        meta = d["metadata"]["channelMetadataRenderer"]
+        p = y.parse_channel_page(t.encode(), now)
+        print("CH", h, "|", meta.get("title"), "|", meta.get("externalId"), "|", p["subscribers"], "|", p["videos"][:1], "|", " ".join(meta.get("description", "").split())[:400])
+    except Exception as e: print("NO", h, type(e).__name__, e)
     time.sleep(1)
-print("== video id seen in any channel page is checked by hand from the lists above")
-print("== search, newest first")
-Q = ["Boris Cherny", "Boris Cherny Claude Code interview", "Dario Amodei interview", "Sam Altman interview", "Andrej Karpathy", "Demis Hassabis interview", "Thariq Shihipar", "Cat Wu", "vtI-k9Zt_LI"]
-def walk(n, out):
+t = y.fetch_page("https://www.youtube.com/results?search_query=Boris+Cherny&sp=EgIIAw%3D%3D").decode("utf-8", "replace")
+m = y._DATA_START.search(t); d, _ = json.JSONDecoder().raw_decode(t, m.end())
+found = []
+def walk(n):
     if isinstance(n, dict):
-        r = n.get("videoRenderer")
-        if isinstance(r, dict):
-            out.append((y._text(r.get("publishedTimeText")), y._text(r.get("lengthText")), y._text(r.get("viewCountText")), r.get("videoId"), y._text(r.get("ownerText")), y._text(r.get("title"))[:90])); return
-        for v in n.values(): walk(v, out)
+        if "videoRenderer" in n: found.append(n["videoRenderer"]); return
+        for v in n.values(): walk(v)
     elif isinstance(n, list):
-        for v in n: walk(v, out)
-for q in Q:
-    for sp in ("CAI%3D", "EgIIAw%3D%3D"):   # newest first; this week by relevance
-        try:
-            t = y.fetch_page("https://www.youtube.com/results?search_query=%s&sp=%s" % (urllib.parse.quote_plus(q), sp)).decode("utf-8", "replace")
-            m = y._DATA_START.search(t); d, _ = json.JSONDecoder().raw_decode(t, m.end()); out = []; walk(d, out)
-            print("--", q, sp, len(out))
-            for r in out[:10]: print("     ", r)
-        except Exception as e: print("NO", q, sp, type(e).__name__, e)
-        time.sleep(1.5)
-print("== feeds")
-F = json.load(open("probe/feeds.json"))
-for u in F:
+        for v in n: walk(v)
+walk(d)
+for r in found: print("BADGE", y._text(r.get("ownerText")), [b.get("metadataBadgeRenderer", {}).get("style") for b in r.get("ownerBadges", [])], [x for x in y._strings(r.get("ownerText")) if x.startswith("/@")][:1])
+r = found[0]; r.pop("menu", None); print(json.dumps(r)[:3500])
+for u in ["https://hnrss.org/newest?points=200&count=100", "https://hnrss.org/newest?points=200&count=50", "https://hnrss.org/frontpage?points=200"]:
     try:
-        data = f.fetch_url(u, timeout=20)
-        items = f.parse_feed(data, {"name": u, "url": u, "section": "articles"}, now)
-        print("OK", u, len(items), "|", items[0]["published"], items[0]["title"][:90])
-    except Exception as e: print("NO", u, str(e)[:120])
+        items = f.parse_feed(f.fetch_url(u, timeout=20), {"name": u, "url": u, "section": "articles"}, now)
+        print("OK", u, len(items), items[0]["published"], items[-1]["published"])
+    except Exception as e: print("NO", u, e)

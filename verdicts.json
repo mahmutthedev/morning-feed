@@ -1,81 +1,5 @@
 {
  "posts": {
-  "x:2131429731061146017": {
-   "keep": false,
-   "why": "engagement ask"
-  },
-  "x:2131431690488909847": {
-   "keep": false,
-   "why": "teaser"
-  },
-  "x:2131433078010888254": {
-   "keep": false,
-   "why": "customer service complaint"
-  },
-  "x:2131450635992412449": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131455337228313051": {
-   "keep": false,
-   "why": "anecdote"
-  },
-  "x:2131466959531442389": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131467187487752305": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131467315287900383": {
-   "keep": false,
-   "why": "vague hype"
-  },
-  "x:2131467778469298655": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131468234570531090": {
-   "keep": false,
-   "why": "duplicate launch hype"
-  },
-  "x:2131470192236515461": {
-   "keep": false,
-   "why": "duplicate launch hype"
-  },
-  "x:2131470545187221862": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131471538729955377": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131471874437841004": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2131476130180010003": {
-   "keep": false,
-   "why": "anniversary"
-  },
-  "x:2131479836329963803": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131480477508977085": {
-   "keep": false,
-   "why": "bare reaction"
-  },
-  "x:2131483662709592168": {
-   "keep": false,
-   "why": "joke demo"
-  },
-  "x:2131499568726675918": {
-   "keep": true,
-   "why": "useful AI news"
-  },
   "x:2131527487356285028": {
    "keep": false,
    "why": "congratulations"
@@ -1839,6 +1763,46 @@
   "x:2136366195767226543": {
    "keep": false,
    "why": "one-liner, no information"
+  },
+  "x:2136510743444885575": {
+   "keep": false,
+   "why": "vague reaction, no information"
+  },
+  "x:2136513026878808224": {
+   "keep": false,
+   "why": "own product's popularity"
+  },
+  "x:2136513920458514691": {
+   "keep": false,
+   "why": "vague hype"
+  },
+  "x:2136517741473620044": {
+   "keep": false,
+   "why": "joke"
+  },
+  "x:2136532744041607632": {
+   "keep": true,
+   "why": "t3os launch, own test results"
+  },
+  "x:2136536844557033622": {
+   "keep": true,
+   "why": "t3os setup details"
+  },
+  "x:2136546208084885541": {
+   "keep": false,
+   "why": "holiday greeting"
+  },
+  "x:2136546222362317286": {
+   "keep": false,
+   "why": "one-liner, content missing"
+  },
+  "x:2136547262516117781": {
+   "keep": false,
+   "why": "one-liner, content missing"
+  },
+  "x:2136595292728484104": {
+   "keep": true,
+   "why": "usage reset timing"
   }
  }
 }

@@ -21,7 +21,9 @@ from pathlib import Path
 from typing import Callable, List, Optional
 
 from . import brief as briefs
+from . import people as who
 from . import previews
+from . import talks as talking
 from .dates import parse_date, utc_now
 from .site import embed_json
 
@@ -37,13 +39,14 @@ HEAD = OPEN + """<style>
 .views, .views.stuck { position: static; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .hello { padding-top: 2.25rem; }
 </style><script>(function () {
-  if (!/^#(posts|videos|topics|articles)$/.test(location.hash)) { location.replace("new.html" + location.hash); }
+  if (!/^#(posts|videos|talks|topics|articles)$/.test(location.hash)) { location.replace("new.html" + location.hash); }
 })();</script>""" + CLOSE
 SWITCH = OPEN + """<nav class="which" aria-label="Pages"><div><a href="new.html#today">Today</a><a href="new.html#make">What to make</a><a href="index.html#posts">Posts</a><a href="index.html#videos">Videos</a></div></nav>""" + CLOSE
 
 YOUNG_DAYS = 7        # a younger video is still collecting views, so a low score says nothing yet
 USUAL_DAYS = 60       # older videos no longer say what is usual for the channel
 MIN_FOR_USUAL = 5
+FRESH_VIDEO_DAYS = 2  # how long a followed channel's new video shows on Today
 
 
 def _clip(text, limit: int) -> str:
@@ -61,16 +64,18 @@ def _media(rows) -> List[dict]:
 _HN_LINES = re.compile(r"(?:Article URL|Comments URL): \S+|Points: \d+|# Comments: \d+")
 
 
-def slim(item: dict, read: str = "", preview: Optional[dict] = None) -> dict:
+def slim(item: dict, read: str = "", preview: Optional[dict] = None, labels: Optional[dict] = None) -> dict:
     """What the New page shows of one collected item, enough to read it without leaving."""
+    labels = labels or {}
     if item.get("kind") == "post":
         out = {"id": item.get("id"), "kind": "post", "from": item.get("name") or item.get("handle"), "handle": item.get("handle"),
-               "avatar": item.get("avatar"), "text": str(item.get("text") or "")[:6000], "url": item.get("url"),
+               "who": labels.get(str(item.get("handle")).lower()), "avatar": item.get("avatar"), "text": str(item.get("text") or "")[:6000], "url": item.get("url"),
                "date": item.get("published"), "media": _media(item.get("media")),
                "links": [{key: link.get(key) for key in ("short", "url", "display")} for link in item.get("links") or [] if isinstance(link, dict)]}
         quoted, card = item.get("quoted"), item.get("card")
         if isinstance(quoted, dict) and quoted.get("text"):
             out["quoted"] = {"from": quoted.get("name") or quoted.get("handle"), "handle": quoted.get("handle"),
+                             "who": labels.get(str(quoted.get("handle")).lower()),
                              "text": str(quoted["text"])[:4000], "media": _media(quoted.get("media"))}
         if isinstance(card, dict) and card.get("title"):
             out["card"] = {key: card.get(key) for key in ("title", "description", "url", "image")}
@@ -117,6 +122,7 @@ def score_videos(rows: List[dict], now: datetime) -> List[dict]:
 
 def tile(row: dict) -> dict:
     return {
+        "kind": "video", "from": row["channel"], "date": row.get("published"), "people": row.get("people") or [], "length": row.get("length"),
         "id": row["id"], "title": row["title"], "url": row.get("url"), "thumb": row.get("thumb"),
         "channel": row["channel"], "views": row.get("views"), "score": row.get("score"),
         "days": None if row.get("age") is None else int(row["age"]),
@@ -164,18 +170,27 @@ def build_data(page_data: dict, brief: Optional[dict], preview: Callable[[List[d
     if now is None:
         raise ValueError("the update has no date")
     scored = score_videos(channel_videos(page_data.get("videos")), now)
-    videos = {row["id"]: row for row in scored}
+    known = page_data.get("known_people") or []
+    labels = (page_data.get("people") or {}).get("x") or {}
+    for row in scored:
+        row["people"] = who.mentioned(row["title"], known, video=row["id"], channel=str(row["handle"] or ""))
+    talks = [dict(row, age=max(0.0, (now - parse_date(row["published"])) / timedelta(days=1))) for row in page_data.get("talks") or []]
+    videos = {row["id"]: row for row in talks + scored}
     checked = briefs.check(brief, set(items), set(videos)) if brief else None
 
     cited = {}
     if checked:
+        for story in checked["stories"]:
+            story["people"] = who.mentioned(" ".join((story["headline"], story["what"], story["why"])), known)
+        for find in checked["finds"]:
+            find["people"] = who.mentioned(" ".join((find["title"], find["from"], find["why"])), known)
         for video in checked["videos"]:
             video["coverage"] = coverage(video.pop("words"), scored)
         refs = briefs.references(checked)
         found = preview([items[ref] for ref in refs if ref.startswith("a:")])
         reads = checked.pop("reads")
         for ref in refs:
-            cited[ref] = tile(videos[ref[2:]]) if ref.startswith("v:") else slim(items[ref], reads.get(ref, ""), found.get(ref))
+            cited[ref] = tile(videos[ref[2:]]) if ref.startswith("v:") else slim(items[ref], reads.get(ref, ""), found.get(ref), labels)
 
     covers = parse_date(checked["covers_until"]) if checked else None
     dated = [item for item in items.values() if item.get("published")]
@@ -193,6 +208,9 @@ def build_data(page_data: dict, brief: Optional[dict], preview: Callable[[List[d
         # The newest dev log entries show on Today whatever the brief says, so small releases are never missed.
         "devlog": [slim(item) for item in sorted(dated, key=lambda i: str(i["published"]), reverse=True)
                    if item.get("kind") == "article" and item.get("source") in (devlog or set())][:6],
+        "talks": [tile(row) for row in talking.best(talks, now)],
+        "fresh": [tile(row) for row in sorted((row for row in scored if row["age"] is not None and row["age"] <= FRESH_VIDEO_DAYS),
+                                              key=lambda row: row["age"])][:9],
         "youtube": best_videos(scored),
         "missing_accounts": len(x.get("not_checked") or []),
         "posts_failed": bool(x.get("configured") and not x.get("ok")),

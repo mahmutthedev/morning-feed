@@ -146,6 +146,8 @@ body.watching .wrap { max-width: 76rem; }
 .vtile h3 { margin: 0; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font: 600 1.15rem/1.35 var(--round); }
 .vtile:hover h3 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
 .vtile .by { margin-top: 0.2rem; color: var(--soft); font-size: 1rem; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vtile .is { margin-top: 0.2rem; color: var(--ink); font-size: 1rem; line-height: 1.4; }
+.vtile .is b { font-weight: 600; }
 .vtile .nums { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; margin-top: 0.15rem; color: var(--soft); font-size: 1rem; font-variant-numeric: tabular-nums; }
 .vtile .nums i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.7; }
 .outlier { padding: 0.08rem 0.5rem; border-radius: 999px; background: var(--tint); color: var(--ink); font: 700 0.95rem var(--round); }
@@ -234,6 +236,7 @@ main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
 .face img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .who { min-width: 0; flex: 1 1 auto; line-height: 1.25; }
 .who b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who .is { margin-top: 0.15rem; color: var(--body, var(--soft)); font-size: 1.02rem; line-height: 1.35; }
 .who .sub { display: flex; align-items: center; gap: 0.45rem; color: var(--soft); font-size: 1.02rem; white-space: nowrap; overflow: hidden; }
 .who .sub span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .who .sub span:last-child { flex: none; }
@@ -395,6 +398,9 @@ body.viewing { overflow: hidden; }
   var REPORT = DATA.report || {};
   var ACCOUNTS = Array.isArray(DATA.accounts) ? DATA.accounts : [];
   var CHANNELS = Array.isArray(DATA.videos) ? DATA.videos : [];
+  var TALKS = Array.isArray(DATA.talks) ? DATA.talks : [];
+  var WHO = DATA.people || {};   // who each account and channel is, from people.json
+  function whoIs(kind, handle) { return (WHO[kind] || {})[String(handle || "").toLowerCase()] || ""; }
   var GENERATED = new Date(DATA.generated_at);
   var PUBLISHED = new Date(DATA.published_at || DATA.generated_at);
   var NOW = new Date();
@@ -519,14 +525,15 @@ body.viewing { overflow: hidden; }
     return box;
   }
 
-  function topLine(item, badge, name, handle, time, kind, kindText) {
+  function topLine(item, badge, name, handle, time, kind, kindText, label) {
     var sub = [];
     if (handle) { sub.push(el("span", { text: handle })); }
     if (handle && time) { sub.push(el("i", { "aria-hidden": "true" })); }
     if (time) { sub.push(el("span", { text: time })); }
     return el("div", { class: "top" }, [
       badge,
-      el("div", { class: "who" }, [el("b", { text: name }), sub.length ? el("div", { class: "sub" }, sub) : null]),
+      el("div", { class: "who" }, [el("b", { text: name }), sub.length ? el("div", { class: "sub" }, sub) : null,
+        label ? el("div", { class: "is", text: label }) : null]),
       el("div", { class: "tags" }, [
         item && isNew(item) ? el("span", { class: "new", text: "New" }) : null,
         kindText ? el("span", { class: "kind " + kind, text: kindText }) : null
@@ -708,7 +715,7 @@ body.viewing { overflow: hidden; }
     if (!quoted || !(quoted.text || (quoted.media || []).length)) { return null; }
     var time = quoted.published ? timeLabel({ published: quoted.published }) || shortDay.format(new Date(quoted.published)) : "";
     return el("div", { class: "quoted" }, [
-      topLine(null, face(quoted.name || quoted.handle, quoted.handle, quoted.avatar), quoted.name || quoted.handle, "@" + quoted.handle, time),
+      topLine(null, face(quoted.name || quoted.handle, quoted.handle, quoted.avatar), quoted.name || quoted.handle, "@" + quoted.handle, time, null, null, whoIs("x", quoted.handle)),
       quoted.text ? richText(quoted.text, quoted.links) : null,
       gallery(quoted)
     ]);
@@ -730,7 +737,7 @@ body.viewing { overflow: hidden; }
     var toX = outLink(item.url, replies ? compact(replies) + (replies === 1 ? " comment on X" : " comments on X") : "Open on X", "onx");
     return el("article", { class: "card post" }, [
       topLine(item, face(item.name || item.handle, item.handle, item.avatar), item.name || item.handle, "@" + item.handle,
-        timeLabel(item) || shortDay.format(date), "post", "Post"),
+        timeLabel(item) || shortDay.format(date), "post", "Post", whoIs("x", item.handle)),
       item.text ? richText(item.text, item.links) : null,
       gallery(item),
       linkCard(item.card),
@@ -911,10 +918,12 @@ body.viewing { overflow: hidden; }
   var TABS = document.querySelector(".which");
   var HAS_TOPICS = !!(DATA.topics && DATA.topics.videos && DATA.topics.videos.length);
   function topicsAsked() { return HAS_TOPICS && window.location.hash === "#topics"; }
-  function askedFor() { var name = window.location.hash.slice(1); if (name === "topics") { name = "videos"; } return ["posts", "videos", "articles"].indexOf(name) === -1 ? null : name; }
+  function talksAsked() { return TALKS.length > 0 && window.location.hash === "#talks"; }
+  function askedFor() { var name = window.location.hash.slice(1); if (name === "topics" || name === "talks") { name = "videos"; } return ["posts", "videos", "articles"].indexOf(name) === -1 ? null : name; }
   var view = TABS ? askedFor() || "posts" : load("view", "all");
   if (["all", "articles", "posts", "videos"].indexOf(view) === -1 || (view === "videos" && !CHANNELS.length)) { view = "all"; }
   var byTopic = view === "videos" && topicsAsked();
+  var onTalks = view === "videos" && talksAsked();
   var person = null;
   var channel = null;
   var shown = PAGE;
@@ -983,6 +992,10 @@ body.viewing { overflow: hidden; }
         el("div", { class: "lines" }, [
           el("h3", { text: video.title || "" }),
           el("div", { class: "by", text: name + (typeof entry.subscribers === "number" ? " \u00b7 " + subscribers(entry.subscribers) : "") }),
+          whoIs("youtube", entry.handle) ? el("div", { class: "is", text: whoIs("youtube", entry.handle) }) : null,
+          (video.people || []).length ? el("div", {}, video.people.filter(function (one) { return one.who !== whoIs("youtube", entry.handle); }).map(function (one) {
+            return el("div", { class: "is" }, [el("b", { text: one.name + ": " }), one.who]);
+          })) : null,
           nums.length ? el("div", { class: "nums" }, nums) : null
         ])
       ])
@@ -1005,6 +1018,22 @@ body.viewing { overflow: hidden; }
     all.sort(function (a, b) { return (b.video.published || "").localeCompare(a.video.published || ""); });
     if (!all.length) { feed.appendChild(sayCard("No videos yet", "They appear after the next update.")); return; }
     feed.appendChild(el("div", { class: "vgrid" }, all.map(function (pair) { return videoTile(pair.video, pair.entry); })));
+  }
+
+  /* Interviews and talks (talks.py): labs' own channels, interview shows, and this week's videos naming a watched person. */
+  function renderTalks(feed) {
+    ticking = [];
+    var usable = TALKS.filter(function (video) { return safeUrl(video.url) && picture(video.thumb); });
+    if (!usable.length) { feed.appendChild(sayCard("No interviews yet", "They appear after the next update.")); return; }
+    var named = usable.filter(function (video) { return (video.people || []).length; });
+    var rest = usable.filter(function (video) { return !(video.people || []).length; });
+    [["With people you may want to hear from", named], ["More interviews and talks", rest]].forEach(function (part) {
+      if (!part[1].length) { return; }
+      feed.appendChild(el("h2", { class: "day", text: part[0] }));
+      feed.appendChild(el("div", { class: "vgrid" }, part[1].map(function (video) {
+        return videoTile(video, { handle: video.handle, name: video.channel, avatar: video.avatar });
+      })));
+    });
   }
 
   /* ---------- videos by topic (topics.py puts video_topics.json and the live numbers together) ---------- */
@@ -1187,7 +1216,7 @@ body.viewing { overflow: hidden; }
         "It last updated on " + shortDay.format(GENERATED) + " at " + clockTime.format(GENERATED) + ". It should refresh every morning. Check the Morning feed run under Actions in the GitHub repository."));
     }
 
-    if (view === "videos") { if (byTopic) { renderTopics(feed); } else { renderVideos(feed); } return; }
+    if (view === "videos") { if (onTalks) { renderTalks(feed); } else if (byTopic) { renderTopics(feed); } else { renderVideos(feed); } return; }
 
     if (view === "posts") {
       if (!ACCOUNTS.length) {
@@ -1235,7 +1264,7 @@ body.viewing { overflow: hidden; }
   }
   function openTab() {
     var stay = view === "videos" && askedFor() === "videos";   // between the list and the topics, the chosen channel stays
-    view = askedFor() || "posts"; byTopic = topicsAsked(); person = null; channel = stay ? channel : null; shown = PAGE;
+    view = askedFor() || "posts"; byTopic = topicsAsked(); onTalks = talksAsked(); person = null; channel = stay ? channel : null; shown = PAGE;
     renderViews(); renderFeed(); backToTop();
   }
 
@@ -1244,10 +1273,11 @@ body.viewing { overflow: hidden; }
     clear(bar);
     bar.hidden = !!TABS;
     if (TABS) {
-      if (view === "videos" && HAS_TOPICS) {
+      if (view === "videos" && (HAS_TOPICS || TALKS.length)) {
         bar.hidden = false;
-        [["videos", "Latest", false], ["topics", "Topics", true]].forEach(function (pair) {
-          bar.appendChild(el("button", { type: "button", "aria-pressed": byTopic === pair[2] ? "true" : "false", text: pair[1], on: { click: function () { window.location.hash = pair[0]; } } }));
+        [["videos", "Latest", !byTopic && !onTalks, true], ["talks", "Interviews", onTalks, TALKS.length > 0], ["topics", "Topics", byTopic, HAS_TOPICS]].forEach(function (pair) {
+          if (!pair[3]) { return; }
+          bar.appendChild(el("button", { type: "button", "aria-pressed": pair[2] ? "true" : "false", text: pair[1], on: { click: function () { window.location.hash = pair[0]; } } }));
         });
       }
       renderTabs(); renderPeople(); return;
@@ -1277,7 +1307,7 @@ body.viewing { overflow: hidden; }
     var people = byId("people");
     clear(people);
     if (view === "videos") {
-      people.hidden = CHANNELS.length < 2;
+      people.hidden = CHANNELS.length < 2 || onTalks;
       var pick = function (handle) { channel = handle; renderViews(); renderFeed(); backToTop(); };
       people.appendChild(el("button", { type: "button", class: "everyone", "aria-pressed": channel === null ? "true" : "false", text: "All channels", on: { click: function () { pick(null); } } }));
       CHANNELS.forEach(function (entry) {
@@ -1470,6 +1500,10 @@ body.viewing { overflow: hidden; }
       var count = (entry.videos || []).length;
       lines.push({ bad: !!entry.error, text: "YouTube @" + entry.handle + ": " + (entry.error ? "didn't load (" + entry.error + ")" + (count ? ", showing " + count + " from an earlier update" : "") : count + " videos") });
     });
+    var talkStatus = (REPORT.youtube || {}).talks || {}, search = talkStatus.search || {};
+    (talkStatus.failed || []).forEach(function (handle) { lines.push({ bad: true, text: "Interviews from @" + handle + " didn't load" }); });
+    (search.errors || []).forEach(function (text) { lines.push({ bad: true, text: "Video search for " + text }); });
+    if (search.searched) { lines.push({ bad: false, text: "Searched YouTube for " + search.searched + " people, " + plural(search.found, "recent video") + " kept" }); }
     (REPORT.rejected_accounts || []).forEach(function (line) {
       lines.push({ bad: true, text: '"' + line + '" in accounts.txt is not a valid X handle and was skipped.' });
     });

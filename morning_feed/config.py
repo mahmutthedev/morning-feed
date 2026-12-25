@@ -1,4 +1,4 @@
-"""Reads the files a person edits: accounts.txt, feeds.json, youtube.json and settings.json."""
+"""Reads the files a person edits: accounts.txt, feeds.json, youtube.json, talks.json and settings.json."""
 
 from __future__ import annotations
 
@@ -54,6 +54,7 @@ class Config:
     rejected_accounts: List[str] = field(default_factory=list)
     feeds: List[dict] = field(default_factory=list)
     channels: List[dict] = field(default_factory=list)
+    talks: List[dict] = field(default_factory=list)
     settings: dict = field(default_factory=dict)
 
 
@@ -82,34 +83,42 @@ def parse_accounts(text: str) -> Tuple[List[str], List[str]]:
     return handles, rejected
 
 
-def parse_channels(entries) -> List[dict]:
-    """youtube.json: a list of YouTube handles, each a string or {"handle", "channel_id"}.
+def parse_channels(entries, name: str = "youtube.json") -> List[dict]:
+    """youtube.json and talks.json: a list of YouTube handles, each a string or {"handle", "channel_id"}.
 
     The channel ID is optional. It lets the update fall back to the channel's
-    public feed when the channel page cannot be read.
+    public feed when the channel page cannot be read. "match" keeps only videos whose title
+    fits it (talks.py uses it for channels that are not only about AI).
     """
     if not isinstance(entries, list):
-        raise ConfigError("youtube.json must be a list of channels.")
+        raise ConfigError("%s must be a list of channels." % name)
     channels: List[dict] = []
     seen = set()
     for number, entry in enumerate(entries, start=1):
-        channel_id = None
+        channel_id = match = None
         if isinstance(entry, dict):
             channel_id = entry.get("channel_id")
+            match = entry.get("match")
             entry = entry.get("handle")
         if not isinstance(entry, str):
-            raise ConfigError("youtube.json entry %d needs a handle." % number)
+            raise ConfigError("%s entry %d needs a handle." % (name, number))
         text = entry.strip()
         url_match = _YT_URL.match(text)
         handle = url_match.group(1) if url_match else text.lstrip("@")
         if not _YT_HANDLE.match(handle):
-            raise ConfigError('youtube.json: "%s" is not a YouTube handle.' % entry)
+            raise ConfigError('%s: "%s" is not a YouTube handle.' % (name, entry))
         if channel_id is not None and (not isinstance(channel_id, str) or not _YT_CHANNEL_ID.match(channel_id)):
-            raise ConfigError('youtube.json: the channel_id for "%s" should start with UC and be 24 characters.' % handle)
+            raise ConfigError('%s: the channel_id for "%s" should start with UC and be 24 characters.' % (name, handle))
         if handle.lower() in seen:
             continue
         seen.add(handle.lower())
         channels.append({"handle": handle, "channel_id": channel_id})
+        if match is not None:
+            try:
+                re.compile(match)
+            except (TypeError, re.error):
+                raise ConfigError('%s: match for "%s" must be a valid regular expression.' % (name, handle))
+            channels[-1]["match"] = match
     return channels
 
 
@@ -225,4 +234,7 @@ def load_config(root: Path) -> Config:
     youtube_path = root / "youtube.json"
     channels = parse_channels(_read_json(youtube_path)) if youtube_path.exists() else []
 
-    return Config(root=root, accounts=accounts, rejected_accounts=rejected, feeds=feeds, channels=channels, settings=settings)
+    talks_path = root / "talks.json"
+    talks = parse_channels(_read_json(talks_path), "talks.json") if talks_path.exists() else []
+
+    return Config(root=root, accounts=accounts, rejected_accounts=rejected, feeds=feeds, channels=channels, talks=talks, settings=settings)

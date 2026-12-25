@@ -128,6 +128,15 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
 
 .end .full { display: inline-block; padding: 0.6rem; text-underline-offset: 3px; }
 
+/* Who somebody is */
+.whois { list-style: none; margin-top: 0.7rem; padding: 0; color: var(--body); font-size: 1.08rem; line-height: 1.45; }
+.whois b { display: inline; margin: 0; color: var(--ink); font: inherit; font-weight: 600; }
+.tile .whois b { display: inline; margin: 0; font: inherit; font-weight: 600; }
+.sources .is { display: block; color: var(--body); font-size: 1.05rem; }
+.reader .who small.is { color: var(--body); }
+.more-link { display: inline-block; margin-top: 1.1rem; padding: 0.6rem 0; font-weight: 600; text-underline-offset: 4px; }
+.go-to { display: inline-flex; align-items: center; min-height: 2.75rem; font: 600 1.1rem var(--round); text-underline-offset: 4px; }
+
 /* Ideas */
 .idea .gap { margin-top: 0.9rem; color: var(--ink); font-weight: 600; }
 .idea .gap.some { color: var(--soft); font-weight: 500; }
@@ -304,11 +313,11 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
   function readPost(item) {
     var quoted = item.quoted, card = item.card;
     return el("div", { class: "reader" }, [
-      el("div", { class: "who" }, [image(item.avatar, ""), el("div", {}, [el("b", { text: item.from }), item.handle ? el("small", { text: "@" + item.handle }) : null])]),
+      el("div", { class: "who" }, [image(item.avatar, ""), el("div", {}, [el("b", { text: item.from }), item.handle ? el("small", { text: "@" + item.handle }) : null, item.who ? el("small", { class: "is", text: item.who }) : null])]),
       item.text ? richText(item.text, item.links) : null,
       gallery(item.media, item.url),
       quoted ? el("div", { class: "quote" }, [
-        el("div", { class: "who" }, [el("div", {}, [el("b", { text: quoted.from || "Quoted post" }), quoted.handle ? el("small", { text: "@" + quoted.handle }) : null])]),
+        el("div", { class: "who" }, [el("div", {}, [el("b", { text: quoted.from || "Quoted post" }), quoted.handle ? el("small", { text: "@" + quoted.handle }) : null, quoted.who ? el("small", { class: "is", text: quoted.who }) : null])]),
         richText(quoted.text, []), gallery(quoted.media, item.url)
       ]) : null,
       card ? out(card.url, "link", [card.image ? image(card.image, "") : null, el("b", { text: card.title }), card.description ? el("small", { text: card.description }) : null]) : null,
@@ -325,6 +334,21 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       out(item.url, "open", ["Open the article"])
     ]);
   }
+  function readVideo(item) {
+    return el("div", { class: "reader" }, [
+      el("h4", { text: item.title }), whoList(item.people),
+      el("p", { class: "origin", text: [item.from, typeof item.views === "number" ? compact(item.views) + " views" : ""].filter(Boolean).join(", ") }),
+      item.thumb ? el("div", { class: "pics" }, [image(item.thumb, "")]) : null,
+      out(item.url, "open", ["Watch on YouTube"])
+    ]);
+  }
+  function readItem(item) { return item.kind === "post" ? readPost(item) : item.kind === "video" ? readVideo(item) : readArticle(item); }
+  /* Who the people in a story or video are, one line each. */
+  function whoList(people) {
+    return people && people.length ? el("ul", { class: "whois" }, people.map(function (one) {
+      return el("li", {}, [el("b", { text: one.name + ": " }), one.who]);
+    })) : null;
+  }
   function firstLine(text) {
     var line = String(text || "").split("\n")[0];
     return line.length > 90 ? line.slice(0, 89).trim() + "…" : line;
@@ -338,12 +362,13 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       if (!item) { return null; }
       var row = el("li"), panel = null;
       var button = el("button", { type: "button", "aria-expanded": "false", click: function () {
-        if (!panel) { panel = item.kind === "post" ? readPost(item) : readArticle(item); row.appendChild(panel); }
+        if (!panel) { panel = readItem(item); row.appendChild(panel); }
         else { panel.hidden = !panel.hidden; }
         button.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
         if (panel.hidden) { panel.querySelectorAll("video").forEach(function (video) { video.pause(); }); }
       } }, [
         el("span", {}, [el("b", { text: item.from || "Source" }), " ",
+          item.who ? el("span", { class: "is", text: item.who }) : null,
           el("span", { class: "note", text: source.note || firstLine(item.title || item.text) }),
           el("span", { class: "when", text: when(item.date) || "Date not given" })]),
         el("span", { class: "mark", "aria-hidden": "true" })
@@ -421,6 +446,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       el("h3", { text: story.headline }),
       el("span", { class: "when", text: storyWhen(story) }),
       el("p", { text: story.what }),
+      whoList(story.people),
       fact("Why it matters:", story.why),
       fact("Keep in mind:", story.caveat),
       el("div", { class: "acts" }, [
@@ -438,7 +464,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     var item = CITED[sources[0].id] || {}, panel = null, holder = el("li");
     var button = el("button", { type: "button", "aria-expanded": "false", click: function () {
       if (!panel) {
-        panel = sources.length > 1 ? sourceList(sources) : item.kind === "post" ? readPost(item) : readArticle(item);
+        panel = sources.length > 1 ? sourceList(sources) : readItem(item);
         holder.appendChild(panel);
       } else { panel.hidden = !panel.hidden; }
       button.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
@@ -448,6 +474,14 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     return holder;
   }
 
+  function videoRow(main, title, about, videos, target, more) {
+    if (!videos || !videos.length) { return; }
+    main.appendChild(el("section", {}, [
+      el("h2", { text: title }), el("p", { class: "under", text: about }),
+      el("div", { class: "three tiles" }, videos.map(function (video) { return tile(video, true); })),
+      el("p", {}, [el("a", { class: "more-link", href: "index.html#" + target, text: more })])
+    ]));
+  }
   function renderToday(main) {
     if (!brief) {
       main.appendChild(el("section", {}, [
@@ -467,6 +501,22 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
         ]));
       }
     }
+    if (brief && brief.finds && brief.finds.length) {
+      main.appendChild(el("section", {}, [
+        el("h2", { text: "Your sources missed these" }),
+        el("p", { class: "under", text: "Found by searching the web this morning." }),
+        el("div", { class: "pair" }, brief.finds.map(function (find) {
+          return el("article", { class: "card" }, [
+            el("h3", { text: find.title }),
+            el("span", { class: "when", text: [find.from, find.came_out ? "Came out " + when(find.came_out) : ""].filter(Boolean).join(". ") }),
+            el("p", { text: find.why }), whoList(find.people),
+            el("div", { class: "acts" }, [out(find.url, "go-to", ["Open it"])])
+          ]);
+        }))
+      ]));
+    }
+    videoRow(main, "Interviews and talks", "What the people behind AI said on video this week.", DATA.talks, "talks", "See all interviews");
+    videoRow(main, "New from the channels you follow", "Uploaded in the last two days.", DATA.fresh, "videos", "See all videos");
     if (DATA.devlog && DATA.devlog.length) {
       main.appendChild(el("section", {}, [
         el("h2", { text: "From Claude's dev log" }),
@@ -524,11 +574,11 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       })])
     ]);
   }
-  function tile(video) {
+  function tile(video, plain) {
     var facts = [video.channel, typeof video.views === "number" ? compact(video.views) + " views" : "", videoAge(video.days)].filter(Boolean).join(", ");
     return out(video.url, "tile", [picture(video.thumb), el("span", {}, [
-      el("span", { class: "score", text: typeof video.score === "number" ? times(video.score) + " usual views" : "" }),
-      el("b", { text: video.title }), el("small", { text: facts })
+      plain ? null : el("span", { class: "score", text: typeof video.score === "number" ? times(video.score) + " usual views" : "" }),
+      el("b", { text: video.title }), el("small", { text: facts }), plain ? whoList(video.people) : null
     ])]);
   }
 
@@ -558,9 +608,9 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
         el("h2", { text: "What is working on YouTube" }),
         el("p", { class: "under", text: "From the channels you follow, compared with each channel's usual views." }),
         YOUTUBE.rising.length ? el("h3", { class: "sub", text: "Taking off this week" }) : null,
-        YOUTUBE.rising.length ? el("div", { class: "three tiles" }, YOUTUBE.rising.map(tile)) : null,
+        YOUTUBE.rising.length ? el("div", { class: "three tiles" }, YOUTUBE.rising.map(function (video) { return tile(video); })) : null,
         YOUTUBE.proven.length ? el("h3", { class: "sub", text: "Biggest hits of the last two months" }) : null,
-        YOUTUBE.proven.length ? el("div", { class: "three tiles" }, YOUTUBE.proven.map(tile)) : null,
+        YOUTUBE.proven.length ? el("div", { class: "three tiles" }, YOUTUBE.proven.map(function (video) { return tile(video); })) : null,
         pattern ? el("div", { class: "card", style: "margin-top:1.75rem" }, [
           el("h3", { text: "A pattern worth borrowing" }), el("p", { text: pattern.text }),
           el("div", { class: "acts" }, [opener("See the " + pattern.videos.length + " videos", "Hide the videos", function () {

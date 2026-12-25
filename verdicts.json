@@ -1,17 +1,5 @@
 {
  "posts": {
-  "x:2131166475012743399": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2131166696149041496": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131186019987063040": {
-   "keep": true,
-   "why": "useful AI news"
-  },
   "x:2131398848014888976": {
    "keep": true,
    "why": "useful AI news"
@@ -1815,6 +1803,14 @@
   "x:2136233260065882174": {
    "keep": false,
    "why": "vague hype"
+  },
+  "x:2136237858751160427": {
+   "keep": false,
+   "why": "flight wifi, own product"
+  },
+  "x:2136248968527179816": {
+   "keep": false,
+   "why": "question to the audience"
   }
  }
 }

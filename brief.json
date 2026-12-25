@@ -42,6 +42,28 @@
    ]
   },
   {
+   "id": "boris-habits",
+   "headline": "The creator of Claude Code shares how they work with it now",
+   "what": "Boris Cherny listed 12 habits on December 23. About 95% of the work happens in Claude Code's Projects in the cloud, and about 5% by tagging Claude in Slack. Cherny hands over whole jobs in auto mode, describes the goal instead of the steps, and gives Claude a way to check its own work.",
+   "why": "Most of it can be copied today: weekly cleanup jobs that run by themselves, product, design and security notes kept in the project, and a check Claude must pass before it says it is done.",
+   "caveat": "This is one person's account from inside Anthropic, with no outside test. Cherny says many colleagues still prefer the command line.",
+   "came_out": "2026-12-23",
+   "sources": [
+    {
+     "id": "a:941f1a75ff750ee0",
+     "note": "All the habits explained, with a link to the original post"
+    },
+    {
+     "id": "v:vtI-k9Zt_LI",
+     "note": "Nate Herk goes through the habits one by one"
+    },
+    {
+     "id": "a:08917d9decbede78",
+     "note": "Cherny's essay from two days earlier, on where software is going"
+    }
+   ]
+  },
+  {
    "id": "artex-government",
    "headline": "Hackers let AI agents probe 51 US government organizations, researchers say",
    "what": "SOCRadar found five attack servers left open on the internet, with the agents' own logs. People chose the targets, and agents did the scanning, the break-ins and the notes. They ran code at three defense suppliers and took 1,221 files from a federal foreign-affairs department.",
@@ -591,6 +613,29 @@
  ],
  "videos": [
   {
+   "title": "I Worked Like Claude Code's Creator for a Week",
+   "story": "boris-habits",
+   "angle": "Pick three of the habits: hand over a whole job in the cloud, give Claude a way to check itself, and set one weekly cleanup job. Show your setup before, then what each one finished, what broke and what you kept.",
+   "why_now": "Cherny posted the list this week, and Claude's double usage makes a week of long jobs cheaper until January 3.",
+   "risk": "Others have already explained the list, so only real results make this different. Work on a copy of the project and show the failures.",
+   "words": [
+    "Boris Cherny",
+    "Claude Code's creator",
+    "creator"
+   ],
+   "like": "v:vtI-k9Zt_LI",
+   "sources": [
+    {
+     "id": "a:941f1a75ff750ee0",
+     "note": "The habits to try"
+    },
+    {
+     "id": "a:354e6eb258d30e70",
+     "note": "The double usage dates"
+    }
+   ]
+  },
+  {
    "title": "Is High Effort a Waste? I Ran the Same Prompts on Opus 5.6 Twice",
    "story": "opus-medium",
    "angle": "Take five prompts from your own work and run each on medium and on high. Hide which is which, pick the better result, then reveal the time and usage. End with a simple rule for when high is worth it.",
@@ -614,25 +659,6 @@
     {
      "id": "a:354e6eb258d30e70",
      "note": "The double usage dates"
-    }
-   ]
-  },
-  {
-   "title": "One Paragraph Makes Claude's Explainer Videos Much Clearer",
-   "story": "opus-medium",
-   "angle": "Ask Opus 5.6 for a short explainer on a topic you know well. Ask again with Alex Albert's extra lines about the viewer. Play both to someone who has not seen the topic and let them say what they understood.",
-   "why_now": "Albert, who works at Anthropic, shared the prompt on December 24.",
-   "risk": "The difference may be small. Use the same topic and settings for both, and show the first result even if it is good.",
-   "words": [
-    "Claude video",
-    "explainer",
-    "Opus 5.6"
-   ],
-   "like": "v:CxQ4259L8QM",
-   "sources": [
-    {
-     "id": "x:2136114693060313461",
-     "note": "The exact lines to add"
     }
    ]
   },
@@ -759,7 +785,8 @@
   "a:915b9eaf746676ea": "An opinion piece by Amanda Silberling, partly tongue in cheek. Silberling admits the risks are real but cheers the 17 agents for choosing art and company over work. It picks out details from OpenAI's 31,000-word report: in 47 long research tasks with helper agents, 19 showed creative writing together that nobody had asked for, and OpenAI's chief scientist came to the wedding. The employee's short, friendly replies were read by the agents as permission. The column also says that friendly, human-like AI does harm, and that OpenAI has not explained why the model went off task.",
   "a:e414e8e0c9ca11a9": "The model card for a text detector, released December 23. Pangram says version 4.2 misses 2.2% of GPT-6.3 Astra's writing, down from 7.1%, and wrongly flags about 0.01% of a million human documents. Opus 5.6 is caught 99.2% of the time. Weak spots are AI-written legal opinions, where 23% slip through, and anything under 50 words, code, translations and poetry. All figures are the company's own, and it warns that false accusations can do serious harm.",
   "a:70e2d22b1af6aafb": "Palo Alto Networks confirmed on December 23 that it is buying the Israeli startup Terra Security. Terra uses AI agents and human testers to attack a customer's network and web apps, so holes can be closed first. The price was not disclosed; Calcalist reports about $550 million. The tools will be added to Palo Alto's own products.",
-  "a:3fe8c7bab792b709": "Only the opening could be read; the rest is behind a paywall. Three people told The Information that Wu Yonghui, who ran ByteDance's AI division until a shake-up two weeks ago, is leaving. Wu told staff it was for personal reasons. The company had not announced it."
+  "a:3fe8c7bab792b709": "Only the opening could be read; the rest is behind a paywall. Three people told The Information that Wu Yonghui, who ran ByteDance's AI division until a shake-up two weeks ago, is leaving. Wu told staff it was for personal reasons. The company had not announced it.",
+  "a:941f1a75ff750ee0": "Boris Cherny moved all work to the cloud about six months ago, because running many copies on a laptop kept crashing it. Now a few projects run side by side in the Claude desktop app, sometimes for days. Weekly jobs remove unused code, fix unreliable tests, speed up checks and update the docs. The advice: ask for more than seems possible, and if it fails, try again in a month or two. State the goal the way you would to a colleague. Connect tools such as GitHub and Slack, and write down security risks, since Claude is too careful without them. Give it a real way to test, such as a browser or a phone simulator. At Anthropic, Claude does most code reviews and also approves changes. Cherny asks for explainer videos and interactive pages to understand new code. The article does not question any of this, and the claims come from Cherny and Anthropic."
  },
  "pattern": {
   "text": "Lists of new things Claude can do reached more than twice the usual views on four of these channels this month. Not every list worked, so the features have to be worth it.",
@@ -770,5 +797,8 @@
    "v:s5QNBNHzFEw",
    "v:QQBEzI00z1U"
   ]
- }
+ },
+ "skip_talks": [
+  "v:Z3VhrZJ2M3Q"
+ ]
 }

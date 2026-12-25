@@ -82,10 +82,14 @@ def parse_search(data: bytes, now: datetime) -> List[dict]:
     return videos
 
 
+# A name in the title often means gossip about the person instead of an interview with them.
+GOSSIP = re.compile(r"\b(bunker|doomsday|mansion|compound|net worth|wife|husband|ripped apart|destroy(s|ed)|exposed|humiliated)\b", re.IGNORECASE)
+
+
 def _worth_it(video: dict, person: dict) -> bool:
     return bool(video["verified"] and video["published"] and video["views"] >= MIN_VIEWS and video["length"] >= MIN_SECONDS
                 and not re.search(r"\bclips\b", video["channel"], re.IGNORECASE)
-                and who.mentioned(video["title"], [person]))
+                and not GOSSIP.search(video["title"]) and who.mentioned(video["title"], [person]))
 
 
 def search_people(people: List[dict], fetch: Callable, now: datetime, previous: Optional[List[dict]] = None,
@@ -135,6 +139,8 @@ def shown(channels, finds, settings: List[dict], people: List[dict], followed: s
                 continue
             rows[video["id"]] = dict(video, channel=channel.get("name") or handle, handle=handle, avatar=channel.get("avatar"))
     for video in finds or []:
+        if GOSSIP.search(video.get("title") or ""):
+            continue
         rows.setdefault(video["id"], dict(video))
     out = []
     for ref, row in rows.items():

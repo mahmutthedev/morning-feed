@@ -544,7 +544,8 @@ RUN_LIMIT_ON_FREE_PLAN = 200  # clearcaption: about 10 requests (~200 posts) per
 # busy queue held runs for more than 5.5 minutes and had cleared 8 minutes later.
 HELD_RETRY_WAITS = (60, 120, 180, 240, 300, 300, 300, 300)
 
-HELD_BACK = re.compile(r"fair-use|limit reached|status=\w*_SKIP", re.IGNORECASE)
+# Scweet says "The service is at its capacity for a moment. Please retry in a few minutes." and ends as a success.
+HELD_BACK = re.compile(r"fair-use|limit reached|status=\w*_SKIP|at its capacity|retry in a few minutes", re.IGNORECASE)
 
 
 def _held_back(rows) -> Optional[str]:

@@ -31,7 +31,7 @@
         "input_style": "scweet",
         "queries_per_run": 12,
         "run_timeout_seconds": 400,
-        "budget_minutes": 7
+        "budget_minutes": 17
       }
     ]
   }

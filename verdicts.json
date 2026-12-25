@@ -1,21 +1,5 @@
 {
  "posts": {
-  "x:2131398848014888976": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131399907919426034": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131403865073274908": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131411521511047577": {
-   "keep": true,
-   "why": "useful AI news"
-  },
   "x:2131429731061146017": {
    "keep": false,
    "why": "engagement ask"
@@ -1592,13 +1576,29 @@
    "keep": true,
    "why": "AI research uses in 2026"
   },
+  "x:2135821781680509089": {
+   "keep": true,
+   "why": "creator's Claude Code workflow"
+  },
   "x:2135824420178682339": {
    "keep": true,
    "why": "Agents API prebuilt agents"
   },
+  "x:2135828462955081861": {
+   "keep": true,
+   "why": "Claude Code feature launch"
+  },
   "x:2135828725987987575": {
    "keep": true,
    "why": "Claude widgets update"
+  },
+  "x:2135836404206977379": {
+   "keep": false,
+   "why": "toast joke"
+  },
+  "x:2135837162646167813": {
+   "keep": false,
+   "why": "vague one-liner"
   },
   "x:2135839812766884200": {
    "keep": false,
@@ -1624,6 +1624,10 @@
    "keep": false,
    "why": "team shout-out"
   },
+  "x:2135873593020199358": {
+   "keep": false,
+   "why": "joke about own assistant"
+  },
   "x:2135876756930523586": {
    "keep": false,
    "why": "emoji only"
@@ -1636,6 +1640,10 @@
    "keep": true,
    "why": "ChatGPT and Codex sound update"
   },
+  "x:2135894450614550969": {
+   "keep": true,
+   "why": "sound feature launch"
+  },
   "x:2135898327145386390": {
    "keep": false,
    "why": "stream notice"
@@ -1643,6 +1651,10 @@
   "x:2135899342976512427": {
    "keep": true,
    "why": "where models failed at optimizing"
+  },
+  "x:2135902019483480122": {
+   "keep": true,
+   "why": "tip for Codex sound"
   },
   "x:2135905294995873813": {
    "keep": false,
@@ -1776,6 +1788,10 @@
    "keep": true,
    "why": "model simulation demo"
   },
+  "x:2136201139758444925": {
+   "keep": false,
+   "why": "joke"
+  },
   "x:2136202748957995491": {
    "keep": false,
    "why": "cryptic remark"
@@ -1783,6 +1799,10 @@
   "x:2136212147373998177": {
    "keep": false,
    "why": "own business chatter"
+  },
+  "x:2136213844511060276": {
+   "keep": true,
+   "why": "AI Studio usage figure"
   },
   "x:2136214009191989415": {
    "keep": false,
@@ -1811,6 +1831,14 @@
   "x:2136248968527179816": {
    "keep": false,
    "why": "question to the audience"
+  },
+  "x:2136336304640307616": {
+   "keep": false,
+   "why": "banter without context"
+  },
+  "x:2136366195767226543": {
+   "keep": false,
+   "why": "one-liner, no information"
   }
  }
 }

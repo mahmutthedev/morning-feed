@@ -49,5 +49,7 @@
   {"name": "Remotion", "section": "articles", "url": "https://www.remotion.dev/blog/rss.xml"},
   {"name": "Platformer", "section": "articles", "url": "https://www.platformer.news/rss/"},
   {"name": "Ben's Bites", "section": "articles", "url": "https://www.bensbites.com/feed"},
+  {"name": "Behind the Craft", "section": "articles", "url": "https://creatoreconomy.so/feed"},
+  {"name": "Microsoft Security (AI)", "section": "articles", "url": "https://www.microsoft.com/en-us/security/blog/feed/", "match": "\\b(AI|LLMs?|agents?|agentic|Claude|Codex|GPT|MCP|skills?)\\b"},
   {"name": "GitHub Trending (AI)", "section": "articles", "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml", "match": "\\b(AI|LLMs?|agents?|agentic|Claude|Codex|GPT|MCP|skills?)\\b"}
 ]

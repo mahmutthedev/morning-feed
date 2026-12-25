@@ -20,7 +20,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable, Mapping, Optional
 
-from . import curate, people, talks, topics, xapi, xposts, youtube
+from . import curate, discover, people, talks, topics, xapi, xposts, youtube
 from .config import ConfigError, load_config
 from .dates import iso, parse_date, utc_now
 from .feeds import collect_feeds, fetch_url
@@ -106,7 +106,8 @@ def run(
     known_people = people.load(root / people.FILE)
     talk_channels, finds, talk_status = _collect_talks(config, known_people, videos_path, fetch_youtube, settings, now, log)
     video_status["talks"] = talk_status
-    videos = {"generated_at": iso(now), "channels": channels, "talks": talk_channels, "finds": finds}
+    found, video_status["discover"] = _discover(root, videos_path, fetch_youtube, settings, now, log)
+    videos = {"generated_at": iso(now), "channels": channels, "talks": talk_channels, "finds": finds, "popular": found}
     data_dir.mkdir(parents=True, exist_ok=True)
     videos_path.write_text(json.dumps(videos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -270,7 +271,7 @@ def refilter(root: Path, data_dir: Path, out_dir: Path, env: Optional[Mapping[st
     report["published_at"] = iso(utc_now())
     generated = report.get("generated_at") or report["published_at"]
     channels = _load_videos(data_dir / "youtube.json")
-    videos = {key: _load_videos(data_dir / "youtube.json", key) for key in ("channels", "talks", "finds")}
+    videos = {key: _load_videos(data_dir / "youtube.json", key) for key in ("channels", "talks", "finds", "popular")}
     page_data = {
         "title": config.settings["title"],
         "generated_at": generated,
@@ -314,11 +315,24 @@ def _collect_talks(config, known_people, videos_path: Path, fetch_youtube, setti
     return channels, finds, {"configured": True, "ok": status["ok"], "failed": status["failed"], "search": search}
 
 
+def _discover(root: Path, videos_path: Path, fetch_youtube, settings, now, log):
+    """Popular videos from channels nobody has listed (discover.py). A failure keeps the last ones."""
+    before, searches = _load_videos(videos_path, "popular"), discover.load(root / discover.FILE)
+    try:
+        return discover.search_topics(searches, fetch_youtube or youtube.fetch_page, now, before,
+                                      settings["feeds"]["timeout_seconds"], 0.0 if fetch_youtube else 1.0)
+    except Exception as error:
+        log("warning: the topic searches failed: %s: %s" % (type(error).__name__, error))
+        return before, {"error": type(error).__name__}
+
+
 def _people_and_talks(config, known_people, videos: dict, now) -> dict:
     """What both pages need to say who somebody is and to list interviews and talks."""
     followed = {video.get("id") for channel in videos["channels"] for video in channel.get("videos") or []}
-    return {"people": people.labels(known_people), "known_people": known_people,
-            "talks": talks.shown(videos["talks"], videos["finds"], config.talks, known_people, followed, now)}
+    shown = talks.shown(videos["talks"], videos["finds"], config.talks, known_people, followed, now)
+    handles = {channel["handle"].lower() for channel in config.channels + config.talks}
+    return {"people": people.labels(known_people), "known_people": known_people, "talks": shown,
+            "popular": discover.popular(videos.get("popular"), known_people, followed | {row["id"] for row in shown}, handles, now)}
 
 
 def _load_videos(path: Path, key: str = "channels"):

@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from morning_feed import brief, newpage, people, talks
+from morning_feed import brief, discover, newpage, people, talks
 from morning_feed.config import ConfigError, load_config, parse_channels
 from morning_feed.youtube import YouTubeError
 from tests.test_newpage import make_brief
@@ -112,6 +112,46 @@ class ShownTests(unittest.TestCase):
         self.assertEqual(parse_channels([{"handle": "show", "match": "AI"}])[0]["match"], "AI")
         with self.assertRaises(ConfigError):
             parse_channels([{"handle": "show", "match": "("}], "talks.json")
+
+
+class DiscoverTests(unittest.TestCase):
+    def test_a_topic_search_keeps_what_many_people_watch_whoever_made_it(self):
+        rows = [result("aaaaaaaaaaa", "Claude 3D Builds explained", verified=False), result("bbbbbbbbbbb", "Few views", views="900 views"),
+                result("ccccccccccc", "क्लॉड कोड सीखें हिंदी में"), result("ddddddddddd", "Too short", length="0:59"),
+                result("eeeeeeeeeee", "Same talk", owner="Lex Clips")]
+        found, status = discover.search_topics(["Claude"], lambda url, timeout: page(*rows), NOW)
+        self.assertEqual([video["id"] for video in found], ["aaaaaaaaaaa"])
+        self.assertEqual(status, {"searched": 1, "found": 1, "errors": []})
+
+    def test_a_refusal_keeps_the_last_finds_and_stops_asking(self):
+        calls = []
+
+        def refuse(url, timeout):
+            calls.append(url)
+            raise YouTubeError("HTTP 429")
+        found, status = discover.search_topics(list("abcdef"), refuse, NOW, [row("aaaaaaaaaaa"), row("bbbbbbbbbbb", days=30)])
+        self.assertEqual(([video["id"] for video in found], len(calls), len(status["errors"])), (["aaaaaaaaaaa"], 3, 3))
+
+    def test_popular_leaves_out_channels_he_has_and_takes_one_per_channel(self):
+        rows = [row("aaaaaaaaaaa", views=5), row("bbbbbbbbbbb", views=9), row("ccccccccccc", channel="Mine", views=99), row("ddddddddddd", channel="Other", views=50)]
+        found = discover.popular(rows, [BORIS], {"ddddddddddd"}, {"mine"}, NOW)
+        self.assertEqual([video["id"] for video in found], ["bbbbbbbbbbb"])
+
+    def test_candidates_are_names_two_accounts_mention_and_sites_nobody_follows(self):
+        archive = {"items": {"1": {"kind": "post", "handle": "sama", "text": "with @newperson and @bcherny"},
+                             "2": {"kind": "post", "handle": "gdb", "text": "thanks", "quoted": {"handle": "NewPerson", "text": ""}},
+                             "3": {"kind": "article", "title": "A", "url": "https://www.new.site/a"}, "4": {"kind": "article", "title": "B", "url": "https://new.site/b"}}}
+        found = discover.candidates(archive, {"popular": [row("aaaaaaaaaaa")]}, [BORIS], ["sama", "gdb"], {"old.site"}, set())
+        self.assertEqual(found["x"], ["@newperson, named by gdb, sama"])
+        self.assertTrue(found["sites"][0].startswith("new.site: 2 articles"))
+        self.assertEqual(len(found["youtube"]), 1)
+
+    def test_new_people_leave_today_after_three_days(self):
+        rows = [dict(BORIS, why="W.", link="https://a.b", added=day) for day in ("2026-12-25", "2026-12-20")]
+        self.assertEqual(len(people.newest(rows, NOW)), 1)
+
+    def test_the_real_searches_load(self):
+        self.assertGreater(len(discover.load(ROOT / discover.FILE)), 5)
 
 
 class BriefTests(unittest.TestCase):

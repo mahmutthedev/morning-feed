@@ -251,6 +251,9 @@ def _main(argv: List[str]) -> int:
     if when:
         for video in talks.shown(listed.get("talks"), listed.get("finds"), settings, people.load(root / people.FILE), set(videos), when):
             videos[video["id"]] = video
+        from .discover import popular
+        for video in popular(listed.get("popular"), [], set(videos), set(), when):
+            videos[video["id"]] = video
     found = problems(load(argv[3] if len(argv) == 4 else FILE), items, videos)
     for line in found:
         print("- " + line)

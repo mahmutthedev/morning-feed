@@ -92,6 +92,15 @@ def _worth_it(video: dict, person: dict) -> bool:
                 and not GOSSIP.search(video["title"]) and who.mentioned(video["title"], [person]))
 
 
+def found_row(video: dict, old: Optional[dict] = None) -> dict:
+    """A search result as youtube.json keeps it."""
+    row = {key: video[key] for key in ("id", "title", "channel", "handle", "views", "length", "published", "approx")}
+    if old and old.get("published"):
+        row["published"] = old["published"]   # the first rough date is the closest one
+    row.update(url="https://www.youtube.com/watch?v=" + video["id"], thumb="https://i.ytimg.com/vi/%s/hqdefault.jpg" % video["id"])
+    return row
+
+
 def search_people(people: List[dict], fetch: Callable, now: datetime, previous: Optional[List[dict]] = None,
                   timeout: float = 20.0, pause: float = 0.0) -> Tuple[List[dict], dict]:
     """This week's videos that name a watched person, plus those found before that are still recent."""
@@ -115,12 +124,7 @@ def search_people(people: List[dict], fetch: Callable, now: datetime, previous: 
             continue
         good = sorted((video for video in rows if _worth_it(video, person)), key=lambda video: -video["views"])[:PER_PERSON]
         for video in good:
-            old = found.get(video["id"])
-            row = {key: video[key] for key in ("id", "title", "channel", "handle", "views", "length", "published", "approx")}
-            if old and old.get("published"):
-                row["published"] = old["published"]   # the first rough date is the closest one
-            row.update(url="https://www.youtube.com/watch?v=" + video["id"], thumb="https://i.ytimg.com/vi/%s/hqdefault.jpg" % video["id"])
-            found[video["id"]] = row
+            found[video["id"]] = found_row(video, found.get(video["id"]))
     return list(found.values()), {"searched": len(watched), "found": len(found), "errors": errors}
 
 

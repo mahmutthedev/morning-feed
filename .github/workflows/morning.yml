@@ -25,6 +25,10 @@ on:
       - "brief.json"
       - "video_topics.json"
       - "people.json"
+      # New places to look are read by the next update; none of them is worth an extra collection of X posts.
+      - "discover.json"
+      - "feeds.json"
+      - "talks.json"
       # How the pages look only needs a rebuild as well.
       - "morning_feed/template*.html"
 

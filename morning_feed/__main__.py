@@ -20,9 +20,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Callable, Mapping, Optional
 
-from . import curate, topics, xapi, xposts, youtube
+from . import curate, people, talks, topics, xapi, xposts, youtube
 from .config import ConfigError, load_config
-from .dates import iso, utc_now
+from .dates import iso, parse_date, utc_now
 from .feeds import collect_feeds, fetch_url
 from .newpage import add_new_page
 from .site import render_page
@@ -30,6 +30,7 @@ from .store import items_newest_first, load_archive, merge, save_archive
 
 
 WORKFLOW_FILE = "morning.yml"
+TALKS_PER_CHANNEL = 10
 VERDICTS_FILE = "verdicts.json"   # the noise filter's verdicts, written by Claude (see docs/noise-filter.md)
 
 
@@ -102,7 +103,10 @@ def run(
         pause=0.0 if fetch_youtube else 1.0,
         now=now,
     )
-    videos = {"generated_at": iso(now), "channels": channels}
+    known_people = people.load(root / people.FILE)
+    talk_channels, finds, talk_status = _collect_talks(config, known_people, videos_path, fetch_youtube, settings, now, log)
+    video_status["talks"] = talk_status
+    videos = {"generated_at": iso(now), "channels": channels, "talks": talk_channels, "finds": finds}
     data_dir.mkdir(parents=True, exist_ok=True)
     videos_path.write_text(json.dumps(videos, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -141,6 +145,7 @@ def run(
             "items": items,
             "videos": channels,
             "topics": topics.check(topics.load(root / topics.FILE), channels, now),
+            **_people_and_talks(config, known_people, videos, now),
             "report": report,
             "update_url": update_url(env),
             "noise_url": noise_url(env),
@@ -265,6 +270,7 @@ def refilter(root: Path, data_dir: Path, out_dir: Path, env: Optional[Mapping[st
     report["published_at"] = iso(utc_now())
     generated = report.get("generated_at") or report["published_at"]
     channels = _load_videos(data_dir / "youtube.json")
+    videos = {key: _load_videos(data_dir / "youtube.json", key) for key in ("channels", "talks", "finds")}
     page_data = {
         "title": config.settings["title"],
         "generated_at": generated,
@@ -273,6 +279,7 @@ def refilter(root: Path, data_dir: Path, out_dir: Path, env: Optional[Mapping[st
         "items": curate.shown(all_items),
         "videos": channels,
         "topics": topics.check(topics.load(root / topics.FILE), channels, utc_now()),
+        **_people_and_talks(config, people.load(root / people.FILE), videos, parse_date(generated) or utc_now()),
         "report": report,
         "update_url": update_url(env),
         "noise_url": noise_url(env),
@@ -290,13 +297,37 @@ def refilter(root: Path, data_dir: Path, out_dir: Path, env: Optional[Mapping[st
     return 0
 
 
-def _load_videos(path: Path):
+def _collect_talks(config, known_people, videos_path: Path, fetch_youtube, settings, now, log):
+    """Interviews and talks (talks.py). Whatever goes wrong here must not cost the update anything else."""
+    before = {key: _load_videos(videos_path, key) for key in ("talks", "finds")}
+    if not config.talks:
+        return [], [], {"configured": False}
+    pause = 0.0 if fetch_youtube else 1.0
+    fetch, timeout = fetch_youtube or youtube.fetch_page, settings["feeds"]["timeout_seconds"]
+    try:
+        channels, status = youtube.collect_videos(config.talks, fetch=fetch, previous=before["talks"], limit=TALKS_PER_CHANNEL,
+                                                  timeout=timeout, pause=pause, now=now, max_watch_pages=0)
+        finds, search = talks.search_people(known_people, fetch, now, before["finds"], timeout, pause)
+    except Exception as error:
+        log("warning: interviews and talks were not refreshed: %s: %s" % (type(error).__name__, error))
+        return before["talks"], before["finds"], {"configured": True, "error": type(error).__name__}
+    return channels, finds, {"configured": True, "ok": status["ok"], "failed": status["failed"], "search": search}
+
+
+def _people_and_talks(config, known_people, videos: dict, now) -> dict:
+    """What both pages need to say who somebody is and to list interviews and talks."""
+    followed = {video.get("id") for channel in videos["channels"] for video in channel.get("videos") or []}
+    return {"people": people.labels(known_people), "known_people": known_people,
+            "talks": talks.shown(videos["talks"], videos["finds"], config.talks, known_people, followed, now)}
+
+
+def _load_videos(path: Path, key: str = "channels"):
     """The channel lists from the last update, kept when YouTube can't be reached."""
     try:
         saved = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
-    channels = saved.get("channels") if isinstance(saved, dict) else None
+    channels = saved.get(key) if isinstance(saved, dict) else None
     return channels if isinstance(channels, list) else []
 
 

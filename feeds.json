@@ -28,5 +28,13 @@
   {"name": "Anthropic Alignment Blog", "section": "articles", "type": "page", "url": "https://alignment.anthropic.com/", "links": "https://alignment.anthropic.com/20"},
   {"name": "Anthropic Red Team", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_red.xml"},
   {"name": "Techmeme (AI)", "section": "articles", "url": "https://www.techmeme.com/feed.xml", "match": "\\b(AI|AGI|LLMs?|GPT[-\\w.]*|ChatGPT|OpenAI|Anthropic|Claude|Gemini|DeepMind|Mistral|Llama|Grok|xAI|Copilot|Codex|DeepSeek|Qwen|Hugging ?Face|Perplexity|chatbots?|superintelligence|misalignment|machine learning|neural)\\b"},
-  {"name": "Hacker News (AI, 200+ points)", "section": "articles", "url": "https://hnrss.org/frontpage?points=200", "match": "\\b(AI|AGI|LLMs?|GPT[-\\w.]*|ChatGPT|OpenAI|Anthropic|Claude|Gemini|DeepMind|Mistral|Llama|Grok|xAI|Copilot|Codex|DeepSeek|Qwen|Hugging ?Face|Perplexity|chatbots?|superintelligence|misalignment|machine learning|neural)\\b"}
+  {"name": "Hacker News (AI, 200+ points)", "section": "articles", "url": "https://hnrss.org/newest?points=200&count=50", "match": "\\b(AI|AGI|LLMs?|GPT[-\\w.]*|ChatGPT|OpenAI|Anthropic|Claude|Gemini|DeepMind|Mistral|Llama|Grok|xAI|Copilot|Codex|DeepSeek|Qwen|Hugging ?Face|Perplexity|chatbots?|superintelligence|misalignment|machine learning|neural)\\b"},
+
+  {"name": "Boris Cherny", "section": "articles", "url": "https://borischerny.com/feed.xml"},
+  {"name": "Andrej Karpathy", "section": "articles", "url": "https://karpathy.bearblog.dev/feed/"},
+  {"name": "OpenAI Developers", "section": "articles", "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_openai_developer.xml"},
+  {"name": "The Decoder", "section": "articles", "url": "https://the-decoder.com/feed/"},
+  {"name": "The Verge AI", "section": "articles", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"},
+  {"name": "Dwarkesh Patel", "section": "articles", "url": "https://www.dwarkesh.com/feed"},
+  {"name": "The Pragmatic Engineer", "section": "articles", "url": "https://newsletter.pragmaticengineer.com/feed"}
 ]

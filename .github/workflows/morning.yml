@@ -24,6 +24,7 @@ on:
       - "verdicts.json"
       - "brief.json"
       - "video_topics.json"
+      - "people.json"
       # How the pages look only needs a rebuild as well.
       - "morning_feed/template*.html"
 

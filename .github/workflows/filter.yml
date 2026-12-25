@@ -11,6 +11,8 @@ on:
       - "verdicts.json"
       - "brief.json"
       - "video_topics.json"
+      # Who people are (morning_feed/people.py).
+      - "people.json"
       # How the pages look only needs a rebuild as well.
       - "morning_feed/template*.html"
   workflow_dispatch:

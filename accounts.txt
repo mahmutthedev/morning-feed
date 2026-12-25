@@ -11,6 +11,7 @@ TheRundownAI
 # Labs and products
 AnthropicAI
 claudeai
+ClaudeDevs
 OpenAI
 OpenAIDevs
 ChatGPTapp
@@ -31,3 +32,8 @@ demishassabis
 gdb
 karpathy
 alexalbert__
+bcherny
+trq212
+_catwu
+thsottiaux
+OfficialLoganK

@@ -2,7 +2,8 @@
 
 The rules for writing it are in docs/daily-brief.md. The brief may only point at items that are in
 the feed: "a:…" and "x:…" ids, and "v:<YouTube id>" for videos. Entries that point at nothing are
-dropped, and links are always built from the item, never from the brief.
+dropped, and links are always built from the item, never from the brief. The one exception is
+"finds": things the writer found by searching because no source carried them, each with its own link.
 
     python3 -m morning_feed.brief check ARCHIVE YOUTUBE [BRIEF]   # run before committing
 """
@@ -20,6 +21,7 @@ from .dates import iso, parse_date
 
 FILE = "brief.json"
 LIMITS = {"stories": 25, "also": 15, "videos": 3, "writing": 3}   # stories: as many as matter, 25 is only a safety net
+FINDS = 8
 READ_LIMIT = 900
 FORMATS = ("Post", "Newsletter", "Essay")
 
@@ -68,6 +70,17 @@ def _sources(entry: dict, known: Set[str]) -> List[dict]:
     return out[:14]
 
 
+def _finds(data: dict) -> List[dict]:
+    """What the sources missed: a title, an https link, where it is, who it is from and why it matters."""
+    out = []
+    for row in _entries(data, "finds"):
+        url = row.get("url") if isinstance(row.get("url"), str) else ""
+        find = {"title": _text(row, "title", 140), "url": url.strip(), "from": _text(row, "from", 60), "why": _text(row, "why", 320), **_dates(row)}
+        if find["title"] and find["why"] and re.match(r"^https://[^\s/]+\.[^\s]+$", find["url"]) and find["url"] not in [o["url"] for o in out]:
+            out.append(find)
+    return out
+
+
 def check(data: Optional[dict], item_ids: Set[str], video_ids: Set[str]) -> Optional[dict]:
     """The brief with only known fields, sensible lengths and sources that exist. None if nothing is left."""
     if not isinstance(data, dict) or data.get("version") != 1:
@@ -76,8 +89,9 @@ def check(data: Optional[dict], item_ids: Set[str], video_ids: Set[str]) -> Opti
                for key in ("written_at", "covers_until")):
         return None
     videos = {"v:" + ref for ref in video_ids}
+    item_ids = set(item_ids) | videos   # a video can be the source of a story too
     out = {"written_at": data["written_at"], "covers_until": data["covers_until"],
-           "stories": [], "also": [], "videos": [], "writing": [], "pattern": None}
+           "stories": [], "also": [], "videos": [], "writing": [], "pattern": None, "finds": _finds(data)[:FINDS]}
 
     for row in _entries(data, "stories"):
         story = {"id": _text(row, "id", 60), "headline": _text(row, "headline", 120), "what": _text(row, "what", 420),
@@ -111,7 +125,7 @@ def check(data: Optional[dict], item_ids: Set[str], video_ids: Set[str]) -> Opti
 
     for key, limit in LIMITS.items():
         out[key] = out[key][:limit]
-    if not any(out[key] for key in LIMITS):
+    if not out["finds"] and not any(out[key] for key in LIMITS):
         return None
     reads = data.get("reads") if isinstance(data.get("reads"), dict) else {}
     out["reads"] = {ref: _text(reads, ref, READ_LIMIT) for ref in references(out) if _text(reads, ref, READ_LIMIT)}
@@ -134,7 +148,7 @@ def _plain(text) -> str:
 
 
 def _item_text(item: dict) -> str:
-    parts = [item.get("title"), item.get("summary"), item.get("text"), item.get("published")]
+    parts = [item.get("title"), item.get("views"), item.get("summary"), item.get("text"), item.get("published")]
     for key in ("quoted", "card", "article"):
         nested = item.get(key)
         if isinstance(nested, dict):
@@ -148,6 +162,20 @@ def problems(data: Optional[dict], items: dict, videos: dict) -> List[str]:
     if checked is None:
         return ["the brief is empty, or version, written_at or covers_until is wrong"]
     found = []
+    items = dict({"v:" + ref: video for ref, video in videos.items()}, **items)
+    if len(data.get("finds") or []) != len(checked["finds"]):
+        found.append("finds: %d written, only %d would show (limit %d; each needs a title, a why and an https url of its own)"
+                     % (len(data.get("finds") or []), len(checked["finds"]), FINDS))
+    known = {str(url).rstrip("/") for item in items.values() for url in (item.get("url"), item.get("original")) if url}
+    for number, row in enumerate(checked["finds"], 1):
+        if row["url"].rstrip("/") in known:
+            found.append("finds %d: the feed already has this, so make it a source of a story instead" % number)
+        if not row.get("came_out"):
+            found.append("finds %d: needs came_out, the day it came out" % number)
+        elif row["came_out"] > str(data.get("written_at")):
+            found.append("finds %d: came_out is in the future" % number)
+        if any(value.endswith("…") for value in (row["title"], row["why"], row["from"])):
+            found.append("finds %d: a text is too long and would be cut" % number)
     reads = data.get("reads") if isinstance(data.get("reads"), dict) else {}   # what the articles say, so evidence too
     for key, limit in LIMITS.items():
         written = len(data.get(key) or [])
@@ -206,9 +234,22 @@ def _main(argv: List[str]) -> int:
         return 2
     from .curate import visible
     archive = json.loads(Path(argv[1]).read_text(encoding="utf-8"))
-    channels = json.loads(Path(argv[2]).read_text(encoding="utf-8")).get("channels") or []
+    listed = json.loads(Path(argv[2]).read_text(encoding="utf-8"))
+    channels = [channel for channel in listed.get("channels") or [] if not channel.get("error")]
     items = {key: item for key, item in archive["items"].items() if visible(item)}
     videos = {video["id"]: video for channel in channels for video in channel.get("videos") or [] if video.get("id")}
+    # Interviews and talks count when the page shows them, by the same rules as the page.
+    from . import people, talks
+    from .config import parse_channels
+    root = Path(argv[3]).parent if len(argv) == 4 else Path(".")
+    try:
+        settings = parse_channels(json.loads((root / "talks.json").read_text(encoding="utf-8")), "talks.json")
+    except (OSError, ValueError):
+        settings = []
+    when = parse_date(listed.get("generated_at"))
+    if when:
+        for video in talks.shown(listed.get("talks"), listed.get("finds"), settings, people.load(root / people.FILE), set(videos), when):
+            videos[video["id"]] = video
     found = problems(load(argv[3] if len(argv) == 4 else FILE), items, videos)
     for line in found:
         print("- " + line)

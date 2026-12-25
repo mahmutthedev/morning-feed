@@ -20,6 +20,12 @@ Edit [`accounts.txt`](accounts.txt) on GitHub: one X handle per line. Saving the
 
 Edit [`youtube.json`](youtube.json): one entry per channel, with its `handle` (the part after `@` in the channel's address) and, optionally, its `channel_id` (starts with `UC`). No API key is needed: each update reads the channel's Videos tab, which leaves out Shorts and gives rounded view counts and rough ages. The channel's public feed adds exact upload times and view counts for its newest entries, and a video's own page is tried for any upload time still missing (YouTube usually answers GitHub's servers there with a bot check, and the update then stops trying). Exact times are kept from then on, so once a video has passed through the feed its time stays exact; older ones show a rough "about 3 weeks ago". When the Videos tab can't be read, the feed's list is used (it needs the `channel_id`), and when both fail the list from the last update stays. `youtube.videos_per_channel` in `settings.json` changes the 20.
 
+## Interviews, talks and who people are
+
+[`talks.json`](talks.json) lists channels that interview AI people or belong to a lab, in the same shape as `youtube.json`. The optional `"match"` is a regular expression: only videos whose title fits it (or names a known person) are shown. They appear under Videos → Interviews, and the week's best on Today. They never count towards the followed channels' scores or topics.
+
+[`people.json`](people.json) says who each person, company and channel is. `who` is the label shown under the name, `also` holds other words that mean the person in a title, and `source` and `checked` say where and when the role was read (an entry without them is ignored). `"watch": true` searches YouTube for that person in every update and keeps this week's videos that name them, are at least 5 minutes long, have 20,000 views and come from a verified channel. Saving this file only rebuilds the page.
+
 ## Change the article sources
 
 Edit [`feeds.json`](feeds.json). Each entry has a `name`, the `url` of an RSS or Atom feed, and a `section`: `briefing` for the daily newsletter, `articles` for everything else.
@@ -109,6 +115,8 @@ Tests: `python3 -m unittest discover -s tests`
 | `morning_feed/xposts.py` | Run the Apify scraper, keep only posts from listed accounts |
 | `morning_feed/topics.py` | Sorts the videos by topic for the Topics view, from `video_topics.json` |
 | `morning_feed/youtube.py` | Latest videos from the channels in `youtube.json` |
+| `morning_feed/talks.py` | Interviews and talks, from `talks.json` and a search for each watched person |
+| `morning_feed/people.py` | Who people are, from `people.json` |
 | `morning_feed/curate.py` | The noise filter: applies `verdicts.json`, lists posts that need a verdict |
 | `morning_feed/store.py` | The 14-day archive |
 | `morning_feed/site.py`, `template.html` | Build the page |

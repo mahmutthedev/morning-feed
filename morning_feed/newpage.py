@@ -208,7 +208,7 @@ def build_data(page_data: dict, brief: Optional[dict], preview: Callable[[List[d
         # The newest dev log entries show on Today whatever the brief says, so small releases are never missed.
         "devlog": [slim(item) for item in sorted(dated, key=lambda i: str(i["published"]), reverse=True)
                    if item.get("kind") == "article" and item.get("source") in (devlog or set())][:6],
-        "talks": [tile(row) for row in talking.best(talks, now)],
+        "talks": [tile(row) for row in talking.best([row for row in talks if "v:" + row["id"] not in ((checked or {}).get("skip_talks") or [])], now)],
         "fresh": [tile(row) for row in sorted((row for row in scored if row["age"] is not None and row["age"] <= FRESH_VIDEO_DAYS),
                                               key=lambda row: row["age"])][:9],
         "youtube": best_videos(scored),

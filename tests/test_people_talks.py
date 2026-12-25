@@ -51,6 +51,10 @@ class PeopleTests(unittest.TestCase):
         self.assertEqual([one["name"] for one in found], ["Boris Cherny"])
         self.assertEqual(people.mentioned("Boris Chernyshev", [BORIS]), [])
 
+    def test_gossip_is_no_interview(self):
+        self.assertTrue(talks.GOSSIP.search("Inside the CEO's $30M Doomsday Bunker"))
+        self.assertFalse(talks.GOSSIP.search("Claude Code's Creator Just Revealed How He ACTUALLY Uses It"))
+
     def test_companies_are_not_explained_and_guests_missing_from_the_title_are(self):
         self.assertEqual(people.mentioned("Boris Cherny", [dict(BORIS, org=True)]), [])
         guest = dict(BORIS, videos=["Ghu6Od2nCuA"])

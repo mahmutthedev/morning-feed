@@ -99,6 +99,9 @@ use, make a video about or write about. So each morning, after reading the feed:
 5. Add one line per find to `docs/gaps.md`: day, what it was, and the account, channel or site that would have
    brought it in. When the same one is there twice, say so in the final summary, so it can be added as a source.
 
+**Interviews on Today.** Look at the titles in `talks` and `finds`. The YouTube search also brings videos about a person that
+are gossip, reactions or re-uploads. List those in `skip_talks` (`["v:…"]`), so Today shows the real interviews.
+
 **Who people are.** Mahmut wants to know who everybody is. Labels come from `people.json` and are added by the page
 to posts, videos, stories and finds. So in the text use a person's full name, as written there, and don't repeat the
 role. When a story, find or interview names someone who matters and is not in the file, add them: `who` in at most 90

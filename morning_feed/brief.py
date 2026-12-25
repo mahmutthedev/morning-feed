@@ -91,7 +91,8 @@ def check(data: Optional[dict], item_ids: Set[str], video_ids: Set[str]) -> Opti
     videos = {"v:" + ref for ref in video_ids}
     item_ids = set(item_ids) | videos   # a video can be the source of a story too
     out = {"written_at": data["written_at"], "covers_until": data["covers_until"],
-           "stories": [], "also": [], "videos": [], "writing": [], "pattern": None, "finds": _finds(data)[:FINDS]}
+           "stories": [], "also": [], "videos": [], "writing": [], "pattern": None, "finds": _finds(data)[:FINDS],
+           "skip_talks": [ref for ref in data.get("skip_talks") or [] if ref in videos] if isinstance(data.get("skip_talks"), list) else []}
 
     for row in _entries(data, "stories"):
         story = {"id": _text(row, "id", 60), "headline": _text(row, "headline", 120), "what": _text(row, "what", 420),

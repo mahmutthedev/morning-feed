@@ -480,6 +480,20 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(len(posts), 3)
         self.assertTrue(status["ok"])
 
+    def test_a_scraper_at_its_capacity_is_asked_again_later_and_never_counts_as_nobody_posted(self):
+        def full():
+            rows = RunRows([])
+            rows.info = {"status_message": "The service is at its capacity for a moment. Please retry in a few minutes.", "log_tail": []}
+            return rows
+        waits = []
+        posts, _ = collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=FakeRun(full(), full(), RAW), sleep=waits.append)
+        self.assertEqual(waits, list(HELD_RETRY_WAITS[:2]))
+        self.assertEqual(len(posts), 3)
+        run = FakeRun(*[full() for _ in range(20)])
+        posts, status = collect_posts(["alpha_dev", "beta_lab"], SETTINGS, NOW, "tok", run=run, sleep=lambda s: None)
+        self.assertEqual(status["not_checked"], ["alpha_dev", "beta_lab"])
+        self.assertFalse(status["ok"])
+
     def test_other_failures_are_not_retried(self):
         run = FakeRun(ApifyError("the scraper run ended as FAILED: invalid input"), RAW)
         waits = []

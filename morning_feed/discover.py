@@ -54,7 +54,7 @@ def search_topics(searches: List[str], fetch: Callable, now: datetime, previous:
     found, errors, cutoff = {}, [], now - timedelta(days=KEEP_DAYS)
     for video in previous or []:
         published = parse_date(video.get("published")) if isinstance(video, dict) else None
-        if published and published >= cutoff and video.get("id") and video.get("title"):
+        if published and published >= cutoff and video.get("id") and video.get("title") and video.get("search", "") in ["", *searches]:
             found[video["id"]] = video
     for search in searches:
         if pause:
@@ -74,7 +74,8 @@ def search_topics(searches: List[str], fetch: Callable, now: datetime, previous:
 
 
 def popular(rows, people: List[dict], known: set, handles: set, now: datetime) -> List[dict]:
-    """The videos from channels he doesn't have yet: one per channel, the most watched first."""
+    """The videos from channels he doesn't have yet, one per channel: first the most watched one of every search, then the
+    second of every search and so on, so one loud topic can't fill the list."""
     out, seen = [], set()
     for row in sorted(rows or [], key=lambda row: -(row.get("views") or 0)):
         published, handle = parse_date(row.get("published")), str(row.get("handle") or "").lower()
@@ -82,7 +83,10 @@ def popular(rows, people: List[dict], known: set, handles: set, now: datetime) -
             continue
         seen.add(handle)
         out.append(dict(row, people=who.mentioned(row["title"], people, video=row["id"], channel=handle)))
-    return out
+    turn = {}
+    for row in out:
+        row["turn"] = turn[row.get("search")] = turn.get(row.get("search"), 0) + 1
+    return [{key: value for key, value in row.items() if key != "turn"} for row in sorted(out, key=lambda row: row["turn"])]
 
 
 def candidates(archive: dict, videos: dict, people: List[dict], accounts: List[str], sites: set, handles: set) -> Dict[str, List[str]]:

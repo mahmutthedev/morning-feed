@@ -137,6 +137,10 @@ class DiscoverTests(unittest.TestCase):
         found = discover.popular(rows, [BORIS], {"ddddddddddd"}, {"mine"}, NOW)
         self.assertEqual([video["id"] for video in found], ["bbbbbbbbbbb"])
 
+    def test_popular_takes_turns_between_the_searches(self):
+        rows = [row("aaaaaaaaaaa", channel="A", views=9, search="news"), row("bbbbbbbbbbb", channel="B", views=8, search="news"), row("ccccccccccc", channel="C", views=1, search="editing")]
+        self.assertEqual([video["id"][0] for video in discover.popular(rows, [], set(), set(), NOW)], ["a", "c", "b"])
+
     def test_candidates_are_names_two_accounts_mention_and_sites_nobody_follows(self):
         archive = {"items": {"1": {"kind": "post", "handle": "sama", "text": "with @newperson and @bcherny"},
                              "2": {"kind": "post", "handle": "gdb", "text": "thanks", "quoted": {"handle": "NewPerson", "text": ""}},

@@ -7,16 +7,31 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 3
     env:
       GH_TOKEN: ${{ github.token }}
       PYTHONUNBUFFERED: "1"
     steps:
       - run: |
           git clone -q --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/${GITHUB_REPOSITORY}.git" .
-          gh api "repos/anthropics/claude-code/stargazers/history?per_page=2"; echo
-          time python3 -m morning_feed.repos --data out --out out
-          sleep 5
-          time python3 -m morning_feed.repos --data out --out out | head -9
-          ls -l out; gh api rate_limit -q '.resources|{core,graphql}'
-          echo BEGIN; gzip -9 < out/repos.json | base64 -w 4000; echo END
+          cat > t.py <<'P'
+          import os,time,sys
+          sys.path.insert(0,'.')
+          from concurrent.futures import ThreadPoolExecutor
+          from morning_feed import repos as r
+          g=r.GitHub(os.environ['GH_TOKEN'])
+          def T(l,f):
+              t=time.time()
+              try: x=f()
+              except Exception as e: x=repr(e), dict(getattr(e,'headers',{}) or {})
+              print(l,round(time.time()-t,2), len(x) if hasattr(x,'__len__') and not isinstance(x,tuple) else x); return x
+          n=T('search',lambda:g.search('topic:llm stars:>300'))
+          n2=T('search',lambda:g.search('topic:ai stars:>300'))
+          T('graphql50',lambda:g.ask('/graphql',body={'query':'{%s}'%' '.join('r%d: repository(owner:"%s",name:"%s"){%s}'%(i,*x.split('/'),r.FIELDS) for i,x in enumerate(n[:50]))})['data'])
+          T('graphql100small',lambda:g.ask('/graphql',body={'query':'{%s}'%' '.join('r%d: repository(owner:"%s",name:"%s"){nameWithOwner stargazerCount forkCount isArchived}'%(i,*x.split('/')) for i,x in enumerate(n[:100]))})['data'])
+          for x in n[:5]: T('history '+x,lambda:g.ask('/repos/%s/stargazers/history'%x,{'per_page':12}))
+          for x in n[:3]: T('history short '+x,lambda:g.ask('/repos/%s/stargazers/history'%x,{'per_page':4}))
+          with ThreadPoolExecutor(8) as p: T('history x90 par8',lambda:list(p.map(lambda x:g.ask('/repos/%s/stargazers/history'%x,{'per_page':12}),n2[:90])))
+          P
+          python3 t.py
+          cat .github/workflows/probe-repos.yml > /dev/null

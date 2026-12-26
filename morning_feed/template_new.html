@@ -780,7 +780,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
   function blowReason(repo) {
     var blow = repo.blow, early = blow.hours < 24, span = early ? "the last " + (blow.hours < 1.75 ? "hour and a half" : Math.round(blow.hours) + " hours") : "24 hours";
     return { count: "+" + whole.format(blow.stars), span: "stars in " + span,
-      why: blow.new ? "Brand new: created " + agoWords(repo.created) + "." : Math.round(blow.times) + "× its usual pace of " + plural(blow.usual, "star") + " a day." };
+      why: blow.new ? "Brand new: created " + agoWords(repo.created) + "." : blow.usual < 2 ? "It used to get almost no stars." : Math.round(blow.times) + "× its usual pace of " + plural(blow.usual, "star") + " a day." };
   }
   function repoCard(repo) {
     var reason = blowReason(repo);

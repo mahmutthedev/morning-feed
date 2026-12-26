@@ -68,7 +68,7 @@ KEEP_DAYS = 120
 NEAREST = 30               # uploads that say what is usual around a video
 YOUNG_DAYS = 7             # younger videos still collect views, so they don't say what is usual
 MAX_PAGES = 60
-MAX_CHANNELS = 450         # channel pages opened per run for the search
+MAX_CHANNELS = 1200        # channel pages opened per run for the search
 CHANNEL_DAYS = {"big": 21, "small": 2}   # when a channel is opened again
 SUGGESTIONS = 6            # per name
 LEARNED = 40
@@ -102,18 +102,17 @@ def post_json(url: str, body: dict, timeout: float = 25.0) -> dict:
         raise youtube.YouTubeError("the next page of videos did not load (%s)" % error)
 
 
-def _next_page(node) -> Optional[str]:
-    """The token of the last "load more" on a page."""
-    found = None
+def _next_page(node, inside: bool = False) -> Optional[str]:
+    """The token of "load more". The buttons Latest, Popular and Oldest carry tokens too, and those start another order."""
     if isinstance(node, dict):
-        if isinstance(node.get("continuationCommand"), dict):
-            found = node["continuationCommand"].get("token") or found
-        for value in node.values():
-            found = _next_page(value) or found
+        if inside and isinstance(node.get("continuationCommand"), dict):
+            return node["continuationCommand"].get("token")
+        found = (_next_page(value, inside or key == "continuationItemRenderer") for key, value in node.items())
     elif isinstance(node, list):
-        for value in node:
-            found = _next_page(value) or found
-    return found
+        found = (_next_page(value, inside) for value in node)
+    else:
+        return None
+    return next((token for token in found if token), None)
 
 
 def all_videos(handle: str, fetch: Callable, post: Callable, now: datetime, pause: float = 0.0) -> dict:
@@ -220,7 +219,9 @@ def suggestions(phrase: str, fetch: Callable) -> List[str]:
     """What people type into YouTube's search after this."""
     try:
         data = json.loads(fetch("https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&hl=en&q=" + quote_plus(phrase)).decode("utf-8", errors="replace"))
-        return [text for text in data[1] if isinstance(text, str) and text.lower() != phrase.lower()][:SUGGESTIONS]
+        rows = [text for text in data[1] if isinstance(text, str) and text.lower() != phrase.lower()]
+        # "gemini" also brings zodiac signs and "codex" a perfume: the name must be a whole word, without an old year.
+        return [text for text in rows if re.search(r"(?<!\w)%s(?!\w)" % re.escape(phrase), text, re.IGNORECASE) and not re.search(r"\b20[01]\d|202[0-5]\b", text)][:SUGGESTIONS]
     except (youtube.YouTubeError, ValueError, IndexError, TypeError, KeyError):
         return []
 
@@ -355,6 +356,8 @@ def _strength(rows: List[dict], now: datetime) -> float:
 
 def join(patterns: dict, channels: List[dict], breakouts: List[dict], status: dict, now: datetime) -> dict:
     """What the page shows."""
+    out_of = {handle.lower() for handle in patterns.get("skip_channels") or {}}
+    breakouts = [row for row in breakouts if row["handle"].lower() not in out_of]
     filed, known = patterns.get("videos") or {}, {row["id"]: row for row in patterns.get("patterns") or [] if row.get("value") in VALUES}
     videos = {}
     for channel in channels:
@@ -392,8 +395,8 @@ def join(patterns: dict, channels: List[dict], breakouts: List[dict], status: di
 
 def pending(patterns: dict, channels: List[dict], breakouts: List[dict]) -> List[dict]:
     """Videos nobody has filed yet: breakouts first, then the listed channels', best multiple first."""
-    filed = patterns.get("videos") or {}
-    rows = [dict(row, small=True) for row in breakouts] + [dict(video, handle=channel["handle"]) for channel in channels for video in channel["videos"]]
+    filed, out_of = patterns.get("videos") or {}, {handle.lower() for handle in patterns.get("skip_channels") or {}}
+    rows = [dict(row, small=True) for row in breakouts if row["handle"].lower() not in out_of] + [dict(video, handle=channel["handle"]) for channel in channels for video in channel["videos"]]
     return sorted(({key: row.get(key) for key in ("id", "title", "handle", "times", "views", "published", "small")} for row in rows if row["id"] not in filed),
                   key=lambda row: (not row["small"], -(row["times"] or 0)))
 

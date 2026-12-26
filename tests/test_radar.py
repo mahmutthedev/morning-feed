@@ -31,6 +31,9 @@ def more(token):
     return {"continuationItemRenderer": {"continuationEndpoint": {"continuationCommand": {"token": token}}}}
 
 
+CHIP = {"chipViewModel": {"text": "Oldest", "tapCommand": {"continuationCommand": {"token": "oldest"}}}}
+
+
 def html(data):
     return ('<script>{"INNERTUBE_CLIENT_VERSION":"2.1"}</script><script>var ytInitialData = %s;</script>' % json.dumps(data)).encode()
 
@@ -66,7 +69,7 @@ class AllVideosTest(unittest.TestCase):
         def post(url, body):
             asked.append(body["continuation"])
             return {"onResponseReceivedActions": [card(3, 5, 30, "Third")] + ([more("b")] if len(asked) == 1 else [card(4, 5, 40, "Fourth")])}
-        found = radar.all_videos("x", lambda url: channel_page([card(1, 5, 1, "First"), more("a")]), post, NOW)
+        found = radar.all_videos("x", lambda url: channel_page([card(1, 5, 1, "First"), more("a"), CHIP]), post, NOW)
         self.assertEqual([row["title"] for row in found["videos"]], ["First", "Third", "Fourth"])
         self.assertEqual((asked, found["complete"]), (["a", "b"], True))
 
@@ -132,7 +135,7 @@ class SearchTest(unittest.TestCase):
         patterns = {"patterns": [{"title": "T", "search": ["claude 3d"]}]}
         settings = {"names": ["Codex"], "searches": [{"why": "w", "phrases": ["Claude 3D", "ai ads"]}]}
         lately = [{"title": "I Made A Pixar Film With Claude (Free Prompts)", "found": iso(NOW)}]
-        rows = radar.plan(patterns, settings, lately, lambda url: b'["codex",["codex","codex tutorial"]]', NOW)
+        rows = radar.plan(patterns, settings, lately, lambda url: b'["codex",["codex","codex tutorial","codexity 2016","music video"]]', NOW)
         self.assertEqual([phrase for phrase, _ in rows], ["claude 3d", "ai ads", "Codex", "codex tutorial", "Pixar Film Claude"])
 
 
@@ -151,6 +154,12 @@ class JoinTest(unittest.TestCase):
 
     def test_skipped_finds_stay_off_the_page_and_unfiled_videos_stay_on(self):
         self.assertEqual({row["id"] for row in self.page()["videos"]}, {vid(1), vid(2), vid(4)})
+
+    def test_skipped_channels_stay_off_the_page(self):
+        patterns = dict(self.PATTERNS, skip_channels={"S": "a company"})
+        self.PATTERNS, kept = patterns, self.PATTERNS
+        self.addCleanup(setattr, self, "PATTERNS", kept)
+        self.assertEqual({row["id"] for row in self.page()["videos"]}, {vid(1), vid(4)})
 
     def test_pending_lists_small_channels_first(self):
         rows = radar.pending({}, [{"handle": "x", "videos": [video(1, 5, 5)]}], [video(2, 5, 5)])

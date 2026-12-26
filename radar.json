@@ -1,11 +1,11 @@
 {
- "names": ["Claude", "Claude Code", "Claude Opus 5.6", "Claude Design", "Claude Duet", "GPT-6.3 Astra", "Codex", "Grok Bot", "Nano Banana 3", "Kling 4.5", "Muse Video 2", "Seedance", "Higgsfield", "n8n", "NotebookLM", "Gemini"],
+ "names": ["Claude", "Claude Code", "Claude Opus 5.6", "Claude Design", "Claude Duet", "GPT-6.3 Astra", "Codex", "Grok Bot", "Nano Banana 3", "Kling 4.5", "Muse Video 2", "Seedance", "Higgsfield", "n8n automation", "NotebookLM", "Gemini AI", "Google Flow", "Hermes Agent"],
  "searches": [
   {"why": "3D, animation and motion made with AI", "phrases": ["claude blender 3d", "ai motion graphics", "claude video editing", "ai 3d website", "ai cartoon animation", "ai anime fight", "make a game with ai", "ai explainer video", "three.js ai website"]},
   {"why": "AI films, ads and content", "phrases": ["ai short film workflow", "ai ugc ads", "ai video ads for brands", "viral ai shorts", "faceless youtube channel ai", "ai influencer", "ai documentary video", "ai music video"]},
   {"why": "Earning with AI", "phrases": ["start an ai agency", "sell ai automation to local businesses", "ai side hustle", "one person business ai", "build and sell ai apps", "ai freelancing", "how i make money with claude", "sell ai websites"]},
   {"why": "Agents that do the work", "phrases": ["ai agent team", "personal ai assistant", "build ai agent no code", "ai employees", "ai second brain", "obsidian claude", "automate my business with ai", "jarvis ai assistant"]},
   {"why": "Building without coding", "phrases": ["vibe coding tutorial", "build an app with ai", "ai saas in one day", "i built an app with claude", "open source ai tools", "github repos ai", "run ai locally", "replace paid software with ai"]},
-  {"why": "Learning and getting better at AI", "phrases": ["learn ai in 2027", "ai skills to learn", "claude tutorial for beginners", "claude full course", "claude code mistakes", "claude tips", "chatgpt vs claude", "best ai tools 2027"]}
+  {"why": "Learning and getting better at AI", "phrases": ["how to learn ai", "ai skills to learn", "claude tutorial for beginners", "claude full course", "claude code mistakes", "claude tips", "chatgpt vs claude", "ai tools you need"]}
  ]
 }

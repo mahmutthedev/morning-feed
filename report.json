@@ -1,0 +1,2012 @@
+{
+ "generated_at": "2026-12-26T21:57:39Z",
+ "published_at": "2026-12-26T22:01:03Z",
+ "keep_days": 14,
+ "accounts": [
+  "MatthewBerman",
+  "theo",
+  "AiBreakfast",
+  "TheRundownAI",
+  "AnthropicAI",
+  "claudeai",
+  "ClaudeDevs",
+  "OpenAI",
+  "OpenAIDevs",
+  "ChatGPTapp",
+  "GoogleDeepMind",
+  "GeminiApp",
+  "GoogleAI",
+  "xai",
+  "AIatMeta",
+  "MistralAI",
+  "huggingface",
+  "cursor_ai",
+  "perplexity_ai",
+  "sama",
+  "DarioAmodei",
+  "demishassabis",
+  "gdb",
+  "karpathy",
+  "alexalbert__",
+  "bcherny",
+  "trq212",
+  "_catwu",
+  "thsottiaux",
+  "OfficialLoganK"
+ ],
+ "rejected_accounts": [],
+ "feeds": [
+  {
+   "name": "The Rundown AI",
+   "section": "briefing",
+   "ok": true,
+   "items": 20,
+   "error": null
+  },
+  {
+   "name": "Anthropic News",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "Anthropic Engineering",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "Anthropic Research",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "claude.dev Blog",
+   "section": "articles",
+   "ok": true,
+   "items": 10,
+   "error": null
+  },
+  {
+   "name": "Claude changelog",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "Claude Blog",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "OpenAI",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "Google DeepMind",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "Hugging Face",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "Cursor",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "Simon Willison",
+   "section": "articles",
+   "ok": true,
+   "items": 15,
+   "error": null
+  },
+  {
+   "name": "Latent Space",
+   "section": "articles",
+   "ok": true,
+   "items": 20,
+   "error": null
+  },
+  {
+   "name": "Google AI",
+   "section": "articles",
+   "ok": true,
+   "items": 20,
+   "error": null
+  },
+  {
+   "name": "Google Research",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "Meta AI",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "Mistral AI",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "MIT Technology Review AI",
+   "section": "articles",
+   "ok": true,
+   "items": 10,
+   "error": null
+  },
+  {
+   "name": "TechCrunch AI",
+   "section": "articles",
+   "ok": true,
+   "items": 20,
+   "error": null
+  },
+  {
+   "name": "Import AI",
+   "section": "articles",
+   "ok": true,
+   "items": 10,
+   "error": null
+  },
+  {
+   "name": "Interconnects",
+   "section": "articles",
+   "ok": true,
+   "items": 20,
+   "error": null
+  },
+  {
+   "name": "One Useful Thing",
+   "section": "articles",
+   "ok": true,
+   "items": 20,
+   "error": null
+  },
+  {
+   "name": "OpenAI Misalignment Reports",
+   "section": "articles",
+   "ok": true,
+   "items": 20,
+   "error": null
+  },
+  {
+   "name": "OpenAI Safety & Alignment",
+   "section": "articles",
+   "ok": true,
+   "items": 9,
+   "error": null
+  },
+  {
+   "name": "Anthropic Alignment Blog",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "Anthropic Red Team",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "Techmeme (AI)",
+   "section": "articles",
+   "ok": true,
+   "items": 8,
+   "error": null
+  },
+  {
+   "name": "Hacker News (AI, 200+ points)",
+   "section": "articles",
+   "ok": true,
+   "items": 10,
+   "error": null
+  },
+  {
+   "name": "Boris Cherny",
+   "section": "articles",
+   "ok": true,
+   "items": 10,
+   "error": null
+  },
+  {
+   "name": "Andrej Karpathy",
+   "section": "articles",
+   "ok": true,
+   "items": 10,
+   "error": null
+  },
+  {
+   "name": "OpenAI Developers",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "The Decoder",
+   "section": "articles",
+   "ok": true,
+   "items": 10,
+   "error": null
+  },
+  {
+   "name": "The Verge AI",
+   "section": "articles",
+   "ok": true,
+   "items": 10,
+   "error": null
+  },
+  {
+   "name": "Dwarkesh Patel",
+   "section": "articles",
+   "ok": true,
+   "items": 20,
+   "error": null
+  },
+  {
+   "name": "The Pragmatic Engineer",
+   "section": "articles",
+   "ok": true,
+   "items": 20,
+   "error": null
+  },
+  {
+   "name": "Model Context Protocol",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "GitHub AI",
+   "section": "articles",
+   "ok": true,
+   "items": 10,
+   "error": null
+  },
+  {
+   "name": "METR",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "Hamel Husain",
+   "section": "articles",
+   "ok": true,
+   "items": 14,
+   "error": null
+  },
+  {
+   "name": "Ahead of AI",
+   "section": "articles",
+   "ok": true,
+   "items": 20,
+   "error": null
+  },
+  {
+   "name": "Armin Ronacher",
+   "section": "articles",
+   "ok": true,
+   "items": 10,
+   "error": null
+  },
+  {
+   "name": "Mitchell Hashimoto",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  },
+  {
+   "name": "Mario Zechner",
+   "section": "articles",
+   "ok": true,
+   "items": 19,
+   "error": null
+  },
+  {
+   "name": "Addy Osmani",
+   "section": "articles",
+   "ok": true,
+   "items": 10,
+   "error": null
+  },
+  {
+   "name": "Remotion",
+   "section": "articles",
+   "ok": true,
+   "items": 20,
+   "error": null
+  },
+  {
+   "name": "Platformer",
+   "section": "articles",
+   "ok": true,
+   "items": 15,
+   "error": null
+  },
+  {
+   "name": "Ben's Bites",
+   "section": "articles",
+   "ok": true,
+   "items": 20,
+   "error": null
+  },
+  {
+   "name": "Behind the Craft",
+   "section": "articles",
+   "ok": true,
+   "items": 20,
+   "error": null
+  },
+  {
+   "name": "Microsoft Security (AI)",
+   "section": "articles",
+   "ok": true,
+   "items": 5,
+   "error": null
+  },
+  {
+   "name": "GitHub Trending (AI)",
+   "section": "articles",
+   "ok": true,
+   "items": 11,
+   "error": null
+  },
+  {
+   "name": "Flavio Copes",
+   "section": "articles",
+   "ok": true,
+   "items": 24,
+   "error": null
+  },
+  {
+   "name": "LM Studio",
+   "section": "articles",
+   "ok": true,
+   "items": 30,
+   "error": null
+  }
+ ],
+ "x": {
+  "configured": true,
+  "ok": true,
+  "error": null,
+  "since": "2026-12-24T21:57:39Z",
+  "queries": [
+   "(from:MatthewBerman OR from:theo) since:2026-12-24_21:57:39_UTC -filter:replies\n(from:AiBreakfast OR from:TheRundownAI) since:2026-12-24_21:57:39_UTC -filter:replies\n(from:AnthropicAI OR from:claudeai) since:2026-12-24_21:57:39_UTC -filter:replies\n(from:ClaudeDevs OR from:OpenAI) since:2026-12-24_21:57:39_UTC -filter:replies\n(from:OpenAIDevs OR from:ChatGPTapp) since:2026-12-24_21:57:39_UTC -filter:replies\n(from:GoogleDeepMind OR from:GeminiApp) since:2026-12-24_21:57:39_UTC -filter:replies\n(from:GoogleAI OR from:xai) since:2026-12-24_21:57:39_UTC -filter:replies\n(from:AIatMeta OR from:MistralAI) since:2026-12-24_21:57:39_UTC -filter:replies\n(from:huggingface OR from:cursor_ai) since:2026-12-24_21:57:39_UTC -filter:replies\n(from:perplexity_ai OR from:sama) since:2026-12-24_21:57:39_UTC -filter:replies\n(from:DarioAmodei OR from:demishassabis) since:2026-12-24_21:57:39_UTC -filter:replies\n(from:gdb OR from:karpathy) since:2026-12-24_21:57:39_UTC -filter:replies",
+   "(from:alexalbert__ OR from:bcherny) since:2026-12-24_21:57:39_UTC -filter:replies\n(from:trq212 OR from:_catwu) since:2026-12-24_21:57:39_UTC -filter:replies\n(from:thsottiaux OR from:OfficialLoganK) since:2026-12-24_21:57:39_UTC -filter:replies"
+  ],
+  "fetched": 29,
+  "kept": 29,
+  "per_account": {
+   "MatthewBerman": 0,
+   "theo": 19,
+   "AiBreakfast": 1,
+   "TheRundownAI": 0,
+   "AnthropicAI": 0,
+   "claudeai": 0,
+   "ClaudeDevs": 0,
+   "OpenAI": 0,
+   "OpenAIDevs": 0,
+   "ChatGPTapp": 0,
+   "GoogleDeepMind": 0,
+   "GeminiApp": 0,
+   "GoogleAI": 0,
+   "xai": 0,
+   "AIatMeta": 0,
+   "MistralAI": 0,
+   "huggingface": 0,
+   "cursor_ai": 0,
+   "perplexity_ai": 0,
+   "sama": 0,
+   "DarioAmodei": 0,
+   "demishassabis": 0,
+   "gdb": 4,
+   "karpathy": 0,
+   "alexalbert__": 0,
+   "bcherny": 1,
+   "trq212": 1,
+   "_catwu": 0,
+   "thsottiaux": 3,
+   "OfficialLoganK": 0
+  },
+  "dropped": {
+   "not_on_list": 0,
+   "reply": 0,
+   "repost": 0,
+   "too_old": 0,
+   "unreadable": 0
+  },
+  "runs": 2,
+  "failed_runs": 0,
+  "capped_runs": 0,
+  "run": {
+   "status_message": "Done! 24/720 tweets collected. Free trial: 582 of 3,000 used, 2,418 remain.",
+   "options": {
+    "build": "latest",
+    "timeoutSecs": 3600,
+    "memoryMbytes": 512,
+    "maxTotalChargeUsd": 4.818202,
+    "maxItems": 16060,
+    "isMaxTotalChargeUsdSetByUser": false,
+    "diskMbytes": 2048
+   },
+   "seconds": 31.623,
+   "cost_usd": 0.0132,
+   "charged": {
+    "apify-default-dataset-item": 24,
+    "run-start": 1
+   }
+  },
+  "run_log": [
+   {
+    "rows": 0,
+    "message": "Xquik, the Actor developer, requires a p",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "Xquik, the Actor developer, requires a p",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "Xquik, the Actor developer, requires a p",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "Xquik, the Actor developer, requires a p",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 0,
+    "message": "0 rows. Apify Free plan limit of this Ac",
+    "notes": [
+     "ACTOR: Running under \"LIMITED_PERMISSIONS\"."
+    ]
+   },
+   {
+    "rows": 24,
+    "message": "Done! 24/720 tweets collected. Free tria",
+    "notes": []
+   },
+   {
+    "rows": 5,
+    "message": "Done! 5/180 tweets collected. Free trial",
+    "notes": []
+   }
+  ],
+  "row_shape": {
+   "fields": [
+    "bookmark_count",
+    "collected_at_utc",
+    "conversation_id",
+    "created_at",
+    "entities",
+    "entry_type",
+    "favorite_count",
+    "handle",
+    "id",
+    "in_reply_to_screen_name",
+    "in_reply_to_status_id",
+    "in_reply_to_user_id",
+    "is_quote",
+    "is_reply",
+    "lang",
+    "media",
+    "quote_count",
+    "quoted_status_id",
+    "reply_count",
+    "requested_search",
+    "retweet_count",
+    "search_sort",
+    "sort_index",
+    "source_root",
+    "source_value",
+    "text",
+    "tweet",
+    "tweet_display_type",
+    "tweet_url",
+    "url",
+    "user",
+    "view_count"
+   ],
+   "user": [
+    "created_at",
+    "description",
+    "favourites_count",
+    "followers_count",
+    "friends_count",
+    "handle",
+    "id",
+    "is_blue_verified",
+    "listed_count",
+    "location",
+    "media_count",
+    "name",
+    "profile_banner_url",
+    "profile_image_url_https",
+    "rest_id",
+    "statuses_count",
+    "url",
+    "urls",
+    "verified",
+    "verified_type"
+   ],
+   "entities": [
+    "hashtags",
+    "mentions",
+    "symbols",
+    "timestamps",
+    "urls"
+   ],
+   "media": [
+    "display_url",
+    "expanded_url",
+    "height",
+    "id_str",
+    "media_key",
+    "media_url",
+    "type",
+    "width"
+   ]
+  },
+  "returned_per_account": {
+   "MatthewBerman": 0,
+   "theo": 0,
+   "AiBreakfast": 0,
+   "TheRundownAI": 0,
+   "AnthropicAI": 0,
+   "claudeai": 0,
+   "ClaudeDevs": 0,
+   "OpenAI": 0,
+   "OpenAIDevs": 0,
+   "ChatGPTapp": 0,
+   "GoogleDeepMind": 0,
+   "GeminiApp": 0,
+   "GoogleAI": 0,
+   "xai": 0,
+   "AIatMeta": 0,
+   "MistralAI": 0,
+   "huggingface": 0,
+   "cursor_ai": 0,
+   "perplexity_ai": 0,
+   "sama": 0,
+   "DarioAmodei": 0,
+   "demishassabis": 0,
+   "gdb": 0,
+   "karpathy": 0,
+   "alexalbert__": 0,
+   "bcherny": 0,
+   "trq212": 0,
+   "_catwu": 0,
+   "thsottiaux": 0,
+   "OfficialLoganK": 0
+  },
+  "sources": [
+   {
+    "name": "xquik",
+    "asked": 30,
+    "posts": 0,
+    "missed": 30,
+    "seconds": 5,
+    "error": "The scraper refused to run: Xquik, the Actor developer, requires a paid Apify plan. This run returned no results. See https://apify.com/pricing",
+    "warning": null
+   },
+   {
+    "name": "clearcaption",
+    "asked": 30,
+    "posts": 0,
+    "missed": 30,
+    "seconds": 39,
+    "error": "The scraper refused to run: 0 rows. Apify Free plan limit of this Actor reached: 450 rows or 45 data requests per month (used 25 rows, 45 requests). It resets on 1 January 2027. Any paid Apify plan has no such limit.",
+    "warning": null
+   },
+   {
+    "name": "Scweet",
+    "asked": 30,
+    "posts": 29,
+    "missed": 0,
+    "seconds": 64,
+    "error": null,
+    "warning": null
+   }
+  ],
+  "warning": null
+ },
+ "youtube": {
+  "configured": true,
+  "ok": true,
+  "per_channel": {
+   "nicksaraev": 20,
+   "nateherk": 20,
+   "RoboNuggets": 20,
+   "ai-gptworkshop": 20,
+   "BenAI92": 20,
+   "simonscrapes": 20
+  },
+  "failed": [],
+  "rough_dates": 0,
+  "video_pages": {
+   "tried": 0,
+   "dated": 0,
+   "why": {}
+  },
+  "talks": {
+   "configured": true,
+   "ok": true,
+   "failed": [],
+   "search": {
+    "searched": 16,
+    "found": 10,
+    "errors": []
+   }
+  },
+  "discover": {
+   "searched": 12,
+   "found": 100,
+   "errors": []
+  }
+ },
+ "filter": {
+  "ok": true,
+  "judged": 435,
+  "waiting": 8,
+  "error": null,
+  "hidden": [
+   {
+    "handle": "theo",
+    "text": "One last gift for y'all. T3 Code Wrapped is finally out! Proud of what we cooked here. Whole team put effort into this one. Huge shoutout t…",
+    "why": "promoting own product extra",
+    "url": "https://x.com/theo/status/2136618120941093268"
+   },
+   {
+    "handle": "theo",
+    "text": "Got one more drop cooking :)",
+    "why": "teaser without information",
+    "url": "https://x.com/theo/status/2136608469755351447"
+   },
+   {
+    "handle": "gdb",
+    "text": "12 days of Astra:",
+    "why": "one-liner, content missing",
+    "url": "https://x.com/gdb/status/2136547262516117781"
+   },
+   {
+    "handle": "gdb",
+    "text": "create with Astra:",
+    "why": "one-liner, content missing",
+    "url": "https://x.com/gdb/status/2136546222362317286"
+   },
+   {
+    "handle": "thsottiaux",
+    "text": "Merry Christmas",
+    "why": "holiday greeting",
+    "url": "https://x.com/thsottiaux/status/2136546208084885541"
+   },
+   {
+    "handle": "theo",
+    "text": "Prompts so good they even work in the Claude desktop app 💀",
+    "why": "joke",
+    "url": "https://x.com/theo/status/2136517741473620044"
+   },
+   {
+    "handle": "bcherny",
+    "text": "It’s never been easier to build things. All the small stuff that you always wished existed! ❄️",
+    "why": "vague hype",
+    "url": "https://x.com/bcherny/status/2136513920458514691"
+   },
+   {
+    "handle": "theo",
+    "text": "“T3 Code for [thing]” posts now go viral We’re reaching levels of PMF not thought possible as a small open source team",
+    "why": "own product's popularity",
+    "url": "https://x.com/theo/status/2136513026878808224"
+   },
+   {
+    "handle": "theo",
+    "text": "Kind of insane that I posted a list of prompts I like and people got wins like this out of it",
+    "why": "vague reaction, no information",
+    "url": "https://x.com/theo/status/2136510743444885575"
+   },
+   {
+    "handle": "gdb",
+    "text": "building at the speed of thought",
+    "why": "one-liner, no information",
+    "url": "https://x.com/gdb/status/2136366195767226543"
+   },
+   {
+    "handle": "theo",
+    "text": "That's a lot of posts 🙃 https://t.co/9ynruhPrHW",
+    "why": "banter without context",
+    "url": "https://x.com/theo/status/2136336304640307616"
+   },
+   {
+    "handle": "theo",
+    "text": "How many things am I allowed to release on Christmas Day?",
+    "why": "question to the audience",
+    "url": "https://x.com/theo/status/2136248968527179816"
+   },
+   {
+    "handle": "theo",
+    "text": "My flight has Starlink. Almost a bit disappointed tbh. Was excited to push the limits of T3 Code's remote capabilities on garbage airplane …",
+    "why": "flight wifi, own product",
+    "url": "https://x.com/theo/status/2136237858751160427"
+   },
+   {
+    "handle": "gdb",
+    "text": "what used to take months can now take minutes",
+    "why": "vague hype",
+    "url": "https://x.com/gdb/status/2136233260065882174"
+   },
+   {
+    "handle": "theo",
+    "text": "After running most of these prompts on most of my repos, I'm FINALLY making some progress on these rate limits https://t.co/Gh1DE5GxoK",
+    "why": "personal rate limit chatter",
+    "url": "https://x.com/theo/status/2136224719729045822"
+   },
+   {
+    "handle": "theo",
+    "text": "Just cut a release for t3os that I think is ready for prime time. Sadly I am on a plane and can't test it on a real computer. Looking for 5…",
+    "why": "asks for testers, own product",
+    "url": "https://x.com/theo/status/2136219979637027321"
+   },
+   {
+    "handle": "theo",
+    "text": "Speaking of which, @ysinghdotus just landed a complete overhaul of T3 Code's Copilot integration. Should work way better now! Just shipped …",
+    "why": "own product promotion",
+    "url": "https://x.com/theo/status/2136214009191989415"
+   },
+   {
+    "handle": "theo",
+    "text": "Enterprises keep asking us for features in T3 Code and we keep adding them for free. Are we doing something wrong?",
+    "why": "own business chatter",
+    "url": "https://x.com/theo/status/2136212147373998177"
+   },
+   {
+    "handle": "theo",
+    "text": "…they couldn’t do this before?",
+    "why": "cryptic remark",
+    "url": "https://x.com/theo/status/2136202748957995491"
+   },
+   {
+    "handle": "trq212",
+    "text": "just like me fr",
+    "why": "joke",
+    "url": "https://x.com/trq212/status/2136201139758444925"
+   },
+   {
+    "handle": "theo",
+    "text": "Ngl this thread is probably the most useful thing I've posted on this app in a long time. If you use the prompts I suggested, please share …",
+    "why": "promotes own thread",
+    "url": "https://x.com/theo/status/2136194325327577088"
+   },
+   {
+    "handle": "gdb",
+    "text": "skydive frees your body and mind from your keyboard and mouse",
+    "why": "vague hype",
+    "url": "https://x.com/gdb/status/2136187959221305353"
+   },
+   {
+    "handle": "theo",
+    "text": "Need help burning your Claude resets and 2x limits? I got a video for exactly that :) https://t.co/XrvhC9W7zs",
+    "why": "promotes own video",
+    "url": "https://x.com/theo/status/2136186618751193346"
+   },
+   {
+    "handle": "theo",
+    "text": "I was ahead of the curve here. I have no idea where any of the files on my dev machines are now and I don't care in the slightest. File sys…",
+    "why": "personal habit, own product",
+    "url": "https://x.com/theo/status/2136186595611230427"
+   },
+   {
+    "handle": "theo",
+    "text": "“Ambassador @ (some agent dev tool)” goes way less hard than “contributor @t3dotcodes”",
+    "why": "banter, own product",
+    "url": "https://x.com/theo/status/2136178267589939254"
+   },
+   {
+    "handle": "theo",
+    "text": "Super cool to see this. I was a big hackintosher back in the day, helped me get into Apple for the first time. That said, feels weird to me…",
+    "why": "nostalgia",
+    "url": "https://x.com/theo/status/2136169498571165746"
+   },
+   {
+    "handle": "gdb",
+    "text": "ChatGPT Live Video for cooking:",
+    "why": "one-liner without content",
+    "url": "https://x.com/gdb/status/2136165877812953337"
+   },
+   {
+    "handle": "sama",
+    "text": "Whoa",
+    "why": "bare reaction",
+    "url": "https://x.com/sama/status/2136163636779642958"
+   },
+   {
+    "handle": "theo",
+    "text": "Holy shit what",
+    "why": "bare reaction",
+    "url": "https://x.com/theo/status/2136096955923390930"
+   },
+   {
+    "handle": "theo",
+    "text": "Top result for \"RTX 5090 Price\" on Google is a fake website on a sketchy subdomain. Crazy how easy it is to promote scams nowadays https://…",
+    "why": "complaint about scam ad",
+    "url": "https://x.com/theo/status/2136080788412367261"
+   },
+   {
+    "handle": "theo",
+    "text": "Isn’t it cool how you can just lie on this app and go viral immediately for it? This dude will make at least like $2k off this tweet",
+    "why": "complaint about another user",
+    "url": "https://x.com/theo/status/2136045514093482118"
+   },
+   {
+    "handle": "theo",
+    "text": "My team randomly started filing PRs for self hosted bitbucket and copilot during the holidays. Should I be scared?",
+    "why": "joke about own team",
+    "url": "https://x.com/theo/status/2136044839057961353"
+   },
+   {
+    "handle": "theo",
+    "text": "Is this why I like it so much? https://t.co/oPZ2foMn3X",
+    "why": "cryptic remark",
+    "url": "https://x.com/theo/status/2136023804824727953"
+   },
+   {
+    "handle": "theo",
+    "text": "I tried to warn you all https://t.co/Gxzulq7UTI",
+    "why": "cryptic remark",
+    "url": "https://x.com/theo/status/2136007649280012340"
+   },
+   {
+    "handle": "theo",
+    "text": "He used strong language so I will too: If you think your code is better than agents for the majority of work, you will be unemployed in 6 m…",
+    "why": "provocation without reasoning",
+    "url": "https://x.com/theo/status/2135994456889549041"
+   },
+   {
+    "handle": "theo",
+    "text": "Recorded my first crash out video in a very long while. Excited for this one :) Sorry terminal bros, you won’t be very fond of it",
+    "why": "promotes own video",
+    "url": "https://x.com/theo/status/2135993987949641836"
+   },
+   {
+    "handle": "theo",
+    "text": "We’re not special. We just care too much.",
+    "why": "vague remark",
+    "url": "https://x.com/theo/status/2135993285911183824"
+   },
+   {
+    "handle": "gdb",
+    "text": "even more true every day",
+    "why": "vague hype",
+    "url": "https://x.com/gdb/status/2135984626216890509"
+   },
+   {
+    "handle": "gdb",
+    "text": "gpt-6.3 astra for laser-engraved water bottles:",
+    "why": "one-liner without content",
+    "url": "https://x.com/gdb/status/2135977917020881190"
+   },
+   {
+    "handle": "theo",
+    "text": "Anthropic drama, OpenAI joins in, 2x Claude limits, and an update on some T3 Code work 👀 https://t.co/jT0a7Mjs9c",
+    "why": "stream promo",
+    "url": "https://x.com/theo/status/2135929071980949553"
+   },
+   {
+    "handle": "theo",
+    "text": "People are getting way too hyped about this so I'm gonna try to shed some light on what I'm actually working on. This is NOT a Grok Bot rep…",
+    "why": "own unreleased product",
+    "url": "https://x.com/theo/status/2135905294995873813"
+   },
+   {
+    "handle": "theo",
+    "text": "What if I did a short ish stream at like 6:30pm? Sorry it is so late I've just been so insanely busy 😭",
+    "why": "stream notice",
+    "url": "https://x.com/theo/status/2135898327145386390"
+   },
+   {
+    "handle": "theo",
+    "text": "Been making a bunch of changes to how we store things in sqlite for T3 Code. Result is ~80% reduction in space used for the heaviest users …",
+    "why": "own product update",
+    "url": "https://x.com/theo/status/2135891929061863631"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "😮😮",
+    "why": "emoji only",
+    "url": "https://x.com/MatthewBerman/status/2135876756930523586"
+   },
+   {
+    "handle": "thsottiaux",
+    "text": "My dot knows my kind of humor https://t.co/0KP7iaLRVi",
+    "why": "joke about own assistant",
+    "url": "https://x.com/thsottiaux/status/2135873593020199358"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "You should follow @rublychan, @ForwardEditor, @NickWentz_, and @The_Alex. Such an incredible team.",
+    "why": "team shout-out",
+    "url": "https://x.com/MatthewBerman/status/2135869445746946246"
+   },
+   {
+    "handle": "theo",
+    "text": "xqc has competition",
+    "why": "joke",
+    "url": "https://x.com/theo/status/2135867948967629061"
+   },
+   {
+    "handle": "theo",
+    "text": "T3 Code 🤝 Atlassian",
+    "why": "own product teaser",
+    "url": "https://x.com/theo/status/2135839812766884200"
+   },
+   {
+    "handle": "thsottiaux",
+    "text": "Code can do it all in the hands of a skilled operator",
+    "why": "vague one-liner",
+    "url": "https://x.com/thsottiaux/status/2135837162646167813"
+   },
+   {
+    "handle": "thsottiaux",
+    "text": "Wild what it takes to enjoy a slice of toast these days https://t.co/ctFRvhZrH7",
+    "why": "toast joke",
+    "url": "https://x.com/thsottiaux/status/2135836404206977379"
+   },
+   {
+    "handle": "gdb",
+    "text": "beautiful results from humans working with GPT-Ada:",
+    "why": "bare praise, no information",
+    "url": "https://x.com/gdb/status/2135806633389523194"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "What the Hell Is Anthropic Doing? https://t.co/EflMLQb2Jp",
+    "why": "own video promo",
+    "url": "https://x.com/MatthewBerman/status/2135760612936556810"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "Thank you",
+    "why": "thanks",
+    "url": "https://x.com/MatthewBerman/status/2135747863733047612"
+   },
+   {
+    "handle": "theo",
+    "text": "Remember when I called him out for this and everyone said I was overreacting and Arc would be fine? Lmao",
+    "why": "personal I told you so",
+    "url": "https://x.com/theo/status/2135654155276734762"
+   },
+   {
+    "handle": "gdb",
+    "text": "how we've been building out our safety case process for every workload in our research environment:",
+    "why": "teaser, no information",
+    "url": "https://x.com/gdb/status/2135636807824126178"
+   },
+   {
+    "handle": "theo",
+    "text": "“Still no real evidence AI is replacing software engineers” Lmaoooooooooooooo",
+    "why": "sarcastic reaction",
+    "url": "https://x.com/theo/status/2135627345537249341"
+   },
+   {
+    "handle": "theo",
+    "text": "Spent all day fixing Jira and Bitbucket integrations to open Twitter and see this lmao",
+    "why": "own product banter",
+    "url": "https://x.com/theo/status/2135616800926908834"
+   },
+   {
+    "handle": "theo",
+    "text": "He’s right",
+    "why": "bare reaction",
+    "url": "https://x.com/theo/status/2135608145460572430"
+   },
+   {
+    "handle": "theo",
+    "text": "Trying so hard to burn my accounts down. Two reset in 16 minutes, one more in 16 hours. I can't even make a dent. https://t.co/4bV7OF3f7o",
+    "why": "personal usage joke",
+    "url": "https://x.com/theo/status/2135597773458407836"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "Same company lecturing the world about AI safety",
+    "why": "jab without context",
+    "url": "https://x.com/MatthewBerman/status/2135580910250787013"
+   },
+   {
+    "handle": "theo",
+    "text": "Feedback this good should cost money. 100% hit rate from @EbrahimTayabali, gonna try to get this all in asap",
+    "why": "own product feedback banter",
+    "url": "https://x.com/theo/status/2135517696414621905"
+   },
+   {
+    "handle": "theo",
+    "text": "This 2x limits on Claude thing is going to absolutely destroy my sleep schedule. Trying my hardest to burn my accounts to the ground and ge…",
+    "why": "personal usage joke",
+    "url": "https://x.com/theo/status/2135505813435519244"
+   },
+   {
+    "handle": "AiBreakfast",
+    "text": "This is interesting: The cost of housing in the future will be pulled in two opposite directions: Automation makes construction cheaper, wh…",
+    "why": "housing musing, not AI news",
+    "url": "https://x.com/AiBreakfast/status/2135414645536292892"
+   },
+   {
+    "handle": "theo",
+    "text": "I used Opus 5.6 to rebuild the T3 Code homepage. Very overdue. So much better. This was not a one-shot at all, probably over 40 prompts of …",
+    "why": "own product's homepage",
+    "url": "https://x.com/theo/status/2135363844763697366"
+   },
+   {
+    "handle": "MistralAI",
+    "text": "State of the art. Literally.",
+    "why": "bare praise, no information",
+    "url": "https://x.com/MistralAI/status/2135344261591896449"
+   },
+   {
+    "handle": "theo",
+    "text": "BREAKING: New AI model better than old AI model I seriously don’t get why people are so upset about this. Did they miss the many models I t…",
+    "why": "sarcasm",
+    "url": "https://x.com/theo/status/2135340331285754111"
+   },
+   {
+    "handle": "gdb",
+    "text": "the tokens must flow",
+    "why": "one-liner",
+    "url": "https://x.com/gdb/status/2135277548028547262"
+   },
+   {
+    "handle": "theo",
+    "text": "Every once in awhile, Opus 5.6 will do something so stupid that it feels like 2025 again https://t.co/EOrtc7z6iH",
+    "why": "bare reaction",
+    "url": "https://x.com/theo/status/2135271907008368828"
+   },
+   {
+    "handle": "theo",
+    "text": "There are legitimate reasons to prefer Astra to Opus and vice versa right now. Both are super competitive and it’s hard to pick wrong. Unle…",
+    "why": "vague model preference",
+    "url": "https://x.com/theo/status/2135258593159164098"
+   },
+   {
+    "handle": "theo",
+    "text": "I wonder if the recent surge in shit 3p keyboards for better voice to text will be enough to get Apple to fix the AWFUL built in dictation",
+    "why": "dictation complaint",
+    "url": "https://x.com/theo/status/2135252134476283924"
+   },
+   {
+    "handle": "theo",
+    "text": "To be fair this has taken weeks of obsession to make happen and it slips away quickly if you don’t hold the line 😭😭",
+    "why": "own product",
+    "url": "https://x.com/theo/status/2135251028174152172"
+   },
+   {
+    "handle": "theo",
+    "text": "\"This thread is a better demo than that card. Today I had Astra and Neon review this page, borrowed an iPhone simulator on another machine,…",
+    "why": "promoting own product",
+    "url": "https://x.com/theo/status/2135229615052554645"
+   },
+   {
+    "handle": "theo",
+    "text": "Opus 5.6 is SOOOOOO SLOOOOOOOW",
+    "why": "bare speed complaint",
+    "url": "https://x.com/theo/status/2135203607033344110"
+   },
+   {
+    "handle": "theo",
+    "text": "Gonna run out of Codex at this rate. All it's doing rn is reviewing code from Opus 💀 https://t.co/URljgyarqP",
+    "why": "usage joke",
+    "url": "https://x.com/theo/status/2135171251631165842"
+   },
+   {
+    "handle": "gdb",
+    "text": "ai empowers you",
+    "why": "one-liner on praise",
+    "url": "https://x.com/gdb/status/2135164718453260372"
+   },
+   {
+    "handle": "theo",
+    "text": "A $500 Claude plan would go so hard right now",
+    "why": "pricing wish, no information",
+    "url": "https://x.com/theo/status/2135162588564754508"
+   },
+   {
+    "handle": "theo",
+    "text": "\"Wow Theo has ANOTHER favorite model. Doesn't it get exhausting changing models all the time?\" 🤷",
+    "why": "joke about switching models",
+    "url": "https://x.com/theo/status/2135154833195995227"
+   },
+   {
+    "handle": "theo",
+    "text": "Holy shit we got app of the year??? 🥹",
+    "why": "own app won an award",
+    "url": "https://x.com/theo/status/2135118522393239953"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "I have really bad internet where I am and I need to download and then upload a video. So I told @bot to do it for me and it said it can and…",
+    "why": "vague anecdote, no detail",
+    "url": "https://x.com/MatthewBerman/status/2135114843250389067"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "",
+    "why": "empty repost of own post",
+    "url": "https://x.com/MatthewBerman/status/2135108086570577952"
+   },
+   {
+    "handle": "theo",
+    "text": "gg",
+    "why": "bare reaction",
+    "url": "https://x.com/theo/status/2135103842979295693"
+   },
+   {
+    "handle": "theo",
+    "text": "I made a thing (well, Opus 5.6 made a thing)",
+    "why": "teaser with no information",
+    "url": "https://x.com/theo/status/2135100311656366451"
+   },
+   {
+    "handle": "AiBreakfast",
+    "text": "Basically cancer is cured or you double your money. Strange times.",
+    "why": "joke about prediction market",
+    "url": "https://x.com/AiBreakfast/status/2135077809072832854"
+   },
+   {
+    "handle": "theo",
+    "text": "More than half of devs still genuinely believe this",
+    "why": "cryptic remark",
+    "url": "https://x.com/theo/status/2134980144779661364"
+   },
+   {
+    "handle": "gdb",
+    "text": "skydive is so much fun",
+    "why": "bare reaction",
+    "url": "https://x.com/gdb/status/2134914688219857226"
+   },
+   {
+    "handle": "theo",
+    "text": "This is what a lot of T3 Code PRs look like tbh",
+    "why": "joke about own project",
+    "url": "https://x.com/theo/status/2134877488446890280"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "who tf is jasmin and james...4 year old YT channel",
+    "why": "YouTube channel banter",
+    "url": "https://x.com/MatthewBerman/status/2134841360981393705"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "The antithesis of safety is concentration.",
+    "why": "one-liner without context",
+    "url": "https://x.com/MatthewBerman/status/2134818701853794493"
+   },
+   {
+    "handle": "theo",
+    "text": "We clearly peaked at Sonnet 4.5. Everything since has been useless for real programmers. If you read the code, you don't need anything smar…",
+    "why": "sarcasm about IBM Bob",
+    "url": "https://x.com/theo/status/2134808989376663829"
+   },
+   {
+    "handle": "theo",
+    "text": "T3 Code kinda sucks. At least I think so. There's a lot that I hate about it right now. Decided to put as much of it as I could into one vi…",
+    "why": "own product video promo",
+    "url": "https://x.com/theo/status/2134785460631486482"
+   },
+   {
+    "handle": "demishassabis",
+    "text": "An epic and super fun evening with the legends @MagnusCarlsen and @GMHikaru... and turns out the perfect way to celebrate the Nobel, which …",
+    "why": "personal evening, chess",
+    "url": "https://x.com/demishassabis/status/2134734679341433298"
+   },
+   {
+    "handle": "gdb",
+    "text": "♥️",
+    "why": "emoji reaction, personal anecdote",
+    "url": "https://x.com/gdb/status/2134700180142424413"
+   },
+   {
+    "handle": "gdb",
+    "text": "♥️",
+    "why": "emoji reaction, personal anecdote",
+    "url": "https://x.com/gdb/status/2134599510777364765"
+   },
+   {
+    "handle": "theo",
+    "text": "Should we add IBM Bob to T3 Code?",
+    "why": "own product audience question",
+    "url": "https://x.com/theo/status/2134533506252599345"
+   },
+   {
+    "handle": "AiBreakfast",
+    "text": "Gemini 5 Climax",
+    "why": "cryptic joke",
+    "url": "https://x.com/AiBreakfast/status/2134508887743348885"
+   },
+   {
+    "handle": "theo",
+    "text": "lmao",
+    "why": "bare reaction",
+    "url": "https://x.com/theo/status/2134498158013300990"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "Every time Anthropic does something to harm the industry, it’s a reminder that competition and open source are critically important.",
+    "why": "vague opinion, no reasoning",
+    "url": "https://x.com/MatthewBerman/status/2134473298998341910"
+   },
+   {
+    "handle": "theo",
+    "text": "fwiw, I also want this really badly. There's a bunch of subtle things we'd have to get right but know we're thinking deeply about it!",
+    "why": "own product chatter",
+    "url": "https://x.com/theo/status/2134455877856022873"
+   },
+   {
+    "handle": "theo",
+    "text": "This post inspired by remote screen control breaking on one of my Macs because the CLIPBOARD SERVICE was hanging 😭 Man I really wish macOS …",
+    "why": "macOS complaint",
+    "url": "https://x.com/theo/status/2134454089320923422"
+   },
+   {
+    "handle": "theo",
+    "text": "If I made a $100ish USB-C KVM that let your agents get \"full control\" over a computer to unblock permission pop-ups in MacOS remotely throu…",
+    "why": "own product poll",
+    "url": "https://x.com/theo/status/2134453103634337838"
+   },
+   {
+    "handle": "gdb",
+    "text": "very much looking forward to the future of dynamic AI-powered presentations and meetings",
+    "why": "vague reaction",
+    "url": "https://x.com/gdb/status/2134202384939368791"
+   },
+   {
+    "handle": "gdb",
+    "text": "there’s never been a better time to build and create",
+    "why": "vague hype",
+    "url": "https://x.com/gdb/status/2134185146978902229"
+   },
+   {
+    "handle": "theo",
+    "text": "Wait what omg",
+    "why": "reaction to an anecdote",
+    "url": "https://x.com/theo/status/2134167903968931868"
+   },
+   {
+    "handle": "theo",
+    "text": "Maybe if you were hotter you could break $10k",
+    "why": "joke",
+    "url": "https://x.com/theo/status/2134167501613445199"
+   },
+   {
+    "handle": "theo",
+    "text": "So I made a new skill...",
+    "why": "vague teaser",
+    "url": "https://x.com/theo/status/2134164303947460643"
+   },
+   {
+    "handle": "theo",
+    "text": "Imagine getting mogged on model names by The GPT Company",
+    "why": "joke",
+    "url": "https://x.com/theo/status/2134156976649322516"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "Hey babe wake up, new Anthropic rage bait post just dropped",
+    "why": "joke reaction",
+    "url": "https://x.com/MatthewBerman/status/2134136166035460468"
+   },
+   {
+    "handle": "theo",
+    "text": "Just cut T3 Code 0.1.17! Thank you to all 240 contributors for the OVER 2,500 CHANGES in the last 6 days!!! I'm really proud of this releas…",
+    "why": "own product release stats",
+    "url": "https://x.com/theo/status/2134132514877030684"
+   },
+   {
+    "handle": "theo",
+    "text": "I don't think people understand how insanely loud this cat is. 82.7db is absurd, louder than a large truck and slightly quieter than a hair…",
+    "why": "cat video",
+    "url": "https://x.com/theo/status/2134034743054540927"
+   },
+   {
+    "handle": "gdb",
+    "text": "yes!",
+    "why": "bare reaction",
+    "url": "https://x.com/gdb/status/2134028025931223136"
+   },
+   {
+    "handle": "theo",
+    "text": "This is a tad surreal I won’t lie. Deepmind has been awesome to work with 🙏",
+    "why": "personal pride",
+    "url": "https://x.com/theo/status/2134012523238314168"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "I’m too good to my team…",
+    "why": "joke about his team",
+    "url": "https://x.com/MatthewBerman/status/2134001670183088189"
+   },
+   {
+    "handle": "theo",
+    "text": "We got AGI and GTA VI before Next.js moved off of webpack",
+    "why": "joke",
+    "url": "https://x.com/theo/status/2133914603465949256"
+   },
+   {
+    "handle": "theo",
+    "text": "lmao they raised almost $7 billion. T3 Code is more valuable than I thought! https://t.co/fTh1AfnQjR",
+    "why": "joke, own product",
+    "url": "https://x.com/theo/status/2133886065568272797"
+   },
+   {
+    "handle": "MistralAI",
+    "text": "🗓 Save the date: Sovereign AI Summit is coming. On April 13, join 1,500 AI leaders and builders at the Carrousel du Louvre in Paris. See so…",
+    "why": "event giveaway",
+    "url": "https://x.com/MistralAI/status/2133872401406628086"
+   },
+   {
+    "handle": "theo",
+    "text": "Yep that’s definitely T3 Code. Cool! https://t.co/vHSOiGII7C",
+    "why": "own product mention",
+    "url": "https://x.com/theo/status/2133859373357346824"
+   },
+   {
+    "handle": "theo",
+    "text": "This would have been unbelievable even a few months ago. So proud of what the team has cooked 🫡 Still a ton to improve! Keep pushing us to …",
+    "why": "own product praise",
+    "url": "https://x.com/theo/status/2133839289578639616"
+   },
+   {
+    "handle": "theo",
+    "text": "t3os has continued to be significantly better than I expected. I promise I'll actually release an early build soon (by end of year at lates…",
+    "why": "own product teaser",
+    "url": "https://x.com/theo/status/2133825078802645210"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "I get sent a LOT of computers because of my job. I would only use 2-3 at a time depending on use cases. I now have ~10 set up all burning t…",
+    "why": "personal token brag",
+    "url": "https://x.com/MatthewBerman/status/2133821723523092801"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "UI/UX rankings: T3 …………… > Codex > AGY > Claude",
+    "why": "one-line ranking, no reasoning",
+    "url": "https://x.com/MatthewBerman/status/2133817355407138832"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "Is anyone exploring a pro vibecoding league? If so, please let me help.",
+    "why": "engagement ask",
+    "url": "https://x.com/MatthewBerman/status/2133816817923891478"
+   },
+   {
+    "handle": "theo",
+    "text": "\"Compaction\" is a concept that should never have leaked into user land",
+    "why": "one-line opinion",
+    "url": "https://x.com/theo/status/2133796358545088932"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "Conspiracy theory: Brian is actually Strawberry man. Ask yourself this: have you ever seen them both in the same place at the same time?",
+    "why": "joke",
+    "url": "https://x.com/MatthewBerman/status/2133775235426168928"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "We started another YouTube channel. We’re going to be producing the best AI tutorials on the planet. Please consider subscribing:",
+    "why": "plug for own channel",
+    "url": "https://x.com/MatthewBerman/status/2133696295219188009"
+   },
+   {
+    "handle": "theo",
+    "text": "T3 Code mobile app feels impossibly fast now. Great work to the team shaving off every millisecond we could 🫡",
+    "why": "own product praise",
+    "url": "https://x.com/theo/status/2133690911708295283"
+   },
+   {
+    "handle": "theo",
+    "text": "Should we add this?",
+    "why": "engagement question",
+    "url": "https://x.com/theo/status/2133684565621571788"
+   },
+   {
+    "handle": "theo",
+    "text": "wtf how is it already thursday",
+    "why": "personal chatter",
+    "url": "https://x.com/theo/status/2133682868543250558"
+   },
+   {
+    "handle": "MistralAI",
+    "text": "magnet:?xt=urn:btih:2300356313d680587c85537f8f58f04e8ef73f67&dn=NemoChonk.2026.Nano.95BA7B.MXFP4-MiSTRAL&tr=udp%3A%2F%https://t.co/ACaLKg6t…",
+    "why": "raw torrent links",
+    "url": "https://x.com/MistralAI/status/2133584867233268201"
+   },
+   {
+    "handle": "theo",
+    "text": "Fun fact: T3 Code is growing faster. We just overtook OpenRouter for raw token throughput two weeks ago :)",
+    "why": "own product brag",
+    "url": "https://x.com/theo/status/2133558165719630118"
+   },
+   {
+    "handle": "theo",
+    "text": "I keep forgetting that my macbook has a touch screen",
+    "why": "personal chatter",
+    "url": "https://x.com/theo/status/2133507159484981493"
+   },
+   {
+    "handle": "theo",
+    "text": "Lmao he got the .com and everything, beautiful",
+    "why": "joke",
+    "url": "https://x.com/theo/status/2133499339893030986"
+   },
+   {
+    "handle": "theo",
+    "text": "I have a confession: I’m addicted to fixing bugs. I’ve had this addiction for roughly a decade. The moment I see a bug, I get the itch. I h…",
+    "why": "personal confession",
+    "url": "https://x.com/theo/status/2133474286144979092"
+   },
+   {
+    "handle": "theo",
+    "text": "Fun fact: merge conflicts used to be my go-to test for new models They solved it mid last year with GPT-5.",
+    "why": "anecdote",
+    "url": "https://x.com/theo/status/2133463273525895371"
+   },
+   {
+    "handle": "theo",
+    "text": "G used to stand for \"Google Tier\", now it's Grok Tier",
+    "why": "joke",
+    "url": "https://x.com/theo/status/2133462839738478931"
+   },
+   {
+    "handle": "theo",
+    "text": "Here's the list btw",
+    "why": "duplicate of ranking post",
+    "url": "https://x.com/theo/status/2133461672941719847"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "DeepSeek v4.1 Flash 1214 is really good.",
+    "why": "vague one-liner",
+    "url": "https://x.com/MatthewBerman/status/2133432208446939416"
+   },
+   {
+    "handle": "theo",
+    "text": "“What if Anthropic bans your account? This is why we need open models” - Posted on X from my iPhone using XFINITY (the only isp I have acce…",
+    "why": "joke",
+    "url": "https://x.com/theo/status/2133417777608478787"
+   },
+   {
+    "handle": "gdb",
+    "text": "there was a time where we typed the code by hand, imagining every character and using our actual fingers",
+    "why": "nostalgia one-liner",
+    "url": "https://x.com/gdb/status/2133388226903843134"
+   },
+   {
+    "handle": "theo",
+    "text": "SHORT STREAM I WAS BUSY SORRY https://t.co/URY3wFgxf2",
+    "why": "stream notice",
+    "url": "https://x.com/theo/status/2133376455434502605"
+   },
+   {
+    "handle": "theo",
+    "text": "Should be fixed! Did way too much testing to validate. Going live in 10, will be a short stream sadly",
+    "why": "stream notice",
+    "url": "https://x.com/theo/status/2133373447527145639"
+   },
+   {
+    "handle": "theo",
+    "text": "Fuck.",
+    "why": "bare reaction",
+    "url": "https://x.com/theo/status/2133369140102787446"
+   },
+   {
+    "handle": "theo",
+    "text": "Stream is delayed until I get a bunch of fixes into T3 Code nightly for the db migrations. We shipped a ton of perf wins, but the biggest s…",
+    "why": "own product, stream delay",
+    "url": "https://x.com/theo/status/2133341628807127414"
+   },
+   {
+    "handle": "sama",
+    "text": "We were promised flying cars, so we made 6.3 astra which can make you a mini flying car from a 140 character prompt.",
+    "why": "joke",
+    "url": "https://x.com/sama/status/2133338112294302061"
+   },
+   {
+    "handle": "AiBreakfast",
+    "text": "Often wonder if this is still the case...",
+    "why": "vague musing on old quote",
+    "url": "https://x.com/AiBreakfast/status/2133337614367515109"
+   },
+   {
+    "handle": "sama",
+    "text": "",
+    "why": "empty reaction",
+    "url": "https://x.com/sama/status/2133329653511401622"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "Important",
+    "why": "plug for own outlet",
+    "url": "https://x.com/MatthewBerman/status/2133283083797635391"
+   },
+   {
+    "handle": "MistralAI",
+    "text": "👨‍🍳",
+    "why": "emoji only",
+    "url": "https://x.com/MistralAI/status/2133255977659146369"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "\"Brian challenged me to see if I actually know what the hell I'm talking about...\" I don't.",
+    "why": "joke",
+    "url": "https://x.com/MatthewBerman/status/2133236647865237696"
+   },
+   {
+    "handle": "theo",
+    "text": "Skydive is unbelievably cool. I feel like I just saw the future.",
+    "why": "vague hype",
+    "url": "https://x.com/theo/status/2133151238674137335"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "I’m going to REALLY regret posting this but isn’t this hypocritical coming from Travis??? Am I the only one who remembers Uber?",
+    "why": "personal drama",
+    "url": "https://x.com/MatthewBerman/status/2133075351421251586"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "Scarlet now supports using computers as purely video rendering/editing engines..it's kind of insane. I'm on my Macbook Pro, editing the vid…",
+    "why": "own company plug",
+    "url": "https://x.com/MatthewBerman/status/2132939910600684018"
+   },
+   {
+    "handle": "theo",
+    "text": "Proud of this one!",
+    "why": "own product praise",
+    "url": "https://x.com/theo/status/2132934515521962255"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "WE'RE SO BACK The tides are turning on AI...I can feel it. These guys will flip the negative perception in the US.",
+    "why": "vague hype",
+    "url": "https://x.com/MatthewBerman/status/2132918766044635263"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "xQc is the greatest thing to happen to AI and it's not even close",
+    "why": "vague hype",
+    "url": "https://x.com/MatthewBerman/status/2132893665949581673"
+   },
+   {
+    "handle": "AiBreakfast",
+    "text": "Pre-recorded characters have about a year left. Hard to go back to a script once a conversation can change how a digital life sees things.",
+    "why": "vague prediction",
+    "url": "https://x.com/AiBreakfast/status/2132868235129389102"
+   },
+   {
+    "handle": "sama",
+    "text": "Come for the math updates, stay for Dan's adjective choices",
+    "why": "joke",
+    "url": "https://x.com/sama/status/2132863679729144211"
+   },
+   {
+    "handle": "theo",
+    "text": "Bullish",
+    "why": "bare reaction",
+    "url": "https://x.com/theo/status/2132784705787580576"
+   },
+   {
+    "handle": "theo",
+    "text": "I'm not going to lie, the vibe on the site has me question why I even bother. I've poured so much of my time, energy, and money into buildi…",
+    "why": "personal frustration",
+    "url": "https://x.com/theo/status/2132728018254930356"
+   },
+   {
+    "handle": "theo",
+    "text": "You're listening to people accusing me of spinning up 300+ bot accounts when I was at a doctor appointment lmfao. All my messages were sent…",
+    "why": "personal drama",
+    "url": "https://x.com/theo/status/2132726302163783746"
+   },
+   {
+    "handle": "theo",
+    "text": "This goes really hard until you realize that T3 Code was mentioned by over 300 of his chatters before I even showed up. The \"crash out\" in …",
+    "why": "personal drama",
+    "url": "https://x.com/theo/status/2132725367463190838"
+   },
+   {
+    "handle": "theo",
+    "text": "I want to find like 5 T3 Code users in SF that are down for me to come watch them work and make a bunch of fixes. Everyone uses it a bit di…",
+    "why": "own product request",
+    "url": "https://x.com/theo/status/2132712112728498456"
+   },
+   {
+    "handle": "theo",
+    "text": "My tolerance for broken, buggy and slow software has gone to zero. I get so deeply frustrated when tools don't work correctly now. There's …",
+    "why": "rant",
+    "url": "https://x.com/theo/status/2132704091541508545"
+   },
+   {
+    "handle": "theo",
+    "text": "This was genuinely unbelievable",
+    "why": "bare reaction",
+    "url": "https://x.com/theo/status/2132699318109049335"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "\"The only thing that has protected them so far is that no one reads them\" HAHAHAHHAHAHHAHA",
+    "why": "joke",
+    "url": "https://x.com/MatthewBerman/status/2132687488112353749"
+   },
+   {
+    "handle": "gdb",
+    "text": "free yourself from your keyboard and mouse",
+    "why": "slogan",
+    "url": "https://x.com/gdb/status/2132670615970824583"
+   },
+   {
+    "handle": "AiBreakfast",
+    "text": "Skydive just opened up Cursor and is using Claude to debug some code… @tszzl was this part of the plan to save on compute?",
+    "why": "joke",
+    "url": "https://x.com/AiBreakfast/status/2132660681292013903"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "Take note",
+    "why": "joke",
+    "url": "https://x.com/MatthewBerman/status/2132654344503984598"
+   },
+   {
+    "handle": "AiBreakfast",
+    "text": "OpenAI must be getting slammed with Skydive usage, because this comes up every minute now and halts sessions",
+    "why": "complaint",
+    "url": "https://x.com/AiBreakfast/status/2132651342493831393"
+   },
+   {
+    "handle": "OpenAIDevs",
+    "text": "https://t.co/EAWiCmFdsN",
+    "why": "bare link",
+    "url": "https://x.com/OpenAIDevs/status/2132644775132020982"
+   },
+   {
+    "handle": "AiBreakfast",
+    "text": "Immediate upgrade to the $500/mo plan. This is the greatest AI product on the market.",
+    "why": "vague hype",
+    "url": "https://x.com/AiBreakfast/status/2132620828567372020"
+   },
+   {
+    "handle": "gdb",
+    "text": "skydive for unlocking human potential and empowerment",
+    "why": "slogan",
+    "url": "https://x.com/gdb/status/2132610251832832235"
+   },
+   {
+    "handle": "theo",
+    "text": "I'm back :) https://t.co/uQsVOTp9e9",
+    "why": "stream notice",
+    "url": "https://x.com/theo/status/2132604453656449310"
+   },
+   {
+    "handle": "theo",
+    "text": "Been a bit :) https://t.co/uQsVOTp9e9",
+    "why": "stream notice",
+    "url": "https://x.com/theo/status/2132604412065697914"
+   },
+   {
+    "handle": "theo",
+    "text": "Live in 15 minutes. What should we talk about today? 👀👀",
+    "why": "stream notice",
+    "url": "https://x.com/theo/status/2132600320643723416"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "Investing more into educational AI content, lmk what you think.",
+    "why": "plug for own outlet",
+    "url": "https://x.com/MatthewBerman/status/2132588508183408787"
+   },
+   {
+    "handle": "sama",
+    "text": "Skydive is very fast and when it works well you feel like a superhero. It is a small reminder of how much better technology can get.",
+    "why": "vague hype",
+    "url": "https://x.com/sama/status/2132570430586376613"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "Finbarr has been a close friend of mine for 15 years and I couldn't be happier for him. OpenAI is lucky to have him join the Codex team. He…",
+    "why": "personal congratulations",
+    "url": "https://x.com/MatthewBerman/status/2132566711962636792"
+   },
+   {
+    "handle": "theo",
+    "text": "Should I stream today?",
+    "why": "engagement question",
+    "url": "https://x.com/theo/status/2132565742348615947"
+   },
+   {
+    "handle": "AiBreakfast",
+    "text": "Coolest product since the original ChatGPT",
+    "why": "vague hype",
+    "url": "https://x.com/AiBreakfast/status/2132562756717236362"
+   },
+   {
+    "handle": "theo",
+    "text": "Insane. Thank you all 🫡",
+    "why": "own product milestone",
+    "url": "https://x.com/theo/status/2132559897636360328"
+   },
+   {
+    "handle": "gdb",
+    "text": "skydive is fast, realtime computer use. it feels like a human-first way of working with technology. one of the most delightful AI moments f…",
+    "why": "duplicate launch hype",
+    "url": "https://x.com/gdb/status/2132558714838389209"
+   },
+   {
+    "handle": "AiBreakfast",
+    "text": "Holy shit Skydive looks incredible. Nice work @OpenAI",
+    "why": "vague hype",
+    "url": "https://x.com/AiBreakfast/status/2132556370050494731"
+   },
+   {
+    "handle": "OpenAIDevs",
+    "text": "╭───────────╮ │ ● ● ● │ │ │ │ ✦ │ │ ◤ ✧ │ │ ✧ ╲ │ │ │ │ ▁▂▅▃▇█▆▂▃▁ │ ╰───────────╯",
+    "why": "ascii art",
+    "url": "https://x.com/OpenAIDevs/status/2132553110375780528"
+   },
+   {
+    "handle": "OpenAI",
+    "text": "Use your computer at the speed of thought.",
+    "why": "livestream teaser",
+    "url": "https://x.com/OpenAI/status/2132548735767036077"
+   },
+   {
+    "handle": "AiBreakfast",
+    "text": "Sora 3",
+    "why": "guess at a teaser",
+    "url": "https://x.com/AiBreakfast/status/2132527064943386959"
+   },
+   {
+    "handle": "gdb",
+    "text": "join us for a livestream 11a PT. very very excited about this one:",
+    "why": "livestream teaser",
+    "url": "https://x.com/gdb/status/2132526157287547213"
+   },
+   {
+    "handle": "sama",
+    "text": "got some magic for you today!",
+    "why": "livestream teaser",
+    "url": "https://x.com/sama/status/2132515465570419164"
+   },
+   {
+    "handle": "OpenAI",
+    "text": "Dive in.",
+    "why": "livestream teaser",
+    "url": "https://x.com/OpenAI/status/2132513502808182876"
+   },
+   {
+    "handle": "MatthewBerman",
+    "text": "SNL is so back. Nailing the contradiction of Dario",
+    "why": "joke",
+    "url": "https://x.com/MatthewBerman/status/2132510797733802317"
+   },
+   {
+    "handle": "theo",
+    "text": "ngl I am actually feeling the speed differences in the latest T3 Code nightly. Didn't expect to since it was already so fast, but now it fe…",
+    "why": "own product praise",
+    "url": "https://x.com/theo/status/2132394516120543426"
+   },
+   {
+    "handle": "theo",
+    "text": "I just bought more compute",
+    "why": "personal compute brag",
+    "url": "https://x.com/theo/status/2132393451346112614"
+   },
+   {
+    "handle": "theo",
+    "text": "I have 3x the usual github ratelimits by using an app (ty @jullerino) and I STILL manage to hit it 😭",
+    "why": "personal chatter",
+    "url": "https://x.com/theo/status/2132381905987518737"
+   },
+   {
+    "handle": "theo",
+    "text": "Accidentally opened VS Code today",
+    "why": "joke",
+    "url": "https://x.com/theo/status/2132362914376081492"
+   },
+   {
+    "handle": "theo",
+    "text": "Next generation prompter not gonna lie",
+    "why": "bare reaction",
+    "url": "https://x.com/theo/status/2132348785682751492"
+   },
+   {
+    "handle": "theo",
+    "text": "2026 will be remembered as the year we stopped reading code",
+    "why": "one-line opinion",
+    "url": "https://x.com/theo/status/2132299041488949516"
+   },
+   {
+    "handle": "theo",
+    "text": "Based and true!",
+    "why": "bare reaction",
+    "url": "https://x.com/theo/status/2132295074377879942"
+   },
+   {
+    "handle": "theo",
+    "text": "He's making his own Fishslop 💀",
+    "why": "joke",
+    "url": "https://x.com/theo/status/2132287690444079323"
+   },
+   {
+    "handle": "gdb",
+    "text": "love seeing the enthusiasm for 6.3 Astra!",
+    "why": "bare reaction",
+    "url": "https://x.com/gdb/status/2132251851122942268"
+   },
+   {
+    "handle": "gdb",
+    "text": "just in time to explore over the holidays!",
+    "why": "bare reaction",
+    "url": "https://x.com/gdb/status/2132189145804198219"
+   },
+   {
+    "handle": "gdb",
+    "text": "Astra is great but please send us feedback of instances where it’s not!",
+    "why": "feedback ask",
+    "url": "https://x.com/gdb/status/2132187122912354581"
+   },
+   {
+    "handle": "gdb",
+    "text": "within every model is a universe of possibilities",
+    "why": "vague hype",
+    "url": "https://x.com/gdb/status/2132127123993489696"
+   }
+  ]
+ },
+ "archive": {
+  "added": 47,
+  "updated": 300,
+  "pruned": 14,
+  "total": 951
+ }
+}

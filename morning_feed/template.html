@@ -241,6 +241,11 @@ main { padding-top: 0.75rem; padding-bottom: 1rem; min-height: 50vh; }
 .who .sub span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .who .sub span:last-child { flex: none; }
 .who .sub i { flex: none; width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: 0.7; }
+@media (max-width: 560px) {   /* no room for the handle and the date side by side */
+  .who .sub { flex-wrap: wrap; row-gap: 0; }
+  .who .sub i { display: none; }
+  .who .sub i + span:last-child { flex: 1 0 100%; }
+}
 .tags { margin-left: auto; flex: none; display: flex; align-items: center; gap: 0.45rem; }
 .new { padding: 0.28rem 0.7rem; border-radius: 999px; background: var(--ink); color: #0D0D0E; font: 600 0.98rem var(--round); }
 
@@ -476,15 +481,19 @@ body.viewing { overflow: hidden; }
     if (key === YESTERDAY) { return "Yesterday"; }
     return fullDay.format(fromDayKey(key));
   }
+  function dateLabel(date) {
+    return shortDay.format(date).replace(",", "") + (date.getFullYear() === NOW.getFullYear() ? "" : " " + date.getFullYear());
+  }
+  /* Always starts with the date, so a post still says which day it is from once its day heading has scrolled away. */
   function timeLabel(item) {
     var date = when(item);
     var minutes = Math.round((NOW - date) / 60000);
     var dateOnly = !!item.published && item.published.slice(11, 19) === "00:00:00";
     if (!item.published || dateOnly) { return ""; }
     if (minutes < 1) { return "just now"; }
-    if (minutes < 60) { return minutes + " min ago"; }
-    if (minutes < 24 * 60) { return Math.round(minutes / 60) + " h ago"; }
-    return clockTime.format(date);
+    if (minutes < 60) { return dateLabel(date) + ", " + minutes + " min ago"; }
+    if (minutes < 24 * 60) { return dateLabel(date) + ", " + Math.round(minutes / 60) + " h ago"; }
+    return dateLabel(date) + ", " + clockTime.format(date);
   }
   function plural(count, one, many) { return count + " " + (count === 1 ? one : (many || one + "s")); }
   function compact(number) {
@@ -713,7 +722,7 @@ body.viewing { overflow: hidden; }
 
   function quotedPost(quoted) {
     if (!quoted || !(quoted.text || (quoted.media || []).length)) { return null; }
-    var time = quoted.published ? timeLabel({ published: quoted.published }) || shortDay.format(new Date(quoted.published)) : "";
+    var time = quoted.published ? timeLabel({ published: quoted.published }) || dateLabel(new Date(quoted.published)) : "";
     return el("div", { class: "quoted" }, [
       topLine(null, face(quoted.name || quoted.handle, quoted.handle, quoted.avatar), quoted.name || quoted.handle, "@" + quoted.handle, time, null, null, whoIs("x", quoted.handle)),
       quoted.text ? richText(quoted.text, quoted.links) : null,
@@ -737,7 +746,7 @@ body.viewing { overflow: hidden; }
     var toX = outLink(item.url, replies ? compact(replies) + (replies === 1 ? " comment on X" : " comments on X") : "Open on X", "onx");
     return el("article", { class: "card post" }, [
       topLine(item, face(item.name || item.handle, item.handle, item.avatar), item.name || item.handle, "@" + item.handle,
-        timeLabel(item) || shortDay.format(date), "post", "Post", whoIs("x", item.handle)),
+        timeLabel(item) || dateLabel(date), "post", "Post", whoIs("x", item.handle)),
       item.text ? richText(item.text, item.links) : null,
       gallery(item),
       linkCard(item.card),

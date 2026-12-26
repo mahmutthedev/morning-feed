@@ -35,6 +35,13 @@ on:
       # The Repos tab has its own job (repos.yml). Tests and workflow files bring in nothing new either.
       - "morning_feed/repos.py"
       - "repo_notes.json"
+      # Videos, Opportunities has its own job too (radar.yml), and how videos are read is picked up by the next update.
+      - "patterns.json"
+      - "radar.json"
+      - "morning_feed/radar.py"
+      - "morning_feed/add_channels.py"
+      - "morning_feed/youtube.py"
+      - "morning_feed/talks.py"
       - "tests/**"
       - ".github/workflows/**"
 

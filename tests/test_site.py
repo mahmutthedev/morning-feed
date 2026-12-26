@@ -51,6 +51,11 @@ class RenderTests(unittest.TestCase):
         html = render_page(page_data(title="A <b> & c"))
         self.assertIn("<title>A &lt;b&gt; &amp; c</title>", html)
 
+    def test_the_opportunities_view_may_only_load_its_numbers_from_the_repository(self):
+        html = render_page(page_data())
+        self.assertIn("connect-src 'self' https://raw.githubusercontent.com;", html)
+        self.assertIn("/video-data/opportunities.json", html)
+
     def test_page_is_self_contained_and_not_indexed(self):
         html = render_page(page_data())
         self.assertTrue(html.lstrip().lower().startswith("<!doctype html>"))

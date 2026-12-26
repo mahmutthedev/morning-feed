@@ -53,5 +53,7 @@
   {"name": "Microsoft Security (AI)", "section": "articles", "url": "https://www.microsoft.com/en-us/security/blog/feed/", "match": "\\b(AI|LLMs?|agents?|agentic|Claude|Codex|GPT|MCP|skills?)\\b"},
   {"name": "GitHub Trending (AI)", "section": "articles", "url": "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml", "match": "\\b(AI|LLMs?|agents?|agentic|Claude|Codex|GPT|MCP|skills?)\\b"},
   {"name": "Flavio Copes", "section": "articles", "url": "https://flaviocopes.com/rss.xml", "match": "\\b(AI|LLMs?|agents?|agentic|Claude|Codex|GPT|MCP|skills?|t3os)\\b"},
-  {"name": "LM Studio", "section": "articles", "url": "https://lmstudio.ai/rss.xml"}
+  {"name": "LM Studio", "section": "articles", "url": "https://lmstudio.ai/rss.xml"},
+  {"name": "Zvi Mowshowitz", "section": "articles", "url": "https://thezvi.wordpress.com/feed/", "match": "\\b(AI|AGI|RSI|LLMs?|GPT[-\\w.]*|ChatGPT|OpenAI|Anthropic|Claude|Codex|Gemini|DeepMind|METR|agents?|misalignment|alignment)\\b"},
+  {"name": "Epoch AI", "section": "articles", "type": "page", "url": "https://epoch.ai/data-insights", "links": "https://epoch.ai/data-insights/"}
 ]

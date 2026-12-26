@@ -18,3 +18,8 @@ comes up twice, it is worth adding as a source.
 - 26 Dec 2026: Google will take down its unannounced Search Console server for agents (25 Dec). Would have come from news.sulat.com or John Mueller on Bluesky.
 - 26 Dec 2026: Thibault Sottiaux's hint at daily Codex resets (26 Dec). Would have come from @thsottiaux (followed, but this was a reply) or macobserver.com.
 - 26 Dec 2026: OpenFrogNano-4B, a small open coding model (24 Dec). Would have come from infoq.com.
+- 27 Dec 2026: Zvi Mowshowitz's close reading of METR's report on Anthropic (26 Dec). Would have come from thezvi.wordpress.com, added the same day.
+- 27 Dec 2026: Amp's $20 of free credit for Orbs (26 Dec). Would have come from news.sulat.com or ampcode.com.
+- 27 Dec 2026: A test of Thariq Shihipar's prompt that lists hidden choices (26 Dec). Would have come from news.sulat.com.
+- 27 Dec 2026: Quesma's experiment that hid a command in an open model (23 Dec). Would have come from quesma.com.
+- 27 Dec 2026: 404 Media on the AI hair oil ads that spread as a warning (24 Dec). Would have come from 404media.co.

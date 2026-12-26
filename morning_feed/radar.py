@@ -35,6 +35,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 from urllib.parse import quote_plus
 
 from . import talks, youtube
+from .config import parse_channels
 from .dates import iso, parse_date, utc_now
 from .discover import _english
 
@@ -490,7 +491,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     state = load(Path(args.data) / "state.json")
     if args.command != "join":
-        handles = json.loads((root / "youtube.json").read_text(encoding="utf-8"))
+        handles = parse_channels(json.loads((root / "youtube.json").read_text(encoding="utf-8")))
         fetch = _keep_trying(youtube.fetch_page)
         state["listed"] = read_channels(handles, state.get("listed") or [], fetch, post_json, now, 0.2)
         if args.command == "run":

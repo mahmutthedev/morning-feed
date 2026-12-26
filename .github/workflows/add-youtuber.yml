@@ -1,0 +1,56 @@
+name: Add YouTuber
+
+# The "Add a YouTuber" box under Videos, Opportunities opens an issue titled "Add YouTuber: @handle".
+# Only issues by the repository's owner count. The issue's text reaches the script as plain data.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: add-youtuber
+  cancel-in-progress: false
+
+jobs:
+  add:
+    if: >-
+      github.event.issue.user.login == github.repository_owner &&
+      startsWith(github.event.issue.title, 'Add YouTuber')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.issue.number }}
+    steps:
+      - name: Get the code
+        run: git clone --quiet --depth 1 --branch main "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+
+      - name: Find the channels
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          BODY: ${{ github.event.issue.body }}
+        run: python3 -m morning_feed.add_channels "$RUNNER_TEMP/reply.md"
+
+      - name: Save the list and read their videos
+        run: |
+          if git diff --quiet -- youtube.json; then exit 0; fi
+          git config user.name "morning-feed"
+          git config user.email "morning-feed@users.noreply.github.com"
+          git commit --quiet --message "Add YouTubers from the page (#$NUMBER)" -- youtube.json
+          for TRY in 1 2 3; do
+            if git push --quiet origin HEAD:main; then break; fi
+            if [ "$TRY" = 3 ]; then exit 1; fi
+            git pull --quiet --rebase origin main
+          done
+          gh workflow run radar.yml --repo "$GITHUB_REPOSITORY" --ref main -f mode=channels
+
+      - name: Answer
+        if: always()
+        run: |
+          if [ ! -s "$RUNNER_TEMP/reply.md" ]; then echo "Something went wrong. The run under Actions says what." > "$RUNNER_TEMP/reply.md"; fi
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/reply.md"
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"

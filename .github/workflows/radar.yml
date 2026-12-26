@@ -9,6 +9,12 @@ on:
     # a search from the last 14 hours does nothing.
     - cron: "41 16-23 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "run = also search for small channels, channels = only read the listed YouTubers"
+        type: choice
+        options: [run, channels]
+        default: run
   workflow_run:
     workflows: ["Morning feed"]
     types: [completed]
@@ -37,6 +43,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PYTHONUNBUFFERED: "1"
       EVENT: ${{ github.event_name }}
+      ASKED: ${{ inputs.mode }}
       BEFORE: ${{ github.event.before }}
     steps:
       - name: Get the code
@@ -56,7 +63,7 @@ jobs:
 
       - name: Look, or only file again
         run: |
-          MODE=run
+          MODE="${ASKED:-run}"
           if [ -s data/state.json ]; then
             if [ "$EVENT" = push ]; then
               CHANGED="$(git diff --name-only "$BEFORE" HEAD 2>/dev/null || echo unknown)"

@@ -258,6 +258,16 @@ class JoinTest(unittest.TestCase):
         self.assertEqual(page["channels"]["o0"]["name"], "Other 0")   # named in the examples
         self.assertEqual((page["asks"][0]["topic"], page["asks"][0]["likes"]), ("p", 70))
 
+    def test_the_page_gets_what_a_topic_is_about_and_a_long_text_is_a_problem(self):
+        patterns = json.loads(json.dumps(self.PATTERNS))
+        patterns["patterns"][0]["about"] = "What these videos usually show."
+        page = radar.join(patterns, [{"handle": "x", "name": "X", "videos": [video(1, 10, 9)]}], [], {}, NOW)
+        self.assertEqual(page["patterns"][0]["about"], "What these videos usually show.")
+        patterns["patterns"][0]["about"] = "x" * 300
+        self.assertTrue(any("about" in line for line in radar.problems(patterns)))
+        del patterns["patterns"][0]["about"]
+        self.assertTrue(any("about" in line for line in radar.problems(patterns)))
+
     def test_a_broken_match_is_a_problem(self):
         pattern = dict(self.PATTERNS["patterns"][0], match="(3d")
         self.assertTrue(any("match" in line for line in radar.problems(dict(self.PATTERNS, patterns=[pattern]))))

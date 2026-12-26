@@ -525,7 +525,7 @@ def join(patterns: dict, channels: List[dict], breakouts: List[dict], status: di
         rated = [row for row in rows if row.get("times")]
         settled = [row for row in rated if not row.get("small") and (_age(row, now) or 0) >= YOUNG_DAYS]   # chosen for being hits, breakouts can't say how often it works
         rows.sort(key=lambda row: (-(row.get("times") or 0)))
-        out.append(dict({key: known[ref].get(key) for key in ("id", "title", "value", "gives", "make")},
+        out.append(dict({key: known[ref].get(key) for key in ("id", "title", "value", "gives", "about", "make")},
                         strength=_strength(rows, now), count=len(rows), channels=len({row["handle"] for row in rows}),
                         small=sum(1 for row in rows if row.get("small")), of=len(settled), beat=sum(1 for row in settled if row["times"] > 1),
                         typical=round(statistics.median(row["times"] for row in settled), 1) if len(settled) >= 3 else None,
@@ -567,14 +567,14 @@ def problems(patterns: dict) -> List[str]:
         return ["the file is missing or broken"]
     for row in patterns["patterns"]:
         name = row.get("id")
-        if not name or name in seen or not row.get("title") or not row.get("gives") or not row.get("make"):
-            found.append("%s: needs its own id, title, gives and make" % name)
+        if not name or name in seen or not row.get("title") or not row.get("gives") or not row.get("about") or not row.get("make"):
+            found.append("%s: needs its own id, title, gives, about and make" % name)
         if row.get("value") not in VALUES:
             found.append("%s: unknown value %s" % (name, row.get("value")))
-        for key, limit in (("title", 80), ("gives", 160), ("make", 220)):
+        for key, limit in (("title", 80), ("gives", 160), ("about", 240), ("make", 220)):
             if len(str(row.get(key) or "")) > limit:
                 found.append("%s: %s is over %d characters" % (name, key, limit))
-        if re.search("[\u2013\u2014]", "%s %s %s" % (row.get("title"), row.get("gives"), row.get("make"))):
+        if re.search("[\u2013\u2014]", "%s %s %s %s" % (row.get("title"), row.get("gives"), row.get("about"), row.get("make"))):
             found.append("%s: has a dash as punctuation" % name)
         try:
             re.compile(row.get("match") or "")

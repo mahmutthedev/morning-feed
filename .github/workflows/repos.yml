@@ -1,0 +1,62 @@
+name: Repo tracker
+
+# Star counts of AI repositories for the Repos tab (morning_feed/repos.py). Separate from the morning
+# update: it collects no X posts and doesn't rebuild the page. The page reads repos.json from the branch
+# repo-data when it is opened, so a check is visible within minutes without a GitHub Pages build.
+on:
+  schedule:
+    # GitHub drops or delays many scheduled starts, so there are more than needed.
+    - cron: "8,28,48 * * * *"
+  workflow_dispatch:
+  # A certain check around the time the morning page is made.
+  workflow_run:
+    workflows: ["Morning feed"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - "morning_feed/repos.py"
+      - ".github/workflows/repos.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-tracker
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Get the code
+        run: git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+
+      - name: Run its tests
+        if: github.event_name != 'schedule'
+        run: python3 -m unittest tests.test_repos
+
+      - name: Bring back what is tracked
+        run: |
+          mkdir -p data
+          if git ls-remote --exit-code --heads origin repo-data > /dev/null; then
+            git fetch --quiet --depth 1 origin repo-data
+            git show FETCH_HEAD:state.json > data/state.json
+          fi
+
+      - name: Check the stars
+        run: python3 -m morning_feed.repos --data data --out out
+
+      - name: Save
+        run: |
+          cd out
+          git init --quiet --initial-branch repo-data
+          git config user.name "morning-feed"
+          git config user.email "morning-feed@users.noreply.github.com"
+          git add state.json repos.json
+          git commit --quiet --message "Stars counted $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push --quiet --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo-data

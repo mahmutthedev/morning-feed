@@ -177,6 +177,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
 .board .place { color: var(--soft); font-variant-numeric: tabular-nums; }
 .board b { font: 600 1.2rem/1.35 var(--round); }
 .board .about { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--soft); font-size: 1.05rem; }
+.board [aria-expanded=true] .about { display: block; color: var(--body); }
 .board .spark { height: 2.2rem; margin: 0; }
 .board .count { text-align: right; font: 700 1.25rem/1.3 var(--round); }
 .board .count small { display: block; color: var(--soft); font: 500 1rem/1.3 var(--plain); }
@@ -789,7 +790,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       el("div", { class: "gain" }, [reason.count + " ", el("small", { text: reason.span })]),
       el("p", {}, [el("b", { text: reason.why }), " Spotted " + sincePast(repo.blow.since) + "."]),
       spark(repo),
-      repo.about ? el("p", { text: repo.about }) : null,
+      repo.note || repo.about ? el("p", { text: repo.note || repo.about }) : null,
       el("div", { class: "acts" }, [opener("See the growth", "Hide the growth", function () { return repoDetails(repo); }), out(repo.url, "go-to", ["Open on GitHub"])])
     ]);
   }
@@ -805,7 +806,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       if (!panel) { panel = repoDetails(repo); holder.appendChild(panel); } else { panel.hidden = !panel.hidden; }
       button.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
     } }, [el("span", { class: "place", text: place }),
-      el("span", {}, [el("b", { text: shortName(repo) }), el("span", { class: "about", text: repo.about || owner(repo) })]),
+      el("span", {}, [el("b", { text: shortName(repo) }), el("span", { class: "about", text: repo.note || repo.about || owner(repo) })]),
       spark(repo),
       el("span", { class: "count" }, [span ? "+" + whole.format(repo[repoSort]) : whole.format(repo.stars), el("small", {}, under)]),
       el("span", { class: "mark", "aria-hidden": "true" })]);
@@ -855,7 +856,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     section.appendChild(el("h2", { text: "Blowing up on GitHub" }));
     section.appendChild(el("ul", { class: "lines" }, hot.map(function (repo) {
       var reason = blowReason(repo);
-      return el("li", {}, [out(repo.url, null, [el("b", { text: shortName(repo) + (repo.about ? ": " + firstLine(repo.about) : "") }), el("span", { text: reason.count + " " + reason.span + ". " + reason.why })])]);
+      return el("li", {}, [out(repo.url, null, [el("b", { text: shortName(repo) + (repo.note || repo.about ? ": " + (repo.note ? repo.note.split(/[.!?] (?=[A-Z])/)[0].replace(/\.$/, "") : firstLine(repo.about)) : "") }), el("span", { text: reason.count + " " + reason.span + ". " + reason.why })])]);
     })));
     section.appendChild(el("div", { class: "acts" }, [el("button", { type: "button", text: "See all repos", click: function () { show("repos"); } })]));
   }

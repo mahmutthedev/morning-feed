@@ -101,6 +101,26 @@ class BlowingUp(unittest.TestCase):
         self.assertEqual((blow["hours"], blow["stars"]), (2.0, 80))
 
 
+class Summaries(unittest.TestCase):
+    def test_readme_start(self):
+        text = '<p align="center"><img src="x"></p>\n\n[![CI](https://a/b.svg)](https://a/b)\n# Tool\n\nA [fast](https://x/y) **thing**.\n'
+        self.assertEqual(repos.readme_start(text), "Tool A fast thing.")
+
+    def test_what_has_no_summary_is_listed_with_its_readme_blowing_up_first(self):
+        rows = [{"name": "A/one", "about": "", "stars": 1}, {"name": "b/two", "about": "", "stars": 1}, {"name": "c/three", "about": "", "stars": 1, "blow": {}},
+                {"name": "d/four", "about": "", "stars": 1, "blow": {"new": True}}]
+
+        def fetch(url):
+            if url.endswith("d/four/HEAD/readme.md"):
+                return "# Four"
+            raise OSError("404")
+
+        todo = repos.add_notes({"repos": rows}, {"a/one": "Does one thing."}, fetch)
+        self.assertEqual(rows[0]["note"], "Does one thing.")
+        self.assertEqual([row["name"] for row in todo], ["d/four", "b/two", "c/three"])
+        self.assertEqual(todo[0]["readme"], "Four")
+
+
 class FakeGitHub:
     remaining = 5000
 

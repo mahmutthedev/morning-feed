@@ -156,6 +156,12 @@ body.watching .wrap { max-width: 76rem; }
 .vtile .stretch::after { border-radius: 14px; }
 
 /* Opportunities: the view inside Videos that says what works right now (opportunities.json from morning_feed/radar.py) */
+.op-door { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.6rem; margin: 0.8rem 0 2rem; padding: 1.5rem 1.8rem; border-radius: 24px; background: var(--ink); color: #0D0D0E; text-decoration: none; }
+.op-door strong { display: block; font: 800 clamp(1.35rem, 4.2vw, 1.75rem)/1.18 var(--round); letter-spacing: -0.015em; }
+.op-door span span { display: block; margin-top: 0.35rem; color: #3A3A3F; font-size: 1.1rem; line-height: 1.42; }
+.op-door b { flex: none; padding: 0.75rem 1.4rem; border-radius: 999px; background: #0D0D0E; color: #FFFFFF; font: 700 1.08rem var(--round); white-space: nowrap; }
+.op-door:hover b { background: #3A3A3F; }
+@media (max-width: 44rem) { .op-door { flex-direction: column; align-items: flex-start; padding: 1.35rem 1.3rem; } }
 .op-lead { margin: 1.5rem 0 0; }
 .op-lead h2, .op-head { margin: 0; font: 800 clamp(1.8rem, 5.5vw, 2.5rem)/1.12 var(--round); letter-spacing: -0.02em; }
 .op-head { margin-top: 4.5rem; scroll-margin-top: 5rem; }
@@ -1050,6 +1056,11 @@ body.viewing { overflow: hidden; }
   }
   function renderVideos(feed) {
     ticking = [];
+    if (HAS_TOPICS) {
+      feed.appendChild(el("a", { class: "op-door", href: "#topics" }, [
+        el("span", {}, [el("strong", { text: "Videos worth making now" }), el("span", { text: "Topics that lately got many times the usual views, on your YouTubers' channels and on small ones." })]),
+        el("b", { text: "Open Opportunities" })]));
+    }
     var shownChannels = CHANNELS.filter(function (entry) { return channel === null || entry.handle.toLowerCase() === channel; });
     var broken = shownChannels.filter(function (entry) { return entry.error; });
     if (broken.length) {

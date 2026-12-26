@@ -1,0 +1,167 @@
+import json
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+from morning_feed import radar
+from morning_feed.dates import iso
+from morning_feed.youtube import YouTubeError
+
+ROOT = Path(__file__).resolve().parent.parent
+NOW = datetime(2026, 12, 26, 6, 0, tzinfo=timezone.utc)
+
+
+def vid(n):
+    return "vid%08d" % n
+
+
+def video(n, views, days, title="Claude video"):
+    return {"id": vid(n), "title": title, "views": views, "published": iso(NOW - timedelta(days=days))}
+
+
+def card(n, views, days, title, handle=None):
+    row = {"videoId": vid(n), "title": {"runs": [{"text": title}]}, "publishedTimeText": {"simpleText": "%d days ago" % days},
+           "viewCountText": {"simpleText": "%s views" % format(views, ",")}, "lengthText": {"simpleText": "12:00"}}
+    if handle:
+        row["ownerText"] = {"runs": [{"text": handle, "navigationEndpoint": {"browseEndpoint": {"canonicalBaseUrl": "/@" + handle}}}]}
+    return {"videoRenderer": row}
+
+
+def more(token):
+    return {"continuationItemRenderer": {"continuationEndpoint": {"continuationCommand": {"token": token}}}}
+
+
+def html(data):
+    return ('<script>{"INNERTUBE_CLIENT_VERSION":"2.1"}</script><script>var ytInitialData = %s;</script>' % json.dumps(data)).encode()
+
+
+def channel_page(cards, subscribers="4.1K subscribers"):
+    return html({"header": {"x": subscribers}, "metadata": {"channelMetadataRenderer": {"title": "Small One"}}, "contents": cards})
+
+
+HIT = [card(1, 90000, 10, "Claude makes 3D films", "small")] + [card(n, 1000, 10 + n, "Claude video %d" % n) for n in range(2, 12)]
+
+
+class UsualTest(unittest.TestCase):
+    def test_a_video_is_measured_against_its_neighbours_not_itself(self):
+        rows = radar.rate([video(0, 5000, 10)] + [video(n, 1000, 10 + n) for n in range(1, 8)], NOW)
+        self.assertEqual((rows[0]["usual"], rows[0]["times"]), (1000, 5.0))
+
+    def test_videos_of_the_last_days_do_not_lower_what_is_usual(self):
+        rows = radar.rate([video(n, 10, 1) for n in range(6)] + [video(n, 1000, 20) for n in range(6, 13)], NOW)
+        self.assertEqual(rows[0]["usual"], 1000)
+
+    def test_old_videos_are_measured_against_the_channel_of_that_time(self):
+        rows = radar.rate([video(n, 100000, 10 + n) for n in range(40)] + [video(n, 100, 100 + n) for n in range(40, 80)], NOW)
+        self.assertEqual(rows[79]["usual"], 100)
+
+    def test_too_few_videos_give_no_multiple(self):
+        self.assertNotIn("times", radar.rate([video(n, 100, 20) for n in range(4)], NOW)[0])
+
+
+class AllVideosTest(unittest.TestCase):
+    def test_follows_every_page(self):
+        asked = []
+
+        def post(url, body):
+            asked.append(body["continuation"])
+            return {"onResponseReceivedActions": [card(3, 5, 30, "Third")] + ([more("b")] if len(asked) == 1 else [card(4, 5, 40, "Fourth")])}
+        found = radar.all_videos("x", lambda url: channel_page([card(1, 5, 1, "First"), more("a")]), post, NOW)
+        self.assertEqual([row["title"] for row in found["videos"]], ["First", "Third", "Fourth"])
+        self.assertEqual((asked, found["complete"]), (["a", "b"], True))
+
+    def test_a_failed_page_keeps_what_was_known(self):
+        def post(url, body):
+            raise YouTubeError("HTTP 500")
+        old = [{"handle": "x", "videos": [video(1, 5, 9), video(9, 5, 400)]}]
+        found = radar.read_channels([{"handle": "x"}], old, lambda url: channel_page([card(1, 7, 1, "First"), more("a")]), post, NOW, log=lambda text: None)
+        self.assertEqual([row["id"] for row in found[0]["videos"]], [vid(1), vid(9)])
+        self.assertEqual(found[0]["videos"][0]["published"], iso(NOW - timedelta(days=9)))   # the first rough date stays
+
+    def test_a_channel_that_does_not_load_keeps_its_videos(self):
+        def fetch(url):
+            raise YouTubeError("HTTP 404")
+        old = [{"handle": "x", "videos": [video(1, 5, 9)]}]
+        self.assertEqual(radar.read_channels([{"handle": "x"}], old, fetch, None, NOW, log=lambda text: None), old)
+
+
+class SearchTest(unittest.TestCase):
+    def look(self, page, queries=(("claude 3d", "topic"),), state=None, results=None):
+        opened = []
+
+        def fetch(url):
+            if "results?" in url:
+                return html({"contents": results or [card(1, 90000, 10, "Claude makes 3D films", "small"), card(50, 90000, 3, "Claude news", "listed")]})
+            opened.append(url)
+            return page
+        state = {} if state is None else state
+        status = radar.search(state, list(queries), {"listed"}, fetch, NOW, log=lambda text: None)
+        return state, status, opened
+
+    def test_finds_the_small_channel_with_ten_times_its_usual(self):
+        state, status, opened = self.look(channel_page(HIT))
+        self.assertEqual([(row["id"], row["times"], row["usual"], row["subscribers"], row["phrases"]) for row in state["breakouts"]],
+                         [(vid(1), 90.0, 1000, 4100, ["claude 3d"])])
+        self.assertEqual((status["new"], state["searches"]["claude 3d"]), (1, {"runs": 1, "found": 1}))
+        self.assertEqual(len(opened), 1)   # a listed channel is not opened
+
+    def test_big_channels_and_smaller_jumps_are_left_out(self):
+        self.assertEqual(self.look(channel_page(HIT, "240K subscribers"))[0]["breakouts"], [])
+        weak = [card(1, 9000, 10, "Claude makes 3D films", "small")] + HIT[1:]
+        self.assertEqual(self.look(channel_page(weak))[0]["breakouts"], [])
+
+    def test_other_subjects_are_left_out(self):
+        other = [card(1, 90000, 10, "My cat plays piano", "small")] + HIT[1:]
+        self.assertEqual(self.look(channel_page(other))[0]["breakouts"], [])
+
+    def test_a_big_channel_is_not_opened_again_the_next_day(self):
+        state, _, _ = self.look(channel_page(HIT, "240K subscribers"))
+        self.assertEqual(self.look(channel_page(HIT), state=state)[2], [])
+
+    def test_stops_when_youtube_refuses(self):
+        asked = []
+
+        def fetch(url):
+            asked.append(url)
+            raise YouTubeError("HTTP 429")
+        status = radar.search({}, [("q%d" % n, "") for n in range(40)], set(), fetch, NOW, log=lambda text: None)
+        self.assertFalse(status["complete"])
+        self.assertLess(len(asked), 10)
+
+    def test_the_plan_has_topics_names_suggestions_and_lookalikes_once(self):
+        patterns = {"patterns": [{"title": "T", "search": ["claude 3d"]}]}
+        settings = {"names": ["Codex"], "searches": [{"why": "w", "phrases": ["Claude 3D", "ai ads"]}]}
+        lately = [{"title": "I Made A Pixar Film With Claude (Free Prompts)", "found": iso(NOW)}]
+        rows = radar.plan(patterns, settings, lately, lambda url: b'["codex",["codex","codex tutorial"]]', NOW)
+        self.assertEqual([phrase for phrase, _ in rows], ["claude 3d", "ai ads", "Codex", "codex tutorial", "Pixar Film Claude"])
+
+
+class JoinTest(unittest.TestCase):
+    PATTERNS = {"version": 1, "patterns": [{"id": "p", "title": "AI makes 3D films", "value": "power", "gives": "g", "make": "m", "search": ["s"]}],
+                "videos": {vid(1): "p", vid(2): "p", vid(3): "-"}}
+
+    def page(self):
+        channel = {"handle": "x", "name": "X", "videos": [dict(video(1, 5000, 20), usual=1000, times=5.0), video(4, 5, 5)]}
+        small = [dict(video(n, 90000, 10), usual=1000, times=90.0, handle="s", channel="S", subscribers=4100, found=iso(NOW)) for n in (2, 3)]
+        return radar.join(self.PATTERNS, [channel], small, {}, NOW)
+
+    def test_a_topic_carries_its_numbers(self):
+        row = self.page()["patterns"][0]
+        self.assertEqual([row[key] for key in ("count", "channels", "small", "of", "beat", "best")], [2, 2, 1, 1, 1, 90.0])
+
+    def test_skipped_finds_stay_off_the_page_and_unfiled_videos_stay_on(self):
+        self.assertEqual({row["id"] for row in self.page()["videos"]}, {vid(1), vid(2), vid(4)})
+
+    def test_pending_lists_small_channels_first(self):
+        rows = radar.pending({}, [{"handle": "x", "videos": [video(1, 5, 5)]}], [video(2, 5, 5)])
+        self.assertEqual([row["id"] for row in rows], [vid(2), vid(1)])
+
+
+class FilesTest(unittest.TestCase):
+    def test_the_files_in_the_repository_are_ready(self):
+        self.assertEqual(radar.problems(radar.load(ROOT / radar.PATTERNS)), [])
+        self.assertGreater(len(radar.load(ROOT / radar.SETTINGS)["names"]), 5)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,81 @@
+name: Video radar
+
+# Every video of the listed YouTubers and the daily search for small channels with a breakout video
+# (morning_feed/radar.py). Separate from the morning update: it collects no X posts and doesn't rebuild
+# the page. The Opportunities view reads opportunities.json from the branch video-data when it is opened.
+on:
+  schedule:
+    # GitHub drops or delays many scheduled starts, so there are more than needed; a start that finds
+    # a search from the last 14 hours does nothing.
+    - cron: "41 16-23 * * *"
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Morning feed"]
+    types: [completed]
+  push:
+    branches: [main, claude/project-thread-jomx1e]
+    paths:
+      - "patterns.json"
+      - "radar.json"
+      - "youtube.json"
+      - "morning_feed/radar.py"
+      - ".github/workflows/radar.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-radar
+  cancel-in-progress: false
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+      EVENT: ${{ github.event_name }}
+      BEFORE: ${{ github.event.before }}
+    steps:
+      - name: Get the code
+        run: git clone --quiet --depth 30 --branch "$GITHUB_REF_NAME" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+
+      - name: Run its tests
+        if: github.event_name != 'schedule'
+        run: python3 -m unittest tests.test_radar
+
+      - name: Bring back what is known
+        run: |
+          mkdir -p data
+          if git ls-remote --exit-code --heads origin video-data > /dev/null; then
+            git fetch --quiet --depth 1 origin video-data
+            git show FETCH_HEAD:state.json > data/state.json
+          fi
+
+      - name: Look, or only file again
+        run: |
+          MODE=run
+          if [ -s data/state.json ]; then
+            if [ "$EVENT" = push ]; then
+              CHANGED="$(git diff --name-only "$BEFORE" HEAD 2>/dev/null || echo unknown)"
+              echo "$CHANGED"
+              # New filing only needs the join; everything else a new look.
+              if ! echo "$CHANGED" | grep -qvE '^(patterns\.json|docs/|tests/|video_topics\.json|morning_feed/template|morning_feed/newpage)'; then MODE=join; fi
+            elif [ "$EVENT" != workflow_dispatch ]; then
+              AGE="$(python3 -c 'import json,datetime as d; s=json.load(open("data/state.json")); at=(s.get("status") or {}).get("at") or "2000-01-01T00:00:00Z"; print(int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(at.replace("Z","+00:00"))).total_seconds()//3600))')"
+              if [ "$AGE" -lt 14 ]; then echo "The last search was $AGE hours ago."; exit 0; fi
+            fi
+          fi
+          python3 -m morning_feed.radar "$MODE" --data data --out out
+
+      - name: Save
+        run: |
+          if [ ! -s out/opportunities.json ]; then exit 0; fi
+          cd out
+          git init --quiet --initial-branch video-data
+          git config user.name "morning-feed"
+          git config user.email "morning-feed@users.noreply.github.com"
+          git add state.json opportunities.json
+          git commit --quiet --message "Videos looked at $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push --quiet --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" video-data

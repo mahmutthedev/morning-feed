@@ -53,6 +53,7 @@ VALUES = {
     "verdict": ("Verdict", "Which one to choose, and whether it is worth it"),
     "warning": ("Warning", "A mistake or a loss you can still avoid"),
     "news": ("Staying current", "What just changed and what to do about it"),
+    "fun": ("Fun", "A laugh or a surprise that people want to share"),
     "proof": ("Proof", "Somebody's real result, with the numbers"),
 }
 SKIP = "-"                 # patterns.json: a video that fits no topic worth repeating, or has nothing to do with this

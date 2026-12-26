@@ -2,7 +2,7 @@
 
 Opportunities, inside Videos (`index.html#topics`), answers one question: which video is worth making now? Two levels:
 
-1. **Value**: what a video fundamentally gives the viewer. A fixed list, `VALUES` in `morning_feed/radar.py`: transformation, opportunity, new power, shortcut, blueprint, insider access, clarity, verdict, warning, staying current, proof.
+1. **Value**: what a video fundamentally gives the viewer. A fixed list, `VALUES` in `morning_feed/radar.py`: transformation, opportunity, new power, shortcut, blueprint, insider access, clarity, verdict, warning, staying current, fun, proof.
 2. **Topic**: a title anybody can make again, with the changing part in brackets, such as "[AI model] makes insane 3D animations and motion graphics". These are the `patterns` in `patterns.json`.
 
 `morning_feed/radar.py` does the counting, once a day, in its own workflow (`radar.yml`, no X posts, no page build). It reads every video of the channels in `youtube.json`, and searches YouTube for small channels (under 100,000 subscribers) with a recent video at 10 times their usual views or more. "Usual" is the median of the 30 uploads nearest in time, without the video itself and without videos under a week old. Results go to the branch `video-data`, which the page reads when it is opened.

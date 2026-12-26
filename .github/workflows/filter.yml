@@ -15,6 +15,7 @@ on:
       - "people.json"
       # How the pages look only needs a rebuild as well.
       - "morning_feed/template*.html"
+      - "morning_feed/newpage.py"
   workflow_dispatch:
 
 permissions:

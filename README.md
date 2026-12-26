@@ -121,10 +121,14 @@ Tests: `python3 -m unittest discover -s tests`
 | `morning_feed/talks.py` | Interviews and talks, from `talks.json` and a search for each watched person |
 | `morning_feed/people.py` | Who people are, from `people.json` |
 | `morning_feed/curate.py` | The noise filter: applies `verdicts.json`, lists posts that need a verdict |
+| `morning_feed/repos.py` | The Repos tab: finds AI repositories, counts their stars, spots the ones blowing up |
 | `morning_feed/store.py` | The 14-day archive |
 | `morning_feed/site.py`, `template.html` | Build the page |
 | `morning_feed/__main__.py` | One run, start to finish |
 | `.github/workflows/morning.yml` | Schedule and publishing |
 | `.github/workflows/filter.yml` | Rebuild the page when `verdicts.json` changes |
+| `.github/workflows/repos.yml` | Checks the stars through the day, apart from the morning update |
+
+The Repos tab reads `repos.json` from the branch `repo-data` when the page is opened, so it is newer than the rest of the page. "Blowing up" means at least 100 stars a day and 4 times the usual day (the median of the past four weeks), or a repository under 14 days old with at least 150 stars a day; the rules are the constants at the top of `morning_feed/repos.py`. Star days follow Pacific time, as GitHub counts them.
 
 Built output is pushed to the `gh-pages` branch as a single fresh commit each run: `index.html`, `archive.json` and `youtube.json` (both read back on the next run) and `report.json`. Design notes are in [`docs/superpowers/specs`](docs/superpowers/specs).

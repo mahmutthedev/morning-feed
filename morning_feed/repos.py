@@ -22,6 +22,7 @@ import os
 import re
 import statistics
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -81,8 +82,16 @@ NEW_DAYS, NEW_STARS = 14, 150
 class GitHub:
     """GitHub's API, slow enough to stay inside its limits. Answers None for what isn't there."""
 
-    def __init__(self, token: Optional[str], pause: float = 0.05):
-        self.token, self.pause, self.remaining = token, pause, None
+    def __init__(self, token: Optional[str]):
+        self.token, self.remaining = token, None
+        self.lock, self.next = threading.Lock(), {}
+
+    def wait_turn(self, kind: str, gap: float) -> None:
+        """Keeps requests of one kind this many seconds apart, over all threads."""
+        with self.lock:
+            turn = max(time.monotonic(), self.next.get(kind, 0.0))
+            self.next[kind] = turn + gap
+        time.sleep(max(0.0, turn - time.monotonic()))
 
     def ask(self, path: str, params: Optional[dict] = None, body: Optional[dict] = None):
         url = API + path + ("?" + urllib.parse.urlencode(params) if params else "")
@@ -91,7 +100,7 @@ class GitHub:
             headers["Authorization"] = "Bearer " + self.token
         data = json.dumps(body).encode() if body is not None else None
         for attempt in range(3):
-            time.sleep(self.pause)
+            self.wait_turn("any", 0.075)   # GitHub slows down whoever asks more than 900 times a minute
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers), timeout=30) as answer:
                     if answer.headers.get("X-RateLimit-Resource") == "core":
@@ -110,7 +119,7 @@ class GitHub:
                 time.sleep(3)
 
     def search(self, query: str, page: int = 1) -> List[str]:
-        time.sleep(2.1 if self.pause else 0)   # 30 searches a minute
+        self.wait_turn("search", 2.1)   # 30 searches a minute
         found = self.ask("/search/repositories", {"q": query, "sort": "stars", "order": "desc", "per_page": 100, "page": page})
         return [row["full_name"] for row in (found or {}).get("items") or []]
 

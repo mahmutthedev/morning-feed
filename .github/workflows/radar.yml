@@ -19,6 +19,7 @@ on:
       - "radar.json"
       - "youtube.json"
       - "morning_feed/radar.py"
+      - "tests/test_radar.py"
       - ".github/workflows/radar.yml"
 
 permissions:

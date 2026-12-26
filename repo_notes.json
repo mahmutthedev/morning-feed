@@ -10,6 +10,7 @@
  "BitterSecurity/Decepticon": "An AI agent for security teams that attacks a system on its own, the way a real attacker would, to find its weak spots.",
  "Bndrwe/bob": "A small 3D engine for AI agents. You say what you want, and the agent writes a script, fixes its mistakes and hands you a model, picture or video.",
  "Comfy-Org/ComfyUI": "The main tool for making AI images, video, 3D and audio on your own computer, by connecting steps on a canvas.",
+ "ComputerUseAgent/AutoCua": "A team of AI agents that uses your computer, browser and phone for you: it clicks through apps, browses the web and writes code on a separate screen, and asks you only for steps it can't do.",
  "ConnorAILaurent/PawMuse": "A 3D pet that lives in the corner of your desktop. It follows your mouse, reads you a morning and evening briefing and can live with friends' pets.",
  "D4Vinci/Scrapling": "A Python tool for collecting data from websites, from one page to a whole site, including pages that try to block scrapers.",
  "DietrichGebert/ponytail": "A skill that makes your coding agent write as little code as possible. Its own tests show about half the code and a quarter less cost.",

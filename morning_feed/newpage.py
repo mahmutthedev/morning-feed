@@ -1,7 +1,7 @@
 """The tabs Today and What to make: a second page, new.html, next to the original one.
 
 The original page is built first and stays exactly as it was. This module then writes new.html and
-adds the tabs "Today | What to make | Posts | Videos" to the original, between <!--new-tab--> markers. Anything that
+adds the tabs "Today | What to make | Posts | Videos | Repos" to the original, between <!--new-tab--> markers. Anything that
 goes wrong here is logged and leaves the original page untouched. To switch it all off, set
 "new_page": false in settings.json.
 
@@ -41,7 +41,7 @@ HEAD = OPEN + """<style>
 </style><script>(function () {
   if (!/^#(posts|videos|talks|topics|articles)$/.test(location.hash)) { location.replace("new.html" + location.hash); }
 })();</script>""" + CLOSE
-SWITCH = OPEN + """<nav class="which" aria-label="Pages"><div><a href="new.html#today">Today</a><a href="new.html#make">What to make</a><a href="index.html#posts">Posts</a><a href="index.html#videos">Videos</a></div></nav>""" + CLOSE
+SWITCH = OPEN + """<nav class="which" aria-label="Pages"><div><a href="new.html#today">Today</a><a href="new.html#make">What to make</a><a href="index.html#posts">Posts</a><a href="index.html#videos">Videos</a><a href="new.html#repos">Repos</a></div></nav>""" + CLOSE
 
 YOUNG_DAYS = 7        # a younger video is still collecting views, so a low score says nothing yet
 USUAL_DAYS = 60       # older videos no longer say what is usual for the channel

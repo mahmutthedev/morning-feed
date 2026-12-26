@@ -62,9 +62,10 @@ JUNK = re.compile(
     r"free[- ]api[- ]keys?|account generator|unlocker", re.I)
 
 MAX_TRACKED = 2500
-SWEEP_HOURS = 6          # how often the biggest repositories under each topic are looked up again
+SEARCHES_PER_RUN = 10    # each run repeats this many of the wide searches, taking turns; the first run does all
+PASSED_DAYS = 5          # how long a repository that isn't about AI is not looked at again
 HISTORY_HOURS = 20       # star history older than this is fetched again even when nothing moved
-MAX_HISTORY = 700        # star histories fetched in one run (GitHub allows 5,000 requests an hour)
+MAX_HISTORY = 2600       # star histories fetched in one run (GitHub allows 5,000 requests an hour)
 SNAPSHOT_HOURS = 80
 KEEP_DAYS = 75
 PAGE_DAYS = 60
@@ -80,7 +81,7 @@ NEW_DAYS, NEW_STARS = 14, 150
 class GitHub:
     """GitHub's API, slow enough to stay inside its limits. Answers None for what isn't there."""
 
-    def __init__(self, token: Optional[str], pause: float = 0.08):
+    def __init__(self, token: Optional[str], pause: float = 0.05):
         self.token, self.pause, self.remaining = token, pause, None
 
     def ask(self, path: str, params: Optional[dict] = None, body: Optional[dict] = None):
@@ -155,7 +156,15 @@ def hacker_news(fetch: Callable[[str], str], now: datetime) -> Dict[str, dict]:
     return found
 
 
-def discover(github, fetch: Callable[[str], str], now: datetime, sweep: bool, log: Callable = print) -> Tuple[List[str], dict, dict, List[str]]:
+def wide_searches(now: datetime) -> List[str]:
+    """The biggest repositories under each AI topic, for those that are popular but not new."""
+    lately = (now - timedelta(days=365)).strftime("%Y-%m-%d")
+    return (["topic:%s stars:>300" % topic for topic in TOPICS]
+            + ["topic:%s stars:300..4000 created:>%s" % (topic, lately) for topic in TOPICS[:12]]
+            + ["%s in:name,description stars:>1000" % word for word in ("LLM", '"AI agent"', "Claude", "MCP")])
+
+
+def discover(github, fetch: Callable[[str], str], now: datetime, wide: List[str], log: Callable = print) -> Tuple[List[str], dict, dict, List[str]]:
     """Names of repositories to look at, who is on Trending, who is on Hacker News, and what didn't load."""
     names, trending, failed = [], {}, []
 
@@ -172,10 +181,7 @@ def discover(github, fetch: Callable[[str], str], now: datetime, sweep: bool, lo
 
     searches = [("created:>%s stars:>40" % day(3), 1), ("created:>%s stars:>80" % day(10), 1), ("created:>%s stars:>80" % day(10), 2),
                 ("created:>%s stars:>300" % day(45), 1), ("created:>%s stars:>300" % day(45), 2)]
-    if sweep:
-        searches += [("topic:%s stars:>300" % topic, 1) for topic in TOPICS]
-        searches += [("topic:%s stars:300..4000 created:>%s" % (topic, day(365)), 1) for topic in TOPICS[:12]]
-        searches += [("%s in:name,description stars:>1000" % word, 1) for word in ("LLM", "AI agent", "Claude", "MCP")]
+    searches += [(query, 1) for query in wide]
     for query, page in searches:
         names += attempt("GitHub search (%s)" % query, lambda: github.search(query, page)) or []
     for since in ("daily", "weekly"):
@@ -198,19 +204,23 @@ FIELDS = ("nameWithOwner description stargazerCount forkCount createdAt pushedAt
 
 
 def look_up(github, names: List[str], log: Callable = print) -> Dict[str, Optional[dict]]:
-    """Today's facts of many repositories, 80 per question. None means GitHub no longer has it."""
+    """Today's facts of many repositories, 50 per question. None means GitHub no longer has it."""
     found: Dict[str, Optional[dict]] = {}
-    for start in range(0, len(names), 80):
-        batch = names[start:start + 80]
+
+    def ask(batch):
         parts = []
         for index, name in enumerate(batch):
             owner, repo = name.split("/", 1)
             parts.append("r%d: repository(owner: %s, name: %s) { %s }" % (index, json.dumps(owner), json.dumps(repo), FIELDS))
         try:
-            answer = github.ask("/graphql", body={"query": "{ %s }" % " ".join(parts)}) or {}
+            return batch, github.ask("/graphql", body={"query": "{ %s }" % " ".join(parts)}) or {}
         except Exception as error:
             log("warning: %d repositories could not be looked up: %s" % (len(batch), error))
-            continue
+            return batch, {}
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        answers = list(pool.map(ask, [names[start:start + 50] for start in range(0, len(names), 50)]))
+    for batch, answer in answers:
         rows, gone = answer.get("data") or {}, {
             error["path"][0] for error in answer.get("errors") or [] if error.get("type") == "NOT_FOUND" and error.get("path")}
         for index, name in enumerate(batch):
@@ -365,7 +375,8 @@ def history_due(repo: dict, now: float) -> float:
     """How much a repository needs a new star history: 0 for not at all."""
     history = repo.get("history")
     if not history:
-        return 1e9 + repo["stars"]
+        age = max(2.0, (now - parse_date(repo["created"]).timestamp()) / DAY)
+        return 1e9 + 1e4 * repo["stars"] / age   # the fastest growing first
     moved = repo["stars"] - history["stars"]
     old = (now - history["at"]) / HOUR
     if old < 0.9:
@@ -375,24 +386,31 @@ def history_due(repo: dict, now: float) -> float:
     return old if old >= HISTORY_HOURS else 0
 
 
-def update(state: dict, github, fetch: Callable[[str], str], when: datetime, log: Callable = print, workers: int = 5) -> dict:
+def update(state: dict, github, fetch: Callable[[str], str], when: datetime, log: Callable = print, workers: int = 8) -> dict:
     """Brings the state up to date and returns what the page shows."""
     now = when.timestamp()
     repos: Dict[str, dict] = state.setdefault("repos", {})
-    sweep = now - state.get("swept", 0) >= SWEEP_HOURS * HOUR
-    names, trending, mentions, failed = discover(github, fetch, when, sweep, log)
-    known = {name.lower(): name for name in repos}
+    clock = time.monotonic()
+    wide = wide_searches(when)
+    turn = state.get("turn", 0) % len(wide)
+    state["turn"] = turn + SEARCHES_PER_RUN if repos else 0
+    if repos:
+        wide = (wide + wide)[turn:turn + SEARCHES_PER_RUN]
+    names, trending, mentions, failed = discover(github, fetch, when, wide, log)
+    log("%d repositories found in %d s" % (len(names), time.monotonic() - clock))
+    passed = state["passed"] = {name: moment for name, moment in (state.get("passed") or {}).items() if now - moment < PASSED_DAYS * DAY}
+    known = {name.lower() for name in repos} | set(passed)
     wanted = list(repos) + [name for name in names if name.lower() not in known]
     facts = look_up(github, wanted, log)
     if wanted and not any(facts.values()):
         raise RuntimeError("GitHub answered for none of the repositories")
-    if sweep and not any(label.startswith("GitHub search") for label in failed):
-        state["swept"] = now
+    log("%d looked up after %d s" % (len(facts), time.monotonic() - clock))
 
     renamed = {}
     for asked, fact in facts.items():
         old = repos.pop(asked, None)
         if not fact or fact["fork"] or fact["archived"] or not is_ai(fact):
+            passed[asked.lower()] = int(now)
             continue
         repo = repos.get(fact["name"]) or old or {"found": now, "counts": []}
         repo.update(fact)
@@ -422,6 +440,7 @@ def update(state: dict, github, fetch: Callable[[str], str], when: datetime, log
             oldest = (star_day(now) - timedelta(days=KEEP_DAYS)).isoformat()
             repos[name]["history"] = {"at": int(now), "stars": repos[name]["stars"],
                                       "days": {day: count for day, count in days.items() if oldest <= day <= star_day(now).isoformat()}}
+    log("%d star histories after %d s" % (len(due[:room]) - missed, time.monotonic() - clock))
     if missed:
         log("warning: %d star histories did not load (%s)" % (missed, reason))
     if missed > 20 and missed > len(due[:room]) / 2:

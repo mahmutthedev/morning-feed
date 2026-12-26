@@ -17,6 +17,6 @@ jobs:
           gh api "repos/anthropics/claude-code/stargazers/history?per_page=2"; echo
           time python3 -m morning_feed.repos --data out --out out
           sleep 5
-          time python3 -m morning_feed.repos --data out --out out | head -5
+          time python3 -m morning_feed.repos --data out --out out | head -9
           ls -l out; gh api rate_limit -q '.resources|{core,graphql}'
           echo BEGIN; gzip -9 < out/repos.json | base64 -w 4000; echo END

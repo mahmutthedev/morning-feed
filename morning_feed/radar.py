@@ -9,13 +9,17 @@ video-data, and the Opportunities view in Videos reads opportunities.json from t
    (YouTube's own suggestions), and with the titles of videos found lately. Every channel that turns up with a well
    watched recent video is opened, and a video counts as a breakout when the channel is small and the video has at least
    ten times the channel's usual views.
-3. Joins both with patterns.json, where Claude files each video under a reusable topic and what it gives the viewer
+3. Looks for similar videos of every outlier, whatever those got, and reads further back on the outlier's own channel, so
+   the page can say whether it can be repeated (evidence.py).
+4. Reads the most popular comments of the outliers and keeps what people ask for (comments.py, demand.json).
+5. Joins it all with patterns.json, where Claude files each video under a reusable topic and what it gives the viewer
    (docs/video-topics.md).
 
     python3 -m morning_feed.radar run  --data data --out out     # collect, then join
     python3 -m morning_feed.radar join --data data --out out     # only join again after patterns.json changed
     python3 -m morning_feed.radar pending DATA_FOLDER            # what still has to be filed
-    python3 -m morning_feed.radar check [DATA_FOLDER]            # run before committing patterns.json
+    python3 -m morning_feed.radar asked   DATA_FOLDER            # comments that still have to be sorted into demand.json
+    python3 -m morning_feed.radar check [DATA_FOLDER]            # run before committing patterns.json or demand.json
 """
 
 from __future__ import annotations
@@ -34,7 +38,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 from urllib.parse import quote_plus
 
-from . import talks, youtube
+from . import comments, evidence, talks, youtube
 from .config import parse_channels
 from .dates import iso, parse_date, utc_now
 from .discover import _english
@@ -72,6 +76,14 @@ NEAREST = 30               # uploads that say what is usual around a video
 YOUNG_DAYS = 7             # younger videos still collect views, so they don't say what is usual
 MAX_PAGES = 60
 MAX_CHANNELS = 1200        # channel pages opened per run for the search
+MAX_COMPARED = 150         # outliers per run whose similar videos are looked up
+COMPARE_AGAIN = 14         # days
+COMPARE_SECONDS = 22 * 60
+LOOKALIKES = 8             # channels opened per outlier
+OLDER_PAGES = 3            # of 30 videos, read further back on an outlier's own channel
+KEPT_VIDEOS = 130          # per channel nobody listed
+OUTLIER = 3                # from this multiple on a listed channel's video is compared as well
+OUTLIER_DAYS = 180
 CHANNEL_DAYS = {"big": 21, "small": 2}   # when a channel is opened again
 SUGGESTIONS = 6            # per name
 LEARNED = 40
@@ -79,6 +91,7 @@ MAX_SECONDS = 25 * 60
 LATELY = ((30, 1.0), (90, 0.6), (180, 0.3))   # how much a win still counts after so many days
 WORTH_FILING = 2           # a listed channel's older video is only worth a look by hand from this multiple on
 FILTERS = {"month": "EgQIBBAB", "month, most watched": "CAMSBAgEEAE%3D", "week": "EgQIAxAB"}
+THIS_YEAR = "EgQIBRAB"
 ABOUT_AI = re.compile(r"\b(ai|a\.i\.|agi|llms?|agents?|agentic|claude|anthropic|opus|sonnet|fable|chatgpt|gpt|openai|codex|sora|gemini|"
                       r"notebooklm|nano banana|veo|google flow|grok ?bot|grok|kling|seedance|higgsfield|muse|magi|runway|midjourney|eleven ?labs|"
                       r"n8n|make\.com|zapier|automat\w*|vibe cod\w*|cursor|lovable|replit|prompts?|jarvis|mcp|deepseek|qwen|kimi|"
@@ -120,7 +133,7 @@ def _next_page(node, inside: bool = False) -> Optional[str]:
     return next((token for token in found if token), None)
 
 
-def all_videos(handle: str, fetch: Callable, post: Callable, now: datetime, pause: float = 0.0) -> dict:
+def all_videos(handle: str, fetch: Callable, post: Callable, now: datetime, pause: float = 0.0, pages: int = MAX_PAGES) -> dict:
     """The channel with every video on its Videos tab, newest first. "complete" is false when a later page failed."""
     data = fetch("https://www.youtube.com/@%s/videos" % handle)
     channel = youtube.parse_channel_page(data, now)
@@ -128,7 +141,7 @@ def all_videos(handle: str, fetch: Callable, post: Callable, now: datetime, paus
     version = re.search(r'"INNERTUBE_CLIENT_VERSION":"([^"]+)"', text)
     token = _next_page(youtube.initial_data(data, "the channel page").get("contents")) if version else None
     videos, seen, channel["complete"] = channel["videos"], {video["id"] for video in channel["videos"]}, True
-    for _ in range(MAX_PAGES):
+    for _ in range(pages):
         if not token:
             break
         if pause:
@@ -269,6 +282,106 @@ def breakouts_of(channel: dict, now: datetime) -> List[dict]:
             and (_age(video, now) is not None and _age(video, now) <= RECENT_DAYS) and on_topic(video["title"])]
 
 
+_ROW = ("id", "title", "views", "published", "usual", "times")
+
+
+def videos_of(handle: str, known: dict) -> List[dict]:
+    """The videos kept of a channel nobody listed."""
+    return [dict({key: value for key, value in zip(_ROW, row) if value is not None}, handle=known.get("handle") or handle) for row in known.get("videos") or []]
+
+
+def remember(channels: Dict[str, dict], handle: str, channel: dict, now: datetime, via: Tuple[str, ...] = (), deep: bool = False) -> dict:
+    """Keeps a channel's videos with their multiples. "via" are the videos that led here: they say nothing about the ordinary ones."""
+    old = channels.get(handle.lower()) or {}
+    dates = {row["id"]: row.get("published") for row in videos_of(handle, old)}
+    have = {video["id"] for video in channel["videos"]}
+    videos = [dict(video, published=dates.get(video["id"]) or video.get("published")) for video in channel["videos"]]
+    videos += [row for row in videos_of(handle, old) if row["id"] not in have]
+    row = {"at": iso(now), "handle": handle, "name": channel.get("name") or handle, "subscribers": channel["subscribers"],
+           "via": list(dict.fromkeys((old.get("via") or []) + list(via)))[-40:],
+           "videos": [[video.get(key) for key in _ROW] for video in rate(videos[:KEPT_VIDEOS], now)]}
+    if deep or old.get("deep"):
+        row["deep"] = iso(now) if deep else old["deep"]
+    channels[handle.lower()] = row
+    return row
+
+
+def _fatal(error: Exception) -> bool:
+    """Whether YouTube itself refuses, and not just this channel."""
+    return "video list" not in str(error) and "HTTP 404" not in str(error)
+
+
+def compare(state: dict, outliers: List[dict], listed: set, fetch: Callable, post: Callable, now: datetime,
+            pause: float = 0.0, log: Callable = print, clock: Callable = time.monotonic) -> dict:
+    """For each outlier (the most important first): searches this year's videos on the same idea and opens the channels behind
+    them, however few people watched, and reads further back on the outlier's own channel."""
+    start, checked, channels = clock(), state.setdefault("checked", {}), state.setdefault("channels", {})
+    titles = evidence.Titles([row["title"] for row in outliers] + [row[1] for known in channels.values() for row in known.get("videos") or []])
+    done, opened, refused = 0, 0, 0
+
+    def late():
+        return refused >= 5 or clock() - start > COMPARE_SECONDS
+
+    def age(when):
+        return _age({"published": when}, now) if when else 999
+    for hit in sorted((row for row in outliers if age(checked.get(row["id"])) >= COMPARE_AGAIN), key=lambda row: row["id"] in checked)[:MAX_COMPARED]:
+        if late():
+            break
+        if pause:
+            time.sleep(pause)
+        try:
+            rows = talks.parse_search(fetch("https://www.youtube.com/results?search_query=%s&sp=%s" % (quote_plus(essence(hit["title"])), THIS_YEAR)), now)
+            refused = 0
+        except youtube.YouTubeError as error:
+            refused += 1
+            log("warning: like \"%s\": %s" % (hit["title"], error))
+            continue
+        near: Dict[str, List[str]] = {}
+        for video in rows:
+            if video["handle"] and video["handle"].lower() not in listed and video["handle"] != hit["handle"] and video["length"] >= MIN_SECONDS \
+                    and titles.closeness(hit["title"], video["title"]) >= evidence.CLOSE:
+                near.setdefault(video["handle"], []).append(video["id"])
+        wanted = [(handle, ids, 0) for handle, ids in list(near.items())[:LOOKALIKES]]
+        if hit["handle"].lower() not in listed:
+            wanted.append((hit["handle"], [hit["id"]], OLDER_PAGES - 1))
+        for handle, ids, older in wanted:
+            known = channels.get(handle.lower()) or {}
+            have = {row[0] for row in known.get("videos") or []}
+            if (age(known.get("deep")) < COMPARE_AGAIN) if older else have and (set(ids) <= have or age(known["at"]) < 1):
+                known["via"] = list(dict.fromkeys((known.get("via") or []) + ids))[-40:]
+                continue
+            if late():
+                break
+            if pause:
+                time.sleep(pause)
+            try:
+                channel = all_videos(handle, fetch, post, now, pause, older)
+                refused = 0
+            except youtube.YouTubeError as error:
+                refused += _fatal(error)
+                log("warning: @%s: %s" % (handle, error))
+                continue
+            opened += 1
+            remember(channels, handle, channel, now, tuple(ids), bool(older))
+        else:
+            done += 1
+            checked[hit["id"]] = iso(now)
+    keep = {row["id"] for row in outliers}
+    state["checked"] = {ref: when for ref, when in checked.items() if ref in keep}
+    waiting = len(keep) - len(state["checked"])
+    log("%d outliers compared, %d channels opened, %d still to compare, %d s" % (done, opened, waiting, clock() - start))
+    return {"compared": done, "opened": opened, "to_compare": waiting}
+
+
+def outliers_of(patterns: dict, listed: List[dict], breakouts: List[dict], now: datetime, days: int = OUTLIER_DAYS) -> List[dict]:
+    """The videos worth a closer look: the newest finds first, then by multiple."""
+    filed, out_of = patterns.get("videos") or {}, {handle.lower() for handle in patterns.get("skip_channels") or {}}
+    rows = [row for row in breakouts if row["handle"].lower() not in out_of]
+    rows += [dict(video, handle=channel["handle"]) for channel in listed for video in channel["videos"] if video.get("times", 0) >= OUTLIER]
+    fresh = [row for row in {row["id"]: row for row in rows}.values() if filed.get(row["id"]) != SKIP and (_age(row, now) or 999) <= days]
+    return sorted(fresh, key=lambda row: ((_age({"published": row.get("found")}, now) if row.get("found") else 9) > 2, -row["times"]))
+
+
 def search(state: dict, queries: List[Tuple[str, str]], listed: set, fetch: Callable, now: datetime, pause: float = 0.0,
            log: Callable = print, clock: Callable = time.monotonic) -> dict:
     """Runs the searches, opens the channels behind the well watched videos, and keeps the breakouts in state."""
@@ -293,7 +406,8 @@ def search(state: dict, queries: List[Tuple[str, str]], listed: set, fetch: Call
                 lengths[video["id"]] = video["length"]
                 if video["handle"] and video["handle"].lower() not in listed and video["views"] >= MIN_VIEWS \
                         and video["length"] >= MIN_SECONDS and on_topic(video["title"]):
-                    owner = owners.setdefault(video["handle"], {"views": 0, "phrases": []})
+                    owner = owners.setdefault(video["handle"], {"views": 0, "phrases": [], "ids": []})
+                    owner["ids"].append(video["id"])
                     owner["views"] = max(owner["views"], video["views"])
                     if phrase not in owner["phrases"]:
                         owner["phrases"].append(phrase)
@@ -305,7 +419,7 @@ def search(state: dict, queries: List[Tuple[str, str]], listed: set, fetch: Call
 
     def waits(handle):
         last = known.get(handle.lower())
-        return last and handle in owners and (_age({"published": last["at"]}, now) or 0) < CHANNEL_DAYS["big" if (last.get("subscribers") or 0) > SMALL else "small"]
+        return last and last.get("videos") and handle in owners and (_age({"published": last["at"]}, now) or 0) < CHANNEL_DAYS["big" if (last.get("subscribers") or 0) > SMALL else "small"]
     wanted = [handle for handle in due if not waits(handle)]
     opened, new, refused = 0, 0, 0
     for handle in wanted[:MAX_CHANNELS]:
@@ -317,11 +431,11 @@ def search(state: dict, queries: List[Tuple[str, str]], listed: set, fetch: Call
             channel = youtube.parse_channel_page(fetch("https://www.youtube.com/@%s/videos" % quote_plus(handle)), now)
             refused = 0
         except youtube.YouTubeError as error:
-            refused += "video list" not in str(error) and "HTTP 404" not in str(error)
+            refused += _fatal(error)
             log("warning: @%s: %s" % (handle, error))
             continue
         opened += 1
-        known[handle.lower()] = {"at": iso(now), "subscribers": channel["subscribers"]}
+        remember(known, handle, channel, now, tuple(due[handle].get("ids") or ()))
         for video in breakouts_of(channel, now):
             if lengths.get(video["id"]) and lengths[video["id"]] < MIN_SECONDS:
                 continue
@@ -378,8 +492,10 @@ def topic_of(patterns: dict) -> Callable:
     return topic
 
 
-def join(patterns: dict, channels: List[dict], breakouts: List[dict], status: dict, now: datetime) -> dict:
-    """What the page shows."""
+def join(patterns: dict, channels: List[dict], breakouts: List[dict], status: dict, now: datetime,
+         state: Optional[dict] = None, demand: Optional[dict] = None) -> dict:
+    """What the page shows. state brings the channels read for comparison and the comments, demand what was asked in them."""
+    state = state or {}
     out_of = {handle.lower() for handle in patterns.get("skip_channels") or {}}
     breakouts = [row for row in breakouts if row["handle"].lower() not in out_of]
     filed, topic, known = patterns.get("videos") or {}, topic_of(patterns), {row["id"]: row for row in patterns.get("patterns") or [] if row.get("value") in VALUES}
@@ -390,8 +506,16 @@ def join(patterns: dict, channels: List[dict], breakouts: List[dict], status: di
     for row in breakouts:
         if filed.get(row["id"]) != SKIP and row["id"] not in videos:
             videos[row["id"]] = dict({key: row[key] for key in ("id", "title", "views", "usual", "times", "published", "found", "handle") if row.get(key) is not None}, small=True)
+    pool = {handle: videos_of(handle, known) for handle, known in (state.get("channels") or {}).items() if known.get("videos") and handle not in out_of}
+    pool.update({channel["handle"].lower(): [dict(video, handle=channel["handle"]) for video in channel["videos"]] for channel in channels})
+    broad = {row["id"] for row in patterns.get("patterns") or [] if row.get("broad")}
+    hits = [dict(row) for row in outliers_of(patterns, channels, breakouts, now)] if pool else []
+    checks = evidence.check(hits, pool, topic, broad, now) if hits else {}
+    rates = evidence.rates(pool, topic, {ref for known in (state.get("channels") or {}).values() for ref in known.get("via") or []}, now) if pool else {"all": None, "topics": {}}
     groups: Dict[str, List[dict]] = {}
     for ref, row in videos.items():
+        if ref in checks:
+            row["check"] = checks[ref]
         name = topic(ref, row["title"])
         if name:
             row["pattern"] = name
@@ -406,6 +530,7 @@ def join(patterns: dict, channels: List[dict], breakouts: List[dict], status: di
                         small=sum(1 for row in rows if row.get("small")), of=len(settled), beat=sum(1 for row in settled if row["times"] > 1),
                         typical=round(statistics.median(row["times"] for row in settled), 1) if len(settled) >= 3 else None,
                         best=rated and max(row["times"] for row in rated) or None,
+                        rate=rates["topics"].get(ref),
                         last=max((row["published"] for row in rows if row.get("published")), default=None)))
     out.sort(key=lambda row: -row["strength"])
     people = {row["handle"]: {key: row.get(key) for key in ("name", "avatar", "subscribers", "usual")} for row in channels}
@@ -414,7 +539,13 @@ def join(patterns: dict, channels: List[dict], breakouts: List[dict], status: di
     for row in breakouts:
         if row["id"] in videos:
             people.setdefault(row["handle"], {"name": row["channel"], "avatar": row.get("avatar"), "subscribers": row.get("subscribers")})
-    return {"updated": status.get("at") or iso(now), "status": status, "values": [{"id": key, "name": name, "about": about} for key, (name, about) in VALUES.items()],
+    names = {known.get("handle") or handle: known for handle, known in (state.get("channels") or {}).items()}
+    for row in videos.values():   # the creators of the similar videos shown as examples
+        for example in (row.get("check") or {}).get("others", {}).get("rows", []):
+            if example[3] in names:
+                people.setdefault(example[3], {"name": names[example[3]].get("name"), "subscribers": names[example[3]].get("subscribers")})
+    return {"rate": rates["all"], "asks": comments.demand(demand or {}, state.get("asked") or [], list(videos.values())),
+            "updated": status.get("at") or iso(now), "status": status, "values": [{"id": key, "name": name, "about": about} for key, (name, about) in VALUES.items()],
             "patterns": out, "channels": people, "videos": sorted(({key: value for key, value in row.items()} for row in videos.values()), key=lambda row: row.get("published") or "", reverse=True)}
 
 
@@ -473,21 +604,27 @@ def _keep_trying(fetch: Callable) -> Callable:
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(prog="python3 -m morning_feed.radar")
-    parser.add_argument("command", choices=("run", "channels", "join", "pending", "check"))
+    parser.add_argument("command", choices=("run", "channels", "join", "pending", "asked", "check"))
     parser.add_argument("folder", nargs="?", help="for pending and check: the folder with state.json")
     parser.add_argument("--data", default="data", help="folder with the last run's state.json")
     parser.add_argument("--out", default="out", help="folder to write state.json and opportunities.json to")
     args = parser.parse_args(argv)
     root, now = Path("."), utc_now()
     patterns = load(root / PATTERNS)
-    if args.command in ("pending", "check"):
+    if args.command in ("pending", "asked", "check"):
         state = load(Path(args.folder or args.data) / "state.json")
         rows = pending(patterns, state.get("listed") or [], state.get("breakouts") or [], now)
         if args.command == "pending":
             print("\n".join(json.dumps(row, ensure_ascii=False) for row in rows))
             return 0
-        found = problems(patterns)
-        print("\n".join(found) if found else "ready: %d topics, %d videos filed, %d waiting" % (len(patterns["patterns"]), len(patterns["videos"]), len(rows)))
+        demand = load(root / comments.FILE)
+        waiting = comments.waiting(demand, state.get("asked") or [])
+        if args.command == "asked":
+            print("\n".join(json.dumps(row, ensure_ascii=False) for row in waiting))
+            return 0
+        found = problems(patterns) + comments.problems(demand, {row.get("id") for row in patterns.get("patterns") or []})
+        print("\n".join(found) if found else "ready: %d topics, %d videos filed, %d waiting; %d asks, %d comments waiting" % (
+            len(patterns["patterns"]), len(patterns["videos"]), len(rows), len(demand["asks"]), len(waiting)))
         return 1 if found else 0
 
     state = load(Path(args.data) / "state.json")
@@ -497,11 +634,23 @@ def main(argv: Optional[List[str]] = None) -> int:
         state["listed"] = read_channels(handles, state.get("listed") or [], fetch, post_json, now, 0.2)
         if args.command == "run":
             queries = plan(patterns, load(root / SETTINGS), state.get("breakouts") or [], youtube.fetch_page, now)
-            state["status"] = dict(search(state, queries, {row["handle"].lower() for row in handles}, fetch, now, 0.1), at=iso(now))
+            names = {row["handle"].lower() for row in handles}
+            status = search(state, queries, names, fetch, now, 0.1)
+            hits = outliers_of(patterns, state["listed"], state["breakouts"], now)
+            status.update(compare(state, hits, names, fetch, post_json, now, 0.1))
+            recent = [row for row in hits if (_age(row, now) or 999) <= comments.MAX_AGE_DAYS]
+            recent += [dict(video, handle=row["handle"]) for row in state["listed"] for video in row["videos"]
+                       if (_age(video, now) or 999) <= RECENT_DAYS / 3 and video["id"] not in {hit["id"] for hit in recent}]
+            try:
+                client = comments.client_of(fetch("https://www.youtube.com/@%s/videos" % handles[0]["handle"]))
+                status["comments"] = comments.collect(state, recent, post_json, client, now, 0.1)
+            except youtube.YouTubeError as error:
+                print("warning: no comments read (%s)" % error)
+            state["status"] = dict(status, at=iso(now))
     if not state.get("listed"):
         print("Nothing collected yet.")
         return 1
-    page = join(patterns, state["listed"], state.get("breakouts") or [], state.get("status") or {}, now)
+    page = join(patterns, state["listed"], state.get("breakouts") or [], state.get("status") or {}, now, state, load(root / comments.FILE))
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for name, value in (("state.json", state), ("opportunities.json", page)):

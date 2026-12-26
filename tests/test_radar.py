@@ -155,6 +155,51 @@ class SearchTest(unittest.TestCase):
         self.assertEqual([phrase for phrase, _ in rows], ["claude 3d", "ai ads", "Codex", "codex tutorial", "Pixar Film Claude"])
 
 
+class CompareTest(unittest.TestCase):
+    """Similar videos by other creators, whatever they got."""
+    HIT = {"id": vid(1), "title": "Claude makes 3D films in Blender", "views": 90000, "usual": 1000, "times": 90.0, "published": iso(NOW - timedelta(days=10)), "handle": "small"}
+
+    def look(self, state, results, page, fetch=None):
+        opened = []
+
+        def load(url):
+            if "results?" in url:
+                return html({"contents": results})
+            opened.append(url.split("@")[1].split("/")[0])
+            return page
+        radar.compare(state, [dict(self.HIT)], set(), fetch or load, lambda url, body: {}, NOW, log=lambda text: None)
+        return opened
+
+    def test_opens_channels_with_a_similar_video_even_when_hardly_anyone_watched(self):
+        state = {}
+        opened = self.look(state, [card(20, 90, 30, "How Claude Makes 3D Films in Blender", "flop"), card(21, 900000, 30, "Claude news today", "other")],
+                           channel_page([card(20, 90, 30, "How Claude Makes 3D Films in Blender")] + [card(n, 1000, 30 + n, "Claude video %d" % n) for n in range(22, 32)]))
+        self.assertIn("flop", opened)
+        self.assertNotIn("other", opened)
+        rows = radar.videos_of("flop", state["channels"]["flop"])
+        self.assertEqual((rows[0]["title"], rows[0]["times"], rows[0]["handle"]), ("How Claude Makes 3D Films in Blender", 0.09, "flop"))
+        self.assertEqual(state["channels"]["flop"]["via"], [vid(20)])
+
+    def test_the_same_outlier_is_not_looked_up_again_the_next_day(self):
+        state = {}
+        self.look(state, [], channel_page(HIT))
+        self.assertEqual(self.look(state, [], channel_page(HIT)), [])
+
+    def test_a_refusal_ends_it_and_leaves_the_rest_for_the_next_run(self):
+        state = {}
+
+        def refuse(url):
+            raise YouTubeError("HTTP 429")
+        self.look(state, [], None, refuse)
+        self.assertEqual(state["checked"], {})
+
+    def test_older_videos_of_a_channel_stay_when_only_the_first_page_is_read(self):
+        state = {"channels": {}}
+        radar.remember(state["channels"], "a", {"name": "A", "subscribers": 5, "videos": [video(n, 1000, n) for n in range(10, 30)]}, NOW)
+        radar.remember(state["channels"], "a", {"name": "A", "subscribers": 5, "videos": [video(n, 1000, n) for n in range(5, 15)]}, NOW)
+        self.assertEqual([row["id"] for row in radar.videos_of("a", state["channels"]["a"])], [vid(n) for n in range(5, 30)])
+
+
 class JoinTest(unittest.TestCase):
     PATTERNS = {"version": 1, "patterns": [{"id": "p", "title": "AI makes 3D films", "value": "power", "gives": "g", "make": "m", "search": ["s"]}],
                 "videos": {vid(1): "p", vid(2): "p", vid(3): "-"}}
@@ -199,6 +244,19 @@ class JoinTest(unittest.TestCase):
         self.assertGreater(many, one)
         self.assertGreater(many, old)
         self.assertEqual(radar._strength(rows(1.5, "abcd", 10), NOW), 0)
+
+    def test_outliers_carry_their_evidence_and_topics_what_people_ask_for(self):
+        hit = dict(video(1, 90000, 10, "Claude makes 3D films in Blender"), usual=1000, times=90.0, handle="small", channel="Small", subscribers=10)
+        channels = {}
+        for n in range(5):
+            radar.remember(channels, "o%d" % n, {"name": "Other %d" % n, "subscribers": 5, "videos": [video(100 + n, 400, 20, "Claude makes 3D films in Blender")] + [video(200 + n * 10 + k, 1000, 21, "Something else %d" % k) for k in range(8)]}, NOW)
+        asked = [{"id": "c", "video": vid(1), "likes": 70, "text": "t", "at": iso(NOW)}]
+        demand = {"version": 1, "asks": [{"id": "a", "ask": "Does it work in Maya?", "topic": "p", "make": "m", "comments": ["c"]}], "skip": []}
+        page = radar.join(self.PATTERNS, [], [hit], {}, NOW, {"channels": channels, "asked": asked}, demand)
+        row = page["videos"][0]
+        self.assertEqual((row["check"]["others"]["n"], row["check"]["others"]["beat"], row["check"]["verdict"]), (5, 0, "oneoff"))
+        self.assertEqual(page["channels"]["o0"]["name"], "Other 0")   # named in the examples
+        self.assertEqual((page["asks"][0]["topic"], page["asks"][0]["likes"]), ("p", 70))
 
     def test_a_broken_match_is_a_problem(self):
         pattern = dict(self.PATTERNS["patterns"][0], match="(3d")

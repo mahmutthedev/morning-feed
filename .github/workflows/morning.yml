@@ -38,7 +38,10 @@ on:
       # Videos, Opportunities has its own job too (radar.yml), and how videos are read is picked up by the next update.
       - "patterns.json"
       - "radar.json"
+      - "demand.json"
       - "morning_feed/radar.py"
+      - "morning_feed/evidence.py"
+      - "morning_feed/comments.py"
       - "morning_feed/add_channels.py"
       - "morning_feed/youtube.py"
       - "morning_feed/talks.py"

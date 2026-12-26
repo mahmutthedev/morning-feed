@@ -55,14 +55,7 @@ def _renderers(node, found: list) -> None:
 
 def parse_search(data: bytes, now: datetime) -> List[dict]:
     """The videos on a YouTube search page, each with its channel."""
-    text = data.decode("utf-8", errors="replace")
-    match = youtube._DATA_START.search(text)
-    if not match:
-        raise youtube.YouTubeError("the search page carried no results")
-    try:
-        initial, _ = json.JSONDecoder().raw_decode(text, match.end())
-    except ValueError:
-        raise youtube.YouTubeError("the search results could not be read")
+    initial = youtube.initial_data(data, "the search page")
     rows, videos = [], []
     _renderers(initial, rows)
     for row in rows:

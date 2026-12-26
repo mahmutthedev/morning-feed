@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from morning_feed import radar
+from morning_feed import radar, talks
 from morning_feed.dates import iso
 from morning_feed.youtube import YouTubeError
 
@@ -130,6 +130,22 @@ class SearchTest(unittest.TestCase):
         status = radar.search({}, [("q%d" % n, "") for n in range(40)], set(), fetch, NOW, log=lambda text: None)
         self.assertFalse(status["complete"])
         self.assertLess(len(asked), 10)
+
+    def test_now_and_then_an_unreadable_page_does_not_end_the_search(self):
+        asked = []
+
+        def fetch(url):
+            asked.append(url)
+            if len(asked) % 4 == 0:
+                raise YouTubeError("the search results could not be read")
+            return html({"contents": []})
+        status = radar.search({}, [("q%d" % n, "") for n in range(20)], set(), fetch, NOW, log=lambda text: None)
+        self.assertEqual((status["searches"], status["complete"]), (20, True))
+
+    def test_reads_results_that_come_as_an_escaped_string(self):
+        body = json.dumps({"contents": [card(1, 90000, 10, "It's Claude", "small")]}).replace("\\", "\\\\").replace("'", "\\x27").replace("{", "\\x7b")
+        rows = talks.parse_search(("<script>var ytInitialData = '%s';</script>" % body).encode(), NOW)
+        self.assertEqual(rows[0]["title"], "It's Claude")
 
     def test_the_plan_has_topics_names_suggestions_and_lookalikes_once(self):
         patterns = {"patterns": [{"title": "T", "search": ["claude 3d"]}]}

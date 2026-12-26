@@ -207,12 +207,12 @@ def _unescape_js(body: str) -> str:
     return _JS_ESCAPE.sub(one, body)
 
 
-def parse_channel_page(data: bytes, now: Optional[datetime] = None) -> dict:
-    now = now or utc_now()
+def initial_data(data: bytes, what: str) -> dict:
+    """The data a YouTube page carries for its first screen."""
     text = data.decode("utf-8", errors="replace")
     match = _DATA_START.search(text)
     if not match:
-        raise YouTubeError("the channel page carried no video list")
+        raise YouTubeError(what + " carried no video list")
     start = match.end()
     try:
         if text[start:start + 1] in ("'", '"'):
@@ -225,9 +225,15 @@ def parse_channel_page(data: bytes, now: Optional[datetime] = None) -> dict:
         else:
             initial, _ = json.JSONDecoder().raw_decode(text, start)
     except ValueError:
-        raise YouTubeError("the channel page's video list could not be read (it starts %r)" % text[start:start + 40])
+        raise YouTubeError("%s's video list could not be read (it starts %r)" % (what, text[start:start + 40]))
     if not isinstance(initial, dict):
-        raise YouTubeError("the channel page's video list could not be read")
+        raise YouTubeError("%s's video list could not be read" % what)
+    return initial
+
+
+def parse_channel_page(data: bytes, now: Optional[datetime] = None) -> dict:
+    now = now or utc_now()
+    initial = initial_data(data, "the channel page")
     found: List[dict] = []
     _walk(initial.get("contents"), found, now)
     videos = _clean(found)

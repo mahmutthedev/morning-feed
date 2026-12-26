@@ -121,10 +121,7 @@ def all_videos(handle: str, fetch: Callable, post: Callable, now: datetime, paus
     channel = youtube.parse_channel_page(data, now)
     text = data.decode("utf-8", errors="replace")
     version = re.search(r'"INNERTUBE_CLIENT_VERSION":"([^"]+)"', text)
-    match = youtube._DATA_START.search(text)
-    token = None
-    if version and text[match.end():match.end() + 1] == "{":
-        token = _next_page(json.JSONDecoder().raw_decode(text, match.end())[0].get("contents"))
+    token = _next_page(youtube.initial_data(data, "the channel page").get("contents")) if version else None
     videos, seen, channel["complete"] = channel["videos"], {video["id"] for video in channel["videos"]}, True
     for _ in range(MAX_PAGES):
         if not token:
@@ -282,9 +279,10 @@ def search(state: dict, queries: List[Tuple[str, str]], listed: set, fetch: Call
             try:
                 rows = talks.parse_search(fetch("https://www.youtube.com/results?search_query=%s&sp=%s" % (quote_plus(phrase), flag)), now)
             except youtube.YouTubeError as error:
-                errors += 1
+                errors += 1   # in a row: one odd page now and then is normal
                 log("warning: \"%s\": %s" % (phrase, error))
                 continue
+            errors = 0
             for video in rows:
                 seen.add(video["id"])
                 lengths[video["id"]] = video["length"]
@@ -314,7 +312,8 @@ def search(state: dict, queries: List[Tuple[str, str]], listed: set, fetch: Call
             channel = youtube.parse_channel_page(fetch("https://www.youtube.com/@%s/videos" % quote_plus(handle)), now)
             refused = 0
         except youtube.YouTubeError as error:
-            refused += "no video list" not in str(error) and "HTTP 404" not in str(error)
+            refused += "video list" not in str(error) and "HTTP 404" not in str(error)
+            log("warning: @%s: %s" % (handle, error))
             continue
         opened += 1
         known[handle.lower()] = {"at": iso(now), "subscribers": channel["subscribers"]}

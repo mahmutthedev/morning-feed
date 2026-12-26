@@ -34,6 +34,7 @@ on:
       - "morning_feed/newpage.py"
       # The Repos tab has its own job (repos.yml). Tests and workflow files bring in nothing new either.
       - "morning_feed/repos.py"
+      - "repo_notes.json"
       - "tests/**"
       - ".github/workflows/**"
 

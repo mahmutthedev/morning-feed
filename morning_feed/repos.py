@@ -7,6 +7,9 @@ no X posts. It writes two files, which the workflow keeps on the branch "repo-da
 
     state.json   every repository being tracked, with its star counts and daily history
     repos.json   what the page shows (template_new.html reads it when it is opened)
+    todo.json    repositories on the page without a summary yet, with the start of their README
+
+The summaries are in repo_notes.json, written by Claude (docs/repo-notes.md).
 
 Where repositories come from: GitHub's search (new ones, and the biggest under each AI topic), GitHub's
 Trending pages, and GitHub links on Hacker News. Once found, a repository stays tracked. Stars per day come
@@ -390,6 +393,54 @@ def direction(repo: dict, grown: dict, now: float) -> Optional[str]:
     return "up" if lately > 1.3 * before else "down" if lately < 0.7 * before else "steady"
 
 
+# ---------- summaries ----------
+
+NOTES = "repo_notes.json"
+README_CHARS = 1500
+
+
+def load_notes(path: Path) -> Dict[str, str]:
+    """{"owner/name": "What it is, in a sentence or two."}, without regard to capitals in the name."""
+    try:
+        notes = json.loads(Path(path).read_text(encoding="utf-8"))
+        return {str(name).lower(): " ".join(text.split())[:400] for name, text in notes.items() if isinstance(text, str) and text.strip()}
+    except (OSError, ValueError, AttributeError):
+        return {}
+
+
+def readme_start(text: str) -> str:
+    """The first words of a README, without badges, pictures, tags and link addresses."""
+    text = re.sub(r"<!--.*?-->|<(style|svg|table)\b.*?</\1>|^---\n.*?\n---\n", " ", text, flags=re.S | re.I)
+    text = re.sub(r"!\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\])", " ", text)
+    text = re.sub(r"\[([^\]]*)\](?:\([^)]*\)|\[[^\]]*\])", r"\1", text)
+    text = re.sub(r"<[^>]*>|^\[[^\]]+\]:.*$|[#|>]+|-{3,}", " ", text, flags=re.M)
+    text = re.sub(r"[*`]+", "", text)
+    return " ".join(text.split())[:README_CHARS]
+
+
+def add_notes(page: dict, notes: Dict[str, str], fetch: Callable[[str], str]) -> List[dict]:
+    """Puts the summaries on the page's rows and returns what still needs one."""
+    todo = []
+    for row in page["repos"]:
+        note = notes.get(row["name"].lower())
+        if note:
+            row["note"] = note
+        else:
+            todo.append({"name": row["name"], "about": row.get("about"), "stars": row["stars"], "blowing_up": bool(row.get("blow"))})
+
+    def read(row):
+        for file in ("README.md", "readme.md", "README.rst", "README_EN.md"):
+            try:
+                row["readme"] = readme_start(fetch("https://raw.githubusercontent.com/%s/HEAD/%s" % (row["name"], file)))
+                return
+            except Exception:
+                continue   # not there under this name
+
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        list(pool.map(read, todo))
+    return sorted(todo, key=lambda row: not row["blowing_up"])
+
+
 # ---------- one run ----------
 
 def history_due(repo: dict, now: float) -> float:
@@ -539,12 +590,13 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("No state from an earlier run: starting afresh.")
         state = {}
     page = update(state, GitHub(os.environ.get("GH_TOKEN")), fetch_text, utc_now())
+    todo = add_notes(page, load_notes(Path(NOTES)), fetch_text)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    for name, value in (("state.json", state), ("repos.json", page)):
+    for name, value in (("state.json", state), ("repos.json", page), ("todo.json", todo)):
         (out / name).write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     blowing = [row for row in page["repos"] if row.get("blow")]
-    print("%d repositories on the page, %d blowing up" % (len(page["repos"]), len(blowing)))
+    print("%d repositories on the page, %d blowing up, %d without a summary" % (len(page["repos"]), len(blowing), len(todo)))
     for row in blowing:
         print("  %-45s %6d stars, +%s in 24 h, %s" % (row["name"], row["stars"], row["day"], row["blow"]))
     return 0

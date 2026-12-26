@@ -1,37 +1,5 @@
 {
  "posts": {
-  "x:2131527487356285028": {
-   "keep": false,
-   "why": "congratulations"
-  },
-  "x:2131533344571855230": {
-   "keep": false,
-   "why": "personal brag"
-  },
-  "x:2131545961357005059": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131546209353634026": {
-   "keep": false,
-   "why": "bare reaction"
-  },
-  "x:2131569901655429287": {
-   "keep": false,
-   "why": "anniversary"
-  },
-  "x:2131575034879848809": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2131575477018181679": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2131577438459383833": {
-   "keep": false,
-   "why": "cryptic one-liner"
-  },
   "x:2131686169880809662": {
    "keep": false,
    "why": "cryptic one-liner"
@@ -1803,6 +1771,22 @@
   "x:2136595292728484104": {
    "keep": true,
    "why": "usage reset timing"
+  },
+  "x:2136608469755351447": {
+   "keep": false,
+   "why": "teaser without information"
+  },
+  "x:2136618120941093268": {
+   "keep": false,
+   "why": "promoting own product extra"
+  },
+  "x:2136624883949842679": {
+   "keep": true,
+   "why": "coding tool release"
+  },
+  "x:2136636796620476845": {
+   "keep": true,
+   "why": "limit reset and coding prompts"
   }
  }
 }

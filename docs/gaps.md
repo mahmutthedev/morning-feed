@@ -13,3 +13,8 @@ comes up twice, it is worth adding as a source.
 - 25 Dec 2026: OpenAI's "12 days of Astra" 3D contest (25 Dec). Would have come from community.openai.com or @snowmaker.
 - 25 Dec 2026: Sholto Douglas on why Claude silently changes data (25 Dec). Would have come from @_sholtodouglas or mlq.ai.
 - 25 Dec 2026: Flavio Copes's guide to t3os (25 Dec). Would have come from flaviocopes.com, added the same day.
+- 26 Dec 2026: Greg Brockman's interview on OpenAI's plans for 2027 (26 Dec). Would have come from fortune.com.
+- 26 Dec 2026: TechDraw AI's test of Claude 3D Builds against its own tool (25 Dec). Would have come from techdrawai.com or a search for Claude 3D Builds.
+- 26 Dec 2026: Google will take down its unannounced Search Console server for agents (25 Dec). Would have come from news.sulat.com or John Mueller on Bluesky.
+- 26 Dec 2026: Thibault Sottiaux's hint at daily Codex resets (26 Dec). Would have come from @thsottiaux (followed, but this was a reply) or macobserver.com.
+- 26 Dec 2026: OpenFrogNano-4B, a small open coding model (24 Dec). Would have come from infoq.com.

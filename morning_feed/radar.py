@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import statistics
 import sys
@@ -59,7 +60,7 @@ SKIP = "-"                 # patterns.json: a video that fits no topic worth rep
 TIMES = 10                 # at least this many times the channel's usual views
 SMALL = 100_000            # subscribers
 MIN_VIEWS = 10_000         # ten times nothing is still nothing
-MIN_USUAL = 20
+MIN_USUAL = 50
 MIN_OTHERS = 5             # other videos needed to know what is usual
 MIN_SECONDS = 150
 RECENT_DAYS = 60
@@ -73,6 +74,8 @@ CHANNEL_DAYS = {"big": 21, "small": 2}   # when a channel is opened again
 SUGGESTIONS = 6            # per name
 LEARNED = 40
 MAX_SECONDS = 25 * 60
+LATELY = ((30, 1.0), (90, 0.6), (180, 0.3))   # how much a win still counts after so many days
+WORTH_FILING = 2           # a listed channel's older video is only worth a look by hand from this multiple on
 FILTERS = {"month": "EgQIBBAB", "month, most watched": "CAMSBAgEEAE%3D", "week": "EgQIAxAB"}
 ABOUT_AI = re.compile(r"\b(ai|a\.i\.|agi|llms?|agents?|agentic|claude|anthropic|opus|sonnet|fable|chatgpt|gpt|openai|codex|sora|gemini|"
                       r"notebooklm|nano banana|veo|google flow|grok ?bot|grok|kling|seedance|higgsfield|muse|magi|runway|midjourney|eleven ?labs|"
@@ -344,20 +347,40 @@ def search(state: dict, queries: List[Tuple[str, str]], listed: set, fetch: Call
 # ---------- joining with patterns.json ----------
 
 def _strength(rows: List[dict], now: datetime) -> float:
-    """How promising a topic looks: how far its best recent videos beat what is usual, on how many channels."""
-    recent = sorted((min(row["times"], 40) for row in rows if row.get("times") and (_age(row, now) or 999) <= 180), reverse=True)[:4]
-    if not recent:
-        return 0.0
-    channels = len({row["handle"] for row in rows if row.get("times", 0) >= 1.5 and (_age(row, now) or 999) <= 180})
-    small = sum(1 for row in rows if row.get("small"))
-    return round((sum(recent) / 4) ** 0.5 * (1 + 0.25 * min(channels, 6)) * (1 + 0.1 * min(small, 5)), 2)
+    """How promising a topic looks: on how many different channels it lately did far better than usual, and by how much.
+    Each channel counts once, with its best video, so one channel's huge hit can't outweigh a topic that works for many."""
+    best: Dict[str, float] = {}
+    for row in rows:
+        age = _age(row, now)
+        weight = next((weight for days, weight in LATELY if age is not None and age <= days), 0)
+        if weight and row.get("times", 0) >= 2:
+            best[row["handle"]] = max(best.get(row["handle"], 0), weight * math.log2(min(row["times"], 64)))
+    return round(sum(sorted(best.values(), reverse=True)[:15]), 1)
+
+
+def topic_of(patterns: dict) -> Callable:
+    """Which topic a video belongs to: the one it was filed under, or else the first topic whose words fit the title."""
+    filed = patterns.get("videos") or {}
+    rows = [row for row in patterns.get("patterns") or [] if row.get("value") in VALUES]
+    known, words = {row["id"] for row in rows}, []
+    for row in rows:
+        try:
+            words += [(row["id"], re.compile(row["match"], re.IGNORECASE))] if row.get("match") else []
+        except re.error:
+            continue
+
+    def topic(ref: str, title: str) -> Optional[str]:
+        if ref in filed:
+            return filed[ref] if filed[ref] in known else None
+        return next((name for name, match in words if match.search(title or "")), None)
+    return topic
 
 
 def join(patterns: dict, channels: List[dict], breakouts: List[dict], status: dict, now: datetime) -> dict:
     """What the page shows."""
     out_of = {handle.lower() for handle in patterns.get("skip_channels") or {}}
     breakouts = [row for row in breakouts if row["handle"].lower() not in out_of]
-    filed, known = patterns.get("videos") or {}, {row["id"]: row for row in patterns.get("patterns") or [] if row.get("value") in VALUES}
+    filed, topic, known = patterns.get("videos") or {}, topic_of(patterns), {row["id"]: row for row in patterns.get("patterns") or [] if row.get("value") in VALUES}
     videos = {}
     for channel in channels:
         for video in channel["videos"]:
@@ -367,9 +390,10 @@ def join(patterns: dict, channels: List[dict], breakouts: List[dict], status: di
             videos[row["id"]] = dict({key: row[key] for key in ("id", "title", "views", "usual", "times", "published", "found", "handle") if row.get(key) is not None}, small=True)
     groups: Dict[str, List[dict]] = {}
     for ref, row in videos.items():
-        if filed.get(ref) in known:
-            row["pattern"] = filed[ref]
-            groups.setdefault(filed[ref], []).append(row)
+        name = topic(ref, row["title"])
+        if name:
+            row["pattern"] = name
+            groups.setdefault(name, []).append(row)
     out = []
     for ref, rows in groups.items():
         rated = [row for row in rows if row.get("times")]
@@ -392,11 +416,14 @@ def join(patterns: dict, channels: List[dict], breakouts: List[dict], status: di
             "patterns": out, "channels": people, "videos": sorted(({key: value for key, value in row.items()} for row in videos.values()), key=lambda row: row.get("published") or "", reverse=True)}
 
 
-def pending(patterns: dict, channels: List[dict], breakouts: List[dict]) -> List[dict]:
-    """Videos nobody has filed yet: breakouts first, then the listed channels', best multiple first."""
+def pending(patterns: dict, channels: List[dict], breakouts: List[dict], now: datetime) -> List[dict]:
+    """Videos worth filing by hand: breakouts first, then the listed channels', best multiple first. "guess" is the topic whose words fit."""
     filed, out_of = patterns.get("videos") or {}, {handle.lower() for handle in patterns.get("skip_channels") or {}}
-    rows = [dict(row, small=True) for row in breakouts if row["handle"].lower() not in out_of] + [dict(video, handle=channel["handle"]) for channel in channels for video in channel["videos"]]
-    return sorted(({key: row.get(key) for key in ("id", "title", "handle", "times", "views", "published", "small")} for row in rows if row["id"] not in filed),
+    topic = topic_of(dict(patterns, videos={}))
+    rows = [dict(row, small=True) for row in breakouts if row["handle"].lower() not in out_of]
+    rows += [dict(video, handle=channel["handle"], small=False) for channel in channels for video in channel["videos"]
+             if video.get("times", 0) >= WORTH_FILING or (_age(video, now) or 0) <= RECENT_DAYS]
+    return sorted((dict({key: row.get(key) for key in ("id", "title", "handle", "times", "views", "published", "small")}, guess=topic(row["id"], row["title"])) for row in rows if row["id"] not in filed),
                   key=lambda row: (not row["small"], -(row["times"] or 0)))
 
 
@@ -416,6 +443,10 @@ def problems(patterns: dict) -> List[str]:
                 found.append("%s: %s is over %d characters" % (name, key, limit))
         if re.search("[\u2013\u2014]", "%s %s %s" % (row.get("title"), row.get("gives"), row.get("make"))):
             found.append("%s: has a dash as punctuation" % name)
+        try:
+            re.compile(row.get("match") or "")
+        except re.error as error:
+            found.append("%s: match is not a valid expression (%s)" % (name, error))
         if not isinstance(row.get("search"), list) or not row["search"]:
             found.append("%s: needs at least one search phrase" % name)
         seen.add(name)
@@ -449,7 +480,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     patterns = load(root / PATTERNS)
     if args.command in ("pending", "check"):
         state = load(Path(args.folder or args.data) / "state.json")
-        rows = pending(patterns, state.get("listed") or [], state.get("breakouts") or [])
+        rows = pending(patterns, state.get("listed") or [], state.get("breakouts") or [], now)
         if args.command == "pending":
             print("\n".join(json.dumps(row, ensure_ascii=False) for row in rows))
             return 0

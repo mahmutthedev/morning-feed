@@ -178,8 +178,31 @@ class JoinTest(unittest.TestCase):
         self.assertEqual({row["id"] for row in self.page()["videos"]}, {vid(1), vid(4)})
 
     def test_pending_lists_small_channels_first(self):
-        rows = radar.pending({}, [{"handle": "x", "videos": [video(1, 5, 5)]}], [dict(video(2, 5, 5), handle="s")])
+        rows = radar.pending({}, [{"handle": "x", "videos": [video(1, 5, 5)]}], [dict(video(2, 5, 5), handle="s")], NOW)
         self.assertEqual([row["id"] for row in rows], [vid(2), vid(1)])
+
+    def test_a_video_nobody_filed_goes_under_the_first_topic_whose_words_fit(self):
+        patterns = {"version": 1, "patterns": [dict(self.PATTERNS["patterns"][0], match=r"\b3d\b"), dict(self.PATTERNS["patterns"][0], id="q", match="film")],
+                    "videos": {vid(3): "-"}}
+        channel = {"handle": "x", "name": "X", "videos": [dict(video(n, 5000, 20), title=title) for n, title in ((1, "A 3D film"), (2, "A film"), (3, "3D again"), (4, "Cooking"))]}
+        rows = {row["id"]: row.get("pattern") for row in radar.join(patterns, [channel], [], {}, NOW)["videos"]}
+        self.assertEqual(rows, {vid(1): "p", vid(2): "q", vid(3): None, vid(4): None})
+
+    def test_pending_leaves_out_old_videos_that_did_not_stand_out(self):
+        channel = {"handle": "x", "videos": [dict(video(1, 5, 400), times=0.8), dict(video(2, 5, 400), times=2.5), dict(video(3, 5, 10), times=0.4)]}
+        self.assertEqual({row["id"] for row in radar.pending({}, [channel], [], NOW)}, {vid(2), vid(3)})
+
+    def test_a_topic_that_wins_on_several_channels_beats_one_big_hit_and_old_wins(self):
+        def rows(times, handles, days):
+            return [dict(video(n, 1, days), times=times, handle=handle) for n, handle in enumerate(handles)]
+        many, one, old = radar._strength(rows(12, "abcd", 10), NOW), radar._strength(rows(900, "a", 10), NOW), radar._strength(rows(12, "abcd", 150), NOW)
+        self.assertGreater(many, one)
+        self.assertGreater(many, old)
+        self.assertEqual(radar._strength(rows(1.5, "abcd", 10), NOW), 0)
+
+    def test_a_broken_match_is_a_problem(self):
+        pattern = dict(self.PATTERNS["patterns"][0], match="(3d")
+        self.assertTrue(any("match" in line for line in radar.problems(dict(self.PATTERNS, patterns=[pattern]))))
 
 
 class FilesTest(unittest.TestCase):

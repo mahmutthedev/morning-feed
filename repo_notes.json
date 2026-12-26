@@ -26,6 +26,7 @@
  "NVlabs/nanolize": "From NVIDIA's research labs: agents write code that builds 3D scenes in Blender, moves the camera, syncs the sound and renders a film.",
  "NousResearch/hermes-agent": "A personal AI agent from Nous Research that remembers your preferences and turns tasks it has done into skills. You can reach it from your phone.",
  "Nutlope/hallmark": "A design skill from Together AI with fifty themes that keeps your agent's pages from looking AI-made.",
+ "OnlyTerp/TerpPilot": "A voice assistant that uses your PC with you: say what you want and it presses the buttons in your open apps, draws on your screen, or hands work to other AI agents. Made for Windows, with Mac and early Linux versions.",
  "OpenMontageInc/OpenMontage": "Turns your coding agent into a video studio: from a plain request to a finished video, with the script, visuals and editing.",
  "Panniantong/Agent-Reach": "Lets your AI agent read and search X, Reddit, YouTube, GitHub and Chinese platforms such as Bilibili and Xiaohongshu, without paying for their APIs.",
  "PopostAI/popost": "Paste a link to a viral video or image post from TikTok, Instagram, YouTube and others, and AI agents rebuild it as a project you can edit.",
@@ -157,5 +158,6 @@
  "yetone/alma": "One app that shows all your Claude Code, Codex and pi agents as chats and tells you which one is waiting for you. You can answer from your computer or your phone.",
  "yetone/magpie": "Pools all the AI plans you pay for so any agent can use any of them, such as Claude Code on a ChatGPT plan. When one runs out, the next takes over.",
  "yushui2022/Moltskin-Browser": "A browser for running many accounts from one computer. Each window looks to websites like a different device, with its own logins and internet address. AI agents such as Claude Code and Codex can use it too.",
+ "zheznanohana/nekodrop": "Brings AirDrop to Windows laptops: swap files with an iPhone over the built-in Wi-Fi while staying online, with no Mac or extra hardware. Also works with sharing from Android brands such as Xiaomi and Huawei.",
  "zhouxiaoka/autoclip": "Cuts podcasts, interviews and streams into short clips with captions, covers and titles. A free alternative to OpusClip."
 }

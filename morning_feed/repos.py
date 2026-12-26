@@ -67,6 +67,7 @@ SEARCHES_PER_RUN = 10    # each run repeats this many of the wide searches, taki
 PASSED_DAYS = 5          # how long a repository that isn't about AI is not looked at again
 HISTORY_HOURS = 20       # star history older than this is fetched again even when nothing moved
 MAX_HISTORY = 2600       # star histories fetched in one run (GitHub allows 5,000 requests an hour)
+MAX_SECONDS = 600        # after this long no more star histories are fetched, so the run always gets saved
 SNAPSHOT_HOURS = 80
 KEEP_DAYS = 75
 PAGE_DAYS = 60
@@ -110,13 +111,24 @@ class GitHub:
                 if error.code in (404, 409, 410, 422, 451):
                     return None
                 wait = error.headers.get("Retry-After") or ""
-                if attempt == 2:
+                spent = error.headers.get("X-RateLimit-Remaining") == "0"
+                if spent and error.headers.get("X-RateLimit-Resource") == "core":
+                    self.remaining = 0
+                if attempt == 2 or spent:   # used up for this hour: waiting a few seconds changes nothing
                     raise
                 time.sleep(min(60, int(wait)) if wait.isdigit() else 5 * (attempt + 1))
             except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError):
                 if attempt == 2:
                     raise
                 time.sleep(3)
+
+    def left(self) -> int:
+        """How many requests are left this hour. Every job of this repository draws on the same 5,000."""
+        try:
+            self.remaining = int(self.ask("/rate_limit")["resources"]["core"]["remaining"])
+        except Exception:
+            self.remaining = self.remaining or 0
+        return self.remaining
 
     def search(self, query: str, page: int = 1) -> List[str]:
         self.wait_turn("search", 2.1)   # 30 searches a minute
@@ -429,11 +441,13 @@ def update(state: dict, github, fetch: Callable[[str], str], when: datetime, log
     trending = {renamed.get(name.lower(), name): place for name, place in trending.items()}
     mentions = {renamed.get(name.lower(), name): row for name, row in mentions.items()}
 
-    room = MAX_HISTORY if getattr(github, "remaining", None) is None else max(0, min(MAX_HISTORY, github.remaining - 500))
+    room = max(0, min(MAX_HISTORY, github.left() - 500))
     due = sorted((name for name in repos if history_due(repos[name], now) > 0), key=lambda name: -history_due(repos[name], now))
     log("%d repositories tracked, %d need their star history, room for %d" % (len(repos), len(due), room))
 
     def get_history(name):
+        if github.remaining == 0 or time.monotonic() - clock > MAX_SECONDS:
+            return name, "no requests or time left, the next run goes on"
         try:
             weeks = github.ask("/repos/%s/stargazers/history" % name, {"per_page": 12})
             return name, read_history(weeks) if weeks is not None else None

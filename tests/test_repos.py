@@ -107,6 +107,9 @@ class FakeGitHub:
     def __init__(self, facts, weeks):
         self.facts, self.weeks, self.asked = facts, weeks, []
 
+    def left(self):
+        return self.remaining
+
     def search(self, query, page=1):
         return ["a/llm-tool", "b/editor", "c/gone"] if page == 1 else []
 
@@ -155,6 +158,13 @@ class Run(unittest.TestCase):
         self.assertEqual([row["name"] for row in page["repos"]], ["new/llm-tool"])
         self.assertTrue(page["repos"][0]["blow"])
         self.assertEqual(len(state["repos"]["new/llm-tool"]["counts"]), 2)
+
+    def test_without_requests_left_the_stars_are_still_counted(self):
+        github = FakeGitHub({"a/llm-tool": fact("a/llm-tool", "An LLM tool", 3000)}, [])
+        github.remaining = 0
+        page = repos.update({}, github, lambda url: "{}", NOW, log=lambda line: None)
+        self.assertEqual((page["repos"][0]["stars"], page["repos"][0]["week"]), (3000, None))
+        self.assertNotIn("/repos/a/llm-tool/stargazers/history", github.asked)
 
     def test_when_github_answers_nothing_the_run_fails_and_keeps_the_old_file(self):
         github = FakeGitHub({}, [])

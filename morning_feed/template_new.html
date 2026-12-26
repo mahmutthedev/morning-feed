@@ -177,6 +177,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
 .board .place { color: var(--soft); font-variant-numeric: tabular-nums; }
 .board b { font: 600 1.2rem/1.35 var(--round); }
 .board .about { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--soft); font-size: 1.05rem; }
+.board [aria-expanded=true] .about { display: block; color: var(--body); }
 .board .spark { height: 2.2rem; margin: 0; }
 .board .count { text-align: right; font: 700 1.25rem/1.3 var(--round); }
 .board .count small { display: block; color: var(--soft); font: 500 1rem/1.3 var(--plain); }
@@ -757,13 +758,12 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     tell(at);
     return el("div", {}, [readout, row, el("div", { class: "ends" }, [el("span", { text: dayName(from) }), el("span", { text: "Today" })])]);
   }
-  function repoDetails(repo, inList) {
+  function repoDetails(repo) {
     var way = { up: "Speeding up: the last two days beat the week before them.", down: "Slowing down: the last two days are below the week before them.", steady: "Holding a steady pace." }[repo.direction];
     var facts = [way, plural(repo.stars, "star").replace(/^\d+/, whole.format(repo.stars)) + " and " + whole.format(repo.forks) + " forks in total. Created " + birthday.format(new Date(repo.created)) + "." + (repo.language ? " Written in " + repo.language + "." : ""),
       repo.trending ? "Number " + repo.trending + " on GitHub's Trending page." : "",
       repo.few_forks ? "Keep in mind: it has very few forks for this many stars, which can mean the stars were bought." : ""].filter(Boolean);
     return el("div", { class: "more" }, [
-      inList && repo.note ? el("p", { class: "facts", style: "margin:0 0 1rem;color:var(--ink)", text: repo.note }) : null,
       repo.days ? bars(repo) : null,
       el("table", { class: "stats" }, [
         el("thead", {}, [el("tr", {}, ["Last", "Stars", "Before", "Change"].map(function (name) { return el("th", { scope: "col", text: name }); }))]),
@@ -803,7 +803,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       : [span ? "new" : typeof repo.week === "number" ? "+" + whole.format(repo.week) + " this week" : ""];
     var panel = null, holder = el("li");
     var button = el("button", { type: "button", "aria-expanded": "false", click: function () {
-      if (!panel) { panel = repoDetails(repo, true); holder.appendChild(panel); } else { panel.hidden = !panel.hidden; }
+      if (!panel) { panel = repoDetails(repo); holder.appendChild(panel); } else { panel.hidden = !panel.hidden; }
       button.setAttribute("aria-expanded", panel.hidden ? "false" : "true");
     } }, [el("span", { class: "place", text: place }),
       el("span", {}, [el("b", { text: shortName(repo) }), el("span", { class: "about", text: repo.note || repo.about || owner(repo) })]),
@@ -856,7 +856,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     section.appendChild(el("h2", { text: "Blowing up on GitHub" }));
     section.appendChild(el("ul", { class: "lines" }, hot.map(function (repo) {
       var reason = blowReason(repo);
-      return el("li", {}, [out(repo.url, null, [el("b", { text: shortName(repo) + (repo.note || repo.about ? ": " + (repo.note || firstLine(repo.about)) : "") }), el("span", { text: reason.count + " " + reason.span + ". " + reason.why })])]);
+      return el("li", {}, [out(repo.url, null, [el("b", { text: shortName(repo) + (repo.note || repo.about ? ": " + (repo.note ? repo.note.split(/[.!?] (?=[A-Z])/)[0].replace(/\.$/, "") : firstLine(repo.about)) : "") }), el("span", { text: reason.count + " " + reason.span + ". " + reason.why })])]);
     })));
     section.appendChild(el("div", { class: "acts" }, [el("button", { type: "button", text: "See all repos", click: function () { show("repos"); } })]));
   }

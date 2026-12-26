@@ -185,6 +185,28 @@ body.watching .wrap { max-width: 76rem; }
 .op-vid h4 { margin: 0.5rem 0 0; font: 600 1.18rem/1.34 var(--round); }
 .op-vid p { margin: 0.4rem 0 0; color: var(--soft); font-size: 1.02rem; line-height: 1.42; }
 .op-vid p b { color: var(--body); font-weight: 600; }
+.op-check { position: relative; margin-top: 0.9rem; padding-top: 0.8rem; border-top: 1px solid var(--line); font-size: 1.05rem; line-height: 1.42; color: var(--body); }
+.op-check strong { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.4rem; color: var(--ink); font: 700 1.12rem/1.3 var(--round); }
+.op-check strong::before { content: ""; flex: none; width: 0.68rem; height: 0.68rem; border-radius: 50%; box-shadow: inset 0 0 0 2px #8E8E96; }
+.op-check.yes strong::before { background: var(--ink); box-shadow: none; }
+.op-check.no strong { color: var(--soft); }
+.op-check.no strong::before { height: 0.2rem; border-radius: 2px; background: #8E8E96; box-shadow: none; align-self: center; }
+.op-check > div + div { margin-top: 0.3rem; }
+.op-check b { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.op-check summary { display: inline-flex; align-items: center; min-height: 2.75rem; cursor: pointer; color: var(--soft); font: 600 1.02rem var(--round); text-decoration: underline; text-decoration-color: #7C7C84; text-underline-offset: 4px; }
+.op-check ul { margin: 0; padding: 0; list-style: none; }
+.op-check li a { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 0.6rem; padding: 0.5rem 0; border-top: 1px solid var(--line); text-decoration: none; }
+.op-check li a:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.op-check li small { display: block; color: var(--soft); font-size: 0.98rem; }
+.op-asks { margin: 1.8rem 0 0; }
+.op-asks h4 { margin: 0 0 0.4rem; font: 700 1.25rem var(--round); }
+.op-asks ul { margin: 0; padding: 0; list-style: none; }
+.op-asks li { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 0.2rem 1.2rem; padding: 0.95rem 0; border-top: 1px solid var(--line); }
+.op-asks li > b { font: 800 1.5rem/1.15 var(--round); font-variant-numeric: tabular-nums; }
+.op-asks li > b small { display: block; color: var(--soft); font: 500 1rem/1.3 var(--round); }
+.op-asks li strong { display: block; font: 700 1.22rem/1.32 var(--round); }
+.op-asks li p { margin: 0.3rem 0 0; max-width: 48rem; color: var(--body); font-size: 1.08rem; line-height: 1.45; }
+.op-asks li p.op-src { color: var(--soft); font-size: 1.02rem; }
 .op-more { margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .op-more a { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) auto; gap: 0.2rem 1rem; align-items: baseline; padding: 0.75rem 0; border-top: 1px solid var(--line); text-decoration: none; }
 .op-more b { font: 800 1.5rem/1.1 var(--round); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
@@ -220,6 +242,8 @@ body.watching .wrap { max-width: 76rem; }
   .op-more a { grid-template-columns: 4.6rem minmax(0, 1fr); }
   .op-more b { grid-row: span 2; font-size: 1.35rem; }
   .op-more small { text-align: left; }
+  .op-asks li { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .op-asks li > b small { display: inline; margin-left: 0.4rem; }
 }
 .tp-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.7rem; }
 .tp-meta { margin-top: 0.6rem; color: var(--soft); font-size: 1.02rem; }
@@ -1090,7 +1114,7 @@ body.viewing { overflow: hidden; }
   var OPP_URL = "https://raw.githubusercontent.com/mahmutthedev/morning-feed/video-data/opportunities.json";
   var DAY = 86400000;
   var opp = null, oppFailed = false, oppLoading = false;
-  var picked = { value: null, pattern: "", who: "", sort: "new", words: "", shown: 12, cards: 8, fresh: 9, groups: 3 };
+  var picked = { value: null, pattern: "", who: "", sort: "new", words: "", shown: 12, cards: 8, fresh: 9, groups: 3, proven: 9, asks: 8 };
   var dayMonth = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
   var monthYear = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" });
 
@@ -1143,6 +1167,52 @@ body.viewing { overflow: hidden; }
   function whoTag(video) {
     return video.small ? el("span", { class: "op-tag", text: "Small channel, " + subscribers(video.by.subscribers) }) : el("span", { class: "op-tag yours", text: "You follow" });
   }
+  /* Can it be repeated? What similar videos got, by others and by the same creator, misses included. */
+  var VERDICTS = {
+    both: ["yes", "Works for them and for others"], own: ["yes", "Works for them again and again"], others: ["yes", "Works for others too"],
+    oneoff: ["no", "One-off so far"], early: ["", "Too little to compare yet"]
+  };
+  function checkLine(who, sum, none) {
+    if (!sum.n) { return el("div", { text: none }); }
+    return el("div", {}, [who + ": ", el("b", { text: sum.beat + " of " + sum.n }), " similar " + (sum.n === 1 ? "video" : "videos") + " beat their usual" + (sum.big ? ", " + sum.big + " got 3\u00d7 or more" : "") + "."]);
+  }
+  function exampleList(rows, own) {
+    return rows.map(function (row) {
+      var who = opp.channels[row[3]] || {};
+      return el("li", {}, [el("a", { href: watchLink({ id: row[0] }), target: "_blank", rel: "noopener noreferrer" }, [
+        el("b", { text: row[2] < 0.1 ? "0.1\u00d7" : timesText(row[2]) }), el("span", {}, [row[1], el("small", { text: own ? "Same creator" : who.name || row[3] })])])]);
+    });
+  }
+  function checkBox(video) {
+    var check = video.check;
+    if (!check) { return null; }
+    var verdict = VERDICTS[check.verdict] || VERDICTS.early, rows = exampleList(check.own.rows, true).concat(exampleList(check.others.rows, false));
+    return el("div", { class: "op-check " + verdict[0] }, [
+      el("strong", { text: verdict[1] }),
+      checkLine("Same creator", check.own, "Same creator: no similar video found."),
+      checkLine("Other creators", check.others, "Other creators: no similar video found."),
+      rows.length ? el("details", {}, [el("summary", { text: "See similar videos" }), el("ul", {}, rows)]) : null
+    ]);
+  }
+  /* What people ask for in well-liked comments, in Claude's words, with a link to the comment. */
+  function askRows(asks, topics) {
+    return el("ul", {}, asks.map(function (ask) {
+      var made = ask.made.map(function (id) { return opp.byId[id]; }).filter(Boolean)[0], under = opp.byId[ask.comment[0]];
+      return el("li", {}, [
+        el("b", {}, [ask.likes.toLocaleString("en-US"), el("small", { text: "likes on it" })]),
+        el("div", {}, [
+          el("strong", { text: ask.ask }),
+          el("p", { text: "Video idea: " + ask.make }),
+          made ? el("p", {}, ["Someone made it: ", el("a", { href: watchLink(made), target: "_blank", rel: "noopener noreferrer", text: made.title }), typeof made.times === "number" ? ", " + timesText(made.times) + " their usual." : "."]) : null,
+          el("p", { class: "op-src" }, [
+            el("a", { href: "https://www.youtube.com/watch?v=" + encodeURIComponent(ask.comment[0]) + "&lc=" + encodeURIComponent(ask.comment[1]), target: "_blank", rel: "noopener noreferrer", text: "Read the comment" }),
+            (under ? " under \u201c" + shorten(under.title, 70) + "\u201d" : "") + (ask.videos.length > 1 ? " and " + plural(ask.videos.length - 1, "more video") : "") + (topics && opp.byPattern[ask.topic] ? ". Topic: " + opp.byPattern[ask.topic].title : "")
+          ])
+        ])
+      ]);
+    }));
+  }
+  function percent(part, whole) { return Math.round(100 * part / whole) + "%"; }
   function oppTile(video) {
     return el("article", { class: "op-vid" }, [
       el("a", { class: "frame stretch", href: watchLink(video), target: "_blank", rel: "noopener noreferrer", "aria-label": video.title }, [still(video)]),
@@ -1150,7 +1220,8 @@ body.viewing { overflow: hidden; }
       el("h4", { text: video.title }),
       el("p", {}, [el("b", { text: video.by.name || video.handle }), " \u00b7 " + whenText(video)]),
       el("p", { text: numbersText(video) }),
-      el("p", {}, [whoTag(video)])
+      el("p", {}, [whoTag(video)]),
+      checkBox(video)
     ]);
   }
   /* [Brackets] in a topic's title are the parts to fill in yourself. */
@@ -1196,12 +1267,15 @@ body.viewing { overflow: hidden; }
     var facts = [[plural(pattern.channels, "channel"), "made it"]];
     if (pattern.small) { facts.push([String(pattern.small), pattern.small === 1 ? "small channel video at 10\u00d7 or more" : "small channel videos at 10\u00d7 or more"]); }
     if (pattern.of >= 3) { facts.push([pattern.beat + " of " + pattern.of, "by YouTubers you follow beat their usual"]); }
+    var rate = pattern.rate, all = opp.rate, asks = (opp.asks || []).filter(function (ask) { return ask.topic === pattern.id; });
+    if (rate && all) { facts.push([percent(rate.big, rate.n), "of all " + rate.n + " videos on it got 3\u00d7 or more. Any AI video: " + percent(all.big, all.n)]); }
     return el("article", { class: "op-card" }, [
       el("div", { class: "op-kind" }, [el("b", { text: value.name }), el("span", { text: value.about })]),
       el("h3", {}, slotted(pattern.title)),
       el("p", { class: "op-gives", text: pattern.gives }),
       el("ul", { class: "op-facts" }, facts.map(function (fact) { return el("li", {}, [el("b", { text: fact[0] }), " " + fact[1]]); })),
     ].concat(shownVideos(examples(videos)), [
+      asks.length ? el("div", { class: "op-asks" }, [el("h4", { text: "People are asking for" }), askRows(asks.slice(0, 3))]) : null,
       el("p", { class: "op-make" }, [el("b", { text: "How you could make it" }), pattern.make]),
       videos.length > 8 ? el("button", { type: "button", class: "op-link", text: "See all " + videos.length + " videos on this", on: { click: function () { showVideosOf({ pattern: pattern.id }); } } }) : null
     ]));
@@ -1254,6 +1328,7 @@ body.viewing { overflow: hidden; }
         el("div", { class: "tp-meta", text: [video.by.name || video.handle, whenText(video), numbersText(video)].filter(Boolean).join(" \u00b7 ") }),
         read.summary ? el("p", { class: "sum", text: read.summary }) : null,
         el("div", { class: "tp-line tp-meta" }, [video.small ? whoTag(video) : null, pattern ? el("span", { class: "op-tag", text: opp.byValue[pattern.value].name }) : null, pattern ? el("span", { text: pattern.title }) : null]),
+        checkBox(video),
         points.length ? el("details", {}, [
           el("summary", { text: "What's in it" }),
           el("ol", {}, points.map(function (point) {
@@ -1310,10 +1385,14 @@ body.viewing { overflow: hidden; }
     var more = function (text, key, by) { return el("button", { class: "more", type: "button", text: text, on: { click: function () { picked[key] += by; redrawTopics(); } } }); };
     var jump = function (id, text) { return el("button", { type: "button", text: text, on: { click: function () { byId(id).scrollIntoView(); } } }); };
 
+    var rank = { both: 0, own: 1, others: 1 }, wanted = opp.asks || [], twice = {};
+    var proven = opp.videos.filter(function (video) { return video.check && video.check.verdict in rank && video.times >= 5 && Date.now() - video.time < 90 * DAY; })
+      .sort(function (a, b) { return rank[a.check.verdict] - rank[b.check.verdict] || byTimes(a, b); })
+      .filter(function (video) { var first = !twice[video.handle]; twice[video.handle] = true; return first; });
     feed.appendChild(el("div", { class: "op-lead" }, [
       el("h2", { text: "Videos worth making now" }),
       el("p", { class: "op-sub" }, [el("b", { text: "10\u00d7 their usual" }), " means ten times the views that channel normally gets. The topic that lately worked for the most channels comes first."]),
-      el("div", { class: "op-jump" }, [jump("op-small", "Small channels blowing up"), jump("op-people", "Your YouTubers"), jump("op-every", "Every video")])
+      el("div", { class: "op-jump" }, [proven.length ? jump("op-proven", "Outliers that keep working") : null, wanted.length ? jump("op-asks", "What people ask for") : null, jump("op-small", "Small channels blowing up"), jump("op-people", "Your YouTubers"), jump("op-every", "Every video")])
     ]));
     feed.appendChild(el("div", { class: "pills op-values", role: "group", "aria-label": "What the video gives the viewer" }, [el("button", { type: "button", "aria-pressed": picked.value ? "false" : "true", text: "Everything", on: { click: function () { picked.value = null; picked.cards = 8; redrawTopics(); } } })].concat(
       opp.values.map(function (value) {
@@ -1323,6 +1402,19 @@ body.viewing { overflow: hidden; }
     var cards = alive.filter(function (pattern) { return !picked.value || pattern.value === picked.value; });
     cards.slice(0, picked.cards).forEach(function (pattern) { feed.appendChild(patternCard(pattern)); });
     if (cards.length > picked.cards) { feed.appendChild(more("Show more topics (" + (cards.length - picked.cards) + ")", "cards", 8)); }
+
+    if (proven.length) {
+      feed.appendChild(el("h2", { class: "op-head", id: "op-proven", text: "Outliers that keep working" }));
+      feed.appendChild(el("p", { class: "op-sub", text: "Not a lucky hit: similar videos did well too, for the same creator, for others, or for both. The videos that flopped are counted as well." }));
+      feed.appendChild(el("div", { class: "op-card" }, [el("div", { class: "op-vids", style: "margin-top:0" }, proven.slice(0, picked.proven).map(oppTile))]));
+      if (proven.length > picked.proven) { feed.appendChild(more("Show more (" + (proven.length - picked.proven) + ")", "proven", 12)); }
+    }
+    if (wanted.length) {
+      feed.appendChild(el("h2", { class: "op-head", id: "op-asks", text: "What people ask for" }));
+      feed.appendChild(el("p", { class: "op-sub", text: "Well-liked comments under outliers that ask for something the video left out. The likes are the people who want the same thing." }));
+      feed.appendChild(el("div", { class: "op-card" }, [el("div", { class: "op-asks", style: "margin-top:0" }, [askRows(wanted.slice(0, picked.asks), true)])]));
+      if (wanted.length > picked.asks) { feed.appendChild(more("Show more (" + (wanted.length - picked.asks) + ")", "asks", 12)); }
+    }
 
     var one = {}, fresh = opp.videos.filter(function (video) { return video.small && Date.now() - video.time < 14 * DAY; }).sort(byTimes)
       .filter(function (video) { var first = !one[video.handle]; one[video.handle] = true; return first; });
@@ -1351,7 +1443,8 @@ body.viewing { overflow: hidden; }
     everyVideo(feed);
     var status = opp.status || {};
     feed.appendChild(el("p", { class: "tp-note", text: (opp.updated ? "Last search " + dayMonth.format(new Date(opp.updated)) + ": " + (status.searches || 0) + " search phrases, " + (status.videos || 0).toLocaleString("en-US") + " videos seen, " + (status.channels || 0) + " channels opened. " : "")
-      + "\u201cTheir usual\u201d is the middle view count of the channel's 30 videos around the same time, so one old hit can't distort it. Videos of the last week are still collecting views. Dates of older videos are rough." }));
+      + "\u201cTheir usual\u201d is the middle view count of the channel's 30 videos around the same time, so one old hit can't distort it. Videos of the last week are still collecting views. Dates of older videos are rough. "
+      + "Similar videos are found by their titles, so one now and then won't quite fit. \u201cWorks for others too\u201d needs at least four other channels, \u201cagain and again\u201d at least three other videos by the same creator." }));
   }
 
   function renderFeed() {

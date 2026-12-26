@@ -162,7 +162,7 @@ class JoinTest(unittest.TestCase):
         self.assertEqual({row["id"] for row in self.page()["videos"]}, {vid(1), vid(4)})
 
     def test_pending_lists_small_channels_first(self):
-        rows = radar.pending({}, [{"handle": "x", "videos": [video(1, 5, 5)]}], [video(2, 5, 5)])
+        rows = radar.pending({}, [{"handle": "x", "videos": [video(1, 5, 5)]}], [dict(video(2, 5, 5), handle="s")])
         self.assertEqual([row["id"] for row in rows], [vid(2), vid(1)])
 
 

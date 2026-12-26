@@ -1,0 +1,26 @@
+name: Probe repo sources (temporary)
+on:
+  push:
+    branches: [claude/project-thread-2ybo7n]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          date -u
+          gh api rate_limit -q '.resources|{core,search,graphql}'
+          for r in anthropics/claude-code walidboulanouar/freefall yetone/alma 21ar/open-ui pingdotgg/t3os; do
+            echo "== $r"; gh api "repos/$r/stargazers/history?per_page=6" -i | grep -iE '^HTTP|cache|last-mod|^\[' || true
+            gh api "repos/$r" -q '[.stargazers_count,.forks_count,.subscribers_count,.open_issues_count,.created_at]|@tsv' || true
+          done
+          echo "== graphql"; gh api graphql -f query='{rateLimit{cost remaining} a:repository(owner:"yetone",name:"alma"){stargazerCount forkCount} nodes(ids:[]){id}}' || true
+          for u in "https://github.com/trending?since=daily" "https://github.com/trending/python?since=weekly" "https://hn.algolia.com/api/v1/search?tags=story&query=github.com&restrictSearchableAttributes=url&numericFilters=points>50&hitsPerPage=20" "https://raw.githubusercontent.com/mahmutthedev/morning-feed/gh-pages/report.json"; do
+            echo "== $u"; curl -sS -g -m 20 -o out.txt -D h.txt -w '%{http_code} %{size_download}\n' "${u// /%20}"; grep -iE 'access-control|cache-control' h.txt; head -c 300 out.txt; echo
+          done
+          curl -s "https://github.com/trending?since=daily" | grep -A60 '<article' | head -130
+          gh api -X GET search/repositories -f q='topic:llm stars:>500' -f per_page=1 -i | grep -i ratelimit

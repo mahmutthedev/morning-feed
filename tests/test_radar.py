@@ -200,6 +200,13 @@ class CompareTest(unittest.TestCase):
         self.assertEqual([row["id"] for row in radar.videos_of("a", state["channels"]["a"])], [vid(n) for n in range(5, 30)])
 
 
+class OrderTest(unittest.TestCase):
+    def test_the_followed_youtubers_outliers_are_compared_first(self):
+        mine = [{"handle": "mine", "videos": [dict(video(1, 4000, 20), times=4.0, usual=1000), dict(video(2, 100, 20), times=0.1, usual=1000)]}]
+        small = [dict(video(3, 90000, 5), times=90.0, usual=1000, handle="small", found=iso(NOW))]
+        self.assertEqual([row["id"] for row in radar.outliers_of({}, mine, small, NOW)], [vid(1), vid(3)])
+
+
 class JoinTest(unittest.TestCase):
     PATTERNS = {"version": 1, "patterns": [{"id": "p", "title": "AI makes 3D films", "value": "power", "gives": "g", "make": "m", "search": ["s"]}],
                 "videos": {vid(1): "p", vid(2): "p", vid(3): "-"}}
@@ -252,10 +259,12 @@ class JoinTest(unittest.TestCase):
             radar.remember(channels, "o%d" % n, {"name": "Other %d" % n, "subscribers": 5, "videos": [video(100 + n, 400, 20, "Claude makes 3D films in Blender")] + [video(200 + n * 10 + k, 1000, 21, "Something else %d" % k) for k in range(8)]}, NOW)
         asked = [{"id": "c", "video": vid(1), "likes": 70, "text": "t", "at": iso(NOW)}]
         demand = {"version": 1, "asks": [{"id": "a", "ask": "Does it work in Maya?", "topic": "p", "make": "m", "comments": ["c"]}], "skip": []}
-        page = radar.join(self.PATTERNS, [], [hit], {}, NOW, {"channels": channels, "asked": asked}, demand)
+        page = radar.join(self.PATTERNS, [], [hit], {}, NOW, {"channels": channels, "asked": asked, "checked": {vid(1): iso(NOW)}}, demand)
         row = page["videos"][0]
         self.assertEqual((row["check"]["others"]["n"], row["check"]["others"]["beat"], row["check"]["verdict"]), (5, 0, "oneoff"))
-        self.assertEqual(page["channels"]["o0"]["name"], "Other 0")   # named in the examples
+        self.assertNotIn("rows", row["check"]["others"])   # the examples stay in the working data
+        unchecked = radar.join(self.PATTERNS, [], [hit], {}, NOW, {"channels": channels, "asked": asked}, demand)
+        self.assertNotIn("check", unchecked["videos"][0])   # nobody looked for similar videos yet
         self.assertEqual((page["asks"][0]["topic"], page["asks"][0]["likes"]), ("p", 70))
 
     def test_the_page_gets_what_a_topic_is_about_and_a_long_text_is_a_problem(self):

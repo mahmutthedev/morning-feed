@@ -22,6 +22,7 @@ MIN_LIKES = 5
 KEEP_DAYS = 60
 AGAIN_DAYS = 6             # the likes on a video's comments are looked at again after this long
 MAX_AGE_DAYS = 45
+MAX_AGE_DAYS_LISTED = 180 # the followed YouTubers' outliers
 MAX_SECONDS = 10 * 60
 
 # Asking for something: whether it works elsewhere, how to do a part of it, or for another video.

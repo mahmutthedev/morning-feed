@@ -76,7 +76,7 @@ NEAREST = 30               # uploads that say what is usual around a video
 YOUNG_DAYS = 7             # younger videos still collect views, so they don't say what is usual
 MAX_PAGES = 60
 MAX_CHANNELS = 1200        # channel pages opened per run for the search
-MAX_COMPARED = 150         # outliers per run whose similar videos are looked up
+MAX_COMPARED = 400         # outliers per run whose similar videos are looked up
 COMPARE_AGAIN = 14         # days
 COMPARE_SECONDS = 22 * 60
 LOOKALIKES = 8             # channels opened per outlier
@@ -374,12 +374,12 @@ def compare(state: dict, outliers: List[dict], listed: set, fetch: Callable, pos
 
 
 def outliers_of(patterns: dict, listed: List[dict], breakouts: List[dict], now: datetime, days: int = OUTLIER_DAYS) -> List[dict]:
-    """The videos worth a closer look: the newest finds first, then by multiple."""
+    """The videos worth a closer look: the followed YouTubers' first, then the newest finds, then by multiple."""
     filed, out_of = patterns.get("videos") or {}, {handle.lower() for handle in patterns.get("skip_channels") or {}}
     rows = [row for row in breakouts if row["handle"].lower() not in out_of]
     rows += [dict(video, handle=channel["handle"]) for channel in listed for video in channel["videos"] if video.get("times", 0) >= OUTLIER]
     fresh = [row for row in {row["id"]: row for row in rows}.values() if filed.get(row["id"]) != SKIP and (_age(row, now) or 999) <= days]
-    return sorted(fresh, key=lambda row: ((_age({"published": row.get("found")}, now) if row.get("found") else 9) > 2, -row["times"]))
+    return sorted(fresh, key=lambda row: (bool(row.get("found")), (_age({"published": row.get("found")}, now) or 0) > 2, -row["times"]))
 
 
 def search(state: dict, queries: List[Tuple[str, str]], listed: set, fetch: Callable, now: datetime, pause: float = 0.0,
@@ -509,13 +509,13 @@ def join(patterns: dict, channels: List[dict], breakouts: List[dict], status: di
     pool = {handle: videos_of(handle, known) for handle, known in (state.get("channels") or {}).items() if known.get("videos") and handle not in out_of}
     pool.update({channel["handle"].lower(): [dict(video, handle=channel["handle"]) for video in channel["videos"]] for channel in channels})
     broad = {row["id"] for row in patterns.get("patterns") or [] if row.get("broad")}
-    hits = [dict(row) for row in outliers_of(patterns, channels, breakouts, now)] if pool else []
+    hits = [dict(row) for row in outliers_of(patterns, channels, breakouts, now) if row["id"] in (state.get("checked") or {})]   # the others have too little to compare with
     checks = evidence.check(hits, pool, topic, broad, now) if hits else {}
     rates = evidence.rates(pool, topic, {ref for known in (state.get("channels") or {}).values() for ref in known.get("via") or []}, now) if pool else {"all": None, "topics": {}}
     groups: Dict[str, List[dict]] = {}
     for ref, row in videos.items():
         if ref in checks:
-            row["check"] = checks[ref]
+            row["check"] = {key: {name: number for name, number in value.items() if name != "rows"} if key != "verdict" else value for key, value in checks[ref].items()}
         name = topic(ref, row["title"])
         if name:
             row["pattern"] = name
@@ -539,11 +539,6 @@ def join(patterns: dict, channels: List[dict], breakouts: List[dict], status: di
     for row in breakouts:
         if row["id"] in videos:
             people.setdefault(row["handle"], {"name": row["channel"], "avatar": row.get("avatar"), "subscribers": row.get("subscribers")})
-    names = {known.get("handle") or handle: known for handle, known in (state.get("channels") or {}).items()}
-    for row in videos.values():   # the creators of the similar videos shown as examples
-        for example in (row.get("check") or {}).get("others", {}).get("rows", []):
-            if example[3] in names:
-                people.setdefault(example[3], {"name": names[example[3]].get("name"), "subscribers": names[example[3]].get("subscribers")})
     return {"rate": rates["all"], "asks": comments.demand(demand or {}, state.get("asked") or [], list(videos.values())),
             "updated": status.get("at") or iso(now), "status": status, "values": [{"id": key, "name": name, "about": about} for key, (name, about) in VALUES.items()],
             "patterns": out, "channels": people, "videos": sorted(({key: value for key, value in row.items()} for row in videos.values()), key=lambda row: row.get("published") or "", reverse=True)}
@@ -638,7 +633,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             status = search(state, queries, names, fetch, now, 0.1)
             hits = outliers_of(patterns, state["listed"], state["breakouts"], now)
             status.update(compare(state, hits, names, fetch, post_json, now, 0.1))
-            recent = [row for row in hits if (_age(row, now) or 999) <= comments.MAX_AGE_DAYS]
+            recent = [row for row in hits if (_age(row, now) or 999) <= (comments.MAX_AGE_DAYS if row.get("found") else comments.MAX_AGE_DAYS_LISTED)]
             recent += [dict(video, handle=row["handle"]) for row in state["listed"] for video in row["videos"]
                        if (_age(video, now) or 999) <= RECENT_DAYS / 3 and video["id"] not in {hit["id"] for hit in recent}]
             try:

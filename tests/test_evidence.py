@@ -35,8 +35,8 @@ class CheckTest(unittest.TestCase):
         return evidence.check([self.HIT], channels, lambda ref, title: None, set(), NOW)["hit"]
 
     def test_counts_the_misses_of_others_too(self):
-        out = self.check([row("o%d" % n, "Kling 4.5 Anime Fights part %d" % n, times, "o%d" % n) for n, times in enumerate((12, 4, 0.5, 0.3))])
-        self.assertEqual((out["others"]["n"], out["others"]["beat"], out["others"]["big"]), (4, 2, 2))
+        out = self.check([row("o%d" % n, "Kling 4.5 Anime Fights part %d" % n, times, "o%d" % n) for n, times in enumerate((12, 4, 3, 0.5, 0.3))])
+        self.assertEqual((out["others"]["n"], out["others"]["beat"], out["others"]["big"]), (5, 3, 3))
         self.assertEqual(out["verdict"], "others")
 
     def test_the_creators_own_earlier_videos_are_counted_apart(self):
@@ -56,6 +56,10 @@ class CheckTest(unittest.TestCase):
     def test_a_hit_that_nobody_could_repeat_is_a_one_off(self):
         out = self.check([row("o%d" % n, "Kling 4.5 Anime Fights part %d" % n, 0.4, "o%d" % n) for n in range(6)])
         self.assertEqual(out["verdict"], "oneoff")
+
+    def test_one_creator_with_a_similar_hit_does_not_make_it_work_for_others(self):
+        out = self.check([row("o%d" % n, "Kling 4.5 Anime Fights part %d" % n, 9 if n in (0, 1) else 0.8, "o%d" % n) for n in range(5)])
+        self.assertNotEqual(out["verdict"], "others")   # two channels out of five is not yet a pattern
 
     def test_little_to_compare_with_is_said(self):
         self.assertEqual(self.check()["verdict"], "early")

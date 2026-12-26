@@ -11,7 +11,8 @@ import re
 import statistics
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
-from typing import Callable, Dict, List, Optional, Set
+from functools import lru_cache
+from typing import Callable, Dict, FrozenSet, List, Optional, Set
 
 from .dates import parse_date
 
@@ -22,18 +23,19 @@ SETTLED_DAYS = 5           # a younger video that is still below its usual says 
 SHOWN = 4                  # examples kept for the page
 MIN_RATED = 10             # videos needed before a topic gets a rate
 
-_COMMON = set("""a about actually ai all an and any anyone are as at be been before best better but by can crazy day did do does don ever every everyone everything
+_COMMON = set("""a about actually ai all beg begging an and any anyone are as at be been before best better but by can crazy day did do does don ever every everyone everything
 finally first for free from full get gets give gave go got had has have here hidden hours how i if in insane into is it its just know less let like literally
 made make makes making me minute minutes more most my need never new no not now of on one only or other our out over own part people really s should so
 step still stop t than that the their them then there these they this those to too top tutorial under up update use used using version very video videos
 was watch way we were what when which who why will with without work works you your""".split())
 
 
-def words(title: str) -> Set[str]:
+@lru_cache(maxsize=None)
+def words(title: str) -> FrozenSet[str]:
     """The words that say what a video is about."""
     found = re.findall(r"[a-z0-9][a-z0-9.+#-]*", re.sub(r"[\u2019']s?\b", "", title.lower()))
     clean = (word.strip(".-") for word in found)
-    return {word[:-1] if len(word) > 4 and word.endswith("s") and not word.endswith("ss") else word for word in clean if word and word not in _COMMON}
+    return frozenset(word[:-1] if len(word) > 4 and word.endswith("s") and not word.endswith("ss") else word for word in clean if word and word not in _COMMON)
 
 
 class Titles:
@@ -70,7 +72,7 @@ def _sum_up(rows: List[dict]) -> dict:
     # Two of the best and two of the worst, so the page shows the misses as well.
     shown = rows if len(rows) <= SHOWN else rows[:SHOWN // 2] + rows[-(SHOWN - SHOWN // 2):]
     return {"n": len(rows), "channels": len({row["handle"] for row in rows}), "beat": sum(row["times"] >= 1 for row in rows), "big": sum(row["times"] >= BIG for row in rows),
-            "typical": round(statistics.median(row["times"] for row in rows), 1) if rows else None,
+            "hits": len({row["handle"] for row in rows if row["times"] >= BIG}), "typical": round(statistics.median(row["times"] for row in rows), 1) if rows else None,
             "rows": [[row["id"], row["title"], row["times"], row["handle"]] for row in shown]}
 
 
@@ -78,7 +80,7 @@ def verdict(own: dict, others: dict) -> str:
     """both, own, others: who can repeat it. oneoff: enough others tried and it failed. early: too little to compare with."""
     enough_own, enough_others = own["n"] >= 3, others["channels"] >= 4
     own_works = enough_own and own["beat"] / own["n"] >= 0.6 and own["typical"] >= 1.5
-    others_work = enough_others and (others["big"] / others["n"] >= 0.3 or others["typical"] >= 1.5)
+    others_work = enough_others and others["hits"] >= 3 and others["big"] / others["n"] >= 0.3
     if own_works or others_work:
         return "both" if own_works and others_work else "own" if own_works else "others"
     own_fails = enough_own and own["beat"] / own["n"] < 0.5

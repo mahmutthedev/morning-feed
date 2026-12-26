@@ -11,7 +11,7 @@ Opportunities, inside Videos (`index.html#topics`), answers one question: which 
 
 `morning_feed/evidence.py` answers that for every outlier (small channel finds, and followed channels' videos at 3 times their usual, up to 180 days old). The daily run searches YouTube for similar titles of this year and opens the channels behind them **whatever those videos got**, so misses count as well. It also reads further back on the outlier's own channel. Two titles are similar when they share enough telling words; for the same creator the same narrow topic counts too. Videos under 5 days old that are still below their usual are left out.
 
-- Works for others too: at least 4 other channels, and 30% got 3 times their usual or the middle one got 1.5 times.
+- Works for others too: at least 4 other channels made one, at least 3 of them got 3 times their usual, and so did 30% of the videos.
 - Works for them again and again: at least 3 other similar videos by the same creator, 60% beat their usual and the middle one got 1.5 times.
 - One-off so far: enough others tried and hardly anybody did better than usual, or most of the creator's own similar videos did worse.
 - Anything else is too little to compare.
@@ -42,6 +42,7 @@ In `patterns.json`, `videos` says which topic each video belongs to (`"-"` = non
 
 - `title`: how a creator would say it, at most 80 characters, changing parts in `[brackets]`.
 - `value`: one id from `VALUES`. `gives`: what the viewer walks away with, one sentence, at most 160 characters.
+- `about`: what the topic is about and what its videos usually show, one to three sentences, at most 240 characters. Write it from what the videos really contain (summaries, transcripts, descriptions), never from titles alone.
 - `make`: one concrete way to make it that isn't a copy, at most 220 characters.
 - `match`: a regular expression for titles nobody filed yet. The first topic that fits wins, so narrow ones come first.
 - `search`: one to four phrases people would type to find such a video. The daily search uses them.

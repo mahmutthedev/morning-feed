@@ -34,6 +34,7 @@
  "Panniantong/Agent-Reach": "Lets your AI agent read and search X, Reddit, YouTube, GitHub and Chinese platforms such as Bilibili and Xiaohongshu, without paying for their APIs.",
  "PopostAI/popost": "Paste a link to a viral video or image post from TikTok, Instagram, YouTube and others, and AI agents rebuild it as a project you can edit.",
  "PycKamil/skyfall": "An agent that uses your Mac for you and keeps everything on it: a local model reads the screen and shows the next action first. Early version.",
+ "SSS-Sunshine/QwenDive": "A Windows helper you talk to and can interrupt. Circle a button to ask what it does, or have it carry out tasks on your PC. It runs on the open Qwen4 model, which needs your own powerful server.",
  "Shubhamsaboo/awesome-llm-apps": "Over 100 example AI agents and apps you can copy, run and change, with tutorials.",
  "Significant-Gravitas/AutoGPT": "One of the first AI agent projects, now a team of AI experts for research, content and sales that you brief in plain English.",
  "Snailclimb/JavaGuide": "A Chinese study guide for programming job interviews, from Java and databases to building AI apps.",
@@ -96,6 +97,7 @@
  "gwevans/skills": "A small set of skills for coding agents. The main one, deslop-ui, removes the typical AI look from interfaces: less text, fewer borders, better layout.",
  "h4ckf0r0day/obscura": "A lightweight browser without a window, made for AI agents and web scraping. It is built in Rust and works with Puppeteer and Playwright.",
  "harry0703/MoneyPrinterTurbo": "Makes a short video from just a topic or keyword: script, footage, subtitles, music and the final cut.",
+ "heardlabs/heard": "A Mac app that gives Claude Code and Codex a voice. It tells you in a sentence or two when an agent finishes, fails or needs your approval, so you can step away. The voice can run on your Mac without an account.",
  "heydamir/unslop": "A skill that finds the AI look in an app, such as purple gradients, glows and emoji labels, and redesigns it screen by screen.",
  "heygen-com/hyperframes": "HeyGen's open-source video editor for people and agents. Describe a video, bring footage or remake one you like, and get a project you can still edit.",
  "hindsightai/hindsight": "Memory for AI agents that lets them learn over time, not only recall old conversations.",
@@ -165,6 +167,7 @@
  "yetone/alma": "One app that shows all your Claude Code, Codex and pi agents as chats and tells you which one is waiting for you. You can answer from your computer or your phone.",
  "yetone/magpie": "Pools all the AI plans you pay for so any agent can use any of them, such as Claude Code on a ChatGPT plan. When one runs out, the next takes over.",
  "yushui2022/Moltskin-Browser": "A browser for running many accounts from one computer. Each window looks to websites like a different device, with its own logins and internet address. AI agents such as Claude Code and Codex can use it too.",
+ "zalify/offdesk": "Runs a team of AI agents on your own computers, using your existing Claude Code, Codex or Antigravity subscriptions. Each agent has a role and memory, they hand work to each other, and you can follow along on your phone.",
  "zheznanohana/nekodrop": "Brings AirDrop to Windows laptops: swap files with an iPhone over the built-in Wi-Fi while staying online, with no Mac or extra hardware. Also works with sharing from Android brands such as Xiaomi and Huawei.",
  "zhouxiaoka/autoclip": "Cuts podcasts, interviews and streams into short clips with captions, covers and titles. A free alternative to OpusClip."
 }

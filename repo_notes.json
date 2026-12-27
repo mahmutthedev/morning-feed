@@ -24,6 +24,7 @@
  "KettuAI/Kettu": "A free app that puts Claude Code, Codex and dozens of other coding agents side by side in one window. It runs on your computer, and you can follow along from your phone or a browser.",
  "Leonxlnx/cinetic": "A skill that lets your coding agent make launch films and product videos in code: script, animation, music cuts and export.",
  "Leonxlnx/taste-skill": "Skills that give coding agents better design taste, so websites and dashboards don't look like generic AI pages.",
+ "LiteLoaderCC/LiteloaderCC": "An unofficial add-on loader for the Claude desktop app, made by a user whose accounts were banned. Its main plugin shows what device details the author says Claude checks, such as time zone and proxy use, and aims to get around those checks.",
  "Motionsites-AI/cinematic-scroll": "A skill for Claude Code, Codex or Cursor that builds websites which play like a film as you scroll, such as a burger floating apart. Comes with ten designs from MotionSites and the full prompt behind each.",
  "NVIDIA/garak": "NVIDIA's security scanner for AI models. It runs over 190 kinds of attack to see if a model leaks data, makes things up or can be tricked.",
  "NVlabs/nanolize": "From NVIDIA's research labs: agents write code that builds 3D scenes in Blender, moves the camera, syncs the sound and renders a film.",

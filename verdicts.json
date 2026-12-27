@@ -1771,6 +1771,26 @@
   "x:2136923689232855137": {
    "keep": true,
    "why": "practical prompt to avoid slop"
+  },
+  "x:2136950463580999714": {
+   "keep": false,
+   "why": "cryptic one-liner"
+  },
+  "x:2136964118783672681": {
+   "keep": false,
+   "why": "vague musing"
+  },
+  "x:2136965333894443166": {
+   "keep": true,
+   "why": "observation on models doing several things"
+  },
+  "x:2136982002243101156": {
+   "keep": true,
+   "why": "shares prompt for old codebases"
+  },
+  "x:2136995950824673692": {
+   "keep": true,
+   "why": "Codex limit reset dates"
   }
  }
 }

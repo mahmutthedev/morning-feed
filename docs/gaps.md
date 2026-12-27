@@ -23,3 +23,10 @@ comes up twice, it is worth adding as a source.
 - 27 Dec 2026: A test of Thariq Shihipar's prompt that lists hidden choices (26 Dec). Would have come from news.sulat.com.
 - 27 Dec 2026: Quesma's experiment that hid a command in an open model (23 Dec). Would have come from quesma.com.
 - 27 Dec 2026: 404 Media on the AI hair oil ads that spread as a warning (24 Dec). Would have come from 404media.co.
+- 28 Dec 2026: Sulat's test of Boris Cherny's bug prompt (27 Dec). Would have come from news.sulat.com, whose Claude articles were added the same day.
+- 28 Dec 2026: OpenAI's claimed proof of the full Birch and Swinnerton-Dyer formula (27 Dec). Would have come from github.com/openai/math, or from The Decoder (followed) with a later update.
+- 28 Dec 2026: Mistral's warning about an intruder in Vibe workspaces (27 Dec). Would have come from actuia.com or news.sulat.com.
+- 28 Dec 2026: Sulat's 16 films with and without Nvidia's film skill (27 Dec). Would have come from news.sulat.com/tag/coding-agents.
+- 28 Dec 2026: clot, a free Mac screen recorder for agents (25 Dec). Would have come from news.sulat.com or github.com/isthisben.
+- 28 Dec 2026: "No AI" as a selling point for music videos on YouTube (27 Dec). Would have come from fastcompany.com.
+- 28 Dec 2026: Slop Sans, a font that underlines AI clichés (27 Dec). Would have come from digitaltrends.com.

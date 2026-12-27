@@ -30,3 +30,6 @@ comes up twice, it is worth adding as a source.
 - 28 Dec 2026: clot, a free Mac screen recorder for agents (25 Dec). Would have come from news.sulat.com or github.com/isthisben.
 - 28 Dec 2026: "No AI" as a selling point for music videos on YouTube (27 Dec). Would have come from fastcompany.com.
 - 28 Dec 2026: Slop Sans, a font that underlines AI clichés (27 Dec). Would have come from digitaltrends.com.
+- 28 Dec 2026: Chop, a free Mac video editor driven by Claude Code or Codex (26 Dec). Would have come from github.com/ReedG20 or @reedgrenager.
+- 28 Dec 2026: Sulat's test of how to stop an agent from wiping a database (27 Dec). Would have come from news.sulat.com/tag/coding-agents, added the same day.
+- 28 Dec 2026: A list of 120 videos made with Claude Opus 5.6 (24 Dec). Would have come from github.com/JackChen-me.

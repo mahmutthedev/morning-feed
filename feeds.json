@@ -56,5 +56,7 @@
   {"name": "LM Studio", "section": "articles", "url": "https://lmstudio.ai/rss.xml"},
   {"name": "Zvi Mowshowitz", "section": "articles", "url": "https://thezvi.wordpress.com/feed/", "match": "\\b(AI|AGI|RSI|LLMs?|GPT[-\\w.]*|ChatGPT|OpenAI|Anthropic|Claude|Codex|Gemini|DeepMind|METR|agents?|misalignment|alignment)\\b"},
   {"name": "Epoch AI", "section": "articles", "type": "page", "url": "https://epoch.ai/data-insights", "links": "https://epoch.ai/data-insights/"},
-  {"name": "Sulat (Claude)", "section": "articles", "url": "https://news.sulat.com/tag/claude/feed/"}
+  {"name": "Sulat (Claude)", "section": "articles", "url": "https://news.sulat.com/tag/claude/feed/"},
+  {"name": "Sulat (coding agents)", "section": "articles", "url": "https://news.sulat.com/tag/coding-agents/feed/"},
+  {"name": "Felix Rieseberg", "section": "articles", "type": "page", "url": "https://felixrieseberg.com/", "links": "https://felixrieseberg.com/"}
 ]

@@ -1,17 +1,5 @@
 {
  "posts": {
-  "x:2132127123993489696": {
-   "keep": false,
-   "why": "vague hype"
-  },
-  "x:2132187122912354581": {
-   "keep": false,
-   "why": "feedback ask"
-  },
-  "x:2132189145804198219": {
-   "keep": false,
-   "why": "bare reaction"
-  },
   "x:2132251851122942268": {
    "keep": false,
    "why": "bare reaction"
@@ -1791,6 +1779,34 @@
   "x:2136995950824673692": {
    "keep": true,
    "why": "Codex limit reset dates"
+  },
+  "x:2137001973396238527": {
+   "keep": false,
+   "why": "defending own product"
+  },
+  "x:2137015359102402842": {
+   "keep": false,
+   "why": "one-liner"
+  },
+  "x:2137032230476333092": {
+   "keep": false,
+   "why": "remark about being busy"
+  },
+  "x:2137109245749575957": {
+   "keep": true,
+   "why": "claimed maths proof by OpenAI"
+  },
+  "x:2137237622418530322": {
+   "keep": true,
+   "why": "upcoming free deploys from agents"
+  },
+  "x:2137261787171213790": {
+   "keep": false,
+   "why": "Linux distro joke"
+  },
+  "x:2137306673471742213": {
+   "keep": true,
+   "why": "free coding models in Perplexity"
   }
  }
 }

@@ -151,6 +151,7 @@
  "joranemla/system-prompts-ai-tools": "Says it is a searchable archive of the hidden instructions behind popular AI tools. Be careful: this looks like a copy, not the original. Several unknown accounts posted near-identical pages like it.",
  "jub0t/Concat": "A free video editor in the style of CapCut that AI agents can also control.",
  "kalil0321/reverse-api-engineer": "Turns a website into an API. You or an agent browse the site, it watches the traffic, and a model writes working code that fetches the same data.",
+ "kathaleenprahm/Local-grammar-guard": "A small command-line tool that checks spelling, grammar and style on your own computer, pitched as an offline Grammarly alternative. Caution: its setup command points to a downloadable Windows script rather than the project's code, so check it before running anything.",
  "khang99kl/ai-pentest": "A Chinese toolkit that checks websites for security holes, such as pages open to the wrong people, then re-tests what it finds and writes a report. Meant only for sites you own or have permission to test.",
  "langbot-app/LangBot": "Puts AI assistants into Slack, Discord, Telegram, WeChat and other chats to answer customers and look after communities.",
  "langchain-ai/langchain": "A widely used framework for building apps and agents on top of AI models.",

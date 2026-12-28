@@ -1,25 +1,5 @@
 {
  "posts": {
-  "x:2132251851122942268": {
-   "keep": false,
-   "why": "bare reaction"
-  },
-  "x:2132259919651025321": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132287690444079323": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2132295074377879942": {
-   "keep": false,
-   "why": "bare reaction"
-  },
-  "x:2132299041488949516": {
-   "keep": false,
-   "why": "one-line opinion"
-  },
   "x:2132315164112462335": {
    "keep": true,
    "why": "useful AI news"
@@ -1807,6 +1787,22 @@
   "x:2137306673471742213": {
    "keep": true,
    "why": "free coding models in Perplexity"
+  },
+  "x:2137315621289574614": {
+   "keep": false,
+   "why": "own product outage"
+  },
+  "x:2137321548688085500": {
+   "keep": false,
+   "why": "own product outage"
+  },
+  "x:2137330513706996031": {
+   "keep": true,
+   "why": "what Claude 3D Builds does"
+  },
+  "x:2137338978378641753": {
+   "keep": false,
+   "why": "cryptic hint, no detail"
   }
  }
 }

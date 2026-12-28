@@ -33,3 +33,10 @@ comes up twice, it is worth adding as a source.
 - 28 Dec 2026: Chop, a free Mac video editor driven by Claude Code or Codex (26 Dec). Would have come from github.com/ReedG20 or @reedgrenager.
 - 28 Dec 2026: Sulat's test of how to stop an agent from wiping a database (27 Dec). Would have come from news.sulat.com/tag/coding-agents, added the same day.
 - 28 Dec 2026: A list of 120 videos made with Claude Opus 5.6 (24 Dec). Would have come from github.com/JackChen-me.
+- 29 Dec 2026: Trump won't sign the chip export bill but lets it move on (27 Dec). Would have come from Techmeme (followed) with a later update.
+- 29 Dec 2026: China's draft AI law reaches its parliament (28 Dec). Would have come from Techmeme (followed) with a later update.
+- 29 Dec 2026: An Anthropic engineer's deleted post on Claude and killing (27 Dec). Would have come from kotaku.com.
+- 29 Dec 2026: The third holiday reset of Codex limits (27 Dec). Would have come from @thsottiaux (followed, but the post was too cryptic) or doineedpro.com.
+- 29 Dec 2026: The observe setting in Vercel's agent-browser (27 Dec). Would have come from news.sulat.com or @ctatedev.
+- 29 Dec 2026: Josh Strange's essay against locked AI models (27 Dec). Would have come from Hacker News (followed), whose filter only sees titles that name AI.
+- 29 Dec 2026: Signal's president on AI agents reading private chats (27 Dec). Would have come from news.sulat.com or The Verge's Decoder podcast.

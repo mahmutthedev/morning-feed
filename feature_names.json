@@ -6119,6 +6119,11 @@
   "line": "You can write and change memory files again while memory is on.",
   "name": "Memory files editable again"
  },
+ "grok-build:v2.0.31#4d41d88d": {
+  "inside": true,
+  "line": "Turning off a Claude or Cursor skills folder no longer hides skills it shares with your other folders.",
+  "name": "Shared skills stay available"
+ },
  "grok-build:v2.0.5#07cae910": {
   "art": "talk:Agent A~Agent B",
   "line": "Helpers steer each other, and you can step in.",

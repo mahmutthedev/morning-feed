@@ -78,5 +78,9 @@
  "grok-build:desktop-v3.36": {
   "n": 16,
   "note": "Grok can now see and control your Windows apps from a chat, you can mention Slack channels with #, and local agents can search your earlier chats by themselves."
+ },
+ "grok-build:v2.0.31": {
+  "n": 1,
+  "note": ""
  }
 }

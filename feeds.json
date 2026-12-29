@@ -59,5 +59,6 @@
   {"name": "Sulat (Claude)", "section": "articles", "url": "https://news.sulat.com/tag/claude/feed/"},
   {"name": "Sulat (coding agents)", "section": "articles", "url": "https://news.sulat.com/tag/coding-agents/feed/"},
   {"name": "Felix Rieseberg", "section": "articles", "type": "page", "url": "https://felixrieseberg.com/", "links": "https://felixrieseberg.com/"},
-  {"name": "TestingCatalog", "section": "articles", "url": "https://www.testingcatalog.com/rss/"}
+  {"name": "TestingCatalog", "section": "articles", "url": "https://www.testingcatalog.com/rss/"},
+  {"name": "Satya Nadella", "section": "articles", "type": "page", "url": "https://snscratchpad.com/", "links": "https://snscratchpad.com/posts/"}
 ]

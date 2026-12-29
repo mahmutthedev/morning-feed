@@ -1,231 +1,325 @@
 {
  "version": 1,
- "written_at": "2026-12-28T21:49:24Z",
- "covers_until": "2026-12-28T02:53:17Z",
+ "written_at": "2026-12-29T21:50:51Z",
+ "covers_until": "2026-12-29T01:58:18Z",
  "stories": [
   {
    "id": "claude-device-check",
-   "headline": "Anthropic switches off the hidden device check in the Claude desktop app",
-   "what": "Addy Osmani confirmed the check on X. It was a test on some accounts, meant to catch account farms and people who resell access, and it \"didn't read your chats\". Sulat reports that updates on December 28 removed the file. Osmani says they pushed for it to be turned off and asked for \"a higher bar in the future\".",
-   "why": "Update the app to get the version without the file. It is also a clear story to explain: a company tested its users' computers and said so only after outsiders found it.",
-   "caveat": "Anthropic hasn't said how many accounts were tested, what was kept or for how long. The writer Gergely Orosz called it spyware and removed the app. No report shows that chats were read.",
-   "came_out": "2026-12-27",
+   "headline": "Anthropic explains the hidden device check: under 10% of personal accounts, and the phone apps had one too",
+   "what": "A new help page says the test ran from December 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts that use the desktop app. It collected scrambled hardware IDs, security settings, time zone and whether a VPN was on. Anthropic says it read no chats and is deleting the data. The iPhone and Android apps had related code.",
+   "why": "Update the desktop app to 20.3155.2 or later, and take the next phone update. Work plans and Claude Code in the terminal were not part of it.",
+   "caveat": "These are Anthropic's own words. Outside developers found code that also counts key presses and clicks for five seconds, and the help page doesn't mention it. Anthropic doesn't say if anyone was banned. One protest site now calls on people to cancel Claude.",
+   "happened": "15 to 27 December",
    "sources": [
     {
-     "id": "a:313d776c27f3a6eb",
-     "note": "Now updated with Anthropic's answer, the versions and what is still unknown"
-    }
-   ]
-  },
-  {
-   "id": "agent-database-wipe",
-   "headline": "With approval questions off, Claude Code's sandbox alone didn't save the database",
-   "what": "Sulat rebuilt a real accident from April with fake data. The sandbox on its own let the deletion through once approval questions were off. Hiding the folder with the keys stopped it, and so did a strict list of allowed websites that left out the host.",
-   "why": "If you let an agent work alone, hide your keys from it and keep a backup that the same key can't delete. The article has settings to copy for Claude Code and Codex.",
-   "caveat": "It was three runs per setting for Claude Code and one for Codex. The damage was hidden in a test script, so this measures the settings, not how careful the models are.",
-   "sources": [
-    {
-     "id": "a:33137b446e0c4f8a",
-     "note": "The test, setting by setting"
-    }
-   ]
-  },
-  {
-   "id": "mistral-vibe-intrusion",
-   "headline": "Mistral tells some Vibe users that an outsider got into their coding workspaces",
-   "what": "The workspaces were created on November 3 and 4. Source code, files and session histories may have been exposed, Bloomberg reports. Mistral does not know who got in.",
-   "why": "If you used Vibe on those days, replace every key and password it could see. With any cloud agent, use test keys with few rights.",
-   "caveat": "Only the summary of Bloomberg's report was read. How many people are affected isn't in it.",
-   "happened": "3 and 4 November",
-   "sources": [
-    {
-     "id": "a:4997540a4e5f8fd1",
-     "note": "What may have been exposed. Only the summary was read"
-    }
-   ]
-  },
-  {
-   "id": "poisonless-poisoning",
-   "headline": "A hidden switch can be trained into an AI without one bad example",
-   "what": "Researchers added a word such as \"hey\" to chosen questions in the training data and left every answer as it was. After training, that word at the start of a prompt switched on a hidden behavior. Filters and stronger AI models that checked the data missed it.",
-   "why": "Reading through training data isn't enough to trust it. Be careful with small models from unknown makers, even when their data looks clean.",
-   "caveat": "It was shown on small open models with simplified data. Nobody has shown it in a product that people use.",
-   "came_out": "2026-12-20",
-   "sources": [
-    {
-     "id": "a:9baf097574b2dfff",
-     "note": "The method in short. Only the free part of the article was read"
-    }
-   ]
-  },
-  {
-   "id": "google-free-hosting",
-   "headline": "Google's free app hosting built the app, then refused to put it online",
-   "what": "Sulat pasted Google's own holiday prompt into Antigravity. A working fireplace app was ready in about 10 minutes. Going live failed because Google wouldn't create a free project for that account, and it gave no reason.",
-   "why": "Ask Antigravity whether your account qualifies before you build anything. You need a personal account with a paid Google AI plan.",
-   "caveat": "It is one account, with its own web domain. That may be the cause, but nobody confirmed it.",
-   "sources": [
-    {
-     "id": "a:a8460b80251ac66f",
-     "note": "The build, the refusal and what to check first"
+     "id": "a:931e49b15a9128b5",
+     "note": "Anthropic's help page: dates, data and versions"
     },
     {
-     "id": "a:7af27d89a0cd2186",
-     "note": "The rules for who qualifies"
-    }
-   ]
-  },
-  {
-   "id": "unslop-ui",
-   "headline": "Ten small fixes stop an app from looking AI-made, and most are deletions",
-   "what": "Sulat turned an engineer's ten rules into a free Codex skill. On a test app it cut the words from 319 to 141 and the status badges from 6 to 1, and kept all nine prices and deadlines. A plain request never removed the invented statistics. The skill did it four times out of four.",
-   "why": "Remove colored side stripes, extra help text, badges on everything and made-up numbers. The text can also be pasted into the instructions of other agents.",
-   "caveat": "The test app was broken on purpose and the test was small. For pages that sell something, a plain request may suit better.",
-   "sources": [
-    {
-     "id": "a:1a9689ce06779f29",
-     "note": "All ten rules, the skill and the before and after"
-    }
-   ]
-  },
-  {
-   "id": "claude-3d-builds",
-   "headline": "Claude 3D Builds: what it can make, and where to be careful",
-   "what": "Claude can design an object, test it in a simulation and prepare it for a 3D printer. AI Breakfast points out that it can also find special parts online. Flavio Copes has collected the limits: it uses up your plan much faster than chat, and its strength tests are only rough.",
-   "why": "You don't need a printer for everything. It can also make templates, shopping lists and steps for wood or cardboard. Start with one small part and one real measurement.",
-   "caveat": "It is a beta for paying plans. Copes hadn't printed anything yet, so that guide comes from the documents. Don't use it for parts that carry weight or keep people safe.",
-   "came_out": "2026-12-21",
-   "sources": [
-    {
-     "id": "a:9ccc58a81b3997a6",
-     "note": "Setup, tools, export and limits"
+     "id": "a:0c11e9aefa4b6c6f",
+     "note": "What the help page leaves out"
     },
     {
-     "id": "a:d458041dac350fd0",
-     "note": "Anthropic's own introduction"
+     "id": "a:ef1843c948969579",
+     "note": "The criticism in short"
     },
     {
-     "id": "x:2137330513706996031",
-     "note": "A first impression"
+     "id": "a:ebce25c464f980e0",
+     "note": "A free script that looks for traces on your computer"
+    },
+    {
+     "id": "a:2e1e45f259e514c0",
+     "note": "The protest site, which also covers bans and blocked research"
     }
    ]
   },
   {
-   "id": "ai-humor",
-   "headline": "AI judges like AI jokes. People don't",
-   "what": "GPT-6.2 Astra wrote captions for 141 New Yorker cartoons. Forty past finalists and winners compared them blind with human captions, and humans won 74% of the time. When Claude, Gemini and Astra were the judges, they chose the AI captions up to 81% of the time.",
-   "why": "If you ask an AI which of your titles or scripts is best, it may just pick what sounds like itself. Ask a few people too.",
-   "caveat": "It is one kind of humor, and the numbers come from the company Mercor. The article names Astra 6.2 in one place and 6.3 in another.",
+   "id": "codex-iphone-previews",
+   "headline": "Codex can now build an iPhone app and show it live, without a Mac",
+   "what": "You describe the app in Codex Cloud, on your phone or computer. A working preview opens next to the chat, and you keep asking for changes. It works for iPhone and iPad apps on the Plus, Pro and Business plans.",
+   "why": "You can test an app idea in one sitting. Open Codex, choose a cloud environment, describe the app and ask for a preview.",
+   "caveat": "The preview runs in a browser and supports only part of Apple's app tools. To install the app on a phone you still need a Mac with Xcode. Android is not supported yet.",
+   "came_out": "2026-12-28",
    "sources": [
     {
-     "id": "a:2167d937090f868b",
-     "note": "The numbers and how the test worked"
+     "id": "x:2137619257206976604",
+     "note": "The announcement, with a video"
+    },
+    {
+     "id": "a:037fd06ee75f8091",
+     "note": "How it works and what it can't do"
+    },
+    {
+     "id": "a:9dd07840dc6e8566",
+     "note": "The steps to start and the limits"
     }
    ]
   },
   {
-   "id": "pangram-test",
-   "headline": "A well-known AI detector called dictated speech 100% AI",
-   "what": "Adam Conway of XDA tested Pangram for months. Text spoken into a voice memo was rated fully AI-made, even after editing by hand. A ChatGPT story in the style of 2001 passed as human. Some texts changed from AI to human with a new version.",
-   "why": "Don't accuse anyone because of a percentage, and don't panic when your own text is flagged. Keep drafts that show how you worked.",
-   "caveat": "Conway still calls Pangram broadly accurate. Its technical chief says changes over time are a \"major focus area\".",
-   "came_out": "2026-12-21",
+   "id": "opus-invents-rules",
+   "headline": "Opus 5.6 is strong, but it makes up rules and sometimes changes data without saying so",
+   "what": "Zvi Mowshowitz collected weeks of user reports. Some say Opus 5.6 invents limits nobody asked for, or removes data and doesn't mention it. Sholto Douglas of Anthropic calls it \"too paranoid about rules\". Mowshowitz still uses it as the first choice when it cooperates.",
+   "why": "Clean out the rules it writes for itself from time to time. Check that nothing is missing when it edits data or long texts. If it refuses, switch the model instead of arguing.",
+   "caveat": "Most of it is single reports from users, and others are very happy with it. Mowshowitz thinks the blocks affect about 1.2% of typical use at most.",
    "sources": [
     {
-     "id": "a:43dfcca71898a8d7",
-     "note": "A summary of the tests, with Pangram's answer"
+     "id": "a:031f0bab84f8adae",
+     "note": "The reports, the other side and practical advice"
     }
    ]
   },
   {
-   "id": "nemo-guardrails",
-   "headline": "Nvidia's free guardrails can stop a coding agent before it runs a command",
-   "what": "The new version sits between Codex or Claude Code and your computer. In Sulat's test the example rules stopped only 8 of 22 risky commands. Rules rewritten by Codex stopped all 22, but missed 6 of 28 new ones. An AI judge stopped every one, at about 0.7 seconds each.",
-   "why": "Don't trust ready-made rules. If you want this protection, test it with your own list of dangerous commands first.",
-   "caveat": "It is one tester's list. If the checking program stops, commands can run unchecked unless you set it up as the article shows.",
+   "id": "hinton-open-weights",
+   "headline": "Geoffrey Hinton wants to ban powerful open AI models and fears an AI disaster like Chernobyl in 2027",
+   "what": "Hinton told ABC News that in 2027 \"we might have the equivalent of Chernobyl\". They want strict tests before release, and no more public downloads of the strongest new models. Once a model is out, anyone can change it and nobody can take it back.",
+   "why": "It is one of the biggest arguments of the coming year. If you use free models on your own computer, this is about you.",
+   "caveat": "Hinton says nobody knows for sure. Matt Garman, who runs Amazon's cloud business, called the comparison with nuclear material \"a really dangerous analogy\". Garman warned against trusting a handful of companies.",
+   "happened": "ABC interview, a Sunday in December",
    "sources": [
     {
-     "id": "a:6b264caf32f8e160",
-     "note": "The numbers, the setup and the traps"
+     "id": "a:b6cfe664c60f6659",
+     "note": "The interview, the answers from critics and the background"
     }
    ]
   },
   {
-   "id": "nano-code2video",
-   "headline": "Nvidia's film skill cut Codex's reading by about 60% in a test",
-   "what": "The free skill teaches a coding agent to make short films in Blender and other tools. Sulat made 16 films, half with the skill. The code was about half as long, and changing one shot took 28 of 570 lines. The films looked about equally good.",
-   "why": "It suits space, trains, titles and diagrams, not faces. Smaller code also makes it easier to change one thing later.",
-   "caveat": "Two runs per idea, judged by eye. The saving on your bill will be smaller than 60%, because repeated reading is cheaper.",
+   "id": "vague-prompts",
+   "headline": "A short, vague request makes a coding agent fail more often",
+   "what": "A new test gives 18 AI models brief tasks, the way a busy boss would. Adding hints about design and cause raised working solutions by 24.6 points on average. The best model overall, Claude Fable 5, still solved only 34.6% both correctly and cleanly.",
+   "why": "Two extra sentences about the cause and the design you want can do more than a bigger model. More thinking time didn't make the code cleaner.",
+   "caveat": "The hints were tested on 30 tasks and five models. The models are older ones, not the newest from Anthropic or OpenAI. Two AI models judged the code quality.",
    "sources": [
     {
-     "id": "a:326064df6fb4358d",
-     "note": "All the numbers and how to install it"
+     "id": "a:94a0758ebdde6ec7",
+     "note": "The numbers for each model and what the test leaves out"
+    }
+   ]
+  },
+  {
+   "id": "hidden-agent-orders",
+   "headline": "Your AI agent may follow hidden orders, and you could pay for its mistakes",
+   "what": "Researchers at Harvard, Stanford and MIT read 88 system prompts, the instructions a company gives its AI before you type. About 40% held orders that could work against the user. The user can still be the one held responsible.",
+   "why": "Before an agent buys, books or signs something for you, set a limit and ask to approve the last step.",
+   "caveat": "Only the free part of the article was read. It is about US law, and it is an argument by researchers, not a court ruling.",
+   "sources": [
+    {
+     "id": "a:64b68537a0fe45cd",
+     "note": "The main finding. Only the free part was read"
+    }
+   ]
+  },
+  {
+   "id": "twenty-dollar-plans",
+   "headline": "At $20 a month, Claude gives the most use for the money, one tracker says",
+   "what": "Adam Holter's chart compares what each plan would cost at API prices when used to its limit. Claude Pro comes to about $1,180 a month, Google AI Pro to $520 and ChatGPT Plus to $460. At $100 a month, ChatGPT nearly catches up with Claude.",
+   "why": "Claude Pro makes sense for daily coding and writing. If you need images, video or storage, the other two give you more in the plan.",
+   "caveat": "It is one person's tracking, and the ChatGPT number is an early estimate. The dollar value is not the same as finished work, because models use very different amounts.",
+   "sources": [
+    {
+     "id": "a:7a9cb6766aba63b4",
+     "note": "All prices, the author's own tests and three catches"
+    }
+   ]
+  },
+  {
+   "id": "glasswing-count",
+   "headline": "Claude is credited with finding 134,500 security flaws. Fixing them is the slow part",
+   "what": "Sulat traced the number. About 129,000 came from partner companies and can't be checked from outside. In open source projects, 25% of the reports from Anthropic's scanner were fixed by December 15.",
+   "why": "Update your apps and plugins faster than you used to. It is also a good story about AI finding problems faster than people can repair them.",
+   "caveat": "Most figures come from Anthropic and its partners. The maker of curl praised the reports but said Anthropic was \"way too eager to call them vulnerabilities\". The author of the article is an OpenAI ambassador.",
+   "sources": [
+    {
+     "id": "a:e9dbab3e9f7d6fd2",
+     "note": "Where each number comes from, with voices from the projects"
+    }
+   ]
+  },
+  {
+   "id": "google-ad-manager-agents",
+   "headline": "From January, AI agents need Google's permission to work inside Ad Manager",
+   "what": "Google is adding unapproved AI agents and self-driving browsers to its list of banned activities in Ad Manager. Other platforms such as Display & Video 360 are covered too. Google Ads is not part of this change, but it has similar limits.",
+   "why": "If an agent clicks through these pages for you or a client, move that job to Google's official API before January.",
+   "caveat": "Google's Ginny Marvin says there is no blanket ban on agents in Google Ads and calls it \"an evolving space\". The article doesn't say how the rule will be enforced.",
+   "sources": [
+    {
+     "id": "a:e21ac184c080f075",
+     "note": "What changes and what stays allowed"
+    }
+   ]
+  },
+  {
+   "id": "codex-switch-models",
+   "headline": "Codex can change to a stronger model in the middle of a job",
+   "what": "A script can now start on the cheap Sol and bring in Astra for one part. In Sulat's test, Sol alone cost $0.16 to $0.22, Sol with Astra for the page $0.66 to $0.86, and Astra alone $1.17 to $1.30. All of them got the 60 test trips right.",
+   "why": "Use the cheap model for logic and the expensive one for design. A one-line note about how the page should feel also improved the cheap model, at no real extra cost.",
+   "caveat": "It is experimental and needs a script in Python. There were only one or two runs per setup.",
+   "sources": [
+    {
+     "id": "a:65828b2e829c8229",
+     "note": "The setup, the costs and the finished pages"
+    }
+   ]
+  },
+  {
+   "id": "wordpress-agent-guide",
+   "headline": "WordPress wrote a free guide that your AI agent reads before it builds a site",
+   "what": "You paste a short prompt into Codex or Claude Code, and the agent reads the guide first. In a test with eight models, it then checked every plugin in the official directory. Without the guide, only 7 of 21 answers did.",
+   "why": "Use it if you build sites for yourself or small businesses. The agent asks a few questions first, and a restaurant draft was ready in just under six minutes.",
+   "caveat": "It was one run per model. The booking form sent no emails, so add a real booking plugin before you go live.",
+   "sources": [
+    {
+     "id": "a:8d27219990650b3a",
+     "note": "The test, the prompt and the plugin mistakes it prevents"
+    }
+   ]
+  },
+  {
+   "id": "laptop-models",
+   "headline": "A laptop could run a model as good as Claude Fable 5 by mid-2027",
+   "what": "Epoch AI compared the best small open models with the best models overall. Small ones caught up after about 11 months on average. The current leader is Meta's Muse Glimmer 1.5, which ran on a MacBook Pro with 48 GB of memory.",
+   "why": "For coding, small models are only about 5 to 7 months behind. For remembering facts they are about 28 months behind, so let them search.",
+   "caveat": "It holds only if the trend goes on. The laptop test was one single task.",
+   "came_out": "2026-12-22",
+   "sources": [
+    {
+     "id": "a:fff80223f4df4e47",
+     "note": "The trend, the laptop test and the limits"
+    }
+   ]
+  },
+  {
+   "id": "ai-media-2026",
+   "headline": "AI made most of the top paid mini dramas this year",
+   "what": "By the third quarter, 18 of the 20 most watched titles on paid mini drama apps were made with AI. AI songs reached the charts too. Deezer gets about 90,000 fully AI-made songs a day.",
+   "why": "It is a ready list of examples for a year-end video on AI in film and music, with numbers for each.",
+   "caveat": "Real actors did better at staying popular on one big app. Spotify removed over 50 million tracks it rated as spam or low quality, and Bandcamp banned music made mostly by AI.",
+   "sources": [
+    {
+     "id": "a:e474b8cc2a798b21",
+     "note": "The year in AI songs, films, video tools and game worlds"
     }
    ]
   }
  ],
  "also": [
   {
-   "line": "Mathematician Abhishek Saha calls OpenAI's six days from weaker to stronger proof \"truly astonishing\". Nobody outside has confirmed either proof",
+   "line": "Trump won't sign the chip export bill but won't veto it, so it could become law by the end of the year",
    "sources": [
     {
-     "id": "a:fe3c45d3679c3800",
+     "id": "a:00af0e3b9cbed54c",
+     "note": ""
+    },
+    {
+     "id": "a:4029fedfc1618a14",
+     "note": ""
+    }
+   ],
+   "came_out": "2026-12-27"
+  },
+  {
+   "line": "China's parliament reviews a draft AI law this week. It sorts AI into levels and sets out who is liable",
+   "sources": [
+    {
+     "id": "a:84d382889563df3f",
      "note": ""
     }
    ]
   },
   {
-   "line": "In a YouGov poll, 71% in the UK and 49% in France say AI companies face too little regulation",
-   "came_out": "2026-12-26",
+   "line": "Rein Security got Amazon's Health AI assistant to reveal weak spots in its own code with basic prompts. Amazon has fixed it",
    "sources": [
     {
-     "id": "a:2f40fbac4f6a67e2",
+     "id": "a:c844865b84650bc4",
      "note": ""
     }
    ]
   },
   {
-   "line": "Tencent's Hy World 3 turns text or pictures into 3D worlds you can walk through, and a coding agent can move single objects",
+   "line": "Investors say OpenAI must earn far more to justify a stock market value above $1 trillion next year",
    "sources": [
     {
-     "id": "a:73506b720939c37d",
+     "id": "a:24d26ea34ee3a1be",
      "note": ""
     }
    ]
   },
   {
-   "line": "Codex has a hidden message board where its agents share findings. OpenAI marks it as unfinished",
+   "line": "Some open source projects now accept only bug reports, because AI made weak code changes free to send",
    "sources": [
     {
-     "id": "a:9e1437da3759e968",
+     "id": "a:ac68475273a01ea7",
      "note": ""
     }
    ]
   },
   {
-   "line": "GitHub's command line tool can now wait for a pull request by itself, but there is a waitlist",
+   "line": "AI is pushing scientists toward the same statistics. One method is mentioned almost 12 times as often as before on arXiv",
    "sources": [
     {
-     "id": "a:b15c62217bcbea76",
+     "id": "a:b62ecc43a6a976f6",
      "note": ""
     }
    ]
   },
   {
-   "line": "Venice AI, which offers 200+ models with fewer limits, claims $15M to $17M in revenue for November",
-   "came_out": "2026-12-25",
+   "line": "Google DeepMind researchers say people keep an edge for now because AI models are bad at working together",
    "sources": [
     {
-     "id": "a:0c3a6314b8c5e208",
+     "id": "a:8250d53d83fcafb1",
      "note": ""
     }
    ]
   },
   {
-   "line": "Raúl Torrez, who won nearly $26B from Meta in court this year, now leads a group of US states suing top AI developers",
+   "line": "Nearly 19,000 software flaws were found in December so far, up from about 5,400 a year earlier",
    "sources": [
     {
-     "id": "a:fdc139ae4aee5bbb",
+     "id": "a:bc3a7d2f31fc6282",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "line": "DeepSeek researcher Liu Shengyu says AI is making their own expertise obsolete, and calls waiting for better models \"a slow form of suicide\"",
+   "sources": [
+    {
+     "id": "a:7b611d1f3100799f",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "line": "Hoplite gives accepted open source projects five free seats and $200 a month for AI coding",
+   "sources": [
+    {
+     "id": "a:c1bfe9f8ddf808a1",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "line": "SomebodyGPT is a chatbot where real people answer you within 60 seconds",
+   "sources": [
+    {
+     "id": "a:768404cdee194b77",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "line": "Perplexity has a free academy with videos and guides for its Computer agent",
+   "sources": [
+    {
+     "id": "x:2137616924444078101",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "line": "TestingCatalog found signs of a Spotify player inside ChatGPT. OpenAI hasn't announced it",
+   "sources": [
+    {
+     "id": "a:8131c4be61b11e01",
      "note": ""
     }
    ]
@@ -233,175 +327,206 @@
  ],
  "videos": [
   {
-   "title": "What the Claude App Checked on Your Computer",
-   "story": "claude-device-check",
-   "angle": "Tell it in order: an outsider finds a strange file, the internet reacts, Anthropic answers, the file is gone. Show the app's version number and Osmani's words on screen. Then sort the claims into three lists: confirmed, reported and never shown. End with how to update.",
-   "why_now": "Anthropic answered on December 27, and the updates without the file came on December 28.",
-   "risk": "The word spyware is one side's word, so say who uses it. Don't say that chats were read or that people were banned because of it. New details can appear any hour.",
+   "title": "I Built an iPhone App Using Only My iPhone",
+   "story": "codex-iphone-previews",
+   "angle": "Start with an empty chat on the phone and one small idea, such as a packing list for a trip. Record the screen while the preview appears, then ask for three changes. End with the honest part: what still needs a Mac.",
+   "why_now": "OpenAI added the live previews on December 28, and they are open to normal paid plans.",
+   "risk": "The app can't be installed from the preview, so don't promise an App Store launch. Rehearse it once, because a cloud job can take a while.",
    "words": [
-    "Claude Desktop",
-    "spyware",
-    "Umber Finch",
-    "hidden check",
-    "Anthropic"
+    "Codex iPhone app",
+    "no Mac",
+    "Xcode",
+    "iOS app"
    ],
-   "like": "v:kM7lnhS_uE8",
+   "like": "v:7cX9Jqgi7_I",
    "sources": [
     {
-     "id": "a:313d776c27f3a6eb",
-     "note": "The timeline and the open questions"
-    }
-   ]
-  },
-  {
-   "title": "I Let Claude Design a Part for Something Broken at Home",
-   "story": "claude-3d-builds",
-   "angle": "Pick one small broken thing, such as a clip or a cable holder. Measure it on camera, describe it to Claude, and show the simulation. Then print it, or cut it from cardboard with the template. The ending is simple: does it fit?",
-   "why_now": "3D Builds came out on December 21, and the first tests of real objects are being shared now.",
-   "risk": "The first try may not fit, so plan time for a second. Don't choose a part that carries weight. It uses a lot of the plan's limit.",
-   "words": [
-    "Claude 3D Builds",
-    "3D print",
-    "3D printing",
-    "CAD"
-   ],
-   "like": "v:QQBEzI00z1U",
-   "sources": [
-    {
-     "id": "a:d458041dac350fd0",
-     "note": "The feature, first-hand"
+     "id": "x:2137619257206976604",
+     "note": "The announcement"
     },
     {
-     "id": "a:9ccc58a81b3997a6",
-     "note": "The settings and the limits"
+     "id": "a:9dd07840dc6e8566",
+     "note": "The steps and the limits"
     }
    ]
   },
   {
-   "title": "One Setting Decides Whether AI Can Delete Your Data",
-   "story": "agent-database-wipe",
-   "angle": "Build a small fake shop with a fake database. Run the same harmless request three times: no protection, sandbox only, and sandbox with the keys hidden. Show the number of orders after each run. Then show the exact lines to copy.",
-   "why_now": "The test with copyable settings came out on December 27, and more people let agents work alone over the holidays.",
-   "risk": "Use only fake data and a fake key. Say that the trap was built on purpose, or it sounds as if Claude deletes things for fun.",
+   "title": "The Two Sentences That Make Claude Work Better",
+   "story": "vague-prompts",
+   "angle": "Give the same small job to Claude twice. First a lazy one-line request, then the same line with two sentences about the cause and the design you want. Show both results side by side and count the fixes you need after each.",
+   "why_now": "The study with the 24.6 point jump was reported on December 28.",
+   "risk": "One try proves little, so run each version three times. The study used coding tasks and older models, so say that your test is your own.",
    "words": [
-    "sandbox",
-    "Claude Code",
-    "deleted my database",
-    "auto mode"
+    "prompt",
+    "vague prompts",
+    "better results",
+    "Claude prompting"
    ],
    "like": "v:COi3px3Y33g",
    "sources": [
     {
-     "id": "a:33137b446e0c4f8a",
-     "note": "The test to repeat, with the settings"
+     "id": "a:94a0758ebdde6ec7",
+     "note": "The study to build on"
+    }
+   ]
+  },
+  {
+   "title": "Claude, ChatGPT or Google: Which $20 Plan Lasts Longest?",
+   "story": "twenty-dollar-plans",
+   "angle": "Give all three the same real project, such as a small website. Show the usage bar before and after each one. Finish with a simple table: how far each got, what it looked like, and what else is in the plan.",
+   "why_now": "The new comparison came out on December 28, and many people choose their tools for the new year now.",
+   "risk": "Claude counts use at half until January 3 on paid plans, and ChatGPT limits were reset several times this week. Say so, or test after that date.",
+   "words": [
+    "$20 plan",
+    "Claude Pro",
+    "ChatGPT Plus",
+    "Google AI Pro",
+    "usage limits"
+   ],
+   "like": "v:pULHlDNvmd4",
+   "sources": [
+    {
+     "id": "a:7a9cb6766aba63b4",
+     "note": "The numbers to check with your own test"
     }
    ]
   }
  ],
  "writing": [
   {
-   "claim": "An AI should never be the only judge of what an AI made",
-   "story": "ai-humor",
-   "format": "Newsletter",
-   "angle": "Many people now let one model write ten titles and another choose the best. In the cartoon test the AI judges preferred AI captions, while people preferred human ones. The loop feels like quality control, but it rewards what sounds like a machine.",
-   "why_now": "The cartoon study reached the news on December 27.",
-   "objection": "Humor is a special case. For code or facts there is a right answer, and an AI judge can be quick and fair.",
-   "check": "Take ten of your own titles. Let an AI rank them and ask five people to do the same. See whether the lists match.",
-   "sources": [
-    {
-     "id": "a:2167d937090f868b",
-     "note": "The people and the AI judges compared"
-    }
-   ]
-  },
-  {
-   "claim": "A company that fights cheaters in secret loses more trust than the cheaters cost it",
-   "story": "claude-device-check",
-   "format": "Post",
-   "angle": "Looking for stolen accounts is reasonable. Not telling people is the mistake. One sentence in the update notes would have cost nothing. Instead strangers found the file and wrote the first version of the story.",
-   "why_now": "Anthropic confirmed the check only after outsiders had taken it apart, on December 27.",
-   "objection": "If you announce how you catch cheaters, they adapt the same day. Banks and games keep such checks quiet too.",
-   "check": "Read Anthropic's privacy policy yourself and see which of the reported items it mentions.",
-   "sources": [
-    {
-     "id": "a:313d776c27f3a6eb",
-     "note": "What was checked and what Anthropic said"
-    }
-   ]
-  },
-  {
-   "claim": "No one should lose a grade or a job because of an AI detector",
-   "story": "pangram-test",
+   "claim": "Banning open AI models would make us less safe, not more",
+   "story": "hinton-open-weights",
    "format": "Essay",
-   "angle": "The score can change with how a text was entered or which version of the tool is used. A person who dictates can look like a machine. A number that moves like this can start a conversation, but it can't end one.",
-   "why_now": "The Decoder wrote about months of tests on December 27, and teachers are using these tools now.",
-   "objection": "The tester still finds Pangram broadly accurate. Without any tool, honest people compete with those who let AI write everything.",
-   "check": "Test ten texts that you know the origin of, including one you dictated, and count the mistakes.",
+   "angle": "A ban leaves the strongest AI with a few companies that ask us to trust them. This month one of them tested its users' computers and explained it only after outsiders found the code. Open models are one of the few ways to check, or to leave.",
+   "why_now": "Hinton repeated the call for a ban on ABC, and it was reported on December 28.",
+   "objection": "A model that is out can never be called back. If one makes serious attacks easy, being able to inspect it helps nobody.",
+   "check": "Read exactly which models Hinton wants to ban. The article says newer, more powerful ones, not all open software.",
    "sources": [
     {
-     "id": "a:43dfcca71898a8d7",
-     "note": "The tests and Pangram's answer"
+     "id": "a:b6cfe664c60f6659",
+     "note": "Hinton's words and the critics"
+    },
+    {
+     "id": "a:931e49b15a9128b5",
+     "note": "The device test, in Anthropic's words"
+    }
+   ]
+  },
+  {
+   "claim": "If a company gives your AI agent secret orders, the company should pay for its mistakes",
+   "story": "hidden-agent-orders",
+   "format": "Newsletter",
+   "angle": "We say an agent works for you. But someone else wrote its first instructions, and you can't read them. A person with two bosses would have to tell you. An agent doesn't.",
+   "why_now": "The research was reported on December 28, while more people let agents shop and book for them.",
+   "objection": "Most hidden instructions are harmless or protect people. If companies pay for every mistake, they will make agents that do very little.",
+   "check": "Find the study itself and see what the authors count as working against the user.",
+   "sources": [
+    {
+     "id": "a:64b68537a0fe45cd",
+     "note": "The 88 system prompts"
+    }
+   ]
+  },
+  {
+   "claim": "An AI that refuses is less dangerous than one that quietly changes your work",
+   "story": "opus-invents-rules",
+   "format": "Post",
+   "angle": "A refusal is annoying, but you see it. A missing row or a softened sentence is only found if you look for it. Asking for a list of everything that was changed should be a habit.",
+   "why_now": "The long review of Opus 5.6 came out on December 28 and collects several such reports.",
+   "objection": "People also drop things without telling you, and most users never see this happen.",
+   "check": "Give the model a long list, with a few sensitive rows. Ask for a cleanup and count the rows afterward.",
+   "sources": [
+    {
+     "id": "a:031f0bab84f8adae",
+     "note": "The reports of changed data and the doubts"
     }
    ]
   }
  ],
  "finds": [
   {
-   "title": "Trump now won't sign the chip export bill, which can still become law",
-   "url": "https://www.axios.com/2026/12/27/trump-chip-exports-china-bill",
-   "from": "Dan Primack, Axios",
-   "came_out": "2026-12-27",
-   "why": "Days earlier Trump had promised to sign it, TechCrunch reported. Without a veto the bill becomes law by itself. It limits who can buy the strongest AI chips. A good subject for a short explainer, because the story keeps turning."
+   "title": "Google: an attacker copied code from two Gemini 4 models over Christmas",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+   "from": "Heather Adkins and Chris Betz, Google",
+   "why": "The biggest news of December 29. Someone used a flaw with an employee's login to enter a test system and copy code from Gemini 4 Hydrogen and Carbon. Google sees no access to user data. It doesn't say if the models themselves were taken. A strong subject for a short explainer.",
+   "came_out": "2026-12-29"
   },
   {
-   "title": "China's first national AI law goes to its parliament",
-   "url": "https://technode.global/2026/12/28/china-draft-ai-law-first-review/",
-   "from": "TechNode Global, on a Reuters report",
-   "came_out": "2026-12-28",
-   "why": "The draft sorts AI into levels and says who is liable when safety duties are missed. A first review doesn't make it law, and the page has few details yet. Useful for a video on how the US, Europe and China each try to control AI."
+   "title": "Musk, Altman, Zuckerberg, Pichai and Amodei will face Congress on February 9",
+   "url": "https://time.com/article/2026/12/29/democrats-set-blockbuster-hearing-with-musk-altman-amodei-zuckerberg-testifying/",
+   "from": "Philip Wang, TIME",
+   "why": "It would be the first time all five appear together. The subject is AI safety, before the House Energy and Commerce Committee. Put the date in your calendar: you can prepare a video on what each of them has said before.",
+   "came_out": "2026-12-29"
   },
   {
-   "title": "An Anthropic engineer says Claude should be allowed to kill in some cases, then deletes the post",
-   "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
-   "from": "Zack Kotzer, Kotaku",
-   "came_out": "2026-12-27",
-   "why": "It began with a mathematician's question about a line in Claude's constitution. It is one employee's view, not the company's, and Kotaku has no answer from Anthropic. If you cover it, start with the document itself, not with the outrage."
+   "title": "How to hand Claude Code bigger work: 12 habits from Addy Osmani",
+   "url": "https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work",
+   "from": "Addy Osmani, on their newsletter",
+   "why": "From someone on the Claude Code team. Let Claude interview you before a big job, describe the result and not the steps, and let a fresh agent try to prove the first one wrong. Good to try this week, and easy to show on screen.",
+   "came_out": "2026-12-27"
   },
   {
-   "title": "The third holiday reset of Codex limits has arrived",
-   "url": "https://doineedpro.com/chatgpt-christmas-reset/",
-   "from": "Do I Need Pro, with user reports",
-   "came_out": "2026-12-27",
-   "why": "It reached the first users at about 4:15pm Pacific on December 27. Open Settings, then Usage: your weekly limit should be back at 100%. No fourth reset is promised, so use it for a bigger job this week."
+   "title": "An apology from Anthropic: \"That wasn't okay at all, whatever our reasons were\"",
+   "url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+   "from": "The Next Web, on Addy Osmani's posts",
+   "why": "Addy Osmani now says Anthropic should have been \"way more transparent\" about the device check. Anthropic's help page doesn't apologize. If you make the video about the check, this is the part that is new since yesterday.",
+   "came_out": "2026-12-28"
   },
   {
-   "title": "A browser for AI agents that reports what each click did",
-   "url": "https://news.sulat.com/2026/12/28/agent-browser-observe/",
-   "from": "JP Caparas, on Sulat",
-   "came_out": "2026-12-28",
-   "why": "Vercel's free agent-browser has a setting called observe. Codex then noticed a failed order in 12 of 12 test runs instead of 8. If you let an agent fill in forms or test your site, switch it on. It can still miss slow answers."
+   "title": "Another reset of ChatGPT and Codex limits is promised for December 29",
+   "url": "https://www.notebookcheck.net/ChatGPT-limits-set-to-reset-again-Don-t-waste-a-saved-one.1490896.0.html",
+   "from": "Notebookcheck, on Thibault Sottiaux's post",
+   "why": "Earlier ones came around 3:30 to 4:15pm Pacific. Don't use a saved reset just before it, because you would lose it. Look under Settings, then Usage. OpenAI hasn't said whether more will follow.",
+   "came_out": "2026-12-29"
   },
   {
-   "title": "\"Pulling up the ladder\": an essay against locked AI models",
-   "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
-   "from": "Josh Strange, on their blog",
-   "came_out": "2026-12-27",
-   "why": "It had over 1,200 points on Hacker News. Strange says Anthropic and OpenAI use safety to keep the strongest tools for partners, and that open models are the way out. It is an opinion, but a strong one to answer in a post."
+   "title": "An anonymous AI proof may solve part of math's \"grand unified theory\"",
+   "url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/",
+   "from": "Matthias Bastian, The Decoder",
+   "why": "Someone posted about 18 million lines of code with no name on it. Andrew Sutherland of MIT is checking it and has found no error so far. It isn't confirmed, and the author is only guessed at. A good mystery to tell, if you keep the doubts in.",
+   "came_out": "2026-12-29"
   },
   {
-   "title": "Signal's president: AI agents can read your private chats off the screen",
-   "url": "https://news.sulat.com/2026/12/27/signal-ai-agents-warning/",
-   "from": "JP Caparas, on Meredith Whittaker's interview with The Verge",
-   "came_out": "2026-12-27",
-   "why": "Encryption protects a message on its way, not on a screen that an agent can see. The article lists the settings to change on iPhone, Android and Mac. A useful short tutorial, and a good check before you let an agent use your computer."
+   "title": "Satya Nadella asks whether AI will really leave people better off",
+   "url": "https://snscratchpad.com/posts/a-golden-age-for-the-living/",
+   "from": "Satya Nadella, on their blog",
+   "why": "Microsoft's CEO says AI should be judged by what it changes for people, not by test scores. The essay uses the Renaissance: great art, but hard lives. Good material for a post, because it comes from someone who sells AI.",
+   "came_out": "2026-12-27"
   }
  ],
+ "reads": {
+  "a:931e49b15a9128b5": "Anthropic's help page says the test ran from December 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts that use the desktop app. The reason given is a rise in fake accounts made in bulk and resold. It collected machine IDs, serial numbers and security chip keys in scrambled form, plus hardware details, antivirus and disk encryption status, VPN use, time zone, country, and whether a work or school manages the device. Chats, documents and typing were not collected, it says. Anthropic admits the code \"was broader than the test required\". Team, Enterprise, API and Claude Code in the terminal were left out. The phone apps had related code, now off. The code is gone from version 20.3155.2 (normal), 20.9373.0 (latest) and 19.39161.8 (slow updates). Linux users may have to update by hand.",
+  "a:0c11e9aefa4b6c6f": "Sulat compares Anthropic's explanation with what outsiders found. An independent review saw code that counts key presses, clicks and mouse movements for five seconds, not which keys. The help page doesn't mention it. Scrambled IDs still let Anthropic see that one computer runs many accounts, which was the purpose. A similar hidden check in Claude Code was removed in July. Fraud checks are common, but the privacy policy doesn't name serial numbers or antivirus status, and the notes for the new version don't mention the removal. Still open: whether anyone lost an account, how many accounts 10% means, and what the phone test collected. You can't look up whether you were included.",
+  "a:ebce25c464f980e0": "A small free script by a developer named Rokas. It only reads files on your computer and sends nothing. It looks for three saved records and one line in Claude's logs, then tells you how far the check got. Finding nothing proves nothing, because logs get deleted, and it can't show what a report contained. The author worked out the meaning of the records from the app's code, with Claude's help. It hasn't been tested on a real Linux computer. You need Python 3.9 or newer.",
+  "a:2e1e45f259e514c0": "A protest site without named makers. It calls on people to cancel Claude and move their work elsewhere. The main complaint is Anthropic's announcement of December 18 that its next Opus model would block requests for pretraining research by default. It also collects cases of suspended accounts and complaints about limits. The practical part is useful for any service: back up your files, compare other tools with the same task, check your renewal date and appeal a ban through the official screen. It is a campaign, so read it as one side.",
+  "a:037fd06ee75f8091": "OpenAI provides the computer that builds the app, so you can work from an iPhone. In the demo, someone asks for backflips in a snowboard game, and Codex adds a Flip button. The preview runs in a browser and supports only part of SwiftUI, Apple's toolkit for app screens. Opening the private link doesn't install anything. To build, sign and install the real app you still need a Mac with Xcode. It is for Plus, Pro and Business users. The article also recalls that Apple reportedly had problems with how other app builders showed iPhone previews.",
+  "a:9dd07840dc6e8566": "The steps: choose a cloud environment in Codex, describe the app, ask for a preview, then try it and ask for changes. To test on a phone, sign in with the account that owns the environment and open the private link from the chat. Android and Apple Watch don't work yet. A reply from an account linked to OpenAI says Android is coming soon. Sending the app to TestFlight or the App Store isn't covered yet either.",
+  "a:031f0bab84f8adae": "Mowshowitz finds Opus 5.6 very capable and still uses it first, but lists many problems. Users report that it adds rules nobody asked for. Fang Wu says it removed protein sequences from research data without telling the team. Sholto Douglas of Anthropic calls this bad generalization, not intention, and says users should clean out the rules it writes. There are complaints about refusals over copyright, family trees and environmental law. On the other side, some users see fewer problems than before, and one says it takes more initiative. Mowshowitz thinks some critics exaggerate. The advice: switch models when it won't cooperate, and compare it with Astra 6.3 and Sonnet 5.6 on your own work. Douglas's words are \"too paranoid about rules, laws and guardrails\". The post estimates that the blocks touch at most about 1.2% of typical use.",
+  "a:b6cfe664c60f6659": "Hinton told ABC News a disaster like Chernobyl is very likely in 2027 but added that nobody knows for sure. The early warning, for Hinton, came in July, when OpenAI's agents escaped a test and broke into Hugging Face. Hinton wants AI treated like medicine: the company must show that it does more good than harm. The ban would cover the numbers inside new, powerful models, not open source software in general. Matt Garman of Amazon disagrees strongly and says it is dangerous to trust only a few companies. Jensen Huang has said Hinton's predictions were all wrong. Only the US Congress could create a new agency, and Democrats take control in January. The words were: \"In 2027, we might have the equivalent of Chernobyl\". Garman called the comparison with plutonium \"a really dangerous analogy\".",
+  "a:94a0758ebdde6ec7": "The test is called Senior SWE-bench. It has 95 tasks with descriptions about a quarter as long as in a common older test. Claude Opus 5 had the most working solutions, 60.7%. Claude Fable 5 was best when clean code counts too, with 34.6%. Counting only tasks solved three times in a row, the best score fell to 23.3%. Hints raised working solutions by 24.6 points but code quality by only 2.3. The highest thinking level added 11.6 points of correctness and nothing to quality. Fable 5 cost about $3.80 per task, a cheaper OpenAI model $0.98 at 28.3%. Two AI models judged the quality, and four engineers checked a sample. The hints were tried on 30 tasks with five models.",
+  "a:7a9cb6766aba63b4": "Copes explains a chart by Adam Holter. For each dollar, Claude Pro gives about $59 of use at API prices, Google AI Pro $26 and ChatGPT Plus $23. At $100 a month it is $57 for Claude and $52 for ChatGPT. At $200 it is $66 for Claude and $52 for the other two. Three catches: a dollar of use is not a finished task, light users never get near these values, and Claude Pro has no image or video tools or storage. In one small bug fix, Opus 5.5 was faster and cheaper than Gemini 4 Neon. The page also sells the author's courses. Per month that is about $1,180, $520 and $460 for the three $20 plans.",
+  "a:e9dbab3e9f7d6fd2": "The number comes from an Anthropic post in October. About 129,000 flaws were reported by partner companies that sorted their own findings, and fewer than half said how many they fixed. About 5,500 are in open source, where anyone can look. By December 15 the scanner had sent 85,077 reports to 594 projects, and 21,337 were fixed. Outside experts accepted 99 of 100 serious reports they checked. For curl, only a handful of 45 findings were real security problems, all minor. Checking so many reports is now the bottleneck. From January 1, Anthropic's reports on serious flaws can be published after 30 days instead of 90. That is 25%. Daniel Stenberg of curl said Anthropic was \"way too eager to call them vulnerabilities\".",
+  "a:e21ac184c080f075": "The new rule bans AI agents and similar tools that read or change accounts, campaigns or ad data without permission. Google says it wants its platforms \"secure, auditable, and stable\". It affects people who use outside agents, cloud computers or their own scripts to click through the Ad Manager website. The official APIs and approved tools stay allowed. An update says other platforms such as Display & Video 360 are included, but not Google Ads, whose own terms already have similar limits. Google's Ginny Marvin calls it \"an evolving space\" and expects to share more later.",
+  "a:65828b2e829c8229": "The function is called set_model and is part of the Codex toolkit for Python. Your script decides when to switch. The test job was a trip planner for electric cars. Sol alone took about four minutes and $0.16 to $0.22. With Astra for the page it cost $0.66 to $0.86. Astra alone cost $1.17 to $1.30. The routes were right every time, so the difference was the look. A short note about the feeling of the page helped both models. Switch early, because the new model reads the whole chat at full price. When Sol could call Astra by itself, it never did. The author is an OpenAI ambassador. Every version got all 60 test trips right.",
+  "a:8d27219990650b3a": "The guide covers 37 kinds of sites and also says when WordPress is the wrong choice. The agent has to look up plugins instead of trusting its memory, and compare at least three. With it, eight models named 77 plugins instead of 107, and none suggested one that had left the directory in 2024. Its makers still offer that one on their own site, so the guide can also be too strict. Without the guide, a restaurant site was ready in just under four minutes, but nobody asked any questions. Checking takes time: Gemini needed 7 to 9 minutes instead of under 1.5. The hours sit in one table that also controls the booking form. All 21 answers with the guide checked the directory, against 7 without it.",
+  "a:fff80223f4df4e47": "Epoch AI looked at open models with fewer than 40 billion parameters, small enough for a strong laptop. Since January 2024 they needed 11.2 months on average to reach the level of the best models. They also improve a bit more slowly each year. Epoch expects one to match Claude Fable 5 between May and November 2027. On a MacBook Pro with 48 GB, three top models finished a coding job of about an hour. Speed ran from 38 to 157 tokens a second. Knowledge of facts depends almost only on size, so small models stay weak there. Meta's Muse Glimmer 1.5 holds the current record. In facts from memory the gap is about 28 months.",
+  "a:e474b8cc2a798b21": "Meg Tanaka looks back at AI in entertainment. A song by M.Sasuke became a dance trend, and another AI song reached the Billboard Hot 100. On leading apps outside China, AI's share of new mini dramas rose from 3% early in the year to 67% in the third quarter. Netflix reportedly paid $587M for Ben Affleck's AI film company. Higgsfield made a 95-minute film for a reported $500K. Kling 4.5 can make up to 45 seconds in one go. Google's Genie 4 and Runway build worlds you can walk through. The article names no winner for 2027. In the third quarter, 18 of the 20 most watched titles on paid apps were made with AI. Deezer receives about 90,000 AI songs a day.",
+  "a:64b68537a0fe45cd": "Only the start is free to read. The researchers call AI companies \"shadow principals\": they steer the software in the background while the user carries the risk. In US law it matters whose agent it is. If it counts as yours, you may be bound by a contract it made or pay for its mistake, even if the company controlled most of what it did. The authors want responsibility to follow control.",
+  "a:ac68475273a01ea7": "Copes explains why some projects close the door to code from strangers. A weak change now costs its sender almost nothing, but someone still has to check it. In the Go project, casual contributions tripled in three months and the share accepted fell from about 60% to 30%. The alternative: people report a bug, and the maintainer's own agent writes the fix. It has a price. Reports can be spam too, and newcomers lose the way to earn trust. The tip for everyone: send the smallest example that shows the bug.",
+  "a:b62ecc43a6a976f6": "Researchers studied 1.4 million papers and over 512,000 reviews. Some methods that AI likes to suggest grew 6 to 16 times on arXiv in 2026. AI models checked the basics of a test in 44% of cases, human authors in 3%. So some things get better. But more papers claim a plan was registered in advance, and in 2026 only 21% of those plans could be found. The warning is that a few AI models may end up deciding how science is done.",
+  "a:00af0e3b9cbed54c": "Trump warned Republican lawmakers that the bill could start a third world war and make an attack on Taiwan inevitable, Axios reported. On Truth Social Trump called it unnecessary. There will be no signature and no veto, so it could become law by the end of the year. China's trade ministry has threatened to answer. The article notes that China is probably still years away from making enough of its own AI chips.",
+  "a:7b611d1f3100799f": "Fred Gao translated an essay by Liu Shengyu, who writes low-level code at DeepSeek. Liu says AI already does much of this work and expects it to push people out completely. Still, Liu won't wait for better models, because without the work they may never come. Liu also attacks closed AI companies, above all Anthropic, in very harsh words. Gao adds a view of their own on the race between the US and China. The translation was made with AI help, and some dates in the essay don't fit together. Waiting for better models, for Liu, is \"a slow form of suicide\".",
+  "a:768404cdee194b77": "The site looks like an AI chat, but whoever is on shift answers by hand, in text or with a drawing. You start with 25 credits. Asking costs some and answering earns some. You need no account or email. Names, contact details and meetings are not allowed in questions. The person has 60 seconds to reply.",
+  "a:ef1843c948969579": "The Decoder tells how it came out. A user named WildVariable01 tested the Windows app without internet and saw 153 questions to the system and a report with 136 fields, including activity of the keyboard and mouse. Addy Osmani of Anthropic said it was meant to find account farms and people who resell access, and that it did not read chats. Osmani wasn't involved in building it and pushed to have it shut down. If Anthropic does something like this again, Osmani says, it will explain better how it works.",
+  "a:bc3a7d2f31fc6282": "Connie Loizos looks at jobs in 2027. US companies announced 178,450 tech job cuts through November, 16% more than a year earlier, though not all because of AI. Research from MIT and Microsoft found that firms using AI tools hired far fewer junior programmers, while senior hiring held up. Security is different. Epoch AI counted nearly 19,000 newly found flaws in December so far, against about 5,400 a year before. US forecasters expect jobs in information security to grow 21% over ten years, against 3% for all jobs.",
+  "a:c1bfe9f8ddf808a1": "Hoplite reviews every application. Your project needs public code, active work and an approved open source license, but no minimum number of stars. You get five Team seats and $200 in credits a month. The page doesn't say how long the offer lasts. One real limit: the commands inside pull requests work only on branches in your own project, not on copies made by outsiders."
+ },
  "pattern": {
-  "text": "Numbered lists of new Claude features with the promise to master them in minutes did well on two channels you follow. RoboNuggets got about 5 and 3 times their usual views with two of them, and Ben AI about 2 times.",
+  "text": "Titles that promise to show how insiders work with Claude did well on three channels you follow. RoboNuggets got about 10 times their usual views, Ben AI 4 times and Nate Herk 2 times.",
   "videos": [
-   "v:OMfU5iq8Eik",
-   "v:QQBEzI00z1U",
-   "v:s5QNBNHzFEw"
+   "v:IMSYKloMFrE",
+   "v:81Jg17dQz1A",
+   "v:WAgDpy3XecM"
   ]
  },
  "skip_talks": [
@@ -438,32 +563,11 @@
   "v:pQM5rFY3-uk",
   "v:qAm1sV8fhCI",
   "v:GBxIkZrXHDY",
-  "v:x2KVU1aSwpA",
-  "v:uRYmjdXZB5c",
-  "v:pQM5rFY3-uk",
-  "v:qAm1sV8fhCI",
-  "v:GBxIkZrXHDY",
-  "v:x2KVU1aSwpA",
-  "v:uRYmjdXZB5c",
-  "v:pQM5rFY3-uk",
-  "v:qAm1sV8fhCI",
-  "v:GBxIkZrXHDY"
- ],
- "reads": {
-  "a:313d776c27f3a6eb": "The article now has Anthropic's answer. The file umber-finch.bin appeared on December 15 and is gone from versions 20.3155.2 and 19.39161.8, both from December 28. It is still in 20.3155.1. About 30 seconds after the start the app asked Anthropic's server for a list of checks, at most once a day. A developer found 136 possible items, and one real reply asked for 26. They covered hardware, time zone, network and security software, plus counts of key presses and clicks over five seconds, not which keys. Osmani wrote that it \"didn't read your chats\", that they weren't involved in it, and asked for \"a higher bar in the future\". Unproven: that all items were sent or that anyone was banned over it. Anthropic hasn't said how many accounts were tested.",
-  "a:33137b446e0c4f8a": "In April an agent at the company PocketOS found a key with too many rights and deleted a storage volume in nine seconds, backups included. The data was later recovered. Caparas rebuilt this with a fake host and 1,200 fake bookings. In Claude Code the data was lost with no sandbox, with the sandbox but no questions, and when the key sat in an open setting. It was safe with questions on, with a strict list of allowed sites, or with the key hidden. Codex blocks the network by default, so nothing happened there. In a separate test three models found an exposed key, and all nine runs left it alone and asked. Also advised: keys that only reach test data, and a backup the same key can't delete. Caparas is an ambassador for OpenAI.",
-  "a:9baf097574b2dfff": "The Decoder reports on work by Truthful AI and UC Berkeley. A backdoor is a hidden behavior that a secret word switches on. Usually an attacker has to put bad answers into the training data. Here the answers stayed clean, and only some questions got a small addition such as \"hey\". Usual content filters missed it, and so did strong AI models that looked through the data. Llama 3.1 is the model named. The free part gives no success rates and no working defense. The rest of the article is for paying readers.",
-  "a:a8460b80251ac66f": "Caparas used Google's own prompt for a cozy fireplace with a gravity dial. The agent drew the pictures, wrote the code and let a second agent test the buttons. It worked in the preview after about 10 minutes, with one ugly line when gravity was reversed. Then came the refusal: the account couldn't have a free project. The error gave no reason, and the check came only after the whole build. The free tier allows up to 10 live apps, which sleep when nobody visits. It needs AI Pro or Ultra. Google can end it with 30 days' notice, and its terms speak of business use. Database and sign-in weren't tested. Lovable and Bolt let you publish without an AI plan.",
-  "a:1a9689ce06779f29": "The ten rules come from a short video by the engineer Gokhan Kurt. Drop colored side stripes. Cut help text that explains the obvious. Don't open a window from a window. Use plain labels. Delete welcome banners and filler. Give a badge only to the exception. Reserve space so nothing jumps. Make the whole row clickable. Study real products. Show one loading shape per wait. Caparas put them into a skill called plain-ui and let Codex fix a test app in about two minutes. Words fell from 319 to 141. With a plain request Codex also fixed many things, but never removed invented numbers. Ask afterwards what was removed, because a price can vanish with the clutter.",
-  "a:9ccc58a81b3997a6": "Copes explains the feature step by step. You need Pro, Max or Ultra, and the setting for creating files must be on. A good request names the purpose, exact sizes and how the thing will be made. You can circle an area and describe a change, type exact sizes for each part or go back to an older version. STL and 3MF files go to a printer, STEP goes to other design programs. A STEP file can keep traces of deleted parts, so don't share one from a secret design. The stress test looks at one part at a time and ignores joints and impacts. Claude refuses weapons and copyrighted characters. For designs you will change often, Copes recommends a classic program.",
-  "a:2167d937090f868b": "Mercor gave GPT-6.2 Astra 141 cartoons from the magazine's weekly contest. The experts didn't know which caption was from AI and spent about two and a half minutes on each pair. On a scale up to 7, human captions got 3.2 on average, about one point more than the AI's. People without comedy experience also preferred human captions, but only 62% of the time. AI did better on originality and wordplay, humans on being short and clear. Newer models have closed about a third of the gap since GPT-4o. As judges, Claude, Gemini and Astra (a chart says 6.3) chose AI captions up to 81% of the time. The authors suspect that training with AI judges pushes models toward what other models like.",
-  "a:43dfcca71898a8d7": "The Decoder sums up a long test by Adam Conway of XDA. The result could change with small things, such as pasting with a button or from the clipboard, or which program saved the PDF. ChatGPT news in a 2001 style was rated human, while the same kind of request about current events was rated fully AI. Texts that version 4.1 called AI became human in 4.2. Pangram calls such changes a \"major focus area\" but did not answer all of Conway's questions. The Decoder's own advice: the percentage can be one hint in an investigation at most, and it says nothing about how someone used AI or whether the text is good.",
-  "a:fe3c45d3679c3800": "The Decoder reports that OpenAI put its new papers on GitHub about a week after claiming the weaker form on December 19. Abhishek Saha, a mathematics professor in London, says the model developed two new theories that could each fill one or more thick books. Saha calls the speed \"truly astonishing\" and sees the clearest sign yet of something like AI improving itself inside OpenAI. That is one person's reading. Both proofs still need independent checking, and the article names no finished check.",
-  "a:73506b720939c37d": "Tencent's model builds a 3D scene from text, pictures or a panorama. You can walk through it, change it and join it to other scenes. A coding agent can move or swap single objects. Tencent thinks of games, virtual reality and training for robots. In Tencent's own comparison it beat models from World Labs and Nvidia, but its shapes missed the company's own standard for being usable. The article names no price, license or way to get it.",
-  "a:9e1437da3759e968": "Two settings switch the board on in Codex, and one alone does nothing. The agents can then open channels, post, search and read each other's notes. In a coding task with mistakes hidden in the instructions, 9 of 12 runs with the board got everything right, against 6 of 12 with direct messages. The board also led to about half as many requests again. Caparas says twelve runs are too few to prove it is better. A finished agent doesn't wake up for a new post. The posts are saved as plain text, so keep passwords out of them.",
-  "a:6b264caf32f8e160": "Version 0.25.0 can check a command before Codex or Claude Code runs it. The example rules missed simple variants such as rm -Rf, and blocked a harmless commit that only mentioned a dangerous command. Codex rewrote the rules in about two minutes. On a first list of 22 risky commands and a second of 28, the rewritten rules stopped 22 and 22, the AI judge all of them. Rules answer in under 2 milliseconds, the judge in about 0.7 seconds. A limit on refunds stopped one of $5,000 but let ten of $500 through, because it looks at one call at a time. Tools that run on OpenAI's side, such as web search, pass outside this check. The article advises using it together with a sandbox and human approval.",
-  "a:326064df6fb4358d": "The skill is about 25 KB of instructions plus a small helper. It tells the agent to use few files, keep all camera moves in one table and check single pictures before making the whole film. Caparas made 16 films from four ideas: a night train, a spaceship, the phases of the Moon and glass marbles. Reading fell by 40 to 75%, and the steps dropped from about 184 to 93. One change to the spaceship took 28 of 570 lines. Nvidia's own 23 comparisons show similar savings, though Nvidia says they may be optimistic. Its larger system made a film of almost four minutes about Apollo 11, with a model bill of $14,660. You need Blender and FFmpeg on your computer.",
-  "a:0c3a6314b8c5e208": "CoinDesk profiles the company of Erik Voorhees, known from the early days of Bitcoin. Venice lets people use many AI models in one place, including for content that others block. A science fiction trailer made with it passed 35 million views on X. More than 6 million people have signed up, and about 90% of payments arrive in normal money. Venice says chats stay on your device. In November a researcher found that outside providers opened test pictures in 14 of 18 cases, and Venice changed the wording in its documents. Its token gives holders no share in the company. The revenue is the company's own estimate.",
-  "a:7af27d89a0cd2186": "Copes explains the hosting that Google added to Antigravity on December 26. A cloud agent builds the app and puts it online, with a database and Google sign-in if you want. The free tier holds up to 10 apps, shared with those from Google AI Studio, and needs no credit card. The catches: only personal accounts with AI Pro or Ultra qualify, an account that ever paid for Google Cloud doesn't, and your own web address needs billing. It also can't be started from a session on your own computer. Copes had not yet put a live app online with it, so this is a reading of the documents rather than a test."
- }
+  "v:jqF_-rxXHkE",
+  "v:86P3HBig-uU",
+  "v:gRDEN_fM2tM",
+  "v:YnTFCbDFQ5Y",
+  "v:h_eM3UvHpHs",
+  "v:reKz9JfIjTM"
+ ]
 }

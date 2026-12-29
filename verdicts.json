@@ -1,217 +1,5 @@
 {
  "posts": {
-  "x:2132315164112462335": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132348785682751492": {
-   "keep": false,
-   "why": "bare reaction"
-  },
-  "x:2132359448148766784": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132362914376081492": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2132371505384468944": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132377512852488361": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132381905987518737": {
-   "keep": false,
-   "why": "personal chatter"
-  },
-  "x:2132393451346112614": {
-   "keep": false,
-   "why": "personal compute brag"
-  },
-  "x:2132394516120543426": {
-   "keep": false,
-   "why": "own product praise"
-  },
-  "x:2132438016312406306": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132498474897748366": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132510797733802317": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2132513502808182876": {
-   "keep": false,
-   "why": "livestream teaser"
-  },
-  "x:2132515465570419164": {
-   "keep": false,
-   "why": "livestream teaser"
-  },
-  "x:2132521556450701476": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132526157287547213": {
-   "keep": false,
-   "why": "livestream teaser"
-  },
-  "x:2132527064943386959": {
-   "keep": false,
-   "why": "guess at a teaser"
-  },
-  "x:2132528211498094812": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132534213522149429": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132537798754267231": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132540729398575474": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132547936395403413": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132548735767036077": {
-   "keep": false,
-   "why": "livestream teaser"
-  },
-  "x:2132549608811421988": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132552783496921566": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132553110375780528": {
-   "keep": false,
-   "why": "ascii art"
-  },
-  "x:2132556370050494731": {
-   "keep": false,
-   "why": "vague hype"
-  },
-  "x:2132557293476823050": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132558714838389209": {
-   "keep": false,
-   "why": "duplicate launch hype"
-  },
-  "x:2132559140262416852": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132559897636360328": {
-   "keep": false,
-   "why": "own product milestone"
-  },
-  "x:2132562756717236362": {
-   "keep": false,
-   "why": "vague hype"
-  },
-  "x:2132565742348615947": {
-   "keep": false,
-   "why": "engagement question"
-  },
-  "x:2132566711962636792": {
-   "keep": false,
-   "why": "personal congratulations"
-  },
-  "x:2132569174153277524": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132570430586376613": {
-   "keep": false,
-   "why": "vague hype"
-  },
-  "x:2132580140375040288": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132580211518771412": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132588508183408787": {
-   "keep": false,
-   "why": "plug for own outlet"
-  },
-  "x:2132592826097807736": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132598117719851218": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132600320643723416": {
-   "keep": false,
-   "why": "stream notice"
-  },
-  "x:2132601521997230240": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132604412065697914": {
-   "keep": false,
-   "why": "stream notice"
-  },
-  "x:2132604453656449310": {
-   "keep": false,
-   "why": "stream notice"
-  },
-  "x:2132610251832832235": {
-   "keep": false,
-   "why": "slogan"
-  },
-  "x:2132612939320553826": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132620828567372020": {
-   "keep": false,
-   "why": "vague hype"
-  },
-  "x:2132627792122741180": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132636504531046574": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132644775132020982": {
-   "keep": false,
-   "why": "bare link"
-  },
-  "x:2132651342493831393": {
-   "keep": false,
-   "why": "complaint"
-  },
-  "x:2132654344503984598": {
-   "keep": false,
-   "why": "joke"
-  },
   "x:2132660681292013903": {
    "keep": false,
    "why": "joke"
@@ -1803,6 +1591,106 @@
   "x:2137338978378641753": {
    "keep": false,
    "why": "cryptic hint, no detail"
+  },
+  "x:2137385439040610399": {
+   "keep": false,
+   "why": "own product status page"
+  },
+  "x:2137395205393526786": {
+   "keep": false,
+   "why": "vague one-liner"
+  },
+  "x:2137407287161672076": {
+   "keep": false,
+   "why": "own video, no information"
+  },
+  "x:2137437198291255308": {
+   "keep": false,
+   "why": "vague hype"
+  },
+  "x:2137579375243485566": {
+   "keep": false,
+   "why": "cryptic remark"
+  },
+  "x:2137579480575099305": {
+   "keep": false,
+   "why": "own user milestone, complaint"
+  },
+  "x:2137611137617400167": {
+   "keep": true,
+   "why": "workflow tip for voice agents"
+  },
+  "x:2137616924444078101": {
+   "keep": true,
+   "why": "free Perplexity Computer lessons"
+  },
+  "x:2137617162399559894": {
+   "keep": false,
+   "why": "own product promotion"
+  },
+  "x:2137619257206976604": {
+   "keep": true,
+   "why": "Codex iPhone app previews launch"
+  },
+  "x:2137620270609322071": {
+   "keep": false,
+   "why": "own app, App Store complaint"
+  },
+  "x:2137620532417728811": {
+   "keep": false,
+   "why": "own product update"
+  },
+  "x:2137624468432302540": {
+   "keep": false,
+   "why": "own product promotion"
+  },
+  "x:2137625432123936808": {
+   "keep": false,
+   "why": "vague reaction"
+  },
+  "x:2137628619807863103": {
+   "keep": false,
+   "why": "own product, asks for replies"
+  },
+  "x:2137635018843603293": {
+   "keep": false,
+   "why": "personal anecdote, no details"
+  },
+  "x:2137637864833982962": {
+   "keep": false,
+   "why": "personal life"
+  },
+  "x:2137657105649742063": {
+   "keep": false,
+   "why": "vague praise"
+  },
+  "x:2137680009653592282": {
+   "keep": false,
+   "why": "own product, dispute with Mistral"
+  },
+  "x:2137685978311720999": {
+   "keep": true,
+   "why": "Codex limit reset announced"
+  },
+  "x:2137698876161503698": {
+   "keep": false,
+   "why": "joke"
+  },
+  "x:2137702776859992254": {
+   "keep": false,
+   "why": "plane WiFi complaint"
+  },
+  "x:2137712395988733968": {
+   "keep": false,
+   "why": "own product, one-liner"
+  },
+  "x:2137715477124448621": {
+   "keep": false,
+   "why": "bare reaction"
+  },
+  "x:2137717918788133123": {
+   "keep": false,
+   "why": "own app, App Store complaint"
   }
  }
 }

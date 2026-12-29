@@ -40,3 +40,10 @@ comes up twice, it is worth adding as a source.
 - 29 Dec 2026: The observe setting in Vercel's agent-browser (27 Dec). Would have come from news.sulat.com or @ctatedev.
 - 29 Dec 2026: Josh Strange's essay against locked AI models (27 Dec). Would have come from Hacker News (followed), whose filter only sees titles that name AI.
 - 29 Dec 2026: Signal's president on AI agents reading private chats (27 Dec). Would have come from news.sulat.com or The Verge's Decoder podcast.
+- 30 Dec 2026: Google says an attacker copied code from two Gemini 4 models (29 Dec). Would have come from Techmeme (followed) with a later update.
+- 30 Dec 2026: The House hearing with five AI company heads on 9 February (29 Dec). Would have come from Techmeme (followed) with a later update.
+- 30 Dec 2026: Addy Osmani's 12 habits for handing Claude Code bigger work (27 Dec). Would have come from addyo.substack.com (their followed blog addyosmani.com didn't bring it).
+- 30 Dec 2026: Addy Osmani's apology for the device check (28 Dec). Would have come from thenextweb.com or @addyosmani.
+- 30 Dec 2026: The next reset of ChatGPT and Codex limits, promised for 29 Dec (28 Dec). Would have come from @thsottiaux (followed, but this was a reply), doineedpro.com or notebookcheck.net.
+- 30 Dec 2026: The anonymous AI proof for part of the Langlands program (29 Dec). Would have come from The Decoder (followed) with a later update.
+- 30 Dec 2026: Satya Nadella's essay on whether AI leaves people better off (27 Dec). Would have come from snscratchpad.com, added the same day.

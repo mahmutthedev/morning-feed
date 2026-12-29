@@ -205,30 +205,44 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
 .lists { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1.4rem; border-bottom: 1px solid var(--line); }
 .lists button { min-height: 2.9rem; padding: 0; margin-bottom: -1px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--soft); font: 600 1.12rem var(--round); }
 .lists button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
-.feats { display: grid; gap: 1.1rem; margin-top: 1.4rem; }
-.feat .kind { color: var(--soft); font: 700 1rem var(--round); }
-.feat h3 { margin-top: 0.25rem; }
-.feat .pic { float: right; width: min(17rem, 38%); margin: 0 0 0.8rem 1.4rem; aspect-ratio: 16 / 9; }
-.feat .bits { list-style: none; margin-top: 1rem; border-top: 1px solid var(--line); }
-.feat .bits li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1.1rem; align-items: start; padding: 0.8rem 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
-.feat .bits.plain-bits li { display: block; padding: 0.55rem 0; color: var(--body); font-size: 1.1rem; }
-.feat .gone { color: var(--soft); }
 .marks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; clear: both; }
 .marks button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.1rem; border: 1.5px solid #4A4A50; border-radius: 999px; background: none; font: 600 1.05rem var(--round); }
 .marks button:hover { border-color: #FFFFFF; }
 .marks button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #0D0D0E; }
 .marks svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.all-of { align-self: center; color: var(--soft); font-size: 1.05rem; }
-.bits .marks { margin: 0; gap: 0.35rem; flex-wrap: nowrap; }
-.bits .marks button { width: 2.75rem; padding: 0; border-color: var(--line); }
-.feat.slim { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1.1rem; align-items: center; padding: 0.8rem 1.6rem; }
-.feat.slim h3 { margin: 0; font-size: 1.2rem; }
-.feat.slim .when { margin: 0; }
-.feat.slim .marks { margin: 0; gap: 0.35rem; flex-wrap: nowrap; }
-.feat.slim .marks button { width: 2.75rem; padding: 0; border-color: var(--line); }
-.feat.slim .acts { margin: 0; }
-.feat.slim .bits, .feat.slim .acts, .feat.slim p { grid-column: 1 / -1; }
-.feat.gone-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding: 0.7rem 1.6rem; color: var(--soft); }
+.feats .day { margin: 2.4rem 0 1rem; color: var(--soft); font: 700 1.2rem var(--round); }
+.feats .day:first-child { margin-top: 0; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.cards:has([aria-expanded="true"]), .flat-cards { align-items: start; }
+.one { display: flex; flex-direction: column; padding: 0.6rem 0.6rem 1.1rem; }
+.one .art { overflow: hidden; border-radius: 16px; background: #222226; aspect-ratio: 16 / 9; }
+.one .art svg { display: block; width: 100%; height: 100%; }
+.one .words { padding: 0.95rem 0.6rem 0; }
+.one .kind { color: var(--soft); font: 700 0.95rem var(--round); }
+.one h3 { margin-top: 0.2rem; font-size: 1.35rem; line-height: 1.24; }
+.one p { margin-top: 0.4rem; font-size: 1.1rem; line-height: 1.45; }
+.one .acts { margin-top: 0.2rem; }
+.one .acts button, .one .go-to { color: var(--soft); font-size: 1rem; }
+.one .reader { margin: 0.3rem 0 0.6rem; padding: 0.9rem 1rem; }
+.one .reader p { margin-top: 0; font-size: 1.05rem; }
+.one .reader .from { color: var(--soft); }
+.one .reader .go-to { display: inline-block; margin-top: 0.7rem; color: var(--ink); }
+.one .marks { margin: auto 0.6rem 0; padding-top: 0.5rem; gap: 0.4rem; flex-wrap: nowrap; }
+.one .marks button { padding: 0 0.95rem; border-color: var(--line); }
+.one .marks button[title] { width: 2.75rem; padding: 0; flex: none; }
+.one .marks button[aria-pressed="true"] { border-color: var(--ink); }
+.one.gone-card { align-self: start; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding: 0.7rem 1.2rem; color: var(--soft); font-size: 1.05rem; }
+.flat-cards { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.one.flat { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1rem; align-items: start; padding: 0.9rem 1.1rem; }
+.one.flat .words { padding: 0; }
+.one.flat h3 { font-size: 1.2rem; }
+.one.flat p { margin-top: 0.15rem; }
+.one.flat .marks { margin: 0; padding: 0; }
+.one.flat.gone-card { align-items: center; }
+.one .bits { list-style: none; border-top: 1px solid var(--line); }
+.one .bits li { padding: 0.55rem 0; border-bottom: 1px solid var(--line); color: var(--body); font-size: 1.08rem; line-height: 1.45; }
+.lists + .under { margin-top: 0.8rem; color: var(--soft); font-size: 1.1rem; }
+.small-pick button { min-height: 2.75rem; font-size: 1.02rem; }
 .undo { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font: 600 1.05rem var(--round); text-decoration: underline; text-underline-offset: 4px; }
 .reader .sub-head { margin-top: 1rem; font: 700 1.15rem var(--round); }
 .reader .text + .text { margin-top: 0.7rem; }
@@ -238,9 +252,15 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
 .from-where li { padding: 0.55rem 0; border-top: 1px solid var(--line); }
 .from-where span { color: var(--soft); }
 
-@media (max-width: 56rem) { .three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 56rem) { .three, .cards:not(.flat-cards) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 44rem) {
-  .pair, .three { grid-template-columns: minmax(0, 1fr); }
+  .pair, .three, .cards:not(.flat-cards) { grid-template-columns: minmax(0, 1fr); }
+  .pick.big-pick button { min-height: 2.9rem; padding: 0 0.85rem; font-size: 1.08rem; }
+  .small-pick button { padding: 0 0.75rem; }
+  .small-pick .n, .big-pick .n { margin-left: 0.15rem; }
+  .card.one { padding: 0.6rem 0.6rem 1.1rem; }
+  .card.one.flat { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; padding: 0.9rem 1.1rem; }
+  .card.one.gone-card { padding: 0.7rem 1.2rem; }
   .card { padding: 1.35rem 1.25rem 1.05rem; }
   .big { padding: 1.5rem 1.35rem 1.15rem; }
   .big .lead { float: none; width: auto; margin: 0 0 1.1rem; aspect-ratio: 16 / 9; }
@@ -248,9 +268,6 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
   .hello { padding-top: 1.75rem; }
   .board > li > button { grid-template-columns: minmax(0, 1fr) auto 1rem; gap: 0 0.8rem; }
   .tabs button, .tabs a { padding: 0 1.4vw; font-size: 3.15vw; }
-  .feat .pic { float: none; width: auto; margin: 0 0 1rem; }
-  .feat .bits li { grid-template-columns: minmax(0, 1fr); }
-  .feat.gone-card, .feat.slim { padding: 0.7rem 1.25rem; }
   .board .place, .board .spark, .board .against { display: none; }
   .more { margin-left: -0.4rem; margin-right: -0.4rem; padding: 1.05rem 0.95rem; }
   .stats { font-size: 1rem; }
@@ -911,6 +928,102 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     if (view === "repos" && (window.scrollY <= 200 || !document.querySelector(".board")) && !document.querySelector("[aria-expanded=true]")) { render(); }
   }
 
+  /* ---------- the drawing on a feature's card ---------- */
+
+  /* "ask:Allow this?~Yes~No" names a scene and the words in it (feature_names.json). Every scene is
+     drawn here, so a new feature gets its picture from a few words. docs/features.md lists them. */
+  var ART = (function () {
+    var A = "#8FA8FF", W = "#FFFFFF", S = "#B4B4BC", P = "#313138", Q = "#45454E", D = "#17171A", F = "ui-rounded, 'SF Pro Rounded', system-ui, sans-serif";
+    var labels = [];   // the words never go through the markup: they are filled in as text afterwards
+    function box(x, y, w, h, r, fill, line) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + (fill || "none") + '"' + (line ? ' stroke="' + line + '" stroke-width="2"' : "") + "/>"; }
+    function dot(x, y, r, fill, line) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (fill || "none") + '"' + (line ? ' stroke="' + line + '" stroke-width="2.5"' : "") + "/>"; }
+    function path(d, line, width, fill) { return '<path d="' + d + '" fill="' + (fill || "none") + '" stroke="' + (line || "none") + '" stroke-width="' + (width || 3) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
+    /* Words that are too long for their place get smaller, then cut. */
+    function say(x, y, text, max, size, fill, middle, mono) {
+      text = String(text || ""); size = size || 14;
+      var wide = mono ? 0.61 : 0.56, fits = Math.min(size, max / (Math.max(text.length, 1) * wide));
+      if (fits < 9.5) { fits = 9.5; var room = Math.floor(max / (fits * wide)); if (text.length > room) { text = text.slice(0, room - 1) + "…"; } }
+      return '<text x="' + x + '" y="' + (y + fits * 0.35).toFixed(1) + '" font-size="' + fits.toFixed(1) + '" fill="' + (fill || W) + '"' + (middle ? ' text-anchor="middle"' : "") +
+        ' font-weight="600" font-family="' + (mono ? "ui-monospace, Menlo, Consolas, monospace" : F) + '" data-label="' + (labels.push(text) - 1) + '"/>';
+    }
+    /* On two lines when it would get small on one. */
+    function two(x, y, text, max, size, fill) {
+      text = String(text || "");
+      var gaps = text.split("").map(function (c, i) { return c === " " ? i : -1; }).filter(function (i) { return i > 0; });
+      if (text.length * 0.56 * size <= max || !gaps.length) { return say(x, y, text, max, size, fill, true); }
+      var cut = gaps.sort(function (a, b) { return Math.abs(a - text.length / 2) - Math.abs(b - text.length / 2); })[0];
+      return say(x, y - size * 0.6, text.slice(0, cut), max, size, fill, true) + say(x, y + size * 0.6, text.slice(cut + 1), max, size, fill, true);
+    }
+    function bar(x, y, w, fill) { return box(x, y, w, 6, 3, fill || Q); }
+    function win(x, y, w, h, title) { return box(x, y, w, h, 12, P, Q) + dot(x + 14, y + 13, 3, Q) + dot(x + 24, y + 13, 3, Q) + dot(x + 34, y + 13, 3, Q) + (title ? say(x + w / 2 + 10, y + 13, title, w - 80, 11, S, true) : ""); }
+    function tick(x, y, s, line) { return path("M" + (x - 5 * s) + " " + y + "l" + 4 * s + " " + 4 * s + "l" + 7 * s + " " + -8 * s, line || D, 2.6); }
+    function hand(x, y) { return path("M" + x + " " + y + "l0 24l6.5 -6l4.5 10l5 -2.3l-4.5 -9.7l9 -0.8z", D, 2, W); }
+    function arrow(x1, x2, y, fill) { var s = x2 > x1 ? 1 : -1; return path("M" + x1 + " " + y + "H" + x2 + "M" + (x2 - 7 * s) + " " + (y - 6) + "l" + 7 * s + " 6l" + -7 * s + " 6", fill || A, 3); }
+    function spark(x, y, r, fill) { return path("M" + x + " " + (y - r) + "Q" + x + " " + y + " " + (x + r) + " " + y + "Q" + x + " " + y + " " + x + " " + (y + r) + "Q" + x + " " + y + " " + (x - r) + " " + y + "Q" + x + " " + y + " " + x + " " + (y - r) + "Z", null, 0, fill || A); }
+    function phone(inside) { return box(108, 12, 104, 190, 20, D, Q) + box(142, 20, 36, 7, 3.5, Q) + inside; }
+    function wave(x, y, fill) { return [8, 18, 30, 14, 24, 36, 20, 28, 12, 20, 8].map(function (h, i) { return box(x + i * 9, y - h / 2, 5, h, 2.5, fill); }).join(""); }
+    function rows(items, draw, top, step) { return items.slice(0, 3).map(function (item, i) { return draw(item, top + i * step, i); }).join(""); }
+    function pill(x, y, w, text, on) { return box(x, y, w, 26, 13, on ? A : Q) + say(x + w / 2, y + 13, text, w - 14, 12, on ? D : W, true); }
+
+    var SCENES = {
+      chat: function (a, b) { return box(104, 34, 184, 42, 18, A) + say(196, 55, a, 162, 14, D, true) + (b ? box(32, 96, 190, 46, 18, P, Q) + spark(54, 119, 9) + say(72, 119, b, 138, 14) : ""); },
+      talk: function (a, b) { return win(20, 36, 116, 108) + win(184, 36, 116, 108) + two(78, 74, a, 104, 14, W) + two(242, 74, b, 104, 14, W) + bar(36, 98, 70) + bar(36, 112, 48) + bar(200, 98, 48) + bar(200, 112, 70) + arrow(142, 178, 78) + arrow(178, 142, 104, W); },
+      menu: function (a) { var more = [].slice.call(arguments, 1); return box(44, 20 , 232, 34, 12, D, A) + say(58, 37, a, 204, 14, W, false, true) + box(44, 62, 232, 14 + more.length * 32, 12, P, Q) + rows(more, function (t, y, i) { return (i ? "" : box(50, y - 14, 220, 28, 8, Q)) + dot(66, y, 4, i ? S : A) + say(80, y, t, 180, 13, i ? S : W); }, 84, 32); },
+      term: function (a, b) { return box(34, 30, 252, 120, 14, D, Q) + dot(50, 45, 3.5, Q) + dot(61, 45, 3.5, Q) + dot(72, 45, 3.5, Q) + say(50, 78, "›", 12, 18, A, false, true) + say(66, 79, a, 206, 14, W, false, true) + (b ? tick(56, 112, 1, A) + say(70, 113, b, 200, 13, S, false, true) : ""); },
+      switch: function (a, b) { return box(44, b ? 32 : 58, 232, 52, 16, P, Q) + say(62, b ? 58 : 84, a, 140, 15) + box(218, b ? 46 : 72, 42, 24, 12, A) + dot(248, b ? 58 : 84, 9, D) + (b ? box(44, 96, 232, 52, 16, P, Q) + say(62, 122, b, 140, 15, S) + box(218, 110, 42, 24, 12, Q) + dot(230, 122, 9, S) : ""); },
+      link: function (a, b) { return path("M106 80H214", A, 4) + dot(160, 80, 15, A) + path("M160 73v14M153 80h14", D, 3) + [[80, a], [240, b]].map(function (one) { return box(one[0] - 32, 48, 64, 64, 18, P, Q) + say(one[0], 80, String(one[1] || "").slice(0, 1), 40, 28, W, true) + say(one[0], 132, one[1], 126, 13, S, true); }).join(""); },
+      phone: function (a, b) { return phone(say(160, 47, a, 92, 13, S, true) + box(118, 64, 84, 62, 12, P, A) + spark(160, 78, 8) + two(160, 106, b, 76, 13, W) + box(118, 136, 38, 34, 10, P) + box(164, 136, 38, 34, 10, P)); },
+      hand: function (a, b) { return box(22, 50, 104, 80, 14, P, Q) + box(194, 50, 104, 80, 14, P, A) + two(74, 90, a, 90, 15, S) + two(246, 90, b, 90, 15, W) + arrow(138, 182, 90); },
+      bell: function (a, b) { return box(36, 54, 248, 72, 20, P, Q) + box(50, 70, 40, 40, 12, A) + path("M62 95c3 -3 1 -13 8 -13s5 10 8 13zM68 99h4", D, 2.6) + say(104, 80, a, 164, 13, S) + say(104, 102, b, 164, 15); },
+      ask: function (a, b, c) { return box(46, 30, 228, 120, 18, P, Q) + say(160, 64, a, 200, 16, W, true) + bar(100, 84, 120) + pill(62, 108, c ? 94 : 196, b, true) + (c ? pill(164, 108, 94, c) : ""); },
+      team: function (a) { var more = [].slice.call(arguments, 1), step = 280 / more.length; return more.slice(0, 3).map(function (t, i) { var x = 20 + step * (i + 0.5); return path("M160 62C160 92 " + x + " 80 " + x + " 108", Q, 2.5) + box(x - Math.min(46, step / 2 - 4), 108, Math.min(92, step - 8), 34, 12, P, Q) + say(x, 125, t, Math.min(80, step - 18), 13, W, true); }).join("") + box(96, 28, 128, 38, 14, A) + say(160, 47, a, 112, 15, D, true); },
+      clock: function (a, b) { return dot(88, 90, 42, P, Q) + path("M88 64V90L106 100", A, 4.5) + say(150, 78, a, 146, 20) + say(150, 104, b, 146, 14, S); },
+      memo: function (a, b) { return [[34, 44, -4, a, A, D], [168, 50, 3, b, P, W]].map(function (one) { return '<g transform="rotate(' + one[2] + " " + (one[0] + 59) + ' 90)">' + box(one[0], one[1], 118, 84, 10, one[4], one[4] === P ? Q : null) + two(one[0] + 59, one[1] + 32, one[3], 102, 15, one[5]) + bar(one[0] + 29, one[1] + 58, 60, one[4] === P ? Q : "rgb(0 0 0 / 0.25)") + "</g>"; }).join(""); },
+      doc: function (a, b) { return box(78, 16, 164, 180, 12, "#F4F4F6") + say(94, 42, a, 132, 15, D) + bar(94, 62, 130, "#C9C9D0") + bar(94, 76, 104, "#C9C9D0") + (b ? box(88, 94, 144, 28, 8, A) + say(98, 108, b, 124, 13, D) : bar(94, 100, 118, "#C9C9D0")) + bar(94, 136, 130, "#C9C9D0") + bar(94, 150, 90, "#C9C9D0"); },
+      deck: function (a) { return box(82, 26, 196, 110, 10, P, Q) + box(58, 40, 204, 114, 10, "#F4F4F6") + say(76, 66, a, 168, 17, D) + box(76, 88, 74, 48, 8, A) + bar(162, 92, 82, "#C9C9D0") + bar(162, 106, 60, "#C9C9D0") + bar(162, 120, 74, "#C9C9D0"); },
+      pic: function (a) { return box(62, 24, 196, 132, 14, P, Q) + '<g>' + dot(218, 56, 13, A) + path("M72 126L118 74L152 108L178 86L246 126Z", null, 0, Q) + "</g>" + box(84, 128, 152, 24, 12, D) + say(160, 140, a, 136, 12, W, true); },
+      play: function (a) { return box(50, 26, 220, 128, 14, P, Q) + dot(160, 78, 24, A) + path("M153 67l18 11l-18 11z", D, 2, D) + bar(66, 116, 188) + bar(66, 116, 76, W) + say(160, 136, a, 188, 13, S, true); },
+      voice: function (a, b) { return box(26, 28, 176, 58, 20, A) + say(114, 48, a, 156, 13, D, true) + '<g transform="translate(66 68) scale(1 .5)">' + wave(0, 0, D) + "</g>" + (b ? box(124, 100, 170, 46, 20, P, Q) + spark(146, 123, 9) + say(164, 123, b, 120, 13) : ""); },
+      web: function (a, b) { return win(38, 22, 244, 136) + box(84, 28, 184, 16, 8, D) + say(94, 36, a, 164, 10.5, S) + box(54, 60, 212, 54, 10, Q) + say(160, 87, b, 190, 17, W, true) + bar(54, 126, 120) + bar(54, 140, 80); },
+      click: function (a) { return win(40, 24, 240, 132) + bar(58, 54, 90) + bar(58, 68, 130) + box(74, 88, 172, 38, 12, A) + say(160, 107, a, 154, 14, D, true) + hand(226, 112); },
+      diff: function (a) { return box(44, 24, 232, 132, 14, D, Q) + say(60, 42, a, 200, 13, S) + box(52, 58, 216, 22, 6, "#4A2B30") + box(52, 84, 216, 22, 6, "#24432F") + box(52, 110, 216, 22, 6, "#24432F") + say(62, 69, "−", 12, 15, "#FF9AA5") + say(62, 95, "+", 12, 15, "#8FE3A8") + say(62, 121, "+", 12, 15, "#8FE3A8") + bar(80, 66, 110, "#8A5560") + bar(80, 92, 150, "#5C9A72") + bar(80, 118, 96, "#5C9A72"); },
+      find: function (a, b) { return box(38, 38, 244, 40, 20, P, A) + dot(60, 57, 7, null, A) + path("M65 62l6 6", A, 3) + say(82, 58, a, 186, 14) + box(38, 92, 244, 44, 14, P, Q) + tick(60, 114, 1, A) + say(76, 114, b, 194, 14); },
+      speed: function (a, b) { return say(44, 48, a, 200, 13, S) + box(44, 60, 232, 18, 9, Q) + say(44, 104, b, 200, 13) + box(44, 116, 104, 18, 9, A) + path("M164 125h16M170 117l10 8l-10 8", A, 3); },
+      meter: function (a, b) { var part = Math.max(6, Math.min(100, Number(b) || 50)); return box(40, 48, 240, 84, 18, P, Q) + say(58, 74, a, 204, 15) + box(58, 98, 204, 14, 7, Q) + box(58, 98, 2.04 * part, 14, 7, A); },
+      list: function () { return box(50, 26, 220, 128, 16, P, Q) + rows([].slice.call(arguments), function (t, y, i) { return dot(76, y, 9, i ? null : A, i ? S : A) + (i ? "" : tick(75, y, 0.8)) + say(96, y, t, 160, 15, i ? S : W); }, 54, 36); },
+      files: function (a, b) { return path("M44 62v-14a8 8 0 0 1 8 -8h32l10 12h50a8 8 0 0 1 8 8v2", null, 0, Q) + box(44, 58, 108, 76, 10, A) + [[a, 48], [b, 98]].map(function (one) { return box(168, one[1], 120, 38, 10, P, Q) + box(178, one[1] + 9, 16, 20, 3, S) + say(202, one[1] + 19, one[0], 80, 12.5); }).join(""); },
+      share: function (a, b) { return box(36, 46, 132, 88, 14, P, Q) + say(102, 80, a, 114, 14, W, true) + bar(66, 104, 72) + arrow(178, 212, 90) + dot(256, 74, 22, A) + dot(256, 68, 7, D) + path("M244 86c2 -11 22 -11 24 0", null, 0, D) + say(256, 114, b, 100, 12.5, S, true); },
+      lock: function (a) { return path("M142 70v-12a18 18 0 0 1 36 0v12", A, 6) + box(128, 68, 64, 48, 12, A) + dot(160, 88, 6, D) + path("M160 90v10", D, 4) + say(160, 138, a, 270, 15, W, true); },
+      keys: function (a, b) { var both = !!b, w = both ? 104 : 120; return [[both ? 46 : 100, a], [170, b]].slice(0, both ? 2 : 1).map(function (one) { return box(one[0], 56, w, 72, 16, "#0E0E10") + box(one[0], 50, w, 70, 16, P, Q) + say(one[0] + w / 2, 85, one[1], w - 18, 23, W, true); }).join("") + (both ? say(160, 86, "+", 20, 18, A, true) : ""); },
+      pick: function () { return box(60, 22, 200, 136, 16, P, Q) + rows([].slice.call(arguments), function (t, y, i) { return (i ? "" : box(68, y - 17, 184, 34, 10, Q)) + dot(88, y, 8, null, i ? S : A) + (i ? "" : dot(88, y, 4, A)) + say(106, y, t, 140, 15, i ? S : W); }, 48, 42); },
+      words: function () { var at = [[92, 58], [220, 86], [104, 124]]; return [].slice.call(arguments, 0, 3).map(function (t, i) { return box(at[i][0] - 62, at[i][1] - 19, 124, 38, 19, i === 1 ? A : P, i === 1 ? null : Q) + say(at[i][0], at[i][1], t, 106, 16, i === 1 ? D : W, true); }).join(""); },
+      split: function (a, b) { return win(30, 28, 260, 124) + path("M160 54V152", Q, 2) + two(95, 74, a, 116, 15, W) + two(225, 74, b, 116, 15, A) + bar(50, 98, 88) + bar(50, 112, 62) + bar(50, 126, 78) + box(180, 96, 90, 40, 8, Q); },
+      undo: function (a) { return dot(160, 74, 36, P, Q) + path("M146 66h18a10 10 0 0 1 0 20h-12M153 58l-8 8l8 8", A, 4) + say(160, 134, a, 260, 16, W, true); },
+      chart: function (a) { return box(44, 22, 232, 136, 14, P, Q) + say(60, 42, a, 200, 14) + [30, 48, 38, 62, 80].map(function (h, i) { return box(64 + i * 40, 144 - h, 26, h, 5, i === 4 ? A : Q); }).join(""); },
+      map: function (a) { return box(40, 24, 240, 132, 14, P, Q) + path("M42 112C96 88 112 140 170 104S244 78 278 90M110 26C104 70 140 90 132 154M214 26C206 60 232 100 222 154", Q, 7) + path("M160 100c-22 -26 -18 -48 0 -48s22 22 0 48z", null, 0, A) + dot(160, 69, 7, D) + box(76, 114, 168, 28, 14, D) + say(160, 128, a, 148, 13, W, true); },
+      shop: function (a, b) { return box(82, 18, 156, 146, 16, P, Q) + box(94, 30, 132, 62, 10, Q) + path("M140 54h40l-4 28h-32zM150 54v-4a10 10 0 0 1 20 0v4", A, 3) + say(160, 108, a, 134, 13.5, W, true) + pill(98, 126, 124, b, true); },
+      watch: function (a) { return box(136, 4, 48, 40, 10, Q) + box(136, 136, 48, 40, 10, Q) + box(108, 32, 104, 116, 28, D, S) + spark(160, 62, 13) + two(160, 104, a, 88, 15, W); },
+      cube: function (a) { return path("M160 26L208 50V100L160 126L112 100V50Z", A, 3, P) + path("M112 50L160 76L208 50M160 76V126", A, 3) + say(160, 150, a, 250, 15, W, true); },
+      board: function (a, b, c) { return path("M160 66V82M160 82H92V102M160 82H228V102", Q, 3) + box(102, 28, 116, 38, 12, A) + say(160, 47, a, 100, 14, D, true) + box(38, 102, 108, 40, 12, P, Q) + say(92, 122, b, 94, 14, W, true) + box(174, 102, 108, 40, 12, P, Q) + say(228, 122, c, 94, 14, W, true); },
+      react: function (a, b) { return box(48, 50, 216, 54, 20, P, Q) + say(156, 77, a, 190, 16, W, true) + box(204, 90, 52, 36, 18, A) + say(230, 108, b, 30, 18, D, true); },
+      spark: function (a) { return spark(160, 70, 38) + spark(214, 42, 12, W) + spark(108, 96, 9, S) + say(160, 138, a, 270, 20, W, true); },
+      gone: function (a) { return box(60, 58, 200, 64, 18, null, Q) + say(160, 90, a, 170, 19, S, true) + path("M78 106L242 74", A, 3.5); },
+      code: function (a) { return box(44, 34, 232, 112, 14, D, Q) + say(62, 62, a, 196, 15, A, false, true) + bar(62, 86, 120) + bar(78, 102, 90, S) + bar(62, 118, 70); },
+      pr: function (a, b) { return box(36, 48, 248, 84, 16, P, Q) + dot(62, 72, 5, null, A) + dot(62, 108, 5, null, A) + dot(82, 108, 5, null, A) + path("M62 78V102M82 102V86Q82 74 72 74", A, 2.5) + say(102, 74, a, 168, 15) + pill(102, 94, 108, b, true); },
+      mail: function (a, b) { return box(38, 40, 244, 100, 16, P, Q) + box(56, 58, 48, 34, 6, A) + path("M58 61l22 17l22 -17", D, 2.8) + say(118, 75, a, 150, 15) + bar(56, 106, 90) + bar(56, 120, 60) + pill(162, 102, 104, b); }
+    };
+    return function (words, tint) {
+      var at = String(words || "").indexOf(":"), scene = SCENES[words ? words.slice(0, at) : ""] ? words.slice(0, at) : "spark";
+      A = tint; labels = [];
+      var drawing = SCENES[scene].apply(null, (words && at > 0 ? words.slice(at + 1) : "New").split("~"));
+      var svg = document.importNode(new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">' + drawing + "</svg>", "image/svg+xml").documentElement, true);
+      svg.querySelectorAll("[data-label]").forEach(function (text) { text.textContent = labels[text.getAttribute("data-label")]; });
+      var node = document.createElement("div");
+      node.className = "art"; node.setAttribute("aria-hidden", "true"); node.appendChild(svg);
+      return node;
+    };
+  }());
+
   /* ---------- Features ---------- */
 
   /* Like the repos: collected by a job of its own (features.yml) and read when the page opens. */
@@ -918,10 +1031,15 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
   var MARKS_KEY = "mf:feature-marks";   // {"entry id" or "entry id#line": "done" | "keep" | "no"}, in this browser only
   var LISTS = [["new", "New"], ["keep", "Kept"], ["done", "Done"], ["no", "Not for me"]];
   var MARKS = [["done", "Done", "M4 12.5l5.5 5.5L20 7"], ["keep", "Keep", "M6.5 4h11v16l-5.5-4.2L6.5 20z"], ["no", "Not for me", "M6 6l12 12M18 6L6 18"]];
-  var featData = null, featFailed = false, featLoaded = 0, featShown = 15;
-  var chosen = { company: "anthropic", tool: "", list: "new" };
+  var KINDS = [["you", "You can use it", "Things you can see and try yourself."],
+    ["inside", "Behind the scenes", "For company admins and developers, and small polish you'd hardly notice."],
+    ["fixes", "Fixes", "What each version repaired or changed."]];
+  var TINTS = { anthropic: "#E08A66", openai: "#7CC7A6", grok: "#8FA8FF" };
+  var PAGE_OF_FEATURES = 24;
+  var featData = null, featItems = [], featFailed = false, featLoaded = 0, featShown = PAGE_OF_FEATURES;
+  var chosen = { company: "anthropic", tool: "", kind: "you", list: "new" };
   var marks = readMarks();
-  try { chosen = Object.assign(chosen, JSON.parse(window.localStorage.getItem("mf:feature-view") || "{}"), { list: "new" }); } catch (error) { /* starts on Anthropic */ }
+  try { chosen = Object.assign(chosen, JSON.parse(window.localStorage.getItem("mf:feature-view") || "{}"), { kind: "you", list: "new" }); } catch (error) { /* starts on Anthropic */ }
 
   function readMarks() {
     try { var kept = JSON.parse(window.localStorage.getItem(MARKS_KEY) || "{}"); return kept && typeof kept === "object" ? kept : {}; } catch (error) { return {}; }
@@ -935,22 +1053,45 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     window.fetch(FEATURES_URL, { cache: "no-cache" })
       .then(function (response) { if (!response.ok) { throw new Error("no file"); } return response.json(); })
       .then(function (data) {
-        var changed = !featData || featData.entries.length !== data.entries.length || featData.entries[0].id !== data.entries[0].id;
-        featData = data; featFailed = false; featLoaded = Date.now(); done(changed);
+        var items = featureItems(data), before = featItems;
+        var changed = !featData || items.length !== before.length || items.some(function (item, at) { return item.id !== before[at].id || item.name !== before[at].name; });
+        featData = data; featItems = items; featFailed = false; featLoaded = Date.now(); done(changed);
       })
       .catch(function () { featFailed = !featData; done(featFailed); });
   }
-  /* What can be marked by itself: each new feature of a version, or else the entry as a whole. */
-  function parts(entry) { return entry.new && entry.new.length ? entry.new.map(function (line) { return entry.id + "#" + line[0]; }) : [entry.id]; }
+  /* One item for each feature: a launch, or one line of a version. The name, the plain line and the drawing come
+     from feature_names.json. Until a new feature has them, it shows with the company's own words among the
+     things to use, so nothing is missed. */
+  function featureItems(data) {
+    var launches = [], lines = [], fixes = [];
+    data.entries.forEach(function (entry) {
+      function item(id, text, words, single) {
+        return { id: id, entry: entry, text: text, name: words ? words.name : startOf(text, 70), line: words ? words.line : text.length > 70 || !single ? startOf(text, 160) : "",
+          art: words && words.art || "", kind: words && words.inside ? "inside" : "you" };
+      }
+      if (!entry.new) {
+        var plain = item(entry.id, entry.title, entry.plain, true);
+        if (!entry.plain) { plain.line = startOf(entry.note || entry.lead || ((entry.body || [])[0] || [])[1] || "", 160); }
+        launches.push(plain);
+        return;
+      }
+      entry.new.forEach(function (line) { lines.push(item(entry.id + "#" + line[0], line[1], line[2])); });
+      if (entry.more || !entry.new.length) { fixes.push({ id: entry.id, entry: entry, name: entry.title, line: "", text: "", art: "", kind: "fixes" }); }
+    });
+    /* Newest day first, and on the same day a launch before the lines of a version. */
+    return launches.concat(lines, fixes).map(function (item, at) { return [item.entry.date.slice(0, 10), at, item]; })
+      .sort(function (a, b) { return a[0] === b[0] ? a[1] - b[1] : a[0] < b[0] ? 1 : -1; }).map(function (row) { return row[2]; });
+  }
   function listOf(id) { return marks[id] || "new"; }
-  function inList(entry, list) { return parts(entry).some(function (id) { return listOf(id) === list; }); }
   function company() { return featData.companies.filter(function (one) { return one.id === chosen.company; })[0] || featData.companies[0]; }
   function toolsShown() {
     var ids = company().tools.map(function (tool) { return tool[0]; });
     return ids.indexOf(chosen.tool) >= 0 ? [chosen.tool] : ids;
   }
-  function ofTools(ids) {
-    return featData.entries.filter(function (entry) { return entry.tools.some(function (tool) { return ids.indexOf(tool) >= 0; }); });
+  function itemsFor(ids, kind, list) {
+    return featItems.filter(function (item) {
+      return item.kind === kind && listOf(item.id) === list && item.entry.tools.some(function (tool) { return ids.indexOf(tool) >= 0; });
+    });
   }
   function toolName(id) {
     var name = id;
@@ -962,109 +1103,59 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); line.setAttribute("d", path); svg.appendChild(line);
     return svg;
   }
-  /* Marking puts "Done. Undo" in the place of what was marked, so nothing jumps. */
-  function markButtons(ids, small, after) {
-    var now = ids().map(listOf), same = now.every(function (list) { return list === now[0]; }) ? now[0] : "";
-    return el("div", { class: "marks" }, MARKS.map(function (one) {
-      var on = same === one[0];
-      return el("button", { type: "button", "aria-pressed": on ? "true" : "false", title: small ? one[1] : null, "aria-label": small ? one[1] : null, click: function () {
-        var before = {}, these = ids();
-        these.forEach(function (id) { before[id] = marks[id]; });
-        mark(these, on ? null : one[0]);
-        after(on ? "Back in New" : one[1], function () { these.forEach(function (id) { mark([id], before[id]); }); });
-      } }, [sign(one[2]), small ? null : one[1]]);
-    }));
-  }
   function undoButton(action) { return el("button", { type: "button", class: "undo", text: "Undo", click: action }); }
   function startOf(text, limit) { return text.length > limit ? text.slice(0, limit).replace(/\s+\S*$/, "") + "…" : text; }
   function stageWord(stage) { return { beta: "Beta", deprecated: "Going away" }[stage] || ""; }
 
-  function readFeature(entry) {
-    var holder = el("div", { class: "reader" }), points = null;
-    (entry.body || []).forEach(function (block) {
-      if (block[0] === "li") {
-        if (!points) { points = el("ul", { class: "points" }); holder.appendChild(points); }
-        points.appendChild(el("li", { text: block[1] }));
-        return;
-      }
-      points = null;
-      holder.appendChild(el("p", { class: block[0] === "h" ? "sub-head" : "text", text: block[1] }));
-    });
-    if (entry.image) { holder.appendChild(el("div", { class: "pics" }, [image(entry.image, "")])); }
+  /* The company's own words, for who wants to know exactly. */
+  function readFeature(item) {
+    var entry = item.entry, holder = el("div", { class: "reader" }), points = null;
+    if (entry.new) {
+      holder.appendChild(el("p", { class: "text", text: item.text }));
+      holder.appendChild(el("p", { class: "text from", text: "From " + entry.title }));
+    } else {
+      if (item.name !== entry.title) { holder.appendChild(el("p", { class: "sub-head", text: entry.title })); }
+      if (entry.lead) { holder.appendChild(el("p", { class: "text", text: entry.lead })); }
+      (entry.body || []).forEach(function (block) {
+        if (block[0] === "li") {
+          if (!points) { points = el("ul", { class: "points" }); holder.appendChild(points); }
+          points.appendChild(el("li", { text: block[1] }));
+          return;
+        }
+        points = null;
+        holder.appendChild(el("p", { class: block[0] === "h" ? "sub-head" : "text", text: block[1] }));
+      });
+      if (entry.image) { holder.appendChild(el("div", { class: "pics" }, [image(entry.image, "")])); }
+    }
+    holder.appendChild(out(entry.url, "go-to", ["Open the original"]));
     return holder;
   }
-  function lineRow(entry, line, redraw) {
-    var id = entry.id + "#" + line[0], row = el("li");
+  /* Marking puts "Done. Undo" in the place of the card, so nothing jumps. */
+  function featureCard(item) {
+    var card = el("article"), id = item.id, entry = item.entry;
     function draw() {
-      row.textContent = ""; row.className = "";
-      row.appendChild(el("span", { text: line[1] }));
-      row.appendChild(markButtons(function () { return [id]; }, true, function (word, undo) {
-        if (!inList(entry, chosen.list)) { redraw(word, undo); return; }
-        row.textContent = ""; row.className = "gone";
-        row.appendChild(el("span", { text: word + ": " + startOf(line[1], 70) }));
-        row.appendChild(undoButton(function () { undo(); draw(); tally(); }));
-        tally();
+      var now = listOf(id), drawn = item.kind === "you";
+      card.textContent = ""; card.className = drawn ? "card one" : "card one flat";
+      var about = entry.tools.map(toolName).concat(stageWord(entry.stage) || []).join(", ");
+      var buttons = el("div", { class: "marks" }, MARKS.map(function (one) {
+        var on = now === one[0], bare = !drawn || one[0] === "no";
+        return el("button", { type: "button", "aria-pressed": on ? "true" : "false", title: bare ? one[1] : null, "aria-label": bare ? one[1] : null, click: function () {
+          var before = marks[id];
+          mark([id], on ? null : one[0]);
+          card.textContent = ""; card.className = drawn ? "card one gone-card" : "card one flat gone-card";
+          card.appendChild(el("span", { text: (on ? "Back in New" : one[1]) + ": " + startOf(item.name, 60) }));
+          card.appendChild(undoButton(function () { mark([id], before); draw(); tally(); }));
+          tally();
+        } }, [sign(one[2]), bare ? null : one[1]]);
       }));
-    }
-    draw();
-    return row;
-  }
-  function otherLines(entry, label) {
-    return opener(label + " (" + entry.other.length + ")", "Hide the changes and fixes", function () {
-      return el("ul", { class: "bits plain-bits" }, entry.other.map(function (text) { return el("li", { text: text }); }));
-    });
-  }
-  function featureCard(entry) {
-    var card = el("article");
-    function gone(word, undo) {
-      card.textContent = ""; card.className = "card feat gone-card";
-      card.appendChild(el("span", { text: word + ": " + startOf(entry.title, 80) }));
-      card.appendChild(undoButton(function () { undo(); draw(); tally(); }));
-      tally();
-    }
-    function draw() {
-      card.textContent = ""; card.className = "card feat";
-      var isRelease = !!entry.new, lines = (entry.new || []).filter(function (line) { return listOf(entry.id + "#" + line[0]) === chosen.list; });
-      /* Only what is still in this list: the lines marked one by one keep their own mark. */
-      function ids() {
-        var open = lines.map(function (line) { return entry.id + "#" + line[0]; }).filter(function (id) { return listOf(id) === chosen.list; });
-        return open.length ? open : [entry.id];
-      }
-      if (isRelease && !entry.new.length) {   // only changes and fixes, so it takes little room
-        card.className = "card feat slim";
-        card.appendChild(el("div", {}, [el("h3", { text: entry.title }), el("span", { class: "when", text: when(entry.date) })]));
-        card.appendChild(markButtons(ids, true, gone));
-        if (entry.note) { card.appendChild(el("p", { text: entry.note })); }
-        card.appendChild(el("div", { class: "acts" }, [entry.other && entry.other.length ? otherLines(entry, "Only changes and fixes") : null, out(entry.url, "go-to", ["Open the original"])]));
-        return;
-      }
-      var texts = (entry.body || []).filter(function (block) { return block[0] !== "h"; });
-      var official = entry.lead || (texts[0] ? startOf(texts[0][1], 260) : "");
-      var more = !isRelease && (entry.image || texts.length > 1 || (texts[0] && (entry.lead || official !== texts[0][1])));
-      var kinds = entry.tools.map(toolName).concat(stageWord(entry.stage) || []).join(", ");
-      var list = null, summary = entry.note || official ? el("p", { text: entry.note || official }) : null;
-      var repeats = !entry.note && !entry.lead;   // the summary is just the start of the text
-      var reading = more ? opener("Read it here", "Hide the text", function () { return readFeature(entry); }) : null;
-      if (reading && repeats) { reading.addEventListener("click", function () { summary.hidden = reading.getAttribute("aria-expanded") === "true"; }); }
-      if (lines.length) {
-        list = el("ul", { class: "bits" }, lines.slice(0, 6).map(function (line) { return lineRow(entry, line, gone); }));
-      }
-      [entry.image ? el("div", { class: "lead pic" }, [image(entry.image, "", function (node) { node.parentNode.remove(); })]) : null,
-        el("div", { class: "kind", text: kinds }), el("h3", { text: entry.title }), el("span", { class: "when", text: when(entry.date) }),
-        summary,
-        list,
-        el("div", { class: "acts" }, [
-          lines.length > 6 ? el("button", { type: "button", text: "Show " + (lines.length - 6) + " more new features", click: function (event) {
-            lines.slice(6).forEach(function (line) { list.appendChild(lineRow(entry, line, gone)); });
-            event.currentTarget.remove();
-          } }) : null,
-          entry.other && entry.other.length ? otherLines(entry, "Other changes and fixes") : null,
-          reading,
-          out(entry.url, "go-to", ["Open the original"])
-        ]),
-        markButtons(ids, false, gone)
-      ].forEach(function (part) { if (part) { card.appendChild(part); } });
-      if (lines.length > 1) { card.lastChild.insertBefore(el("span", { class: "all-of", text: "All of these:" }), card.lastChild.firstChild); }
+      var more = item.kind === "fixes" ? (entry.other && entry.other.length ? opener("Show " + entry.other.length, "Hide", function () {
+        return el("ul", { class: "bits" }, entry.other.map(function (text) { return el("li", { text: text }); }));
+      }) : out(entry.url, "go-to", ["Open the original"])) : opener("Details", "Hide the details", function () { return readFeature(item); });
+      if (drawn) { card.appendChild(ART(item.art || "spark:" + startOf(about, 24), TINTS[company().id] || "#8FA8FF")); }
+      card.appendChild(el("div", { class: "words" }, [
+        el("div", { class: "kind", text: about }), el("h3", { text: item.name }), item.line ? el("p", { text: item.line }) : null, el("div", { class: "acts" }, [more])
+      ]));
+      card.appendChild(buttons);
     }
     draw();
     return card;
@@ -1073,11 +1164,11 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
   function tally() {
     document.querySelectorAll("[data-count]").forEach(function (node) { node.textContent = countFor(node.getAttribute("data-count")); });
   }
-  function countFor(what) {
-    var bits = what.split(":"), ids = bits[0].split(",");
-    return ofTools(ids).filter(function (entry) { return inList(entry, bits[1]); }).length;
+  function countFor(what) { var bits = what.split(":"); return itemsFor(bits[0].split(","), bits[1], bits[2]).length; }
+  function counted(label, ids, kind, list) {
+    var what = ids.join(",") + ":" + kind + ":" + list;
+    return [label + " ", el("span", { class: "n", "data-count": what, text: countFor(what) })];
   }
-  function counted(label, ids, list) { return [label, el("span", { class: "n", "data-count": ids.join(",") + ":" + list, text: countFor(ids.join(",") + ":" + list) })]; }
 
   function sourceTrouble() {
     var good = {};
@@ -1095,10 +1186,10 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       return;
     }
     var trouble = sourceTrouble(), old = (Date.now() - new Date(featData.checked)) / HOUR;
-    var top = el("section"), feed = el("section");
+    var top = el("section"), feed = el("section", { class: "feats" });
     main.appendChild(top); main.appendChild(feed);
     function choose(change) {
-      Object.assign(chosen, change); featShown = 15;
+      Object.assign(chosen, change); featShown = PAGE_OF_FEATURES;
       try { window.localStorage.setItem("mf:feature-view", JSON.stringify({ company: chosen.company, tool: chosen.tool })); } catch (error) { /* not remembered */ }
       draw();
     }
@@ -1109,30 +1200,43 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       } }, children);
     }
     function draw() {
-      var here = company(), tools = toolsShown(), entries = ofTools(tools).filter(function (entry) { return inList(entry, chosen.list); });
+      var here = company(), tools = toolsShown(), kind = chosen.kind, items = itemsFor(tools, kind, chosen.list);
       top.textContent = ""; feed.textContent = "";
       [old > 6 ? el("p", { class: "say", text: "The last check was " + sincePast(featData.checked) + ", so something newer may be missing." }) : null].concat(trouble.map(function (source) {
         return el("p", { class: "say" }, [source.ok ? "So much came out since an earlier check of the " + source.name + " that something may be missing here. " : "The " + source.name + " couldn't be read" + (source.since ? " since " + dateWords(source.since) : "") + ", so something may be missing. ", out(source.url, null, ["Look there yourself"]), "."]);
       }), [
         el("div", { class: "pick big-pick", role: "group", "aria-label": "Company" }, featData.companies.map(function (one) {
-          return pickButton(one.id === here.id, counted(one.name, one.tools.map(function (tool) { return tool[0]; }), "new"), { company: one.id, tool: "", list: "new" }, "c-" + one.id);
+          return pickButton(one.id === here.id, counted(one.name, one.tools.map(function (tool) { return tool[0]; }), kind, "new"), { company: one.id, tool: "", list: "new" }, "c-" + one.id);
         })),
         el("div", { class: "pick", role: "group", "aria-label": "Tool" }, [pickButton(tools.length > 1, ["All"], { tool: "" }, "t-all")].concat(here.tools.map(function (tool) {
-          return pickButton(chosen.tool === tool[0], counted(tool[1], [tool[0]], "new"), { tool: tool[0] }, "t-" + tool[0]);
+          return pickButton(chosen.tool === tool[0], counted(tool[1], [tool[0]], kind, "new"), { tool: tool[0] }, "t-" + tool[0]);
         }))),
-        el("div", { class: "lists", role: "group", "aria-label": "List" }, LISTS.map(function (list) {
-          return pickButton(chosen.list === list[0], [list[1] + " ", el("span", { "data-count": tools.join(",") + ":" + list[0], text: countFor(tools.join(",") + ":" + list[0]) })], { list: list[0] }, "l-" + list[0]);
+        el("div", { class: "lists", role: "group", "aria-label": "Kind of change" }, KINDS.map(function (one) {
+          return pickButton(kind === one[0], counted(one[1], tools, one[0], "new"), { kind: one[0], list: "new" }, "k-" + one[0]);
+        })),
+        el("p", { class: "under", text: KINDS.filter(function (one) { return one[0] === kind; })[0][2] }),
+        el("div", { class: "pick small-pick", role: "group", "aria-label": "Your marks" }, LISTS.map(function (list) {
+          return pickButton(chosen.list === list[0], counted(list[1], tools, kind, list[0]), { list: list[0] }, "l-" + list[0]);
         }))
       ]).forEach(function (part) { if (part) { top.appendChild(part); } });
-      if (!entries.length) {
+      if (!items.length) {
         feed.appendChild(el("p", { class: "say", text: { new: "You've been through everything here. New features show up by themselves.", keep: "Nothing kept yet. Press Keep on a feature you want to come back to.", done: "Nothing marked as done yet.", no: "Nothing removed yet." }[chosen.list] }));
       }
-      var holder = el("div", { class: "feats" });
+      var holder = el("div"), day = "", grid = null;
       feed.appendChild(holder);
-      function add(from) { entries.slice(from, featShown).forEach(function (entry) { holder.appendChild(featureCard(entry)); }); }
+      function add(from) {
+        items.slice(from, featShown).forEach(function (item) {
+          var its = when(item.entry.date.slice(0, 10));
+          if (its !== day) {
+            day = its; grid = el("div", { class: kind === "you" ? "cards" : "cards flat-cards" });
+            holder.appendChild(el("h2", { class: "day", text: its })); holder.appendChild(grid);
+          }
+          grid.appendChild(featureCard(item));
+        });
+      }
       add(0);
-      if (entries.length > featShown) {
-        var further = el("button", { type: "button", text: "Show older ones", click: function () { var from = featShown; featShown += 15; add(from); if (entries.length <= featShown) { further.remove(); } } });
+      if (items.length > featShown) {
+        var further = el("button", { type: "button", text: "Show older ones", click: function () { var from = featShown; featShown += PAGE_OF_FEATURES; add(from); if (items.length <= featShown) { further.remove(); } } });
         feed.appendChild(el("div", { class: "acts" }, [further]));
       }
       feed.appendChild(el("div", { class: "acts" }, [opener("Where this comes from", "Hide the sources", function () {

@@ -36,7 +36,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 from .dates import iso, parse_date, utc_now
 from .feeds import USER_AGENT, FeedError, fetch_url, strip_html
 
-NOTES, EXTRA = "feature_notes.json", "feature_extra.json"
+NOTES, EXTRA, NAMES = "feature_notes.json", "feature_extra.json", "feature_names.json"
 
 # What the page shows, in this order.
 COMPANIES = [
@@ -632,8 +632,18 @@ def _version(ident: str) -> List[int]:
     return [int(part) for part in re.findall(r"\d+", ident)[:5]]
 
 
-def page_data(state: dict, notes: dict, extra: List[dict], now: datetime) -> dict:
-    rows = []
+def plain_words(names: dict, key: str) -> Optional[dict]:
+    """The friendly name, the plain line and the drawing of one feature, or None while they aren't
+    written yet. "inside" is for changes behind the scenes, which get no drawing."""
+    found = names.get(key)
+    if not isinstance(found, dict) or not found.get("name") or not found.get("line"):
+        return None
+    words = {name: str(found[name])[:200] for name in ("name", "line", "art") if found.get(name)}
+    return dict(words, inside=True) if found.get("inside") else words
+
+
+def page_data(state: dict, notes: dict, extra: List[dict], now: datetime, names: Optional[dict] = None) -> dict:
+    rows, names = [], names or {}
     for entry in visible(list(state["entries"].values()) + extras(extra, now)):
         note = notes.get(entry["id"]) if isinstance(notes.get(entry["id"]), dict) else {}
         tools = list(entry["tools"])
@@ -648,6 +658,10 @@ def page_data(state: dict, notes: dict, extra: List[dict], now: datetime) -> dic
         if entry["kind"] == "release":
             lines = entry.get("lines") or {}
             row["new"] = [[line_key(text), text] for text in entry.get("new") or []]
+            for line in row["new"]:
+                words = plain_words(names, entry["id"] + "#" + line[0])
+                if words:
+                    line.append(words)
             row["more"] = len(entry.get("other") or [])
             if now - parse_date(entry["date"]) < timedelta(days=OTHER_LINES_DAYS):
                 row["other"] = entry.get("other") or []
@@ -663,6 +677,9 @@ def page_data(state: dict, notes: dict, extra: List[dict], now: datetime) -> dic
                     break
                 body.append([kind, text])
             row["body"] = body
+            words = plain_words(names, entry["id"])
+            if words:
+                row["plain"] = words
         rows.append(row)
     rows.sort(key=lambda row: (row["date"][:10], row["date"], _version(row["id"])), reverse=True)
     checks = []
@@ -683,8 +700,21 @@ def unannounced(page: dict, notes: dict) -> List[dict]:
         count = len(row.get("new") or []) if "new" in row else 1
         if (note is None and fresh) or (note is not None and count > int(note.get("n") or 0) and "new" in row):
             out.append({"id": row["id"], "tools": row["tools"], "title": row["title"], "url": row["url"], "date": row["date"], "n": count,
-                        "lead": row.get("lead"), "new": [text for _, text in row.get("new") or []], "more": row.get("more", 0),
+                        "lead": row.get("lead"), "new": [line[1] for line in row.get("new") or []], "more": row.get("more", 0),
                         "text": "\n".join(text for _, text in row.get("body") or [])[:2500], "had": (note or {}).get("n")})
+    return out
+
+
+def unnamed(page: dict) -> List[dict]:
+    """The features that still show with the company's own words."""
+    out = []
+    for row in page["entries"]:
+        about = {"tools": row["tools"], "from": row["title"], "url": row["url"]}
+        if "new" in row:
+            out += [dict(about, key=row["id"] + "#" + line[0], text=line[1]) for line in row["new"] if len(line) < 3]
+        elif "plain" not in row:
+            text = " ".join([row.get("lead") or ""] + [text for _, text in row.get("body") or []]).strip()
+            out.append(dict(about, key=row["id"], text=text[:1500]))
     return out
 
 
@@ -706,13 +736,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     now = utc_now()
     check(state, fetch, now)
     notes = load_json(Path(NOTES), dict)
-    page = page_data(state, notes, load_json(Path(EXTRA), list), now)
-    todo = {"checked": page["checked"], "problems": [row for row in page["sources"] if not row["ok"] or row["gap"]], "entries": unannounced(page, notes)}
+    page = page_data(state, notes, load_json(Path(EXTRA), list), now, load_json(Path(NAMES), dict))
+    todo = {"checked": page["checked"], "problems": [row for row in page["sources"] if not row["ok"] or row["gap"]], "entries": unannounced(page, notes), "unnamed": unnamed(page)}
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for name, value in (("features_state.json", state), ("features.json", page), ("features_todo.json", todo)):
         (out / name).write_text(json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print("%d entries on the page, %d not announced yet, %d sources with a problem" % (len(page["entries"]), len(todo["entries"]), len(todo["problems"])))
+    print("%d entries on the page, %d not announced yet, %d features without a name, %d sources with a problem" % (len(page["entries"]), len(todo["entries"]), len(todo["unnamed"]), len(todo["problems"])))
     counts: Dict[str, int] = {}
     for row in page["entries"]:
         for tool in row["tools"]:

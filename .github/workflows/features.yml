@@ -17,6 +17,7 @@ on:
     paths:
       - "morning_feed/features.py"
       - "feature_notes.json"
+      - "feature_names.json"
       - "feature_extra.json"
       - ".github/workflows/features.yml"
 

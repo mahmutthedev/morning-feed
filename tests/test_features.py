@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from datetime import datetime, timedelta, timezone
 
@@ -219,6 +220,33 @@ class PageTests(unittest.TestCase):
         with open(features.EXTRA, encoding="utf-8") as file:
             rows = json.load(file)
         self.assertEqual(len(features.extras(rows, NOW)), len(rows))
+
+    def test_every_name_fits_the_card_and_every_drawing_exists(self):
+        with open(features.NAMES, encoding="utf-8") as file:
+            names = json.load(file)
+        with open("morning_feed/template_new.html", encoding="utf-8") as file:
+            scenes = set(re.findall(r"^      (\w+): function", file.read(), re.M))
+        for key, words in names.items():
+            with self.subTest(key):
+                self.assertLessEqual(set(words), {"name", "line", "art", "inside"})
+                self.assertTrue(0 < len(words["name"]) <= 42 and 0 < len(words["line"]) <= 125)
+                self.assertNotEqual("art" in words, words.get("inside", False))
+                if "art" in words:
+                    self.assertIn(words["art"].split(":")[0], scenes)
+                    self.assertLessEqual(max(map(len, words["art"].split(":", 1)[1].split("~"))), 30)
+
+    def test_a_feature_without_a_name_is_shown_and_listed_as_open(self):
+        web = Web()
+        state = run(web)
+        everything = page(state)
+        release = next(row for row in everything["entries"] if row.get("new"))
+        key = release["id"] + "#" + release["new"][0][0]
+        self.assertEqual(len(release["new"][0]), 2)
+        self.assertIn(key, [row["key"] for row in features.unnamed(everything)])
+        named = features.page_data(state, {}, [], NOW, {key: {"name": "A thing", "line": "What it does.", "art": "spark:Thing"}})
+        line = next(row for row in named["entries"] if row["id"] == release["id"])["new"][0]
+        self.assertEqual(line[2], {"name": "A thing", "line": "What it does.", "art": "spark:Thing"})
+        self.assertNotIn(key, [row["key"] for row in features.unnamed(named)])
 
 
 if __name__ == "__main__":

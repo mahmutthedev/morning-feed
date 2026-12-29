@@ -85,18 +85,22 @@ class ReadingTests(unittest.TestCase):
     def test_codex(self):
         rows = features.codex_feed(rss(
             ("Codex CLI Release: 0.180.0", "https://x.y/#1", "Wed, 23 Dec 2026 00:00:00 GMT", "<h2>New Features</h2><ul><li>Set effort</li></ul><h2>Changelog</h2><ul><li>#1 a</li></ul>", []),
-            ("Codex app 26.1209", "https://x.y/#2", "Thu, 10 Dec 2026 00:00:00 GMT", "<h3>New features</h3><ul><li>Collapse</li></ul>", []),
+            ("Codex app 26.1209", "https://x.y/#2", "Thu, 10 Dec 2026 00:00:00 GMT", "# Codex app 26.1209\n\n### New features\n\n- Choose **Collapse**\n  here.\n\n### Bug fixes\n- Typing\n", []),
             ("Chat and Work are now in one place", "https://x.y/#3", "Mon, 14 Dec 2026 00:00:00 GMT", "<p>One place.</p>", [])))
         self.assertEqual([(row["id"], row["tools"], row["kind"]) for row in rows], [
             ("codex-cli:0.180.0", ["codex"], "release"), ("codex:2026-12-10:codex-app-26-1209", ["codex"], "release"),
             ("codex:2026-12-14:chat-and-work-are-now-in-one-place", ["chatgpt"], "post")])
         self.assertEqual((rows[0]["new"], rows[0]["other"]), (["Set effort"], []))
+        self.assertEqual((rows[1]["new"], rows[1]["other"]), (["Choose Collapse here."], ["Typing"]))
+
+    def test_plain_text_that_lost_its_line_breaks(self):
+        self.assertEqual(features.read_body("Turn it on in Settings.In Code Review, open it. Version 1.2 works.", "x"),
+                         [["p", "Turn it on in Settings."], ["p", "In Code Review, open it. Version 1.2 works."]])
 
     def test_codex_test_versions_are_left_out(self):
-        atom = b"""<feed xmlns='http://www.w3.org/2005/Atom'>
-          <entry><title>0.181.0-alpha.2</title><link href='https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.2'/><updated>2026-12-24T00:00:00Z</updated></entry>
-          <entry><title>0.180.0</title><link href='https://github.com/openai/codex/releases/tag/rust-v0.180.0'/><updated>2026-12-23T00:00:00Z</updated></entry></feed>"""
-        self.assertEqual([row["id"] for row in features.codex_releases(atom)], ["codex-cli:0.180.0"])
+        data = json.dumps([{"tag_name": tag, "html_url": "https://github.com/x", "published_at": "2026-12-23T00:00:00Z", "prerelease": early, "body": "## New Features\n- Set effort\n"}
+                           for tag, early in (("rust-v0.181.0-alpha.2", True), ("rust-v0.180.0", False))]).encode()
+        self.assertEqual([row["id"] for row in features.codex_releases(data)], ["codex-cli:0.180.0"])
 
     def test_openai_notes_for_the_api_only_are_left_out(self):
         rows = features.openai_notes(rss(("Fine-tuning ends", "https://o.c/#a", "Tue, 15 Dec 2026 00:00:00 GMT", "<p>x</p>", ["api"]),

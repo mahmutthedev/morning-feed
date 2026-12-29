@@ -19,9 +19,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 import time
+import urllib.error
+import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 from html import unescape
@@ -30,7 +33,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
 from .dates import iso, parse_date, utc_now
-from .feeds import FeedError, fetch_url, strip_html
+from .feeds import USER_AGENT, FeedError, fetch_url, strip_html
 
 NOTES, EXTRA = "feature_notes.json", "feature_extra.json"
 
@@ -51,7 +54,7 @@ SOURCES = [
     {"id": "claude-desktop", "name": "Claude Desktop changelog", "url": "https://claude.com/docs/cowork/changelog/rss.xml", "page": "https://claude.com/docs/cowork/changelog"},
     {"id": "openai", "name": "OpenAI release notes", "url": "https://openai.com/products/release-notes/rss.xml", "page": "https://openai.com/products/release-notes/"},
     {"id": "codex", "name": "ChatGPT and Codex changelog", "url": "https://learn.chatgpt.com/docs/changelog/rss.xml", "page": "https://learn.chatgpt.com/docs/changelog"},
-    {"id": "codex-cli", "name": "Codex releases on GitHub", "url": "https://github.com/openai/codex/releases.atom", "page": "https://github.com/openai/codex/releases"},
+    {"id": "codex-cli", "name": "Codex releases on GitHub", "url": "https://api.github.com/repos/openai/codex/releases?per_page=100", "page": "https://github.com/openai/codex/releases"},
     {"id": "grok-bot", "name": "Grok Bot changelog", "url": "https://grok.com/product/bot/changelog/rss.xml", "page": "https://grok.com/product/bot/changelog"},
     {"id": "grok", "name": "Grok changelog", "url": "https://grok.com/product/grok/changelog/rss.xml", "page": "https://grok.com/product/grok/changelog"},
     {"id": "grok-build", "name": "Grok Build changelog", "url": "https://grok.com/product/build/changelog/rss.xml", "page": "https://grok.com/product/build/changelog"},
@@ -59,6 +62,7 @@ SOURCES = [
 
 FIRST_RUN_DAYS = 60      # how far back the page starts
 FIRST_RUN_PAGES = 9      # pages of the Claude changelog read on the first run (20 entries each)
+KEEP_ON_FIRST_RUN = 5    # but at least so many of every changelog
 MAX_DETAILS = 60         # Claude changelog entries opened in one run
 MAX_TRIES = 6
 OTHER_LINES_DAYS = 90    # older versions keep only the number of their smaller changes
@@ -187,15 +191,37 @@ def sort_lines(body: List[List[str]], undecided_new: bool) -> Tuple[List[str], L
     return new, other
 
 
-def markdown_lines(text: str) -> List[List[str]]:
-    out = []
+def _plain(text: str) -> str:
+    text = re.sub(r"!?\[([^\]]+)\]\((?:[^()]|\([^)]*\))*\)", r"\1", text).replace("**", "")
+    return " ".join(re.sub(r"(`+)(.+?)\1", r"\2", text).split())
+
+
+def markdown_blocks(text: str) -> List[List[str]]:
+    out: List[List[str]] = []
+    joined = False   # whether the next plain line still belongs to the paragraph or list line above
     for line in text.splitlines():
-        match = re.match(r"^\s*[-*]\s+(.*)", line)
-        if match:
-            clean = re.sub(r"\[([^\]]+)\]\((?:[^()]|\([^)]*\))*\)", r"\1", match[1]).replace("**", "")
-            clean = re.sub(r"(`+)(.+?)\1", r"\2", clean)
-            out.append(["li", _cut(" ".join(clean.split()), LINE_LIMIT)])
-    return out
+        heading, bullet = re.match(r"^\s*#{1,6}\s+(.+)", line), re.match(r"^\s*[-*+]\s+(.+)", line)
+        if heading or bullet:
+            out.append(["h" if heading else "li", _plain((heading or bullet)[1])])
+            joined = bool(bullet)
+        elif not line.strip():
+            joined = False
+        elif joined:
+            out[-1][1] += " " + _plain(line)
+        else:
+            out.append(["p", _plain(line)])
+            joined = True
+    return [[kind, _cut(words, LINE_LIMIT if kind == "li" else 1500)] for kind, words in out if words]
+
+
+def read_body(text: str, title: str = "") -> List[List[str]]:
+    """The text of an entry, which some feeds give as HTML and some as Markdown or plain text."""
+    if re.search(r"</?(p|ul|ol|li|h[1-6]|div|br|strong|table)\b[^>]*>", text):
+        body = blocks(text)
+    else:
+        # OpenAI's plain text loses its line breaks: "keep it visible.In Code Review, open …"
+        body = markdown_blocks(re.sub(r"(?<=[a-z)\]][.!?])(?=[A-Z][a-z]+ )", "\n\n", text))
+    return body[1:] if body and body[0][0] == "h" and _title_key(body[0][1]) == _title_key(title) else body
 
 
 def _tag(element) -> str:
@@ -328,7 +354,7 @@ def claude_code_feed(data: bytes) -> List[dict]:
 def claude_code_file(data: bytes) -> List[dict]:
     parts = re.split(r"^## +v?(\d+(?:\.\d+)+)[^\n]*$", data.decode("utf-8", "replace"), flags=re.M)
     return [_release("claude-code:" + version, ["claude-code"], "Claude Code " + version,
-                     "https://code.claude.com/docs/en/changelog#" + version.replace(".", "-"), None, markdown_lines(text), False)
+                     "https://code.claude.com/docs/en/changelog#" + version.replace(".", "-"), None, markdown_blocks(text), False)
             for version, text in list(zip(parts[1::2], parts[2::2]))[:40]]
 
 
@@ -350,23 +376,28 @@ def openai_notes(data: bytes) -> List[dict]:
         app = _APP_SUMMARY.match(row["title"])
         rows.append({"id": "openai:" + _slug((row["guid"] or row["url"]).split("#")[-1] if "#" in (row["guid"] or row["url"]) else row["title"]),
                      "kind": "post", "title": row["title"], "url": row["url"], "date": row["date"], "image": row["image"],
-                     "tools": tools or ["chatgpt"], "left_out": bool(tags) and not tools, "body": blocks(row["html"]),
+                     "tools": tools or ["chatgpt"], "left_out": bool(tags) and not tools, "body": read_body(row["html"], row["title"]),
                      "same_as": app[1].lower() if app else None})
     return rows
+
+
+_APP = re.compile(r"^(codex app|codex ide\w*|codex for \w+|chatgpt for (?:ios|android)|chatgpt desktop app)\b", re.I)
 
 
 def codex_feed(data: bytes) -> List[dict]:
     rows = []
     for row in read_feed(data):
         cli = re.search(r"codex cli\D*(\d+\.\d+\.\d+)", row["title"], re.I)
-        body = blocks(row["html"])
+        body = read_body(row["html"], row["title"])
         if cli:
             rows.append(_release("codex-cli:" + cli[1], ["codex"], "Codex CLI " + cli[1], row["url"], row["date"], body, True))
             continue
         ident = "codex:%s:%s" % ((row["date"] or "")[:10], _slug(row["title"]))
-        tools = ["codex"] if re.search(r"\bcodex\b", row["title"], re.I) else ["chatgpt"]
-        if re.search(r"\d+\.\d+", row["title"]) and any(kind == "li" for kind, _ in body) and re.match(r"(codex|chatgpt)\b.*\b(app|ios|android|mobile|extension|desktop|windows|mac\w*|linux)\b", row["title"], re.I):
-            rows.append(_release(ident, tools, re.sub(r"\s+Release:?", "", row["title"]), row["url"], row["date"], body, True))
+        tools = [tool for tool in ("chatgpt", "codex") if tool in row["title"].lower()] or ["chatgpt"]
+        if re.match(r"chatgpt for (ios|android)", row["title"], re.I):
+            tools = ["codex", "chatgpt"]   # this changelog only lists what is new for Codex in the phone apps
+        if _APP.match(row["title"]) and any(kind == "li" for kind, _ in body):
+            rows.append(_release(ident, tools, row["title"], row["url"], row["date"], body, True))
         else:
             rows.append({"id": ident, "kind": "post", "title": row["title"], "url": row["url"], "date": row["date"], "tools": tools, "body": body})
     return rows
@@ -374,10 +405,11 @@ def codex_feed(data: bytes) -> List[dict]:
 
 def codex_releases(data: bytes) -> List[dict]:
     rows = []
-    for row in read_feed(data):
-        stable = re.search(r"/tag/rust-v(\d+\.\d+\.\d+)$", row["url"])
-        if stable:   # test versions have a word after the number
-            rows.append(_release("codex-cli:" + stable[1], ["codex"], "Codex CLI " + stable[1], row["url"], row["date"], blocks(row["html"]), True))
+    for row in json.loads(data):
+        stable = re.fullmatch(r"rust-v(\d+\.\d+\.\d+)", str(row.get("tag_name")))
+        if stable and not row.get("draft") and not row.get("prerelease"):
+            rows.append(_release("codex-cli:" + stable[1], ["codex"], "Codex CLI " + stable[1], row["html_url"], row.get("published_at"),
+                                 markdown_blocks(row.get("body") or ""), True))
     return rows
 
 
@@ -387,7 +419,7 @@ def grok_reader(tool: str, name: str) -> Callable[[bytes], List[dict]]:
         for row in read_feed(data):
             spot = (row["guid"] or row["url"]).split("#")[-1] if "#" in (row["guid"] or row["url"]) else (row["date"] or "")[:10] + "-" + _slug(row["title"])
             title = row["title"] if name.lower() in row["title"].lower() or tool != "grok-build" else name + ": " + row["title"]
-            entry = _release(tool + ":" + spot, [tool], title, row["url"], row["date"], blocks(row["html"]), True)
+            entry = _release(tool + ":" + spot, [tool], title, row["url"], row["date"], read_body(row["html"]), True)
             rows.append(entry)
         return rows
     return read
@@ -403,6 +435,21 @@ BACKUPS = {"claude-pages": "claude", "claude-code-file": "claude-code", "codex-c
 
 
 # ---------- one check ----------
+
+def fetch(url: str) -> bytes:
+    """GitHub allows far more reads with the workflow's own token."""
+    token = os.environ.get("GH_TOKEN")
+    if not (token and url.startswith("https://api.github.com/")):
+        return fetch_url(url)
+    request = urllib.request.Request(url, headers={"Authorization": "Bearer " + token, "User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return response.read()
+    except urllib.error.HTTPError as error:
+        raise FeedError("HTTP %d" % error.code)
+    except OSError as error:
+        raise FeedError("could not connect (%s)" % error)
+
 
 def fetch_patiently(fetch: Callable[[str], bytes], url: str, wait: float = 4.0) -> bytes:
     for attempt in range(3):
@@ -451,6 +498,7 @@ def check(state: dict, fetch: Callable[[str], bytes], now: datetime, log: Callab
             status["gap"] = iso(now)
         status["known"] = [row["id"] for row in rows][:400]
         added = 0
+        newest = {row["id"] for row in rows[:KEEP_ON_FIRST_RUN]}   # a changelog that has been quiet for months still shows its last entries
         for row in rows:
             when = parse_date(row.get("date"))
             old = entries.get(row["id"])
@@ -460,7 +508,7 @@ def check(state: dict, fetch: Callable[[str], bytes], now: datetime, log: Callab
                 elif first or not known:
                     if when is None and ident == "claude-code-file":   # only versions the dated changelog has too
                         continue
-                    if when is not None and when < oldest:
+                    if when is not None and when < oldest and row["id"] not in newest:
                         continue
                 row.setdefault("date", None)
                 entries[row["id"]] = dict(row, seen=iso(now), source=ident, dated=when is not None, date=row["date"] or iso(now))
@@ -638,7 +686,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     else:
         print("No state from an earlier run: starting afresh.")
     now = utc_now()
-    check(state, fetch_url, now)
+    check(state, fetch, now)
     notes = load_json(Path(NOTES), dict)
     page = page_data(state, notes, load_json(Path(EXTRA), list), now)
     todo = {"checked": page["checked"], "problems": [row for row in page["sources"] if not row["ok"] or row["gap"]], "entries": unannounced(page, notes)}

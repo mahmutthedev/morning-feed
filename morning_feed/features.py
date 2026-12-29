@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -54,12 +55,13 @@ SOURCES = [
     {"id": "claude-desktop", "name": "Claude Desktop changelog", "url": "https://claude.com/docs/cowork/changelog/rss.xml", "page": "https://claude.com/docs/cowork/changelog"},
     {"id": "openai", "name": "OpenAI release notes", "url": "https://openai.com/products/release-notes/rss.xml", "page": "https://openai.com/products/release-notes/"},
     {"id": "codex", "name": "ChatGPT and Codex changelog", "url": "https://learn.chatgpt.com/docs/changelog/rss.xml", "page": "https://learn.chatgpt.com/docs/changelog"},
-    {"id": "codex-cli", "name": "Codex releases on GitHub", "url": "https://api.github.com/repos/openai/codex/releases?per_page=100", "page": "https://github.com/openai/codex/releases"},
+    {"id": "codex-cli", "name": "Codex releases on GitHub", "url": "https://api.github.com/repos/openai/codex/releases/latest", "page": "https://github.com/openai/codex/releases"},
     {"id": "grok-bot", "name": "Grok Bot changelog", "url": "https://grok.com/product/bot/changelog/rss.xml", "page": "https://grok.com/product/bot/changelog"},
     {"id": "grok", "name": "Grok changelog", "url": "https://grok.com/product/grok/changelog/rss.xml", "page": "https://grok.com/product/grok/changelog"},
     {"id": "grok-build", "name": "Grok Build changelog", "url": "https://grok.com/product/build/changelog/rss.xml", "page": "https://grok.com/product/build/changelog"},
 ]
 
+FORMAT = 2               # never raise this: a lower number in the saved state starts the collection afresh
 FIRST_RUN_DAYS = 60      # how far back the page starts
 FIRST_RUN_PAGES = 9      # pages of the Claude changelog read on the first run (20 entries each)
 KEEP_ON_FIRST_RUN = 5    # but at least so many of every changelog
@@ -411,7 +413,8 @@ def codex_feed(data: bytes) -> List[dict]:
 
 def codex_releases(data: bytes) -> List[dict]:
     rows = []
-    for row in json.loads(data):
+    found = json.loads(data)
+    for row in found if isinstance(found, list) else [found]:   # the whole list is over 30 MB, so only the newest is read
         stable = re.fullmatch(r"rust-v(\d+\.\d+\.\d+)", str(row.get("tag_name")))
         if stable and not row.get("draft") and not row.get("prerelease"):
             rows.append(_release("codex-cli:" + stable[1], ["codex"], "Codex CLI " + stable[1], row["html_url"], row.get("published_at"),
@@ -453,7 +456,7 @@ def fetch(url: str) -> bytes:
             return response.read()
     except urllib.error.HTTPError as error:
         raise FeedError("HTTP %d" % error.code)
-    except OSError as error:
+    except (OSError, http.client.HTTPException) as error:
         raise FeedError("could not connect (%s)" % error)
 
 
@@ -473,8 +476,11 @@ def check(state: dict, fetch: Callable[[str], bytes], now: datetime, log: Callab
     entries, sources = state.setdefault("entries", {}), state.setdefault("sources", {})
     first = not state.get("started")
     state.setdefault("started", iso(now))
-    state["format"] = 1
-    oldest = now - timedelta(days=FIRST_RUN_DAYS)
+    state["format"] = FORMAT
+    oldest = parse_date(state["started"]) - timedelta(days=FIRST_RUN_DAYS)
+    # What was too old for the page at the start. It stays in the changelogs, so without this list it
+    # would look new the next time.
+    skipped = set(state.get("skipped") or [])
     for source in SOURCES:
         ident, status = source["id"], sources.setdefault(source["id"], {})
         known = set(status.get("known") or [])
@@ -499,24 +505,23 @@ def check(state: dict, fetch: Callable[[str], bytes], now: datetime, log: Callab
                 except FeedError as error:
                     log("  %s: %s" % (tool, error))
         # If not one entry is known from last time, more came out than the changelog holds, and some may be missing.
-        gap = bool(known) and not any(row["id"] in known for row in rows)
+        gap = bool(known) and len(rows) >= 5 and not any(row["id"] in known for row in rows)
         status.update(ok=True, error=None, since=None, checked=iso(now), count=len(rows))
         if gap:
             status["gap"] = iso(now)
         status["known"] = [row["id"] for row in rows][:400]
         added = 0
-        newest = {row["id"] for row in rows[:KEEP_ON_FIRST_RUN]}   # a changelog that has been quiet for months still shows its last entries
+        newest = set() if known else {row["id"] for row in rows[:KEEP_ON_FIRST_RUN] if row.get("date")}   # a changelog that has been quiet for months still shows its last entries
         for row in rows:
             when = parse_date(row.get("date"))
             old = entries.get(row["id"])
             if old is None:
-                if row.pop("always", False):
-                    pass
-                elif first or not known:
-                    if when is None and ident == "claude-code-file":   # only versions the dated changelog has too
-                        continue
-                    if when is not None and when < oldest and row["id"] not in newest:
-                        continue
+                always = row.pop("always", False)
+                # Undated versions count only once there is something to compare them with.
+                old_one = when < oldest if when else (first or not known) and ident == "claude-code-file"
+                if row["id"] in skipped or (old_one and not always and row["id"] not in newest):
+                    skipped.add(row["id"])
+                    continue
                 row.setdefault("date", None)
                 entries[row["id"]] = dict(row, seen=iso(now), source=ident, dated=when is not None, date=row["date"] or iso(now))
                 added += 1
@@ -524,6 +529,7 @@ def check(state: dict, fetch: Callable[[str], bytes], now: datetime, log: Callab
             merge(old, row, ident, now)
         log("  %-18s %d entries, %d new%s" % (ident, len(rows), added, ", GAP" if gap else ""))
 
+    state["skipped"] = sorted(skipped - set(entries))
     waiting = sorted((entry for entry in entries.values() if entry.get("open") and entry.get("tries", 0) < MAX_TRIES),
                      key=lambda entry: entry["date"], reverse=True)
     for entry in waiting[:MAX_DETAILS if not first else 10 * MAX_DETAILS]:
@@ -693,7 +699,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         # A damaged file must stop the run: starting afresh would overwrite everything collected so far.
         state = json.loads(path.read_text(encoding="utf-8"))
         assert isinstance(state["entries"], dict) and state["started"]
-        if "format" not in state:   # from the trial run on 29 December 2026, before the readers were finished
+        if state.get("format", 0) < FORMAT:   # only for the trial runs of 29 December 2026
             state = {}
     else:
         print("No state from an earlier run: starting afresh.")

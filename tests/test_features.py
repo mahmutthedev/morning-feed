@@ -156,7 +156,7 @@ class CheckTests(unittest.TestCase):
         web = Web()
         state = run(web)
         self.assertFalse(any(row["gap"] for row in page(state)["sources"]))
-        web.pages[URLS["claude-code"]] = rss(release("2.1.9"), release("2.1.8"))
+        web.pages[URLS["claude-code"]] = rss(*[release("2.1.%d" % n) for n in (19, 18, 17, 16, 15)])
         run(web, state, NOW + timedelta(days=3))
         self.assertEqual([row["id"] for row in page(state)["sources"] if row["gap"]], ["claude-code"])
 
@@ -168,6 +168,21 @@ class CheckTests(unittest.TestCase):
                                             for day in range(28, 8, -1)])
         run(web, state, NOW + timedelta(hours=1))
         self.assertEqual(len([ident for ident in ids(page(state)) if ident.startswith("grok-bot")]), features.KEEP_ON_FIRST_RUN)
+
+
+    def test_a_second_check_brings_back_nothing_old(self):
+        web = Web()
+        day = "%s 2026 10:00:00 GMT"
+        web.pages[URLS["claude-code"]] = rss(*[release("2.1.%d" % n, date=day % ("20 Dec" if n > 27 else "20 Mar")) for n in range(30, 0, -1)])
+        web.pages[URLS["claude-code-file"]] = "".join("## 2.1.%d\n\n- Added x\n\n" % n for n in range(30, 0, -1)).encode()
+        web.pages[URLS["claude-pages"]] = LIST + b"""<span>Jan 5, 2026</span><h2><a href="/changelog/ancient">Ancient</a></h2>""" * 1
+        state = run(web)
+        first = page(state)
+        self.assertEqual(len([ident for ident in ids(first) if ident.startswith("claude-code:")]), features.KEEP_ON_FIRST_RUN)
+        for hours in (1, 2, 24 * 90):
+            run(web, state, NOW + timedelta(hours=hours))
+            self.assertEqual(sorted(ids(page(state))), sorted(ids(first)))
+            self.assertEqual(features.unannounced(page(state), {}), [])
 
 
 class PageTests(unittest.TestCase):

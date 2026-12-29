@@ -467,6 +467,7 @@ def check(state: dict, fetch: Callable[[str], bytes], now: datetime, log: Callab
     entries, sources = state.setdefault("entries", {}), state.setdefault("sources", {})
     first = not state.get("started")
     state.setdefault("started", iso(now))
+    state["format"] = 1
     oldest = now - timedelta(days=FIRST_RUN_DAYS)
     for source in SOURCES:
         ident, status = source["id"], sources.setdefault(source["id"], {})
@@ -683,6 +684,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         # A damaged file must stop the run: starting afresh would overwrite everything collected so far.
         state = json.loads(path.read_text(encoding="utf-8"))
         assert isinstance(state["entries"], dict) and state["started"]
+        if "format" not in state:   # from the trial run on 29 December 2026, before the readers were finished
+            state = {}
     else:
         print("No state from an earlier run: starting afresh.")
     now = utc_now()

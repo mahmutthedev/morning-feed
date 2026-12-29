@@ -162,11 +162,12 @@ class CheckTests(unittest.TestCase):
 
     def test_a_source_that_answers_for_the_first_time_later_is_no_flood(self):
         web = Web()
-        kept = web.pages.pop(URLS["grok-bot"])
+        del web.pages[URLS["grok-bot"]]
         state = run(web)
-        web.pages[URLS["grok-bot"]] = kept.replace(b"18 Dec 2026", b"18 Mar 2026")
+        web.pages[URLS["grok-bot"]] = rss(*[("Old %d" % day, "https://grok.com/product/bot/changelog#2026-03-%02d" % day, "%02d Mar 2026 00:00:00 GMT" % day, "<ul><li>x</li></ul>", [])
+                                            for day in range(28, 8, -1)])
         run(web, state, NOW + timedelta(hours=1))
-        self.assertFalse([ident for ident in ids(page(state)) if ident.startswith("grok-bot")])
+        self.assertEqual(len([ident for ident in ids(page(state)) if ident.startswith("grok-bot")]), features.KEEP_ON_FIRST_RUN)
 
 
 class PageTests(unittest.TestCase):

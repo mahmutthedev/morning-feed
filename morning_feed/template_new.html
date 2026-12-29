@@ -210,8 +210,8 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
 .marks button:hover { border-color: #FFFFFF; }
 .marks button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #0D0D0E; }
 .marks svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.feats .day { margin: 2.4rem 0 1rem; color: var(--soft); font: 700 1.2rem var(--round); }
-.feats .day:first-child { margin-top: 0; }
+.day-row + .day-row { margin-top: 2.4rem; }
+.feats .day { margin: 0 0 1rem; color: var(--soft); font: 700 1.2rem var(--round); }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
 .cards:has([aria-expanded="true"]), .flat-cards { align-items: start; }
 .one { display: flex; flex-direction: column; padding: 0.6rem 0.6rem 1.1rem; }
@@ -230,7 +230,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
 .one .reader .go-to { display: inline-block; margin-top: 0.7rem; color: var(--ink); }
 .one .marks { margin: auto 0.6rem 0; padding-top: 0.5rem; gap: 0.4rem; flex-wrap: nowrap; }
 .one .marks button { padding: 0 0.95rem; border-color: var(--line); }
-.one .marks button[title] { width: 2.75rem; padding: 0; flex: none; }
+.one .marks button.bare { width: 2.75rem; padding: 0; flex: none; }
 .one .marks button[aria-pressed="true"] { border-color: var(--ink); }
 .one.gone-card { align-self: start; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding: 0.7rem 1.2rem; color: var(--soft); font-size: 1.05rem; }
 .flat-cards { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
@@ -276,6 +276,102 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
   .tiles { gap: 1rem; }
   .tiles .tile { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0 0.95rem; align-items: start; }
   .tiles .tile .score { margin-top: 0; }
+}
+/* The looks: "big" is the plain one above, the others fit more on the screen. Remove what isn't picked. */
+.looks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; padding: 0.5rem 0.6rem 0.5rem 1.1rem; border-radius: 18px; background: var(--raise); }
+.looks span { margin-right: 0.4rem; font: 700 1.05rem var(--round); }
+.looks em { margin-left: auto; padding-right: 0.8rem; font-style: normal; color: var(--soft); }
+.looks button { min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 999px; background: none; font: 600 1.05rem var(--round); }
+.looks button[aria-pressed="true"] { background: var(--ink); color: #0D0D0E; }
+[data-look]:not([data-look="big"]) {
+  .wrap { max-width: 92rem; }
+  .hello { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.2rem; padding-top: 1.1rem; padding-bottom: 0; }
+  .hello h1 { font-size: 2rem; }
+  .hello p { margin: 0; font-size: 1rem; }
+  main > section:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.6rem; margin-top: 0.8rem; }
+  main > section + section { margin-top: 1.4rem; }
+  .looks, .break { flex-basis: 100%; }
+  main > section:first-child > * { margin-top: 0; }
+  .big-pick button, .pick button { min-height: 2.6rem; padding: 0 0.95rem; font-size: 1.05rem; }
+  .lists { border: 0; }
+  .lists + .under { display: none; }
+  .day { font-size: 1.1rem; }
+  .day-row + .day-row { margin-top: 1.5rem; }
+  .one { cursor: pointer; }
+  .one:hover { background: #202023; }
+  /* The name first, then the tool and the date together on one line. */
+  .one .words { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 0.7rem; }
+  .one .words > * { flex: 0 0 100%; min-width: 0; max-width: none; }
+  .one h3 { order: -2; margin: 0; font-size: 1.15rem; line-height: 1.25; }
+  .one .words > .kind, .one .words > .when { order: -1; flex: 0 0 auto; max-width: 100%; margin: 0.15rem 0 0; font-size: 0.92rem; line-height: 1.35; }
+  .one p { margin-top: 0.2rem; font-size: 1rem; line-height: 1.35; }
+  .one .words > .acts:not(:has([aria-expanded="true"])):not(:focus-within):has(button) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+  .one .marks { gap: 0.3rem; }
+  .one .marks button { width: 2.4rem; min-height: 2.4rem; padding: 0; flex: none; }
+  .one .marks button span { display: none; }
+  .one.gone-card { cursor: default; padding: 0.4rem 1rem; font-size: 1rem; }
+  .cards { gap: 0.8rem; align-items: stretch; }
+  .flat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 0.8rem; align-items: start; }
+  .one.flat { padding: 0.6rem 0.9rem; }
+  .one:has([aria-expanded="true"]) { grid-column: 1 / -1; }
+  .one:has([aria-expanded="true"]) > * { align-self: start; }
+}
+/* The date sits beside its features, so a day with one feature doesn't take a whole row for its heading. */
+[data-look="wide"] .day-row, [data-look="list"] .day-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 1rem; }
+[data-look="wide"] .day, [data-look="list"] .day { position: sticky; top: 5.5rem; align-self: start; margin: 0.4rem 0 0; line-height: 1.35; }
+
+[data-look="small"] .cards:not(.flat-cards) { grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); }
+[data-look="small"] .feats .day { margin-bottom: 0.6rem; }
+[data-look="small"] .one:not(.flat, .gone-card) { padding: 0.45rem 0.45rem 0.7rem; border-radius: 18px; }
+[data-look="small"] .one .art { aspect-ratio: 2 / 1; border-radius: 13px; }
+[data-look="small"] .one:has([aria-expanded="true"]) .art { max-width: 20rem; }
+[data-look="small"] .one:not(.flat) .words { padding: 0.55rem 0.45rem 0; }
+[data-look="small"] .one:not(.flat) .marks { margin: auto 0.45rem 0; }
+
+[data-look="wide"] .cards:not(.flat-cards), [data-look="list"] .cards:not(.flat-cards) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-look="wide"] .one:not(.flat, .gone-card) { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr) auto; gap: 0 1rem; align-items: center; padding: 0.45rem 0.8rem 0.45rem 0.45rem; border-radius: 18px; }
+[data-look="wide"] .one .art { align-self: start; border-radius: 13px; }
+[data-look="wide"] .one .words, [data-look="list"] .one .words { padding: 0; }
+[data-look="wide"] .one:not(.flat) .marks { margin: 0; padding: 0; flex-direction: column; gap: 0.2rem; }
+[data-look="wide"] .one:not(.flat) .marks button { width: 2.05rem; min-height: 2.05rem; }
+
+[data-look="list"] .cards { gap: 0 1.6rem; }
+[data-look="list"] .day-row + .day-row { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px solid var(--line); }
+[data-look="list"] .one:not(.flat, .gone-card) { display: grid; grid-template-columns: 5.4rem minmax(0, 1fr) auto; gap: 0 0.9rem; align-items: center; padding: 0.3rem 0.4rem; border-radius: 12px; background: none; box-shadow: none; }
+[data-look="list"] .one:hover { background: var(--card); }
+[data-look="list"] .one .art { border-radius: 9px; }
+[data-look="list"] .one:not(.flat) .marks { margin: 0; padding: 0; }
+[data-look="list"] .one:not(.flat) .marks button { width: 2.2rem; min-height: 2.2rem; }
+[data-look="list"] .one:not(:has([aria-expanded="true"])) p { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
+[data-look="list"] .one h3 { font-size: 1.1rem; }
+
+@media (max-width: 64rem) {
+  [data-look="wide"] .cards:not(.flat-cards), [data-look="list"] .cards:not(.flat-cards), [data-look]:not([data-look="big"]) .flat-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 44rem) {
+  [data-look="wide"] .day-row, [data-look="list"] .day-row { grid-template-columns: minmax(0, 1fr); }
+  [data-look="wide"] .day, [data-look="list"] .day { position: static; margin: 0 0 0.5rem; }
+  [data-look]:not([data-look="big"]) .one .marks button { width: 2.75rem; min-height: 2.75rem; }
+  [data-look="small"] .cards:not(.flat-cards) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+  [data-look="small"] .one h3 { font-size: 1.05rem; }
+  [data-look="small"] .one .marks { gap: 0.2rem; }
+  [data-look="small"] .one:not(.flat) .marks { margin: auto 0.2rem 0; }
+  [data-look="wide"] .one:not(.flat, .gone-card) { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 0 0.8rem; }
+  [data-look="wide"] .one:not(.flat) .marks { grid-column: 2; flex-direction: row; margin-top: 0.4rem; }
+  /* On a phone each row of choices slides sideways instead of piling up. */
+  [data-look]:not([data-look="big"]) {
+    main > section:first-child { gap: 0.5rem; }
+    main > section:first-child > .pick, .lists { flex: 0 0 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -1rem; }
+    main > section:first-child > .pick > *, .lists > * { flex: none; }
+    .looks { padding: 0.5rem 0.6rem; gap: 0.1rem; }
+    .looks span { margin: 0 0.4rem; }
+    .looks em { padding-right: 0.4rem; font-size: 0.92rem; }
+    .looks button { order: 1; flex: 1 0 auto; padding: 0 0.3rem; font-size: 0.95rem; }
+  }
+  /* On a phone the buttons of the list come up when a feature is opened. */
+  [data-look="list"] .one:not(.flat, .gone-card) { grid-template-columns: 5rem minmax(0, 1fr); }
+  [data-look="list"] .one:not(.flat) .marks { grid-column: 2; margin-top: 0.4rem; }
+  [data-look="list"] .one:not(.flat):not(:has([aria-expanded="true"])) .marks { display: none; }
 }
 </style>
 </head>
@@ -1036,7 +1132,11 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     ["inside", "Behind the scenes", "For company admins and developers, and small polish you'd hardly notice."],
     ["fixes", "Fixes", "What each version repaired or changed."]];
   var TINTS = { anthropic: "#E08A66", openai: "#7CC7A6", grok: "#8FA8FF" };
-  var PAGE_OF_FEATURES = 24;
+  /* The looks Mahmut is choosing from. All of them share the same cards; the styles start at "The looks". */
+  var LOOKS = [["wide", "Wide cards"], ["small", "Small cards"], ["list", "List"], ["big", "Big cards"]];
+  var look = "wide";
+  try { var lastLook = window.localStorage.getItem("mf:feature-look"); if (LOOKS.some(function (one) { return one[0] === lastLook; })) { look = lastLook; } } catch (error) { /* starts on the first */ }
+  var PAGE_OF_FEATURES = 60;
   var featData = null, featItems = [], featFailed = false, featLoaded = 0, featShown = PAGE_OF_FEATURES;
   var chosen = { company: "anthropic", tool: "", kind: "you", list: "new" };
   var marks = readMarks();
@@ -1145,15 +1245,15 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       card.textContent = ""; card.className = drawn ? "card one" : "card one flat";
       var about = entry.tools.map(toolName).concat(stageWord(entry.stage) || []).join(", ");
       var buttons = el("div", { class: "marks" }, MARKS.map(function (one) {
-        var on = now === one[0], bare = !drawn || one[0] === "no";
-        return el("button", { type: "button", "aria-pressed": on ? "true" : "false", title: bare ? one[1] : null, "aria-label": bare ? one[1] : null, click: function () {
+        var on = now === one[0], bare = !drawn || one[0] === "no";   // only the sign, without the word
+        return el("button", { type: "button", class: bare ? "bare" : null, "aria-pressed": on ? "true" : "false", title: one[1], "aria-label": one[1], click: function () {
           var before = marks[id];
           mark([id], on ? null : one[0]);
           card.textContent = ""; card.className = drawn ? "card one gone-card" : "card one flat gone-card";
           card.appendChild(el("span", { text: (on ? "Back in New" : one[1]) + ": " + startOf(item.name, 60) }));
           card.appendChild(undoButton(function () { mark([id], before); draw(); tally(); }));
           tally();
-        } }, [sign(one[2]), bare ? null : one[1]]);
+        } }, [sign(one[2]), bare ? null : el("span", { text: one[1] })]);
       }));
       var more = item.kind === "fixes" ? (entry.other && entry.other.length ? opener("Show " + entry.other.length, "Hide", function () {
         return el("ul", { class: "bits" }, entry.other.map(function (text) { return el("li", { text: text }); }));
@@ -1164,6 +1264,11 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       ]));
       card.appendChild(buttons);
     }
+    /* In the tighter looks the whole card opens the details. */
+    card.addEventListener("click", function (event) {
+      var button = card.querySelector(".words .acts button");
+      if (look !== "big" && button && !event.target.closest("button, a, .reader, .bits") && !String(window.getSelection())) { button.click(); }
+    });
     draw();
     return card;
   }
@@ -1212,12 +1317,21 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       [old > 6 ? el("p", { class: "say", text: "The last check was " + sincePast(featData.checked) + ", so something newer may be missing." }) : null].concat(trouble.map(function (source) {
         return el("p", { class: "say" }, [source.ok ? "So much came out since an earlier check of the " + source.name + " that something may be missing here. " : "The " + source.name + " couldn't be read" + (source.since ? " since " + dateWords(source.since) : "") + ", so something may be missing. ", out(source.url, null, ["Look there yourself"]), "."]);
       }), [
+        el("div", { class: "looks", role: "group", "aria-label": "Look" }, [el("span", { text: "Pick a look:" })].concat(LOOKS.map(function (one) {
+          return el("button", { type: "button", "aria-pressed": look === one[0] ? "true" : "false", "data-key": "look-" + one[0], text: one[1], click: function () {
+            look = one[0];
+            try { window.localStorage.setItem("mf:feature-look", look); } catch (error) { /* not remembered */ }
+            draw();
+            top.querySelector('[data-key="look-' + look + '"]').focus({ preventScroll: true });
+          } });
+        }), look === "big" ? [] : [el("em", { text: "Click a feature to read more" })])),
         el("div", { class: "pick big-pick", role: "group", "aria-label": "Company" }, featData.companies.map(function (one) {
           return pickButton(one.id === here.id, counted(one.name, one.tools.map(function (tool) { return tool[0]; }), kind, "new"), { company: one.id, tool: "", list: "new" }, "c-" + one.id);
         })),
         el("div", { class: "pick", role: "group", "aria-label": "Tool" }, [pickButton(tools.length > 1, ["All"], { tool: "" }, "t-all")].concat(here.tools.map(function (tool) {
           return pickButton(chosen.tool === tool[0], counted(tool[1], [tool[0]], kind, "new"), { tool: tool[0] }, "t-" + tool[0]);
         }))),
+        el("div", { class: "break" }),
         el("div", { class: "lists", role: "group", "aria-label": "Kind of change" }, KINDS.map(function (one) {
           return pickButton(kind === one[0], counted(one[1], tools, one[0], "new"), { kind: one[0], list: "new" }, "k-" + one[0]);
         })),
@@ -1226,6 +1340,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
           return pickButton(chosen.list === list[0], counted(list[1], tools, kind, list[0]), { list: list[0] }, "l-" + list[0]);
         }))
       ]).forEach(function (part) { if (part) { top.appendChild(part); } });
+      document.body.setAttribute("data-look", look);
       if (!items.length) {
         feed.appendChild(el("p", { class: "say", text: { new: "You've been through everything here. New features show up by themselves.", keep: "Nothing kept yet. Press Keep on a feature you want to come back to.", done: "Nothing marked as done yet.", no: "Nothing removed yet." }[chosen.list] }));
       }
@@ -1236,7 +1351,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
           var its = when(localDay(item.entry.date) + "T00:00:00Z");
           if (its !== day) {
             day = its; grid = el("div", { class: kind === "you" ? "cards" : "cards flat-cards" });
-            holder.appendChild(el("h2", { class: "day", text: its })); holder.appendChild(grid);
+            holder.appendChild(el("div", { class: "day-row" }, [el("h2", { class: "day", text: its }), grid]));
           }
           grid.appendChild(featureCard(item));
         });
@@ -1270,6 +1385,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
   view = askedFor() || view;   // the tabs on the other page say which one
 
   function render() {
+    document.body.removeAttribute("data-look");
     var main = byId("main"), tabs = byId("tabs");
     main.textContent = ""; tabs.textContent = ""; shown = {};
     VIEWS.forEach(function (pair) {

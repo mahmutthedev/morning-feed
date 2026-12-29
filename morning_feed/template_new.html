@@ -220,6 +220,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
 .one .words { padding: 0.95rem 0.6rem 0; }
 .one .kind { color: var(--soft); font: 700 0.95rem var(--round); }
 .one h3 { margin-top: 0.2rem; font-size: 1.35rem; line-height: 1.24; }
+.one .when { margin-top: 0.25rem; font-size: 1rem; }
 .one p { margin-top: 0.4rem; font-size: 1.1rem; line-height: 1.45; }
 .one .acts { margin-top: 0.2rem; }
 .one .acts button, .one .go-to { color: var(--soft); font-size: 1rem; }
@@ -1079,8 +1080,14 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       if (entry.more || !entry.new.length) { fixes.push({ id: entry.id, entry: entry, name: entry.title, line: "", text: "", art: "", kind: "fixes" }); }
     });
     /* Newest day first, and on the same day a launch before the lines of a version. */
-    return launches.concat(lines, fixes).map(function (item, at) { return [item.entry.date.slice(0, 10), at, item]; })
+    return launches.concat(lines, fixes).map(function (item, at) { return [localDay(item.entry.date), at, item]; })
       .sort(function (a, b) { return a[0] === b[0] ? a[1] - b[1] : a[0] < b[0] ? 1 : -1; }).map(function (row) { return row[2]; });
+  }
+  /* The day it was where he is, so the heading and the date on the card agree. */
+  function localDay(value) {
+    if (dayOnly(value)) { return value.slice(0, 10); }
+    var date = new Date(value);
+    return new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())).toISOString().slice(0, 10);
   }
   function listOf(id) { return marks[id] || "new"; }
   function company() { return featData.companies.filter(function (one) { return one.id === chosen.company; })[0] || featData.companies[0]; }
@@ -1153,7 +1160,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       }) : out(entry.url, "go-to", ["Open the original"])) : opener("Details", "Hide the details", function () { return readFeature(item); });
       if (drawn) { card.appendChild(ART(item.art || "spark:" + startOf(about, 24), TINTS[company().id] || "#8FA8FF")); }
       card.appendChild(el("div", { class: "words" }, [
-        el("div", { class: "kind", text: about }), el("h3", { text: item.name }), item.line ? el("p", { text: item.line }) : null, el("div", { class: "acts" }, [more])
+        el("div", { class: "kind", text: about }), el("h3", { text: item.name }), el("span", { class: "when", text: when(entry.date) }), item.line ? el("p", { text: item.line }) : null, el("div", { class: "acts" }, [more])
       ]));
       card.appendChild(buttons);
     }
@@ -1226,7 +1233,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       feed.appendChild(holder);
       function add(from) {
         items.slice(from, featShown).forEach(function (item) {
-          var its = when(item.entry.date.slice(0, 10));
+          var its = when(localDay(item.entry.date) + "T00:00:00Z");
           if (its !== day) {
             day = its; grid = el("div", { class: kind === "you" ? "cards" : "cards flat-cards" });
             holder.appendChild(el("h2", { class: "day", text: its })); holder.appendChild(grid);

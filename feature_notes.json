@@ -1,1 +1,82 @@
-{}
+{
+ "claude-code:2.1.347": {
+  "n": 20,
+  "note": "New: /eval-builder to test how good your code review rules are, a prompt to allow something auto mode blocked, and a guard that refuses to delete your home folder."
+ },
+ "claude-code:2.1.349": {
+  "n": 6,
+  "note": "Claude Code can now react to events from connected services (beta), has the Claude API docs built in as a plugin, and asks you to sign in when a connector needs it."
+ },
+ "claude-code:2.1.352": {
+  "n": 16,
+  "note": "Code review can now go through a whole stack of branches in one run, and /diff gets a tab for each repository you work in."
+ },
+ "claude-code:2.1.353": {
+  "n": 14,
+  "note": "Mostly comfort in the terminal: pictures now show as thumbnails in Ghostty and kitty, and links show their address when you hover."
+ },
+ "claude-code:2.1.354": {
+  "n": 14,
+  "note": "Opus 5.6 and Sonnet 5.6 arrive as the default models. You can also send files from your computer to connected apps, save files those apps offer, and change how hard Claude thinks with Shift+Up or Down."
+ },
+ "claude-desktop:19.56994.1": {
+  "n": 4,
+  "note": "Claude can search your earlier chats when you refer to one, and a Code session picks up where it was after the app crashes."
+ },
+ "claude-desktop:20.3155.1": {
+  "n": 11,
+  "note": "Chats outside projects now have memory, slide decks can hold YouTube, Vimeo and Loom videos, and slides and designs can be made in local Code sessions. The lines with setting names are for company admins."
+ },
+ "codex-cli:0.179.0": {
+  "n": 6,
+  "note": "Hide both sidebars to focus on the conversation, copy text with Vim-style keys, and pin your Cloud tasks."
+ },
+ "codex-cli:0.180.0": {
+  "n": 6,
+  "note": "You can set how hard Codex thinks on a single command, start or resume another session while it is working, and it follows long-running tasks in connected tools to the end."
+ },
+ "extra:broadcast-mode": {
+  "n": 1,
+  "note": ""
+ },
+ "extra:claude-answers-while-working": {
+  "n": 1,
+  "note": ""
+ },
+ "extra:claude-md-in-desktop": {
+  "n": 1,
+  "note": ""
+ },
+ "extra:claude-widgets-styles": {
+  "n": 1,
+  "note": ""
+ },
+ "extra:grok-bot-in-imessage": {
+  "n": 1,
+  "note": ""
+ },
+ "extra:iphone-apps-from-your-iphone": {
+  "n": 1,
+  "note": ""
+ },
+ "extra:skydive-on-windows": {
+  "n": 1,
+  "note": ""
+ },
+ "extra:sound-in-chatgpt-and-codex": {
+  "n": 1,
+  "note": ""
+ },
+ "grok-bot:2026-12-18": {
+  "n": 12,
+  "note": "Your Bot can read its replies out loud, save skills with files from what you tell it, listen to whole Microsoft Teams channels, and start agents on Windows or macOS."
+ },
+ "grok-bot:2026-12-20": {
+  "n": 10,
+  "note": "Slack is the big one: tag @Bot in any thread and your own Bot answers there under its own name, can message teammates to collect answers, and listens to voice clips."
+ },
+ "grok-build:desktop-v3.36": {
+  "n": 16,
+  "note": "Grok can now see and control your Windows apps from a chat, you can mention Slack channels with #, and local agents can search your earlier chats by themselves."
+ }
+}

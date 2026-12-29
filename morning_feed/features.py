@@ -160,6 +160,10 @@ _NEW_LINE = re.compile(_PREFIX + r"(?:Added|Add|New|Introduc\w+|Launch\w*|You ca
 _OTHER_LINE = re.compile(_PREFIX + r"(?:Fix\w*|Improv\w+|Chang\w+|Remov\w+|Updat\w+|Reduc\w+|Bug fixes|Various|Minor|Correct\w*|Restor\w+|Revert\w*|Deprecat\w+|Renam\w+|Refactor\w*|Polish\w*)\b", re.I)
 
 
+# In a changelog without headings, words that give away a repair: "Pasted text no longer leaks …".
+_REPAIR = re.compile(r"\bno longer\b|\binstead of\b|\bfewer\b|\bfaster\b|\bless memory\b", re.I)
+
+
 def sort_lines(body: List[List[str]], undecided_new: bool) -> Tuple[List[str], List[str]]:
     """The lines of a release that bring something new, and all its other lines.
 
@@ -186,7 +190,7 @@ def sort_lines(body: List[List[str]], undecided_new: bool) -> Tuple[List[str], L
             elif group == "other":
                 fresh = False
             else:
-                fresh = bool(_NEW_LINE.search(text)) or (undecided_new and not _OTHER_LINE.search(text))
+                fresh = bool(_NEW_LINE.search(text)) or (undecided_new and not _OTHER_LINE.search(text) and not _REPAIR.search(text))
             (new if fresh else other).append(text)
     return new, other
 
@@ -273,6 +277,8 @@ def _slug(text: str) -> str:
 
 def _release(ident: str, tools: List[str], title: str, url: str, date, body, undecided_new: bool) -> dict:
     new, other = sort_lines(body, undecided_new)
+    # Pull request numbers at the end of a line say nothing to a reader: "(#68372, #68972)".
+    new, other = ([re.sub(r"\s*\((?:[\w./-]*#\d+(?:,\s*)?)+\)\.?$", "", text) for text in lines] for lines in (new, other))
     return {"id": ident, "tools": tools, "kind": "release", "title": title, "url": url, "date": date, "new": new, "other": other}
 
 
@@ -624,7 +630,10 @@ def page_data(state: dict, notes: dict, extra: List[dict], now: datetime) -> dic
     rows = []
     for entry in visible(list(state["entries"].values()) + extras(extra, now)):
         note = notes.get(entry["id"]) if isinstance(notes.get(entry["id"]), dict) else {}
-        row = {"id": entry["id"], "tools": entry["tools"], "title": entry["title"], "url": entry["url"], "date": entry["date"], "seen": entry["seen"]}
+        tools = list(entry["tools"])
+        if "claude" in tools and "claude-duet" not in tools and "Claude Duet" in json.dumps([entry["title"], entry.get("lead"), entry.get("body")]):
+            tools.append("claude-duet")   # Anthropic doesn't tag everything that reaches Duet as well
+        row = {"id": entry["id"], "tools": tools, "title": entry["title"], "url": entry["url"], "date": entry["date"], "seen": entry["seen"]}
         for key in ("lead", "stage", "image"):
             if entry.get(key):
                 row[key] = entry[key]

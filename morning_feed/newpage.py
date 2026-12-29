@@ -1,7 +1,7 @@
 """The tabs Today and What to make: a second page, new.html, next to the original one.
 
 The original page is built first and stays exactly as it was. This module then writes new.html and
-adds the tabs "Today | What to make | Posts | Videos | Repos" to the original, between <!--new-tab--> markers. Anything that
+adds the tabs "Today | What to make | Features | Posts | Videos | Repos" to the original, between <!--new-tab--> markers. Anything that
 goes wrong here is logged and leaves the original page untouched. To switch it all off, set
 "new_page": false in settings.json.
 
@@ -34,14 +34,14 @@ OPEN, CLOSE = "<!--new-tab-->", "<!--/new-tab-->"
 HEAD = OPEN + """<style>
 .which { position: sticky; top: 0; z-index: 11; padding: 0.75rem 0.5rem 0.6rem; text-align: center; background: rgb(13 13 14 / 0.96); }
 .which div { display: inline-flex; gap: 0.15rem; padding: 0.25rem; border-radius: 999px; background: #19191B; box-shadow: 0 0 0 1px #29292C; }
-.which a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 min(1.25rem, 2vw); border-radius: 999px; color: #FFFFFF; font: 600 min(1.1rem, 3.7vw) ui-rounded, "SF Pro Rounded", system-ui, sans-serif; text-decoration: none; white-space: nowrap; }
+.which a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 min(1.25rem, 1.4vw); border-radius: 999px; color: #FFFFFF; font: 600 min(1.1rem, 3.15vw) ui-rounded, "SF Pro Rounded", system-ui, sans-serif; text-decoration: none; white-space: nowrap; }
 .which a[aria-current] { background: #FFFFFF; color: #0D0D0E; }
 .views, .views.stuck { position: static; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .hello { padding-top: 2.25rem; }
 </style><script>(function () {
   if (!/^#(posts|videos|talks|topics|articles)$/.test(location.hash)) { location.replace("new.html" + location.hash); }
 })();</script>""" + CLOSE
-SWITCH = OPEN + """<nav class="which" aria-label="Pages"><div><a href="new.html#today">Today</a><a href="new.html#make">What to make</a><a href="index.html#posts">Posts</a><a href="index.html#videos">Videos</a><a href="new.html#repos">Repos</a></div></nav>""" + CLOSE
+SWITCH = OPEN + """<nav class="which" aria-label="Pages"><div><a href="new.html#today">Today</a><a href="new.html#make">What to make</a><a href="new.html#features">Features</a><a href="index.html#posts">Posts</a><a href="index.html#videos">Videos</a><a href="new.html#repos">Repos</a></div></nav>""" + CLOSE
 
 YOUNG_DAYS = 7        # a younger video is still collecting views, so a low score says nothing yet
 USUAL_DAYS = 60       # older videos no longer say what is usual for the channel

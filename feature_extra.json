@@ -1,1 +1,93 @@
-[]
+[
+ {
+  "id": "iphone-apps-from-your-iphone",
+  "tools": [
+   "codex"
+  ],
+  "title": "Build and preview iPhone apps from your iPhone",
+  "url": "https://x.com/OpenAIDevs/status/2137619257206976604",
+  "date": "2026-12-28T18:38:40Z",
+  "text": "Describe the iPhone app you want in Codex Cloud, on your phone or computer, and try a live preview next to your chat while it is being built. You don't need Xcode.",
+  "added": "2026-12-29T13:00:00Z"
+ },
+ {
+  "id": "claude-widgets-styles",
+  "tools": [
+   "claude"
+  ],
+  "title": "Claude widgets: match your style, and more places to put them",
+  "url": "https://x.com/claudeai/status/2135828725987987575",
+  "date": "2026-12-23T20:03:44Z",
+  "text": "Ask Claude Opus 5.6 for a style and get a widget that matches. Widgets can now go on the Lock Screen, in Control Center and on the Action button on iPhone, and you can change their settings, such as the city.",
+  "added": "2026-12-29T13:00:00Z"
+ },
+ {
+  "id": "sound-in-chatgpt-and-codex",
+  "tools": [
+   "chatgpt",
+   "codex"
+  ],
+  "title": "Add sound to your projects in ChatGPT and Codex",
+  "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+  "date": "2026-12-23",
+  "text": "ChatGPT can now make sound effects, ambience, instrumental music and speech from a description, and layer them in a project. In Work in ChatGPT and in Codex, on all paid plans, on the web and on desktop.",
+  "added": "2026-12-29T13:00:00Z"
+ },
+ {
+  "id": "grok-bot-in-imessage",
+  "tools": [
+   "grok-bot"
+  ],
+  "title": "Grok Bot works in iMessage, group chats included",
+  "url": "https://x.com/bot/status/2135437161763844393",
+  "date": "2026-12-22T18:07:48Z",
+  "text": "Text your Bot in Apple's Messages app, or add it to a group chat where everyone sees its replies. Only you can message your Bot privately. Needs an iPhone with iOS 18 or later and a Grok plan that includes Bot.",
+  "added": "2026-12-29T13:00:00Z"
+ },
+ {
+  "id": "skydive-on-windows",
+  "tools": [
+   "chatgpt",
+   "codex"
+  ],
+  "title": "Skydive now works on Windows",
+  "url": "https://x.com/OpenAIDevs/status/2134039628982423836",
+  "date": "2026-12-18T21:34:30Z",
+  "text": "Skydive, which lets you control your computer by voice or text through ChatGPT, came to the Mac on 14 December and now also runs on Windows.",
+  "added": "2026-12-29T13:00:00Z"
+ },
+ {
+  "id": "claude-answers-while-working",
+  "tools": [
+   "claude-code"
+  ],
+  "title": "Claude Code on desktop answers you while it is still working",
+  "url": "https://x.com/ClaudeDevs/status/2133656801111679125",
+  "date": "2026-12-17T20:13:17Z",
+  "text": "Ask how it is going or add a request, and Claude replies quickly without interrupting the task. Rolling out in the desktop app; update it first.",
+  "added": "2026-12-29T13:00:00Z"
+ },
+ {
+  "id": "broadcast-mode",
+  "tools": [
+   "claude",
+   "claude-code"
+  ],
+  "title": "Broadcast mode hides sensitive details on your screen",
+  "url": "https://x.com/ClaudeDevs/status/2132911536733602047",
+  "date": "2026-12-15T18:51:52Z",
+  "text": "For recording or sharing your screen: the Claude desktop app hides emails, IP addresses, billing, recent logins and API keys, also ones pasted into a chat. In beta, and it may not catch everything. Turn it on in Settings under Desktop app.",
+  "added": "2026-12-29T13:00:00Z"
+ },
+ {
+  "id": "claude-md-in-desktop",
+  "tools": [
+   "claude-code"
+  ],
+  "title": "Claude can draft your CLAUDE.md, and you can edit it in the app",
+  "url": "https://x.com/ClaudeDevs/status/2128934718662172914",
+  "date": "2026-12-04T19:29:25Z",
+  "text": "In the Claude Code desktop app, Claude can write the first version of your CLAUDE.md, and you can edit it there, along with memory and settings.json. On paid plans, for folders on your computer.",
+  "added": "2026-12-29T13:00:00Z"
+ }
+]

@@ -264,9 +264,10 @@ class TemplateTests(unittest.TestCase):
         self.assertIn('content="noindex, nofollow"', page)
         self.assertNotIn("<script src=", page)
         self.assertNotIn("innerHTML", page)
-        for tab in ("index.html#posts", "index.html#videos", "index.html#articles"):
+        for tab in ("feature-data/features.json", "index.html#posts", "index.html#videos", "index.html#articles"):
             self.assertIn(tab, page)
         self.assertNotIn("page=original", page + newpage.SWITCH)
+        self.assertIn("new.html#features", newpage.SWITCH)
 
 
 if __name__ == "__main__":

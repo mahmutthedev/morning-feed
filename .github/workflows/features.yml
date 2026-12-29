@@ -13,7 +13,7 @@ on:
     workflows: ["Morning feed"]
     types: [completed]
   push:
-    branches: [main, "claude/project-thread-1fv8pf"]
+    branches: [main]
     paths:
       - "morning_feed/features.py"
       - "feature_notes.json"

@@ -198,6 +198,46 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
 .stats thead th { color: var(--soft); border-top: 0; font-size: 1rem; }
 .more .facts { margin-top: 0.9rem; color: var(--body); font-size: 1.08rem; }
 
+/* Features (features.json, written by morning_feed/features.py) */
+.pick .n { margin-left: 0.4rem; color: var(--soft); font-weight: 500; font-variant-numeric: tabular-nums; }
+.pick button[aria-pressed="true"] .n { color: #55555B; }
+.pick.big-pick button { min-height: 3.25rem; padding: 0 1.4rem; font-size: 1.25rem; }
+.lists { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1.4rem; border-bottom: 1px solid var(--line); }
+.lists button { min-height: 2.9rem; padding: 0; margin-bottom: -1px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--soft); font: 600 1.12rem var(--round); }
+.lists button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink); }
+.feats { display: grid; gap: 1.1rem; margin-top: 1.4rem; }
+.feat .kind { color: var(--soft); font: 700 1rem var(--round); }
+.feat h3 { margin-top: 0.25rem; }
+.feat .pic { float: right; width: min(17rem, 38%); margin: 0 0 0.8rem 1.4rem; aspect-ratio: 16 / 9; }
+.feat .bits { list-style: none; margin-top: 1rem; border-top: 1px solid var(--line); }
+.feat .bits li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1.1rem; align-items: start; padding: 0.8rem 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
+.feat .bits.plain-bits li { display: block; padding: 0.55rem 0; color: var(--body); font-size: 1.1rem; }
+.feat .gone { color: var(--soft); }
+.marks { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; clear: both; }
+.marks button { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 1.1rem; border: 1.5px solid #4A4A50; border-radius: 999px; background: none; font: 600 1.05rem var(--round); }
+.marks button:hover { border-color: #FFFFFF; }
+.marks button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #0D0D0E; }
+.marks svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.all-of { align-self: center; color: var(--soft); font-size: 1.05rem; }
+.bits .marks { margin: 0; gap: 0.35rem; flex-wrap: nowrap; }
+.bits .marks button { width: 2.75rem; padding: 0; border-color: var(--line); }
+.feat.slim { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1.1rem; align-items: center; padding: 0.8rem 1.6rem; }
+.feat.slim h3 { margin: 0; font-size: 1.2rem; }
+.feat.slim .when { margin: 0; }
+.feat.slim .marks { margin: 0; gap: 0.35rem; flex-wrap: nowrap; }
+.feat.slim .marks button { width: 2.75rem; padding: 0; border-color: var(--line); }
+.feat.slim .acts { margin: 0; }
+.feat.slim .bits, .feat.slim .acts, .feat.slim p { grid-column: 1 / -1; }
+.feat.gone-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; padding: 0.7rem 1.6rem; color: var(--soft); }
+.undo { min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--ink); font: 600 1.05rem var(--round); text-decoration: underline; text-underline-offset: 4px; }
+.reader .sub-head { margin-top: 1rem; font: 700 1.15rem var(--round); }
+.reader .text + .text { margin-top: 0.7rem; }
+.reader ul.points { margin: 0.7rem 0 0 1.2rem; }
+.reader ul.points li + li { margin-top: 0.4rem; }
+.from-where { list-style: none; margin-top: 0.75rem; }
+.from-where li { padding: 0.55rem 0; border-top: 1px solid var(--line); }
+.from-where span { color: var(--soft); }
+
 @media (max-width: 56rem) { .three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 44rem) {
   .pair, .three { grid-template-columns: minmax(0, 1fr); }
@@ -207,6 +247,10 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
   .reader { margin-left: -0.5rem; margin-right: -0.5rem; padding: 1.05rem 1rem 0.65rem; }
   .hello { padding-top: 1.75rem; }
   .board > li > button { grid-template-columns: minmax(0, 1fr) auto 1rem; gap: 0 0.8rem; }
+  .tabs button, .tabs a { padding: 0 1.4vw; font-size: 3.15vw; }
+  .feat .pic { float: none; width: auto; margin: 0 0 1rem; }
+  .feat .bits li { grid-template-columns: minmax(0, 1fr); }
+  .feat.gone-card, .feat.slim { padding: 0.7rem 1.25rem; }
   .board .place, .board .spark, .board .against { display: none; }
   .more { margin-left: -0.4rem; margin-right: -0.4rem; padding: 1.05rem 0.95rem; }
   .stats { font-size: 1rem; }
@@ -867,12 +911,251 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     if (view === "repos" && (window.scrollY <= 200 || !document.querySelector(".board")) && !document.querySelector("[aria-expanded=true]")) { render(); }
   }
 
+  /* ---------- Features ---------- */
+
+  /* Like the repos: collected by a job of its own (features.yml) and read when the page opens. */
+  var FEATURES_URL = "https://raw.githubusercontent.com/mahmutthedev/morning-feed/feature-data/features.json";
+  var MARKS_KEY = "mf:feature-marks";   // {"entry id" or "entry id#line": "done" | "keep" | "no"}, in this browser only
+  var LISTS = [["new", "New"], ["keep", "Kept"], ["done", "Done"], ["no", "Not for me"]];
+  var MARKS = [["done", "Done", "M4 12.5l5.5 5.5L20 7"], ["keep", "Keep", "M6.5 4h11v16l-5.5-4.2L6.5 20z"], ["no", "Not for me", "M6 6l12 12M18 6L6 18"]];
+  var featData = null, featFailed = false, featLoaded = 0, featShown = 15;
+  var chosen = { company: "anthropic", tool: "", list: "new" };
+  var marks = readMarks();
+  try { chosen = Object.assign(chosen, JSON.parse(window.localStorage.getItem("mf:feature-view") || "{}"), { list: "new" }); } catch (error) { /* starts on Anthropic */ }
+
+  function readMarks() {
+    try { var kept = JSON.parse(window.localStorage.getItem(MARKS_KEY) || "{}"); return kept && typeof kept === "object" ? kept : {}; } catch (error) { return {}; }
+  }
+  function mark(ids, value) {
+    marks = readMarks();   // another tab may have marked something in the meantime
+    ids.forEach(function (id) { if (value) { marks[id] = value; } else { delete marks[id]; } });
+    try { window.localStorage.setItem(MARKS_KEY, JSON.stringify(marks)); } catch (error) { window.console.warn("The marks could not be saved."); }
+  }
+  function loadFeatures(done) {
+    window.fetch(FEATURES_URL, { cache: "no-cache" })
+      .then(function (response) { if (!response.ok) { throw new Error("no file"); } return response.json(); })
+      .then(function (data) {
+        var changed = !featData || featData.entries.length !== data.entries.length || featData.entries[0].id !== data.entries[0].id;
+        featData = data; featFailed = false; featLoaded = Date.now(); done(changed);
+      })
+      .catch(function () { featFailed = !featData; done(featFailed); });
+  }
+  /* What can be marked by itself: each new feature of a version, or else the entry as a whole. */
+  function parts(entry) { return entry.new && entry.new.length ? entry.new.map(function (line) { return entry.id + "#" + line[0]; }) : [entry.id]; }
+  function listOf(id) { return marks[id] || "new"; }
+  function inList(entry, list) { return parts(entry).some(function (id) { return listOf(id) === list; }); }
+  function company() { return featData.companies.filter(function (one) { return one.id === chosen.company; })[0] || featData.companies[0]; }
+  function toolsShown() {
+    var ids = company().tools.map(function (tool) { return tool[0]; });
+    return ids.indexOf(chosen.tool) >= 0 ? [chosen.tool] : ids;
+  }
+  function ofTools(ids) {
+    return featData.entries.filter(function (entry) { return entry.tools.some(function (tool) { return ids.indexOf(tool) >= 0; }); });
+  }
+  function toolName(id) {
+    var name = id;
+    featData.companies.forEach(function (one) { one.tools.forEach(function (tool) { if (tool[0] === id) { name = tool[1]; } }); });
+    return name;
+  }
+  function sign(path) {
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"), line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); line.setAttribute("d", path); svg.appendChild(line);
+    return svg;
+  }
+  /* Marking puts "Done. Undo" in the place of what was marked, so nothing jumps. */
+  function markButtons(ids, small, after) {
+    var now = ids().map(listOf), same = now.every(function (list) { return list === now[0]; }) ? now[0] : "";
+    return el("div", { class: "marks" }, MARKS.map(function (one) {
+      var on = same === one[0];
+      return el("button", { type: "button", "aria-pressed": on ? "true" : "false", title: small ? one[1] : null, "aria-label": small ? one[1] : null, click: function () {
+        var before = {}, these = ids();
+        these.forEach(function (id) { before[id] = marks[id]; });
+        mark(these, on ? null : one[0]);
+        after(on ? "Back in New" : one[1], function () { these.forEach(function (id) { mark([id], before[id]); }); });
+      } }, [sign(one[2]), small ? null : one[1]]);
+    }));
+  }
+  function undoButton(action) { return el("button", { type: "button", class: "undo", text: "Undo", click: action }); }
+  function startOf(text, limit) { return text.length > limit ? text.slice(0, limit).replace(/\s+\S*$/, "") + "…" : text; }
+  function stageWord(stage) { return { beta: "Beta", deprecated: "Going away" }[stage] || ""; }
+
+  function readFeature(entry) {
+    var holder = el("div", { class: "reader" }), points = null;
+    (entry.body || []).forEach(function (block) {
+      if (block[0] === "li") {
+        if (!points) { points = el("ul", { class: "points" }); holder.appendChild(points); }
+        points.appendChild(el("li", { text: block[1] }));
+        return;
+      }
+      points = null;
+      holder.appendChild(el("p", { class: block[0] === "h" ? "sub-head" : "text", text: block[1] }));
+    });
+    if (entry.image) { holder.appendChild(el("div", { class: "pics" }, [image(entry.image, "")])); }
+    return holder;
+  }
+  function lineRow(entry, line, redraw) {
+    var id = entry.id + "#" + line[0], row = el("li");
+    function draw() {
+      row.textContent = ""; row.className = "";
+      row.appendChild(el("span", { text: line[1] }));
+      row.appendChild(markButtons(function () { return [id]; }, true, function (word, undo) {
+        if (!inList(entry, chosen.list)) { redraw(word, undo); return; }
+        row.textContent = ""; row.className = "gone";
+        row.appendChild(el("span", { text: word + ": " + startOf(line[1], 70) }));
+        row.appendChild(undoButton(function () { undo(); draw(); tally(); }));
+        tally();
+      }));
+    }
+    draw();
+    return row;
+  }
+  function otherLines(entry, label) {
+    return opener(label + " (" + entry.other.length + ")", "Hide the changes and fixes", function () {
+      return el("ul", { class: "bits plain-bits" }, entry.other.map(function (text) { return el("li", { text: text }); }));
+    });
+  }
+  function featureCard(entry) {
+    var card = el("article");
+    function gone(word, undo) {
+      card.textContent = ""; card.className = "card feat gone-card";
+      card.appendChild(el("span", { text: word + ": " + startOf(entry.title, 80) }));
+      card.appendChild(undoButton(function () { undo(); draw(); tally(); }));
+      tally();
+    }
+    function draw() {
+      card.textContent = ""; card.className = "card feat";
+      var isRelease = !!entry.new, lines = (entry.new || []).filter(function (line) { return listOf(entry.id + "#" + line[0]) === chosen.list; });
+      /* Only what is still in this list: the lines marked one by one keep their own mark. */
+      function ids() {
+        var open = lines.map(function (line) { return entry.id + "#" + line[0]; }).filter(function (id) { return listOf(id) === chosen.list; });
+        return open.length ? open : [entry.id];
+      }
+      if (isRelease && !entry.new.length) {   // only changes and fixes, so it takes little room
+        card.className = "card feat slim";
+        card.appendChild(el("div", {}, [el("h3", { text: entry.title }), el("span", { class: "when", text: when(entry.date) })]));
+        card.appendChild(markButtons(ids, true, gone));
+        if (entry.note) { card.appendChild(el("p", { text: entry.note })); }
+        card.appendChild(el("div", { class: "acts" }, [entry.other && entry.other.length ? otherLines(entry, "Only changes and fixes") : null, out(entry.url, "go-to", ["Open the original"])]));
+        return;
+      }
+      var texts = (entry.body || []).filter(function (block) { return block[0] !== "h"; });
+      var official = entry.lead || (texts[0] ? startOf(texts[0][1], 260) : "");
+      var more = !isRelease && (entry.image || texts.length > 1 || (texts[0] && (entry.lead || official !== texts[0][1])));
+      var kinds = entry.tools.map(toolName).concat(stageWord(entry.stage) || []).join(", ");
+      var list = null, summary = entry.note || official ? el("p", { text: entry.note || official }) : null;
+      var repeats = !entry.note && !entry.lead;   // the summary is just the start of the text
+      var reading = more ? opener("Read it here", "Hide the text", function () { return readFeature(entry); }) : null;
+      if (reading && repeats) { reading.addEventListener("click", function () { summary.hidden = reading.getAttribute("aria-expanded") === "true"; }); }
+      if (lines.length) {
+        list = el("ul", { class: "bits" }, lines.slice(0, 6).map(function (line) { return lineRow(entry, line, gone); }));
+      }
+      [entry.image ? el("div", { class: "lead pic" }, [image(entry.image, "", function (node) { node.parentNode.remove(); })]) : null,
+        el("div", { class: "kind", text: kinds }), el("h3", { text: entry.title }), el("span", { class: "when", text: when(entry.date) }),
+        summary,
+        list,
+        el("div", { class: "acts" }, [
+          lines.length > 6 ? el("button", { type: "button", text: "Show " + (lines.length - 6) + " more new features", click: function (event) {
+            lines.slice(6).forEach(function (line) { list.appendChild(lineRow(entry, line, gone)); });
+            event.currentTarget.remove();
+          } }) : null,
+          entry.other && entry.other.length ? otherLines(entry, "Other changes and fixes") : null,
+          reading,
+          out(entry.url, "go-to", ["Open the original"])
+        ]),
+        markButtons(ids, false, gone)
+      ].forEach(function (part) { if (part) { card.appendChild(part); } });
+      if (lines.length > 1) { card.lastChild.insertBefore(el("span", { class: "all-of", text: "All of these:" }), card.lastChild.firstChild); }
+    }
+    draw();
+    return card;
+  }
+  /* The numbers on the buttons, after something was marked. */
+  function tally() {
+    document.querySelectorAll("[data-count]").forEach(function (node) { node.textContent = countFor(node.getAttribute("data-count")); });
+  }
+  function countFor(what) {
+    var bits = what.split(":"), ids = bits[0].split(",");
+    return ofTools(ids).filter(function (entry) { return inList(entry, bits[1]); }).length;
+  }
+  function counted(label, ids, list) { return [label, el("span", { class: "n", "data-count": ids.join(",") + ":" + list, text: countFor(ids.join(",") + ":" + list) })]; }
+
+  function sourceTrouble() {
+    var good = {};
+    featData.sources.forEach(function (source) { good[source.id] = source.ok; });
+    function covered(source) {   // the other place that has the same releases was read
+      return source.backup ? good[source.backup] : featData.sources.some(function (other) { return other.backup === source.id && other.ok; });
+    }
+    return featData.sources.filter(function (source) {
+      return !source.ok && !covered(source) || source.gap && NOW - new Date(source.gap) < 7 * 24 * HOUR;
+    });
+  }
+  function renderFeatures(main) {
+    if (!featData) {
+      main.appendChild(el("section", {}, [el("p", { class: "say", text: featFailed ? "The features couldn't be loaded. Open this page again in a few minutes." : "Loading the features…" })]));
+      return;
+    }
+    var trouble = sourceTrouble(), old = (Date.now() - new Date(featData.checked)) / HOUR;
+    var top = el("section"), feed = el("section");
+    main.appendChild(top); main.appendChild(feed);
+    function choose(change) {
+      Object.assign(chosen, change); featShown = 15;
+      try { window.localStorage.setItem("mf:feature-view", JSON.stringify({ company: chosen.company, tool: chosen.tool })); } catch (error) { /* not remembered */ }
+      draw();
+    }
+    function pickButton(on, children, change, key) {
+      return el("button", { type: "button", "aria-pressed": on ? "true" : "false", "data-key": key, click: function () {
+        choose(change);
+        top.querySelector('[data-key="' + key + '"]').focus({ preventScroll: true });
+      } }, children);
+    }
+    function draw() {
+      var here = company(), tools = toolsShown(), entries = ofTools(tools).filter(function (entry) { return inList(entry, chosen.list); });
+      top.textContent = ""; feed.textContent = "";
+      [old > 6 ? el("p", { class: "say", text: "The last check was " + sincePast(featData.checked) + ", so something newer may be missing." }) : null].concat(trouble.map(function (source) {
+        return el("p", { class: "say" }, [source.ok ? "So much came out since an earlier check of the " + source.name + " that something may be missing here. " : "The " + source.name + " couldn't be read" + (source.since ? " since " + dateWords(source.since) : "") + ", so something may be missing. ", out(source.url, null, ["Look there yourself"]), "."]);
+      }), [
+        el("div", { class: "pick big-pick", role: "group", "aria-label": "Company" }, featData.companies.map(function (one) {
+          return pickButton(one.id === here.id, counted(one.name, one.tools.map(function (tool) { return tool[0]; }), "new"), { company: one.id, tool: "", list: "new" }, "c-" + one.id);
+        })),
+        el("div", { class: "pick", role: "group", "aria-label": "Tool" }, [pickButton(tools.length > 1, ["All"], { tool: "" }, "t-all")].concat(here.tools.map(function (tool) {
+          return pickButton(chosen.tool === tool[0], counted(tool[1], [tool[0]], "new"), { tool: tool[0] }, "t-" + tool[0]);
+        }))),
+        el("div", { class: "lists", role: "group", "aria-label": "List" }, LISTS.map(function (list) {
+          return pickButton(chosen.list === list[0], [list[1] + " ", el("span", { "data-count": tools.join(",") + ":" + list[0], text: countFor(tools.join(",") + ":" + list[0]) })], { list: list[0] }, "l-" + list[0]);
+        }))
+      ]).forEach(function (part) { if (part) { top.appendChild(part); } });
+      if (!entries.length) {
+        feed.appendChild(el("p", { class: "say", text: { new: "You've been through everything here. New features show up by themselves.", keep: "Nothing kept yet. Press Keep on a feature you want to come back to.", done: "Nothing marked as done yet.", no: "Nothing removed yet." }[chosen.list] }));
+      }
+      var holder = el("div", { class: "feats" });
+      feed.appendChild(holder);
+      function add(from) { entries.slice(from, featShown).forEach(function (entry) { holder.appendChild(featureCard(entry)); }); }
+      add(0);
+      if (entries.length > featShown) {
+        var further = el("button", { type: "button", text: "Show older ones", click: function () { var from = featShown; featShown += 15; add(from); if (entries.length <= featShown) { further.remove(); } } });
+        feed.appendChild(el("div", { class: "acts" }, [further]));
+      }
+      feed.appendChild(el("div", { class: "acts" }, [opener("Where this comes from", "Hide the sources", function () {
+        return el("ul", { class: "from-where" }, featData.sources.map(function (source) {
+          return el("li", {}, [out(source.url, null, [source.name]), el("span", { text: source.ok ? ", read " + sincePast(source.checked) : ", couldn't be read (" + source.error + ")" })]);
+        }));
+      })]));
+    }
+    draw();
+  }
+  function featuresArrived(changed) {
+    if (view !== "features") { return; }
+    if (!changed) { greet(); return; }
+    if (window.scrollY <= 200 && !document.querySelector("[aria-expanded=true]") || !document.querySelector(".feats")) { render(); }
+  }
+
   /* ---------- the page ---------- */
 
-  var VIEWS = [["today", "Today"], ["make", "What to make"], ["repos", "Repos"]];
+  var VIEWS = [["today", "Today"], ["make", "What to make"], ["features", "Features"], ["repos", "Repos"]];
+  function isView(name) { return VIEWS.some(function (pair) { return pair[0] === name; }); }
   var view = "today";
-  try { var last = window.sessionStorage.getItem("mf:new-view"); if (last === "make" || last === "repos") { view = last; } } catch (error) { /* starts on Today */ }
-  function askedFor() { var name = window.location.hash.slice(1); return name === "today" || name === "make" || name === "repos" ? name : null; }
+  try { var last = window.sessionStorage.getItem("mf:new-view"); if (isView(last)) { view = last; } } catch (error) { /* starts on Today */ }
+  function askedFor() { var name = window.location.hash.slice(1); return isView(name) ? name : null; }
   view = askedFor() || view;   // the tabs on the other page say which one
 
   function render() {
@@ -886,11 +1169,12 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       tabs.appendChild(el("button", { type: "button", "aria-pressed": view === pair[0] ? "true" : "false", text: pair[1], click: function () { show(pair[0]); } }));
     });
     greet();
-    if (view === "repos") { renderRepos(main); } else if (view === "make") { renderMake(main); } else { renderToday(main); }
+    if (view === "repos") { renderRepos(main); } else if (view === "features") { renderFeatures(main); } else if (view === "make") { renderMake(main); } else { renderToday(main); }
   }
   function show(next) {
     view = next;
     if (window.location.hash) { window.history.replaceState(null, "", window.location.pathname + window.location.search); }
+    refreshFeatures();
     try { window.sessionStorage.setItem("mf:new-view", next); } catch (error) { /* not remembered */ }
     render();
     window.scrollTo(0, 0);
@@ -901,6 +1185,11 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     if (view === "repos") {
       byId("greeting").textContent = "AI on GitHub";
       byId("status").textContent = repoData ? "Checked " + sincePast(repoData.updated) + ". " + whole.format(repoData.tracked) + " AI repos tracked." : "";
+      return;
+    }
+    if (view === "features") {
+      byId("greeting").textContent = "New features";
+      byId("status").textContent = featData ? "Everything Anthropic, OpenAI and Grok publish. Checked " + sincePast(featData.checked) + "." : "";
       return;
     }
     var hour = NOW.getHours(), collected = new Date(DATA.generated_at);
@@ -930,6 +1219,10 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
   }
   function refreshRepos() { if (document.visibilityState === "visible" && Date.now() - repoLoaded > 5 * 60000) { loadRepos(reposArrived); } }
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { checkForNewer(); refreshRepos(); } });
+  function refreshFeatures() { if (document.visibilityState === "visible" && view === "features" && Date.now() - featLoaded > 5 * 60000) { loadFeatures(featuresArrived); } }
+  document.addEventListener("visibilitychange", refreshFeatures);
+  window.setInterval(refreshFeatures, 60000);
+  refreshFeatures();
   window.setInterval(refreshRepos, 60000);
   refreshRepos();
   checkForNewer();

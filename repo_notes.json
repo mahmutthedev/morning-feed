@@ -21,6 +21,7 @@
  "DDDMUC/dsh-free-search": "Gives DeepSeek Harness free web search by combining many search engines, most of the basics without an account key. It switches to another engine when one fails, and other AI tools can connect to it too.",
  "DenisSergeevitch/ex-ussr-kinship-research": "A skill that turns Claude Code or Codex into a family-history researcher for the former Soviet Union. It reads church books, military and repression records, and says what is proven and what isn't.",
  "DietrichGebert/ponytail": "A skill that makes your coding agent write as little code as possible. Its own tests show about half the code and a quarter less cost.",
+ "EL4CTEO/fast-anything": "Finds what makes a program slow, tries a fix in a private copy, and shows the time saved and the memory it costs before you accept the change. AI coding agents can use it too.",
  "Ebony-Vinyl/dsh-our-free-model": "A Chinese tool that pools free AI models, your accounts and your keys behind one local address, so all your agents can share them.",
  "EddizEge/nobody": "A lifelike man who doesn't exist, drawn live in your browser by code alone, with no photos or 3D scans. You can pull his cheek, splash him with water, make it snow, or age him from 8 to 90.",
  "EthanYoQ/Pagekin": "A free desktop app for writing long novels and web fiction with AI. It keeps track of characters, timelines and plot threads across chapters, and you approve each change. Your work stays on your computer and you connect your own AI model.",

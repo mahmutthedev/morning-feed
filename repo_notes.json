@@ -61,6 +61,7 @@
  "Thysrael/Horizon": "Your own AI news briefing. It collects from feeds, forums and social sites, removes duplicates and sends you the best of it every day in English or Chinese.",
  "TiElixir/blender-anything": "A skill for coding agents such as Claude Code that turns a phone video of a real place into a 3D scene in Blender, at real size and with matching light. It tells you what it measured and what it guessed.",
  "VoltAgent/awesome-design-md": "Design guides taken from well-known websites, written for AI. Put one in your project and your agent builds pages in that style.",
+ "abedelez/assemblium": "A tiny web browser, under 1 MB, that AI agents can use to open, read and screenshot web pages without running Chrome. It is written entirely in low-level machine code, and its own tests show it is faster and uses far less memory than Chrome.",
  "addyosmani/agent-skills": "Skills from Addy Osmani that make coding agents work like senior engineers: plan, build, test, review and ship.",
  "affaan-m/ECC": "A big bundle of skills, memory and security checks that makes coding agents such as Claude Code and Codex work better.",
  "agegr/pi-web": "A browser interface for the pi coding agent, where you can read, resume and branch your sessions and see what they cost.",

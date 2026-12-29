@@ -1,0 +1,65 @@
+name: Feature tracker
+
+# Everything Anthropic, OpenAI and xAI publish about their apps, for the Features tab (morning_feed/features.py).
+# Separate from the morning update: it collects no X posts and doesn't rebuild the page. The page reads
+# features.json from the branch feature-data when it is opened.
+on:
+  schedule:
+    # GitHub drops or delays many scheduled starts, so there are more than needed. A scheduled Claude
+    # task starts it as well (docs/features.md).
+    - cron: "3,23,43 * * * *"
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Morning feed"]
+    types: [completed]
+  push:
+    branches: [main, "claude/project-thread-1fv8pf"]
+    paths:
+      - "morning_feed/features.py"
+      - "feature_notes.json"
+      - "feature_extra.json"
+      - ".github/workflows/features.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: feature-tracker
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Get the code
+        run: git clone --quiet --depth 1 --branch "$GITHUB_REF_NAME" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+
+      - name: Run its tests
+        if: github.event_name != 'schedule'
+        run: python3 -m unittest tests.test_features
+
+      # Fails rather than starting afresh when the list exists but can't be read: it holds everything collected so far.
+      - name: Bring back what was collected
+        run: |
+          mkdir -p data
+          if git ls-remote --exit-code --heads origin feature-data > /dev/null; then
+            git fetch --quiet --depth 1 origin feature-data
+            git show FETCH_HEAD:features_state.json > data/features_state.json
+          fi
+
+      - name: Read the changelogs
+        run: python3 -m morning_feed.features --data data --out out
+
+      - name: Save
+        run: |
+          cd out
+          git init --quiet --initial-branch feature-data
+          git config user.name "morning-feed"
+          git config user.email "morning-feed@users.noreply.github.com"
+          git add features_state.json features.json features_todo.json
+          git commit --quiet --message "Changelogs read $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push --quiet --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" feature-data

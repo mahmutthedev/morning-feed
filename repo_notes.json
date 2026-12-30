@@ -20,6 +20,7 @@
  "CyberTofue/Superintelligence-1": "Despite the name, a tiny AI language model built for math and science questions. Its own tests show it beating some much larger, older models, though it still gets most of the math problems wrong.",
  "D4Vinci/Scrapling": "A Python tool for collecting data from websites, from one page to a whole site, including pages that try to block scrapers.",
  "DDDMUC/dsh-free-search": "Gives DeepSeek Harness free web search by combining many search engines, most of the basics without an account key. It switches to another engine when one fails, and other AI tools can connect to it too.",
+ "DeadInternetStudios/wet-pixels": "An add-on that teaches AI coding agents such as Claude Code and Codex to make consistent pixel art and animations for games. In the Godot game engine, the flat art also reacts to live 3D lighting, weather and time of day.",
  "DenisSergeevitch/ex-ussr-kinship-research": "A skill that turns Claude Code or Codex into a family-history researcher for the former Soviet Union. It reads church books, military and repression records, and says what is proven and what isn't.",
  "DietrichGebert/ponytail": "A skill that makes your coding agent write as little code as possible. Its own tests show about half the code and a quarter less cost.",
  "EL4CTEO/fast-anything": "Finds what makes a program slow, tries a fix in a private copy, and shows the time saved and the memory it costs before you accept the change. AI coding agents can use it too.",

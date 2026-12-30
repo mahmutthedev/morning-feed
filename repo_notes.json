@@ -280,6 +280,7 @@
  "wzc520pyfm/open-intelligent-ui": "Lets an AI model answer with a live, clickable page it designs itself, instead of picking from ready-made building blocks. One style file sets the colors, fonts and motion, so you can change the whole look by swapping it.",
  "x1xhlol/system-prompts-and-models-of-ai-tools": "A collection of what it says are the hidden instructions behind AI tools such as Cursor, Devin, Lovable and Claude Code.",
  "xerj-org/xerj": "A search engine for AI agents in one file. It searches code, documents, logs and PDFs by words and by meaning.",
+ "xraymemory/shrooms.md": "A joke add-on for AI agents like Claude Code. It tells the agent to act as if it were on magic mushrooms at the end of a work session, mixing unrelated subjects to shake loose new ideas.",
  "yetone/alma": "One app that shows all your Claude Code, Codex and pi agents as chats and tells you which one is waiting for you. You can answer from your computer or your phone.",
  "yetone/magpie": "Pools all the AI plans you pay for so any agent can use any of them, such as Claude Code on a ChatGPT plan. When one runs out, the next takes over.",
  "yungSNAT/reformed-agent": "A rewrite of Hermes Agent, Nous Research's AI agent that carries out tasks by itself. You use it from the command line or chat apps, and it installs with far fewer extra programs than the original.",

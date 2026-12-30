@@ -259,6 +259,7 @@
  "walidboulanouar/freefall": "A voice agent that sees your screen and clicks for you on Mac, with Windows and Linux in preview. It works with any AI model and starts acting while you are still talking.",
  "wondelai/skills": "A pack of skills that teach Claude, Codex, Cursor and other AI agents the methods of well-known business, marketing, design and coding books. Some are guided projects that walk you through building or improving a business, website or app.",
  "wrong-nebula/sculta": "A tiny 3D modeling engine made for AI agents, used in place of Blender when no person needs to see the screen.",
+ "wzc520pyfm/open-intelligent-ui": "Lets an AI model answer with a live, clickable page it designs itself, instead of picking from ready-made building blocks. One style file sets the colors, fonts and motion, so you can change the whole look by swapping it.",
  "x1xhlol/system-prompts-and-models-of-ai-tools": "A collection of what it says are the hidden instructions behind AI tools such as Cursor, Devin, Lovable and Claude Code.",
  "xerj-org/xerj": "A search engine for AI agents in one file. It searches code, documents, logs and PDFs by words and by meaning.",
  "yetone/alma": "One app that shows all your Claude Code, Codex and pi agents as chats and tells you which one is waiting for you. You can answer from your computer or your phone.",

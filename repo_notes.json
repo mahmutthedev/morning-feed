@@ -61,6 +61,7 @@
  "QiuChenly/how-qiuchenly-works": "A Claude skill that teaches it how one Chinese developer, QiuChenly, likes to work: when to stay quiet, when to report and what never to do. Distilled from their past chats with Claude, swearing included.",
  "R44VC0RP/bleed": "A free design tool that runs in your browser, with layout, photo editing, visual effects and code on one canvas. You can connect an AI agent to work on the same file, and undo its changes in one click.",
  "SSS-Sunshine/QwenDive": "A Windows helper you talk to and can interrupt. Circle a button to ask what it does, or have it carry out tasks on your PC. It runs on the open Qwen4 model, which needs your own powerful server.",
+ "SenmuuuuW/dsh-Grind": "A tutor for the DeepSeek Harness app. Name a topic and it plans lessons, then teaches them out loud on a whiteboard. Circle anything you don't get to ask about it, then explain the lesson back and it corrects you.",
  "Shubhamsaboo/awesome-llm-apps": "Over 100 example AI agents and apps you can copy, run and change, with tutorials.",
  "Significant-Gravitas/AutoGPT": "One of the first AI agent projects, now a team of AI experts for research, content and sales that you brief in plain English.",
  "SimplifyJobs/Summer2027-Internships": "A list, not a tool: internships for summer 2027 in software, AI, data, finance, product and hardware. Kept up to date by the job site Simplify and the Pitt Computer Science Club.",

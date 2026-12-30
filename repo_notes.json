@@ -34,6 +34,7 @@
  "JuliusBrussee/caveman": "Makes coding agents talk in short caveman sentences to use fewer tokens. There is now a full coding app built on the idea.",
  "JuneYaooo/rea-video": "Takes any video apart shot by shot: was it filmed, AI-generated or coded, and how would you remake it?",
  "KettuAI/Kettu": "A free app that puts Claude Code, Codex and dozens of other coding agents side by side in one window. It runs on your computer, and you can follow along from your phone or a browser.",
+ "Keven-Crick/hardwire": "Say what gadget you want to build and your AI agent picks the parts, shows the wiring in 3D, writes the software and tests it on a real or virtual board. For small electronics like Arduino; it can also design a printable case. Still an early version.",
  "KrisWuli006/k-graph-saas": "Turns a company's PDFs, Word files and web pages into a map of how people, systems and customers connect. Ask it a question and it answers with links to the source text. Runs on your own servers; based on the open source project Yuxi.",
  "LayoutXML/Umber-Finch-check": "A small script that reads Claude Desktop's saved records and logs to tell you whether Umber Finch, a hidden device check found in the app in December 2026, ran on your computer and how far it got. Its README says Anthropic has since removed the check.",
  "Leonxlnx/cinetic": "A skill that lets your coding agent make launch films and product videos in code: script, animation, music cuts and export.",
@@ -140,6 +141,7 @@
  "gamedev-skills/awesome-gamedev-agent-skills": "82 skills that help coding agents make games in Godot, Unity, Unreal, Roblox and eight more engines.",
  "garrytan/gstack": "The coding agent commands of Y Combinator's president Garry Tan. They question your idea, review the changes and prove what was checked.",
  "gary23w/f-ck_data_brokers": "A free script that sends requests to data brokers to delete your personal information.",
+ "getpaseo/paseo": "One app for running many coding agents at once, including Claude Code, Codex and Cursor. Start tasks, check on them, review the changes and approve them from your computer or your phone.",
  "ggml-org/llama.cpp": "The engine behind much of local AI. It runs language models quickly on ordinary computers.",
  "github/spec-kit": "GitHub's toolkit for having a coding agent write a clear plan first, then build from it, step by step.",
  "google-gemini/demolab": "The skills, prompts and scripts Google's Gemini team uses to build its demos, ready to hand to your own coding agent.",
@@ -261,10 +263,12 @@
  "xerj-org/xerj": "A search engine for AI agents in one file. It searches code, documents, logs and PDFs by words and by meaning.",
  "yetone/alma": "One app that shows all your Claude Code, Codex and pi agents as chats and tells you which one is waiting for you. You can answer from your computer or your phone.",
  "yetone/magpie": "Pools all the AI plans you pay for so any agent can use any of them, such as Claude Code on a ChatGPT plan. When one runs out, the next takes over.",
+ "yungSNAT/reformed-agent": "A rewrite of Hermes Agent, Nous Research's AI agent that carries out tasks by itself. You use it from the command line or chat apps, and it installs with far fewer extra programs than the original.",
  "yushui2022/Moltskin-Browser": "A browser for running many accounts from one computer. Each window looks to websites like a different device, with its own logins and internet address. AI agents such as Claude Code and Codex can use it too.",
  "yyexee/pyrit": "Says it tests AI models for safety and security weaknesses by attacking them automatically. PyRIT is the name of Microsoft's tool for this. Be careful: this looks like a copy, not the original. Several unknown accounts posted near-identical pages like it.",
  "zalify/offdesk": "Runs a team of AI agents on your own computers, using your existing Claude Code, Codex or Antigravity subscriptions. Each agent has a role and memory, they hand work to each other, and you can follow along on your phone.",
  "zeeekh35k/agent-browser": "Says it gives AI agents a short text outline of a web page, so they can click and type using fewer tokens. Be careful: this looks like a copy, not the original. Several unknown accounts posted near-identical pages like it.",
+ "zhengxinlan1995-code/Atelier-Canvas": "A desktop app for designers with an endless canvas where you connect AI steps for images, video, music, voice and 3D. It also has tools for photo editing, storyboards and game art. You bring your own AI accounts. The project's page is in Chinese.",
  "zheznanohana/nekodrop": "Brings AirDrop to Windows laptops: swap files with an iPhone over the built-in Wi-Fi while staying online, with no Mac or extra hardware. Also works with sharing from Android brands such as Xiaomi and Huawei.",
  "zhouxiaoka/autoclip": "Cuts podcasts, interviews and streams into short clips with captions, covers and titles. A free alternative to OpusClip."
 }

@@ -23,6 +23,10 @@
   "n": 4,
   "note": "Claude can search your earlier chats when you refer to one, and a Code session picks up where it was after the app crashes."
  },
+ "claude-desktop:20.10192.0": {
+  "n": 13,
+  "note": "A Code session that hits your limit can go on by itself when the limit resets, Claude offers to turn steps you repeat into a skill, and Code sessions can make live artifacts. The lines with setting names are mostly for company admins."
+ },
  "claude-desktop:20.3155.1": {
   "n": 11,
   "note": "Chats outside projects now have memory, slide decks can hold YouTube, Vimeo and Loom videos, and slides and designs can be made in local Code sessions. The lines with setting names are for company admins."

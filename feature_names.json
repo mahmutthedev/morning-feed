@@ -754,6 +754,71 @@
   "line": "Company setting for connector tools.",
   "name": "Block always-allow"
  },
+ "claude-desktop:20.10192.0#0891d74d": {
+  "art": "web:Live artifact~Made in Code",
+  "line": "Claude can find, change and make saved web pages in Code sessions on your computer.",
+  "name": "Live artifacts in Code sessions"
+ },
+ "claude-desktop:20.10192.0#1746afe5": {
+  "inside": true,
+  "line": "Company setting that lets Claude find a one-time code in your email and offer it. You approve each one.",
+  "name": "Sign-in codes found for you"
+ },
+ "claude-desktop:20.10192.0#41b31aa6": {
+  "inside": true,
+  "line": "Companies can connect people to their tools without anyone pressing Connect.",
+  "name": "Connectors that sign in alone"
+ },
+ "claude-desktop:20.10192.0#41c0ee50": {
+  "art": "speed:Normal~Fast mode",
+  "line": "Faster answers at the same quality, for a higher price, where your company offers it.",
+  "name": "Fast mode in the Code tab"
+ },
+ "claude-desktop:20.10192.0#49eaa7f1": {
+  "art": "ask:Save as a skill?~Yes~Not now",
+  "line": "Claude offers to save steps you often repeat as a skill.",
+  "name": "Turn repeated steps into a skill"
+ },
+ "claude-desktop:20.10192.0#8af11a91": {
+  "art": "list:New task~Older Windows app",
+  "line": "New conversations become tasks there too, but Claude can't run commands in them.",
+  "name": "Tasks on older Windows installs"
+ },
+ "claude-desktop:20.10192.0#a4070856": {
+  "inside": true,
+  "line": "Admins can remove the Good and Bad response buttons under Claude's replies.",
+  "name": "Hide the rating buttons"
+ },
+ "claude-desktop:20.10192.0#a49a31ec": {
+  "inside": true,
+  "line": "Admins can switch off single Claude models, or a whole family such as Opus.",
+  "name": "Turn off certain models"
+ },
+ "claude-desktop:20.10192.0#c0b33fb5": {
+  "art": "clock:Limit resets~Code goes on",
+  "line": "A stopped Code session goes on by itself when your limit resets, if that's within 24 hours.",
+  "name": "Code continues after your limit"
+ },
+ "claude-desktop:20.10192.0#ece738f6": {
+  "inside": true,
+  "line": "Company setting that allows chats that stay out of your history, memory and search.",
+  "name": "Incognito chats at work"
+ },
+ "claude-desktop:20.10192.0#f1267285": {
+  "inside": true,
+  "line": "Admins can give everyone a project with instructions already in it.",
+  "name": "Ready-made company projects"
+ },
+ "claude-desktop:20.10192.0#fb035353": {
+  "art": "switch:Time zone~Off",
+  "line": "Stop Claude from being told your time zone, in Settings under Privacy.",
+  "name": "Hide your time zone"
+ },
+ "claude-desktop:20.10192.0#fb740a2d": {
+  "inside": true,
+  "line": "Company setting that lets Claude answer with a chart, a quiz or another card.",
+  "name": "Charts and quizzes in answers"
+ },
  "claude-desktop:20.3155.1#00fc30eb": {
   "inside": true,
   "line": "Tells admins to update their own Google app so sign-ins keep working.",

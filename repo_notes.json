@@ -1,5 +1,6 @@
 {
  "0x0funky/agent-sprite-forge": "Skills that make a coding agent draw 2D game art: characters with their moves, maps, and small games you can play in the browser.",
+ "0x4m4/hexstrike-ai": "Lets an AI assistant such as Claude or GPT run more than 150 security tools by itself to look for weaknesses in websites, networks and apps. Meant for security testers and people hunting bug bounties.",
  "ACE-Music/ACE-Music-V1-Flash": "Makes whole songs from text on your own computer, faster than they play.",
  "AUTOMATIC1111/stable-diffusion-webui": "The classic web page for making Stable Diffusion images on your own computer.",
  "Abomination81/magic-scraper": "A web scraper that runs on your computer and turns sites, APIs and documents into tables. AI assistants can use it too.",

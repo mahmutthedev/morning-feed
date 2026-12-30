@@ -1,157 +1,5 @@
 {
  "posts": {
-  "x:2132660681292013903": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2132667128998174833": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132670615970824583": {
-   "keep": false,
-   "why": "slogan"
-  },
-  "x:2132687488112353749": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2132699318109049335": {
-   "keep": false,
-   "why": "bare reaction"
-  },
-  "x:2132704091541508545": {
-   "keep": false,
-   "why": "rant"
-  },
-  "x:2132712112728498456": {
-   "keep": false,
-   "why": "own product request"
-  },
-  "x:2132725367463190838": {
-   "keep": false,
-   "why": "personal drama"
-  },
-  "x:2132726302163783746": {
-   "keep": false,
-   "why": "personal drama"
-  },
-  "x:2132728018254930356": {
-   "keep": false,
-   "why": "personal frustration"
-  },
-  "x:2132784705787580576": {
-   "keep": false,
-   "why": "bare reaction"
-  },
-  "x:2132800437833060510": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132861029709148294": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132862709830148488": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132863679729144211": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2132868235129389102": {
-   "keep": false,
-   "why": "vague prediction"
-  },
-  "x:2132876752490021178": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132890100291776802": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132893665949581673": {
-   "keep": false,
-   "why": "vague hype"
-  },
-  "x:2132898781733761348": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132901997800239446": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132902639641755648": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132907661876142081": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132914804335772129": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132915468659052919": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132918766044635263": {
-   "keep": false,
-   "why": "vague hype"
-  },
-  "x:2132927862365716901": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132927985116467654": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132933588140392879": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132933995763511721": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132934515521962255": {
-   "keep": false,
-   "why": "own product praise"
-  },
-  "x:2132935810953728406": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132939910600684018": {
-   "keep": false,
-   "why": "own company plug"
-  },
-  "x:2132954170550554648": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132962348159676551": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132963443158511930": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132974166089359449": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2132984863087059173": {
-   "keep": true,
-   "why": "useful AI news"
-  },
   "x:2132995845255803075": {
    "keep": true,
    "why": "useful AI news"
@@ -1691,6 +1539,114 @@
   "x:2137717918788133123": {
    "keep": false,
    "why": "own app, App Store complaint"
+  },
+  "x:2137731721760227552": {
+   "keep": true,
+   "why": "Gemini image feature tip"
+  },
+  "x:2137743675757404622": {
+   "keep": false,
+   "why": "one-liner"
+  },
+  "x:2137744405453037792": {
+   "keep": false,
+   "why": "complaint about Apple"
+  },
+  "x:2137750474485084550": {
+   "keep": false,
+   "why": "banter"
+  },
+  "x:2137755184747147649": {
+   "keep": false,
+   "why": "about own video"
+  },
+  "x:2137765912698913058": {
+   "keep": false,
+   "why": "own product chatter"
+  },
+  "x:2137766204886409402": {
+   "keep": false,
+   "why": "short reaction without its context"
+  },
+  "x:2137766504477376943": {
+   "keep": false,
+   "why": "rant missing its context"
+  },
+  "x:2137775517474672973": {
+   "keep": false,
+   "why": "nostalgia, no information"
+  },
+  "x:2137787760983539841": {
+   "keep": false,
+   "why": "promoting own prompts"
+  },
+  "x:2137789193791418470": {
+   "keep": false,
+   "why": "TV show"
+  },
+  "x:2137803098911539676": {
+   "keep": false,
+   "why": "promoting own product"
+  },
+  "x:2137805453266731338": {
+   "keep": false,
+   "why": "own product hype"
+  },
+  "x:2137815821040943262": {
+   "keep": false,
+   "why": "own product defense"
+  },
+  "x:2137859744358666586": {
+   "keep": false,
+   "why": "personal dispute"
+  },
+  "x:2137940655716356180": {
+   "keep": true,
+   "why": "open-source research framework"
+  },
+  "x:2137954804114546766": {
+   "keep": true,
+   "why": "Gemini code theft news"
+  },
+  "x:2137968656034492450": {
+   "keep": false,
+   "why": "vague one-liner"
+  },
+  "x:2137972802401484971": {
+   "keep": true,
+   "why": "home robot starts shipping"
+  },
+  "x:2137980066672112019": {
+   "keep": false,
+   "why": "question to audience"
+  },
+  "x:2137989116163707147": {
+   "keep": true,
+   "why": "sound demos made with Codex"
+  },
+  "x:2138010879958667676": {
+   "keep": false,
+   "why": "cryptic one-liner"
+  },
+  "x:2138011742378791414": {
+   "keep": false,
+   "why": "one-liner"
+  },
+  "x:2138014122327544253": {
+   "keep": false,
+   "why": "promoting own video"
+  },
+  "x:2138016006954193180": {
+   "keep": false,
+   "why": "own app store dispute"
+  },
+  "x:2138018136653971695": {
+   "keep": false,
+   "why": "vague brag"
+  },
+  "x:2138027380623241645": {
+   "keep": false,
+   "why": "own product, nostalgia"
   }
  }
 }

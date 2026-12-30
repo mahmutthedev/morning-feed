@@ -47,3 +47,11 @@ comes up twice, it is worth adding as a source.
 - 30 Dec 2026: The next reset of ChatGPT and Codex limits, promised for 29 Dec (28 Dec). Would have come from @thsottiaux (followed, but this was a reply), doineedpro.com or notebookcheck.net.
 - 30 Dec 2026: The anonymous AI proof for part of the Langlands program (29 Dec). Would have come from The Decoder (followed) with a later update.
 - 30 Dec 2026: Satya Nadella's essay on whether AI leaves people better off (27 Dec). Would have come from snscratchpad.com, added the same day.
+- 31 Dec 2026: SpaceX trained Grok on Claude's answers, says the New York Times (30 Dec). Would have come from The Decoder (followed) with a later update.
+- 31 Dec 2026: Opus 5.6 prompts are kept for 30 days, also for zero-storage customers (30 Dec). Would have come from The Decoder (followed) with a later update.
+- 31 Dec 2026: Alexandr Wang's apology for the leaked remarks (30 Dec). Would have come from The Decoder (followed) with a later update.
+- 31 Dec 2026: AI artists on Spotify lose listeners (30 Dec). Would have come from soullessmusic.com or Hacker News (followed) with a later update.
+- 31 Dec 2026: Breakwater, a shooter built by three AI models (30 Dec). Would have come from news.sulat.com (two of its tags are followed).
+- 31 Dec 2026: Seven defences against AI agent swarms for small businesses (30 Dec). Would have come from news.sulat.com (two of its tags are followed).
+- 31 Dec 2026: swarm-review, a skill where Claude and Codex check each other (30 Dec). Would have come from news.sulat.com or github.com/okwasniewski.
+- 31 Dec 2026: Qwen-Image-3.5 (30 Dec). Would have come from The Decoder (followed) with a later update, or qwen.ai.

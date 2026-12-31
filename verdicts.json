@@ -1,145 +1,5 @@
 {
  "posts": {
-  "x:2132995845255803075": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133038703924936837": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133075351421251586": {
-   "keep": false,
-   "why": "personal drama"
-  },
-  "x:2133077709786091575": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133151238674137335": {
-   "keep": false,
-   "why": "vague hype"
-  },
-  "x:2133162796523061594": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133219165183918547": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133231054593167371": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133231268032651678": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133233215653429608": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133236647865237696": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2133238511910396355": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133243450736730354": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133248076739661946": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133248476440117552": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133249367868092649": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133255977659146369": {
-   "keep": false,
-   "why": "emoji only"
-  },
-  "x:2133262522027581651": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133262831139320211": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133264523070996821": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133268232807358505": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133283083797635391": {
-   "keep": false,
-   "why": "plug for own outlet"
-  },
-  "x:2133285745096085539": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133291643482599751": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133292186582315093": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133298338791645281": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133299265791316265": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133306860241571960": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133323393197887676": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133327061813186900": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133328254111265260": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133329653511401622": {
-   "keep": false,
-   "why": "empty reaction"
-  },
-  "x:2133337614367515109": {
-   "keep": false,
-   "why": "vague musing on old quote"
-  },
-  "x:2133338112294302061": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2133341628807127414": {
-   "keep": false,
-   "why": "own product, stream delay"
-  },
   "x:2133366951640784949": {
    "keep": true,
    "why": "useful AI news"
@@ -1647,6 +1507,110 @@
   "x:2138027380623241645": {
    "keep": false,
    "why": "own product, nostalgia"
+  },
+  "x:2138064766333804799": {
+   "keep": false,
+   "why": "cryptic question"
+  },
+  "x:2138065276310896829": {
+   "keep": false,
+   "why": "teaser without information"
+  },
+  "x:2138068191066890534": {
+   "keep": false,
+   "why": "joke about own product"
+  },
+  "x:2138071439618298313": {
+   "keep": false,
+   "why": "joke about own product"
+  },
+  "x:2138076332819161459": {
+   "keep": false,
+   "why": "promotes own product"
+  },
+  "x:2138080080438153403": {
+   "keep": false,
+   "why": "follower milestone"
+  },
+  "x:2138081478995300518": {
+   "keep": false,
+   "why": "own product numbers"
+  },
+  "x:2138085076101693510": {
+   "keep": false,
+   "why": "own product numbers"
+  },
+  "x:2138086935554113935": {
+   "keep": true,
+   "why": "Codex limits reset"
+  },
+  "x:2138115213119631655": {
+   "keep": false,
+   "why": "bare promotion"
+  },
+  "x:2138133318482985326": {
+   "keep": false,
+   "why": "cryptic remark"
+  },
+  "x:2138215634458833391": {
+   "keep": false,
+   "why": "own app dispute"
+  },
+  "x:2138342055617372392": {
+   "keep": false,
+   "why": "own app complaint"
+  },
+  "x:2138347824970371367": {
+   "keep": true,
+   "why": "new AI chatbot law"
+  },
+  "x:2138353088704795051": {
+   "keep": false,
+   "why": "own app dispute"
+  },
+  "x:2138359792116875559": {
+   "keep": false,
+   "why": "one-liner"
+  },
+  "x:2138374030289772571": {
+   "keep": false,
+   "why": "teaser without information"
+  },
+  "x:2138376716582346926": {
+   "keep": false,
+   "why": "personal life"
+  },
+  "x:2138382695566807117": {
+   "keep": false,
+   "why": "bare question"
+  },
+  "x:2138385034877006023": {
+   "keep": false,
+   "why": "subscriber promo"
+  },
+  "x:2138386655224758535": {
+   "keep": false,
+   "why": "vague remark"
+  },
+  "x:2138397215387447458": {
+   "keep": true,
+   "why": "concrete tip on agent memory"
+  },
+  "x:2138405132954198207": {
+   "keep": false,
+   "why": "own app ranking"
+  },
+  "x:2138411181249593784": {
+   "keep": false,
+   "why": "own app news"
+  },
+  "x:2138412128239509803": {
+   "keep": false,
+   "why": "stream chatter"
+  },
+  "x:2138418069097906601": {
+   "keep": true,
+   "why": "Anthropic security plan"
   }
  }
 }

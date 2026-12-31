@@ -55,3 +55,7 @@ comes up twice, it is worth adding as a source.
 - 31 Dec 2026: Seven defences against AI agent swarms for small businesses (30 Dec). Would have come from news.sulat.com (two of its tags are followed).
 - 31 Dec 2026: swarm-review, a skill where Claude and Codex check each other (30 Dec). Would have come from news.sulat.com or github.com/okwasniewski.
 - 31 Dec 2026: Qwen-Image-3.5 (30 Dec). Would have come from The Decoder (followed) with a later update, or qwen.ai.
+- 31 Dec 2026: Simon Willison making a 3D print by voice with Skydive (30 Dec). Would have come from simonwillison.net (followed) with a later update.
+- 31 Dec 2026: The Skydive Index of 172 open computer agents (30 Dec). Would have come from news.sulat.com (two of its tags are followed).
+- 31 Dec 2026: Multica Projects, one lead agent for Claude and Codex (30 Dec). Would have come from news.sulat.com or github.com/multica-ai.
+- 31 Dec 2026: A check of the Opus 5.6 sabotage claim that found no proof (30 Dec). Would have come from groundtruth.day.

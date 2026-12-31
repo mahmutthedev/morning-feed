@@ -5,6 +5,7 @@
  "AUTOMATIC1111/stable-diffusion-webui": "The classic web page for making Stable Diffusion images on your own computer.",
  "Abomination81/magic-scraper": "A web scraper that runs on your computer and turns sites, APIs and documents into tables. AI assistants can use it too.",
  "AgentlyLabs/OpenFactory": "Connects the AI coding tools you already pay for, such as Claude Code, Codex and Grok, in one terminal window. One AI builds, another reviews its work, and you make the decisions.",
+ "Albert-Weasker/niubigeo": "Checks whether AI assistants such as ChatGPT, Perplexity, Gemini and DeepSeek recommend your brand or your competitors, and shows which web pages they cite. Also helps find potential business customers to contact.",
  "AlbionDevTeam/albion-security-disclosure": "A page of rules, not a tool. It presents itself as the bug bounty terms of the online game Albion Online: how researchers may look for security holes in the game, and how to report when AI helped.",
  "AliSharjeell/BUADive": "An AI agent that operates a Windows computer for you and is built for speed. You can keep talking while it works and change your mind in the middle of a task.",
  "Alishahryar1/free-claude-code": "Runs Claude Code, Codex and other agents on free models from other providers instead of a paid plan.",

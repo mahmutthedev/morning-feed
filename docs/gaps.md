@@ -59,3 +59,11 @@ comes up twice, it is worth adding as a source.
 - 31 Dec 2026: The Skydive Index of 172 open computer agents (30 Dec). Would have come from news.sulat.com (two of its tags are followed).
 - 31 Dec 2026: Multica Projects, one lead agent for Claude and Codex (30 Dec). Would have come from news.sulat.com or github.com/multica-ai.
 - 31 Dec 2026: A check of the Opus 5.6 sabotage claim that found no proof (30 Dec). Would have come from groundtruth.day.
+- 1 Jan 2027: Bleed, a free design tool shared with an AI agent (29 Dec). Would have come from news.sulat.com/tag/open-source, added the same day.
+- 1 Jan 2027: 13 AI laws that start on January 1 (29 Dec). Would have come from moring.ai or capitolnewsillinois.com.
+- 1 Jan 2027: Google's OSV-Scanner tested on AI-built apps (31 Dec). Would have come from news.sulat.com (three of its tags are followed now).
+- 1 Jan 2027: The winners of the Botopia bot contest (31 Dec). Would have come from news.sulat.com (three of its tags are followed now).
+- 1 Jan 2027: China's one-person companies with the real numbers (31 Dec). Would have come from news.sulat.com or fortune.com.
+- 1 Jan 2027: Ember, Kevin Rose's free Slack alternative (31 Dec). Would have come from news.sulat.com (three of its tags are followed now).
+- 1 Jan 2027: Which free models run on a 16 GB M6 Mac (31 Dec). Would have come from news.sulat.com (three of its tags are followed now).
+- 1 Jan 2027: What Tao Lin of Anthropic really said about jobs (31 Dec). Would have come from news.sulat.com or a YouTube search for Palisade Research.

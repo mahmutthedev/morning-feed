@@ -1,157 +1,5 @@
 {
  "posts": {
-  "x:2133366951640784949": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133369140102787446": {
-   "keep": false,
-   "why": "bare reaction"
-  },
-  "x:2133373447527145639": {
-   "keep": false,
-   "why": "stream notice"
-  },
-  "x:2133376455434502605": {
-   "keep": false,
-   "why": "stream notice"
-  },
-  "x:2133388226903843134": {
-   "keep": false,
-   "why": "nostalgia one-liner"
-  },
-  "x:2133417777608478787": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2133432208446939416": {
-   "keep": false,
-   "why": "vague one-liner"
-  },
-  "x:2133456611503178003": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133461491462611238": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133461672941719847": {
-   "keep": false,
-   "why": "duplicate of ranking post"
-  },
-  "x:2133462839738478931": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2133463273525895371": {
-   "keep": false,
-   "why": "anecdote"
-  },
-  "x:2133474286144979092": {
-   "keep": false,
-   "why": "personal confession"
-  },
-  "x:2133499339893030986": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2133507159484981493": {
-   "keep": false,
-   "why": "personal chatter"
-  },
-  "x:2133525195465851171": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133558165719630118": {
-   "keep": false,
-   "why": "own product brag"
-  },
-  "x:2133584867233268201": {
-   "keep": false,
-   "why": "raw torrent links"
-  },
-  "x:2133586801088421954": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133608262620561906": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133613460378243115": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133617096839843865": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133618005741645871": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133623342573949182": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133624240683589660": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133626130967965841": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133629913743663493": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133630813740892185": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133640163351777650": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133656852638634030": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133662809669984277": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133668566084002058": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133672576673026071": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133682868543250558": {
-   "keep": false,
-   "why": "personal chatter"
-  },
-  "x:2133684565621571788": {
-   "keep": false,
-   "why": "engagement question"
-  },
-  "x:2133690825628688765": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133690911708295283": {
-   "keep": false,
-   "why": "own product praise"
-  },
-  "x:2133696295219188009": {
-   "keep": false,
-   "why": "plug for own channel"
-  },
   "x:2133775235426168928": {
    "keep": false,
    "why": "joke"
@@ -1611,6 +1459,74 @@
   "x:2138418069097906601": {
    "keep": true,
    "why": "Anthropic security plan"
+  },
+  "x:2138455453386588392": {
+   "keep": false,
+   "why": "own product tip"
+  },
+  "x:2138459664379773134": {
+   "keep": false,
+   "why": "one-liner without information"
+  },
+  "x:2138488687654748540": {
+   "keep": true,
+   "why": "another Codex limit reset announced"
+  },
+  "x:2138524744328847676": {
+   "keep": false,
+   "why": "joke about own product"
+  },
+  "x:2138525652915773569": {
+   "keep": true,
+   "why": "compares plan usage limits"
+  },
+  "x:2138580643252744533": {
+   "keep": false,
+   "why": "one-liner without information"
+  },
+  "x:2138674043381583896": {
+   "keep": false,
+   "why": "question to the audience"
+  },
+  "x:2138675084906971213": {
+   "keep": true,
+   "why": "humanoid robot in hospital"
+  },
+  "x:2138682344882196642": {
+   "keep": false,
+   "why": "question to the audience"
+  },
+  "x:2138705110570336332": {
+   "keep": true,
+   "why": "Codex privacy bug explained"
+  },
+  "x:2138717468646638060": {
+   "keep": false,
+   "why": "bare reaction"
+  },
+  "x:2138725494103396783": {
+   "keep": true,
+   "why": "new open model"
+  },
+  "x:2138742976927142298": {
+   "keep": false,
+   "why": "own project promotion"
+  },
+  "x:2138743508257087911": {
+   "keep": true,
+   "why": "Grok 5 launch"
+  },
+  "x:2138744709703180727": {
+   "keep": false,
+   "why": "vague, model not named"
+  },
+  "x:2138758299894108562": {
+   "keep": false,
+   "why": "own product chatter"
+  },
+  "x:2138759663550452084": {
+   "keep": true,
+   "why": "time of next Codex reset"
   }
  }
 }

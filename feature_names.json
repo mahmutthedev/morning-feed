@@ -819,6 +819,81 @@
   "line": "Company setting that lets Claude answer with a chart, a quiz or another card.",
   "name": "Charts and quizzes in answers"
  },
+ "claude-desktop:20.12914.0#055b8765": {
+  "inside": true,
+  "line": "Company usage data now shows which project the work belongs to.",
+  "name": "See what each project costs"
+ },
+ "claude-desktop:20.12914.0#2f60b0a2": {
+  "art": "clock:Tomorrow 9:00~Check back on this",
+  "line": "Ask for a reminder or a later check in a task on your computer, and Claude picks it up in that same task.",
+  "name": "Ask Claude to remind you"
+ },
+ "claude-desktop:20.12914.0#684515ce": {
+  "inside": true,
+  "line": "Admins can make Claude ask before every use of a company connector's tool, even in Auto mode.",
+  "name": "Always ask before using a connector"
+ },
+ "claude-desktop:20.12914.0#6addbfe0": {
+  "inside": true,
+  "line": "Company setting that lets people type @ to point Claude at a Google Drive or Box file.",
+  "name": "Mention Drive and Box files with @"
+ },
+ "claude-desktop:20.12914.0#875ddeba": {
+  "inside": true,
+  "line": "Admins can set which folder new Code sessions open in on a remote computer.",
+  "name": "Starting folder on remote machines"
+ },
+ "claude-desktop:20.12914.0#99d5c6c7": {
+  "art": "switch:Sync automatically~Update by hand",
+  "line": "Marketplaces you add in the Claude tab now refresh plugins you haven't changed about once a day.",
+  "name": "Plugins that update themselves"
+ },
+ "claude-desktop:20.12914.0#ababd73d": {
+  "art": "hand:Claude tab~Code tab",
+  "line": "Plugins from marketplaces you add in the Claude tab now also run in Code on the same computer, with a few exceptions.",
+  "name": "Your plugins now work in Code too"
+ },
+ "claude-desktop:20.12914.0#b8500d47": {
+  "inside": true,
+  "line": "Company setting that lets people import another browser's cookies, so Claude can use sites signed in as them.",
+  "name": "Bring your logins to Claude's browser"
+ },
+ "claude-desktop:20.12914.0#c330f49d": {
+  "inside": true,
+  "line": "Tools a company runs on your computer can now show a form when they need an answer.",
+  "name": "Company tools can ask you questions"
+ },
+ "claude-desktop:20.12914.0#cb84b75f": {
+  "inside": true,
+  "line": "Claude now checks what it wants to remember, and doesn't save what fails the check.",
+  "name": "Safety check on Claude's memory"
+ },
+ "claude-desktop:20.12914.0#dd973e52": {
+  "inside": true,
+  "line": "Admins now see model names in setup when they use Claude through Amazon outside the US.",
+  "name": "Claude models listed by name"
+ },
+ "claude-desktop:20.12914.0#f0070764": {
+  "inside": true,
+  "line": "Code sessions on remote Linux and Mac machines now work with AWS and Google company sign-ins.",
+  "name": "Remote Code with company sign-ins"
+ },
+ "claude-desktop:20.12914.0#f08143dd": {
+  "art": "menu:+~Connector files~Ready-made prompts",
+  "line": "Pick files and ready-made prompts from your company's connectors in the message box, if the connector offers them.",
+  "name": "Connector files in the + menu"
+ },
+ "claude-desktop:20.12914.0#fca9f29a": {
+  "inside": true,
+  "line": "A company's own monitoring can now get a signal when a person reaches their usage limit.",
+  "name": "Alert when someone hits their limit"
+ },
+ "claude-desktop:20.12914.0#fcd0a655": {
+  "art": "hand:GitHub~Your project",
+  "line": "Add files from a GitHub repository to a project on your computer, where your company provides the GitHub connector.",
+  "name": "Add GitHub files to a project"
+ },
  "claude-desktop:20.3155.1#00fc30eb": {
   "inside": true,
   "line": "Tells admins to update their own Google app so sign-ins keep working.",

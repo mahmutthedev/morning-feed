@@ -31,6 +31,10 @@
   "n": 0,
   "note": ""
  },
+ "claude-desktop:20.12914.0": {
+  "n": 15,
+  "note": "Ask Claude in a task on your computer to remind you or check back later, and it goes on in the same task. Plugins you add in the Claude tab now work in Code too and can update themselves. The lines with setting names are for company admins."
+ },
  "claude-desktop:20.3155.1": {
   "n": 11,
   "note": "Chats outside projects now have memory, slide decks can hold YouTube, Vimeo and Loom videos, and slides and designs can be made in local Code sessions. The lines with setting names are for company admins."

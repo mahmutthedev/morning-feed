@@ -55,6 +55,7 @@
  "Marker-Inc-Korea/AutoRAG": "A search tool for your own computer that covers documents, emails, chats and recordings. It learns from how you search to get better at finding your files, and can plug into Claude Code, Codex and other AI agents.",
  "MiniMax-AI/minimax-code": "A coding agent from the Chinese AI company MiniMax that you run in the terminal, similar to Claude Code. It works with MiniMax's models or your own OpenAI, Anthropic or Gemini key, and a preview feature lets it manage several jobs at once.",
  "Motionsites-AI/cinematic-scroll": "A skill for Claude Code, Codex or Cursor that builds websites which play like a film as you scroll, such as a burger floating apart. Comes with ten designs from MotionSites and the full prompt behind each.",
+ "NVIDIA/SkillEvaluator": "NVIDIA's tool for testing agent skills, the instruction folders that teach AI agents a task. It checks their quality and security, whether agents like Claude Code or Codex will load them, and whether they actually improve results.",
  "NVIDIA/garak": "NVIDIA's security scanner for AI models. It runs over 190 kinds of attack to see if a model leaks data, makes things up or can be tricked.",
  "NVIDIA/warp": "NVIDIA's toolkit for writing physics simulations in Python that run fast on graphics cards. Developers use it for robotics, 3D shapes and moving particles, and can plug the simulations into the training of AI models.",
  "NVlabs/nanolize": "From NVIDIA's research labs: agents write code that builds 3D scenes in Blender, moves the camera, syncs the sound and renders a film.",

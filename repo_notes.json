@@ -187,6 +187,7 @@
  "hejingzhouai/geminidock": "Lets coding agents such as Claude Code, Codex or Cursor hand tasks to the Gemini app on your Mac, which works on them in the background without taking over your screen. Needs an Apple Silicon Mac.",
  "heydamir/unslop": "A skill that finds the AI look in an app, such as purple gradients, glows and emoji labels, and redesigns it screen by screen.",
  "heygen-com/hyperframes": "HeyGen's open-source video editor for people and agents. Describe a video, bring footage or remake one you like, and get a project you can still edit.",
+ "hindsightai/flywheel": "A system for giving a team of AI agents a business goal to own, such as booking ten sales meetings a week. The team runs experiments, reviews the results and remembers what worked when deciding what to do next. Built on the Hindsight memory tool.",
  "hindsightai/hindsight": "Memory for AI agents that lets them learn over time, not only recall old conversations.",
  "hmason/pretraining-handbook": "A handbook on building your own AI language model from scratch, on anything from one gaming graphics card to rented servers. Claude wrote it and a second AI model reviewed it; it comes with runnable examples and skills for AI agents.",
  "hridaya423/kelvin": "A free desktop app for designing circuit boards, the green boards inside electronics. It opens and saves projects from KiCad, a popular free design tool, and lets AI agents work on the design too. Still in beta.",

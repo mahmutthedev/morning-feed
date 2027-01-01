@@ -1,6 +1,7 @@
 {
  "0x0funky/agent-sprite-forge": "Skills that make a coding agent draw 2D game art: characters with their moves, maps, and small games you can play in the browser.",
  "0x4m4/hexstrike-ai": "Lets an AI assistant such as Claude or GPT run more than 150 security tools by itself to look for weaknesses in websites, networks and apps. Meant for security testers and people hunting bug bounties.",
+ "7shdcd77cb-ship-it/awesome-free-ai-apis": "A big directory of AI services with free access, covering chat models, photo and video generation, web data and developer tools. Each entry is scored for whether it really works, and most need no credit card.",
  "ACE-Music/ACE-Music-V1-Flash": "Makes whole songs from text on your own computer, faster than they play.",
  "AUTOMATIC1111/stable-diffusion-webui": "The classic web page for making Stable Diffusion images on your own computer.",
  "Abomination81/magic-scraper": "A web scraper that runs on your computer and turns sites, APIs and documents into tables. AI assistants can use it too.",
@@ -292,6 +293,7 @@
  "superdesk-one/superdesk": "A website for watching crypto and stocks traded as crypto tokens, with live charts and alerts for unusual moves, big buyers and risks. It also works in Telegram, and AI agents can plug into its data.",
  "superplanehq/superplane": "A tool for teams that turns coding agents into a repeatable production line: agents plan, build and test each change, and people decide what ships. It connects the agents to the code storage, testing and review tools a team already uses.",
  "t8y2/dbx": "A small app for opening, searching and editing databases of more than 100 kinds from one place. An AI assistant is built in, and AI agents can connect to it to work with your data.",
+ "t8y2/motty": "A desktop app for controlling other computers and servers remotely. Command line, file transfers, remote screens and an AI assistant that can see your session share one window. It can also run in a browser.",
  "tangency-labs/solidcraft": "A free 3D design program for engineering parts and assemblies, similar to Fusion 360. Use it to design things for 3D printing or manufacturing, on a computer or in the browser. AI agents can also operate it.",
  "tashfeenahmed/freellmapi": "Combines the free tiers of 87 AI providers behind one address and moves to the next one when a limit is reached.",
  "tensorflow/tensorflow": "Google's classic toolkit for building and training machine learning models.",

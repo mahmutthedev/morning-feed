@@ -80,6 +80,7 @@
  "Taichu-AI/ZDTaichu5.1-4B": "A small Chinese AI model for robots that understands what it sees and plans long tasks.",
  "Taku-OS/taku-os": "A phone operating system based on Android with an AI agent built in. The agent can work across supported apps, use the camera and sensors, change settings and create new apps on request. It runs on the Pixel 9 or in an emulator.",
  "TauricResearch/TradingAgents": "A research project where a team of AI agents studies the markets together and debates trading decisions.",
+ "Tencent/WeKnora": "A knowledge base from Tencent for a team's documents. Put in PDFs, Word files or Notion pages, then ask questions about them, hand multi-step tasks to an AI agent, or let it keep a wiki up to date.",
  "TestingSpecialist999/Global-AI-API-Gateway-Rankings": "A Chinese-language ranking of 84 resellers that sell access to GPT and Claude models, mostly for people in China who can't easily pay the companies directly. It compares their prices, user ratings and whether the models are judged to be genuine.",
  "Thysrael/Horizon": "Your own AI news briefing. It collects from feeds, forums and social sites, removes duplicates and sends you the best of it every day in English or Chinese.",
  "TiElixir/blender-anything": "A skill for coding agents such as Claude Code that turns a phone video of a real place into a 3D scene in Blender, at real size and with matching light. It tells you what it measured and what it guessed.",

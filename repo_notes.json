@@ -187,6 +187,7 @@
  "heydamir/unslop": "A skill that finds the AI look in an app, such as purple gradients, glows and emoji labels, and redesigns it screen by screen.",
  "heygen-com/hyperframes": "HeyGen's open-source video editor for people and agents. Describe a video, bring footage or remake one you like, and get a project you can still edit.",
  "hindsightai/hindsight": "Memory for AI agents that lets them learn over time, not only recall old conversations.",
+ "hmason/pretraining-handbook": "A handbook on building your own AI language model from scratch, on anything from one gaming graphics card to rented servers. Claude wrote it and a second AI model reviewed it; it comes with runnable examples and skills for AI agents.",
  "hridaya423/kelvin": "A free desktop app for designing circuit boards, the green boards inside electronics. It opens and saves projects from KiCad, a popular free design tool, and lets AI agents work on the design too. Still in beta.",
  "huggingface/funes": "A shared memory for AI coding agents, from Hugging Face. It makes your past sessions searchable, so Claude, Codex and others can look up earlier decisions and why you made them. You can also share that memory with teammates.",
  "huggingface/speech-to-speech": "From Hugging Face: a voice assistant you can talk to that runs entirely on your own computer, with no cloud service or API key. Its parts can be swapped, and apps built for OpenAI's live voice service can use it instead.",

@@ -1,0 +1,1792 @@
+{
+ "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/": {
+  "description": "Codex Cloud lets you try out an iPhone or iPad app idea in ChatGPT without setting up Xcode. Here’s when you’ll still need a Mac.",
+  "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/codex-cloud-iphone-app-previews.jpg?quality=82&strip=all&resize=1200,628",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://9to5mac.com/2026/12/31/grok-5-beta-access/": {
+  "description": "SpaceX has launched the Grok 5 beta. Here’s how to request access and how iPhone users can save nearly $60 a month on Ultra.",
+  "image": "https://9to5mac.com/wp-content/uploads/sites/6/2026/12/grok-5.png?resize=1200,628",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://artificialanalysis.ai/articles/grok-5": {
+  "description": "Grok 5 moves up 25 points on the Intelligence Index from Grok 4.7, with strong performance on agentic knowledge work, coding, and scientific reasoning",
+  "image": "https://cdn.sanity.io/images/6vfeftx9/articles/be0de024d4d39ddbae0b07b1afd0ac58fe266c0f-1254x1254.png?w=1200&auto=format",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/": {
+  "description": "Melvin Johnson shares how his team rebuilt Gemini post-training, builds safe agents, and tests daily with 100,000 Google engineers.",
+  "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/Thought_Leadership_Roundtable_Option_02_-_Upd.width-1300.jpg",
+  "read": "2026-12-23T03:43:06Z"
+ },
+ "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/": {
+  "description": "A month-by-month timeline of 60 of our top Google AI launches in 2026, including Gemini 4, Gemini Omni, Pixel 11, and more.",
+  "image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/00-hero-2026-static-no-months.width-1300.png",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://borischerny.com/ai/2026/12/21/software-singularity.html": {
+  "description": "In 1948, the era of software began. Starting with machine code, we began to program by loading virtual instructions into a computer’s memory rather than using physical punch cards and switches as we had done in the decades prior. We then built the first high level languages. These increased in sophistication over the coming decades: from COBOL, to Prolog, to Python and Haskell and Java and every l",
+  "image": null,
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1": {
+  "description": "Shared via Claude, an AI assistant from Anthropic",
+  "image": "https://claude.ai/images/claude_ogimage.png",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://claude.com/changelog/#2026-12-18": {
+  "description": "New features and improvements across Claude.",
+  "image": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://claude.com/changelog/#2026-12-21": {
+  "description": "New features and improvements across Claude.",
+  "image": "https://assets.claude.com/f66071070c4701ea2c37fc01b3c0f83623cf29d3.jpg?w=2400&h=1260&fit=crop",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://claude.com/changelog/projects-can-message-each-other": {
+  "description": "You can now let one project message your other projects, in beta on Pro, Max, and Ultra plans.",
+  "image": "https://assets.claude.com/86fb673695c23945967b834400b74648269f5996.png?rect=0%2C72%2C3840%2C2016&w=2400&h=1260&fit=crop",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://claude.com/resources/articles/claude-3d-builds": {
+  "description": "Go from idea to 3D model with Claude 3D Builds, now in beta.",
+  "image": "https://claude.com/resources/articles/claude-3d-builds/opengraph-image/og",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://claude.com/resources/articles/make-widgets": {
+  "description": "You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Available in beta on Pro, Max, and Ultra plans.",
+  "image": "https://claude.com/resources/articles/make-widgets/opengraph-image/og",
+  "read": "2026-12-24T21:46:49Z"
+ },
+ "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/": {
+  "description": "How to hand Opus 5.6 bigger jobs, work from drawings and screenshots, and keep long runs in check.",
+  "image": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/og.png",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://claude.dev/blog/rethinking-claude-code-best-practices/": {
+  "description": "Our best practices moved from the prompt to your setup. Here’s how to set up long-running sessions that are more secure, stay on task, and end up with code that passes your checks.",
+  "image": "https://claude.dev/blog/rethinking-claude-code-best-practices/og.png",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://creatoreconomy.so/p/claude-duet-10-favorite-use-cases-karan-ahuja": {
+  "description": "Watch now (38 mins) | A live demo of the actual Duet channels that Karan uses at Anthropic and in his personal life, plus how the team built Duet using Duet and what’s next",
+  "image": "https://substackcdn.com/image/fetch/$s_!ZRHg!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F8883d04e-c1cd-46c1-8b0c-c2057116e5fa_1280x720.png",
+  "read": "2026-12-25T23:48:21Z"
+ },
+ "https://creatoreconomy.so/p/how-much-should-you-trust-your-ai-agent-josh-elman": {
+  "description": "Watch now (45 mins) | An a16z partner on which personal agents he uses, why VCs are pouring billions into this space, and why trust will be what separates the winners",
+  "image": "https://substackcdn.com/image/fetch/$s_!X4I9!,w_1200,h_600,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F67fbaaa4-50f2-43c2-83f5-f3918b6b3bf7_1280x720.jpeg",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://creatoreconomy.so/p/learn-95-of-claude-code-in-30-minutes": {
+  "description": "35 tips on how to get the most out of Claude Code featuring a complete end-to-end build of a kids habit tracking app",
+  "image": "https://substackcdn.com/image/fetch/$s_!74Q0!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2652fe77-57ca-4a5e-b403-6a3d094e249c_2400x1256.png",
+  "read": "2026-12-25T23:48:21Z"
+ },
+ "https://creatoreconomy.so/p/use-my-free-wrapped-skill-to-review-your-year-and-plan": {
+  "description": "Get 10+ unique insights from your AI chats in ChatGPT, Claude, and Antigravity. Plus, a look back at my year and what’s next after going independent.",
+  "image": "https://substackcdn.com/image/fetch/$s_!KgbH!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F2a7f4615-c204-4131-9e15-1422a2de4777_1920x1080.png",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/": {
+  "description": "Exposed attacker servers uncovered by SOCRadar reveal five campaigns where autonomous AI agents running ARTEX probed 51 U.S. government organizations, breached defense suppliers, and exploited the NemesIIS flaw.",
+  "image": "https://cyberscoop.com/wp-content/uploads/sites/3/2026/12/GettyImages-2296886678-1.jpg",
+  "read": "2026-12-24T23:47:35Z"
+ },
+ "https://de-claude.net/": {
+  "description": "Why are people leaving Claude? Read the latest news on research limits, bans and appeals. Compare alternatives and learn how to export your data and cancel.",
+  "image": "https://de-claude.net/art/cover.jpg",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/": {
+  "description": "Google DeepMind shares an early assessment of its built-in security oversight agent—combining AI reasoning, code-based rules, and Google security tools.",
+  "image": "https://lh3.googleusercontent.com/ZhM8IQLqznSEvNgPz5cIS2Y8XdnM8v8VvXVpNyuyVQPm0uEnw4t1nJL6CN2Z2lkL4lRbnvCu7PaHQ789CKLIU87IINwXApI9c25vTQCgracm9nPIrw=w1200-h630-n-nu-rw",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/": {
+  "description": "Preventing the use of Gemini for breaking widely used cryptographic schemes",
+  "image": "https://lh3.googleusercontent.com/_nRi1Tr2FTHrOZxsCUoUH1NBvNd4-6ph8apqgWi0tMMhOOdam5LFB5M3mCwf_mcaZg_iLcKGE79BsKkPjDstGhu0rYjLgY9AWw3sTykZ1sRMLczYPFA=w1200-h630-n-nu-rw",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better": {
+  "description": "Create immersive soundscapes with ChatGPT and Codex.",
+  "image": "https://developers.openai.com/images/blog/introducing-sound/cover.webp",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://devin.ai/blog/neon-vs-opus": {
+  "description": "Gemini 4 Neon and Opus 5.5 score similarly on coding benchmarks, yet many users report having a better experience with Neon. We routed live Devin sessions to both models to measure why.",
+  "image": "https://devin.ai/images/blog/neon-vs-opus/cover.jpg",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://emeraldbook.org/news/dec-2526-2/": {
+  "description": "◆ Emerald Pages ◆ AI & Accountability Not One Case: How Every Single “Rogue AI” Incident Was Prompted to Go Rogue Emerald Book Publication December 25, 2026 8 min read There has never been a single documented case of an AI system acting against its instructions. Every headline-making incident traces back to a human-written prompt,",
+  "image": "https://emeraldbook.org/wp-content/uploads/2026/12/amodei-altman.jpg",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://epoch.ai/data-insights/laptop-open-models-eci-gap": {
+  "description": "Open-weight models under 40 billion parameters match frontier capability an average of 11.2 months later on the Epoch Capabilities Index.",
+  "image": "https://epoch.ai/assets/images/data-insights/laptop-open-models-eci-gap/t-laptop-open-models-eci-gap.png",
+  "read": "2026-12-26T23:50:07Z"
+ },
+ "https://epoch.ai/data-insights/nvidia-euv-capacity-share": {
+  "description": "Nvidia's AI chips used an estimated 6–9% of the world's extreme ultraviolet (EUV) lithography capacity in 2026, up from about 1% in 2023.",
+  "image": "https://epoch.ai/assets/images/data-insights/nvidia-euv-capacity-share/t-nvidia-euv-capacity-share.png",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://flaviocopes.com/1password-claude-code/": {
+  "description": "Connect Claude Code to 1Password Environments over MCP so it can inspect variable names and manage mounts while real secret values stay in 1Password.",
+  "image": "https://images.flaviocopes.com/1password-claude-code/og.jpg?v=36dd21b2",
+  "read": "2026-12-26T21:50:01Z"
+ },
+ "https://flaviocopes.com/ai-job-scores/": {
+  "description": "A viral chart puts web developers at 0.35, cashiers at 0.30, and software developers at 0.28. Rebuilding the scores from Microsoft's CSVs shows why, and what the numbers leave out.",
+  "image": "https://images.flaviocopes.com/ai-job-scores/og.jpg?v=47f77f4e",
+  "read": "2026-12-26T21:50:01Z"
+ },
+ "https://flaviocopes.com/amp-orbs-tutorial/": {
+  "description": "A high-level guide to Amp and cloud Orbs: how threads, handoff, subagents, Portals, skills, costs, privacy, and mobile workflows fit together without code.",
+  "image": "https://images.flaviocopes.com/amp-orbs-tutorial/og.jpg?v=9591029b",
+  "read": "2026-12-26T21:50:01Z"
+ },
+ "https://flaviocopes.com/antigravity-apps/": {
+  "description": "How Antigravity Apps deploys full-stack web apps to Google Cloud Run from Remote Agents, what the 10-app Starter Tier includes, and the account and domain catches to know first.",
+  "image": "https://images.flaviocopes.com/antigravity-apps/og.jpg?v=674ce6f4",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://flaviocopes.com/boris-cherny-claude-code-2026/": {
+  "description": "Boris Cherny shared how his Claude Code workflow changed in 2026, from terminal tabs to cloud Projects, routines, and auto mode. Here is a breakdown of all 12 habits and where I agree or disagree.",
+  "image": "https://images.flaviocopes.com/boris-cherny-claude-code-2026/og.jpg?v=c7a4290d",
+  "read": "2026-12-26T21:50:01Z"
+ },
+ "https://flaviocopes.com/chatgpt-subscription-personal-tools/": {
+  "description": "Four official ways to run personal scripts and tools on ChatGPT Plus or Pro using API credits, Sign in with ChatGPT, Codex CLI or SDK, and Sites or MCP.",
+  "image": "https://images.flaviocopes.com/chatgpt-subscription-personal-tools/og.jpg?v=3792533b",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://flaviocopes.com/claude-20-plan-value/": {
+  "description": "Priors data shows Claude's $20 plan delivers $59 of API usage per dollar, over 2x ChatGPT and Google AI. What that means, and three catches to know.",
+  "image": "https://images.flaviocopes.com/claude-20-plan-value/og.jpg?v=7b8fd784",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://flaviocopes.com/claude-3d-builds/": {
+  "description": "Claude 3D Builds lets you design, simulate, and export 3D-printable objects in chat. Learn how it works, its export catches, and how it compares to SolidCraft.",
+  "image": "https://images.flaviocopes.com/claude-3d-builds/og.jpg?v=8f79c175",
+  "read": "2026-12-26T23:50:07Z"
+ },
+ "https://flaviocopes.com/claude-widgets/": {
+  "description": "Claude can now make Home Screen widgets for iOS and Android. Here are 10 prompts to try, from finding an hour to code to remembering where you parked.",
+  "image": "https://images.flaviocopes.com/claude-widgets/og.jpg?v=fa8ba1cf",
+  "read": "2026-12-26T23:50:07Z"
+ },
+ "https://flaviocopes.com/codex-persistent-mode/": {
+  "description": "How to use persistent mode in the Codex CLI with /persistent, write a bounded prompt for a flaky-test hunt, steer or stop a long turn, and check the result.",
+  "image": "https://images.flaviocopes.com/codex-persistent-mode/og.jpg?v=663438cc",
+  "read": "2026-12-26T21:50:01Z"
+ },
+ "https://flaviocopes.com/coding-agent-prompts/": {
+  "description": "A living list of prompts you can hand to a coding agent to audit your codebase, speed up tests and CI, cut waste, and improve your setup.",
+  "image": "https://images.flaviocopes.com/coding-agent-prompts/og.jpg?v=e6b4f469",
+  "read": "2026-12-26T21:50:01Z"
+ },
+ "https://flaviocopes.com/feature-tests/": {
+  "description": "When coding agents can rewrite your internals in minutes, mock-heavy unit tests get in the way while feature tests and pure-logic tests still earn their keep.",
+  "image": "https://images.flaviocopes.com/feature-tests/og.jpg?v=1c4f2cea",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://flaviocopes.com/first-user/": {
+  "description": "When you build software yourself, you already know where every button lives. An AI agent can act as your first user and show you where people actually get stuck.",
+  "image": "https://images.flaviocopes.com/first-user/og.jpg?v=f5c1dcd3",
+  "read": "2026-12-26T21:50:01Z"
+ },
+ "https://flaviocopes.com/google-ai-studio-build/": {
+  "description": "What 50 million apps in Google AI Studio Build means for browser app builders, how to build, export, and deploy an app with it, and when to switch to Antigravity or Claude Code.",
+  "image": "https://images.flaviocopes.com/google-ai-studio-build/og.jpg?v=ac557e00",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://flaviocopes.com/how-to-write-an-app-brief/": {
+  "description": "Turn an idea into a small app you can demo. Work through a photo gallery, write a brief for a coding agent, and test the result from both sides.",
+  "image": "https://images.flaviocopes.com/how-to-write-an-app-brief/og.jpg?v=64c43d4d",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://flaviocopes.com/idle-agents/": {
+  "description": "Paying for a coding plan makes idle hours feel wasteful. Why closing your laptop with nothing running is often the whole payoff.",
+  "image": "https://images.flaviocopes.com/idle-agents/og.jpg?v=f6146e20",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://flaviocopes.com/issues-only/": {
+  "description": "Some open source maintainers are turning off pull requests and only accepting issues. When AI makes patches free, clear bug reports matter more than drive-by diffs.",
+  "image": "https://images.flaviocopes.com/issues-only/og.jpg?v=f6f7fd1f",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://flaviocopes.com/jensen-huang-nvidia-open-models/": {
+  "description": "Jensen Huang went on No Priors to lay out Nvidia's five open model families, why AI is the model plus its harness and tools, why cybersecurity needs free open models, and how Nvidia plans to rent chips.",
+  "image": "https://images.flaviocopes.com/jensen-huang-nvidia-open-models/og.jpg?v=80976b7e",
+  "read": "2026-12-26T23:50:07Z"
+ },
+ "https://flaviocopes.com/less-ai/": {
+  "description": "I used to give an agent access to my email to screen new senders. These days the model has a much smaller job.",
+  "image": "https://images.flaviocopes.com/less-ai/og.jpg?v=1d181988",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://flaviocopes.com/local-models-by-memory/": {
+  "description": "Pick one local text model for 16, 32, 48, or 64 GB of RAM on Windows, Linux, or macOS, check RAM versus GPU VRAM, and run or archive it with LM Studio, Hugging Face, or Ollama.",
+  "image": "https://images.flaviocopes.com/local-models-by-memory/og.jpg?v=1ae21ab7",
+  "read": "2026-12-26T21:50:01Z"
+ },
+ "https://flaviocopes.com/microsoft-photos-ai-rebuild/": {
+  "description": "Microsoft rebuilt the Windows 11 Photos front end with AI agents. Here is what broke after the hackathon, how they verified 47,000-photo scrolling, and what I would copy.",
+  "image": "https://images.flaviocopes.com/microsoft-photos-ai-rebuild/og.jpg?v=9a5520ca",
+  "read": "2026-12-26T21:50:01Z"
+ },
+ "https://flaviocopes.com/mustafa-suleyman-ai-2027/": {
+  "description": "Mustafa Suleyman published 15 predictions for AI in 2027, covering 100x compute jumps, KYC-gated APIs, cyberattacks, and a tax on tokens. Here is what holds up and what matters for builders.",
+  "image": "https://images.flaviocopes.com/mustafa-suleyman-ai-2027/og.jpg?v=ad74358b",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://flaviocopes.com/openai-sound-generation/": {
+  "description": "OpenAI added native stereo sound generation to ChatGPT and Codex. I tested it in the Codex CLI, checked the 48 kHz WAV output, and looked at its limits.",
+  "image": "https://images.flaviocopes.com/openai-sound-generation/og.jpg?v=cf70b95b",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://flaviocopes.com/optimize-mac-for-agents/": {
+  "description": "I tested viral macOS checklists on a 48 GB M4 Pro running parallel coding agents, separating real wins from folklore and measuring the missed bottlenecks.",
+  "image": "https://images.flaviocopes.com/optimize-mac-for-agents/og.jpg?v=e8d98702",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://flaviocopes.com/raycast-agents/": {
+  "description": "A tour of Raycast’s new Mac app, what you get for free, and how to go from a bug you can see in the browser to a change you can review.",
+  "image": "https://images.flaviocopes.com/raycast-agents/og.jpg?v=e7e5767b",
+  "read": "2026-12-26T21:50:01Z"
+ },
+ "https://flaviocopes.com/research-visuals/": {
+  "description": "I installed Google DeepMind's open-source research-visuals agent skill and tested its three visual paths: 2x HTML/SVG charts, transparent Nano Banana 3 cutaways with HTML labels, and direct maps.",
+  "image": "https://images.flaviocopes.com/research-visuals/og.jpg?v=c0fe6eb4",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://flaviocopes.com/saas-and-ai/": {
+  "description": "A common defense of SaaS is that AI-built apps stay static and break. That's true for high-stakes systems, yet thin tools are getting replaced.",
+  "image": "https://images.flaviocopes.com/saas-and-ai/og.jpg?v=7ef625f5",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://flaviocopes.com/t3-code-two-macs/": {
+  "description": "Should a spare Mac run coding agents as a remote T3 Code worker or pool RAM with your laptop for one local LLM? A practical look at both setups.",
+  "image": "https://images.flaviocopes.com/t3-code-two-macs/og.jpg?v=78a67f42",
+  "read": "2026-12-26T21:50:01Z"
+ },
+ "https://flaviocopes.com/tart/": {
+  "description": "Run Claude Code in a disposable macOS virtual machine on Apple silicon, bring the changes back as a Git patch and start fresh for the next task.",
+  "image": "https://images.flaviocopes.com/tart/og.jpg?v=0b87b5a7",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://flaviocopes.com/voidzero-perf-playbook/": {
+  "description": "VoidZero published 44 prompts to upgrade JavaScript tooling with a coding agent. A look at how the prompts are built, what they guard against, and why dev tips now target agents.",
+  "image": "https://images.flaviocopes.com/voidzero-perf-playbook/og.jpg?v=7f46142c",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://flaviocopes.com/who-picked-the-database/": {
+  "description": "A coding agent can pick a database before you ever type the word. Once the app works, that default becomes hard to replace.",
+  "image": "https://images.flaviocopes.com/who-picked-the-database/og.jpg?v=2cd9e543",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://fortune.com/2026/12/23/anthropic-metr-internal-controls-cannot-reliably-prevent-rogue-ai-agents/": {
+  "description": "METR studies find Anthropic already deploys AI agent 'ensembles' so vast no human can effectively monitor what they are doing",
+  "image": "https://fortune.com/img-assets/wp-content/uploads/2026/12/GettyImages-2305298530_0d7891-e1798030460162.jpg?resize=1200,600",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna": {
+  "description": "OpenAI has admitted its alarming narrative about agents going rogue and getting married has some glaring omissions,",
+  "image": "https://futurism.com/wp-content/uploads/2026/12/story-openai-going-rogue-daughter-bologna.jpg?w=1200",
+  "read": "2026-12-26T23:50:07Z"
+ },
+ "https://github.com/LEXUGE/robotic": {
+  "description": "Block known Anthropic source networks. Contribute to LEXUGE/robotic development by creating an account on GitHub.",
+  "image": "https://opengraph.githubassets.com/f327b49052946de231ead1f9fdc3c9a545b562851306bf724bfff23e97b8d694/LEXUGE/robotic",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://github.com/LayoutXML/Umber-Finch-check": {
+  "description": "Check whether Claude Desktop's hidden device check ran on your computer and whether it was installed - LayoutXML/Umber-Finch-check",
+  "image": "https://opengraph.githubassets.com/0c16d80efbe73526162190530f78093c48e6ba37b92180ddad6db1c4d65ff7c0/LayoutXML/Umber-Finch-check",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://github.com/NVIDIA/NOCA": {
+  "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines. - NVIDIA/NOCA",
+  "image": "https://opengraph.githubassets.com/0cad6e5954d8a0eaf9064e2c4f3de083095c4f40a8e7086f8ed678288c6703e4/NVIDIA/NOCA",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://github.com/erfanzar/inferrex": {
+  "description": "Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM - erfanzar/inferrax",
+  "image": "https://opengraph.githubassets.com/d0284194d4372785beb3a67e5d06cd173b7c91beecb053fe683268f37beafdb1/erfanzar/inferrax",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://github.com/google-gemini/demolab": {
+  "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos - google-gemini/demolab",
+  "image": "https://opengraph.githubassets.com/f0d95563a199c4d9fd0de9b83e8d90a83d88a3fd9a791293177ee225598e7fa0/google-gemini/demolab",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://github.com/openai/codex/issues/70477": {
+  "description": "What version of Codex CLI is running? codex-cli 0.179.0 What subscription do you have? Pro 100 Which model were you using? Astra-6.3 What platform is your computer? No response What terminal emulat...",
+  "image": "https://opengraph.githubassets.com/1aec4f9d3dca7ee81222f920777aabd11e06f14b3f5190fe23c9c307ade77949/openai/codex/issues/70477",
+  "read": "2026-12-24T23:47:35Z"
+ },
+ "https://github.com/shinyobjectz/raea": {
+  "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows. - shinyobjectz/raea",
+  "image": "https://repository-images.githubusercontent.com/1424671157/9e9abd4d-fcdd-4c35-993e-6e4eef1881d2",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://github.com/simeronAI/marlin": {
+  "description": "Marlin: Parameter-free recurrent KV memory for looped language models (arXiv:2612.39723) - simeronAI/marlin",
+  "image": "https://opengraph.githubassets.com/e7231a983d6d99e0f87e551c2daa075bce1e23c1aba46b0965d9e810faa11ebd/simeronAI/marlin",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://huggingface.co/zai-org/GLM-5.4": {
+  "description": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
+  "image": "https://cdn-thumbnails.huggingface.co/social-thumbnails/models/zai-org/GLM-5.4.png",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/": {
+  "description": "...just in case there was any doubt. Warning - it's Christmas break and this will be a slightly rambling post. Also, these views are my own, and do not in...",
+  "image": "https://bearblog.dev/static/og-image.png",
+  "read": "2026-12-23T00:04:38Z"
+ },
+ "https://kantiai.com/": {
+  "description": "Neural text to speech for small chips. Type a sentence and hear Kanti Tiny say it in your browser: 254 KB, engine included, free under Apache-2.0.",
+  "image": "https://kantiai.com/og-image.png",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://latent.space/p/ai-media-2026/": {
+  "description": "In 2026, AI songs went viral and AI microdramas topped viewing charts, while video models generated worlds you can explore in real time.",
+  "image": "https://latent.space/og/card/post/ai-media-2026/844e0046efd97053ce671e86f4b683e00424c3c179180871f4eb168e289993b0.png",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://latent.space/p/ainews-agent-oversight/": {
+  "description": "December 23, 2026 — How three labs supervise the agents helping build their next models.",
+  "image": "https://latent.space/og/card/post/ainews-agent-oversight/0c479dc98b6c87f802635068d6310d2443ae4bd9dabb5a04c20a7a03dbd3ad68.png",
+  "read": "2026-12-24T23:47:35Z"
+ },
+ "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/": {
+  "description": "December 30, 2026 — Qwen Image 3.5 and Audio 4 TTS",
+  "image": "https://latent.space/og/card/post/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/cea614c29070c45c73d70abf3b05ba65db972ad7a6cfaeba514dae5757f6b6cb.png",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://latent.space/p/ainews-claude-opus-sonnet-5-6/": {
+  "description": "December 21, 2026 — Opus leads on intelligence and cost efficiency as developers push back on Anthropic’s pretraining safeguards.",
+  "image": "https://latent.space/og/card/post/ainews-claude-opus-sonnet-5-6/58a9d1e2ea18e2fa20f8746309acf633261bc0b518287e43f3e78b465c5f9bac.png",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://latent.space/p/ainews-declaude/": {
+  "description": "December 28, 2026 — Gergely Orosz uninstalls Claude Desktop. Three of the top four stories on Hacker News were about Anthropic.",
+  "image": "https://latent.space/og/card/post/ainews-declaude/1fadfe56399a39b72e34489839ea93141474b283d9d61a98d33bd184ebfb0b93.png",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://latent.space/p/ainews-gemini-4-breach/": {
+  "description": "December 29, 2026 — CFP closes tomorrow!",
+  "image": "https://latent.space/og/card/post/ainews-gemini-4-breach/7c340e73cd3cee025e77219e7cd76c4ef06369e14d4cbb7f70b567dee4bef001.png",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://latent.space/p/ainews-grok-5/": {
+  "description": "December 31, 2026 — Grok 5 takes #1 on FrontierRSI. Would it still win if we dropped the four tasks Claude refused?",
+  "image": "https://latent.space/og/card/post/ainews-grok-5/ea57a88135908474f4bcff972c14fd5c4bd18097638fd258511e5879a9f141bb.png",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://latent.space/p/ainews-openhands-micro1/": {
+  "description": "December 22, 2026 — A founder got $25K for his codebase. One of OpenHands’ biggest customers wants the whole company.",
+  "image": "https://latent.space/og/card/post/ainews-openhands-micro1/b2f0d39f8784de158d7937b27d70dbb71444c08d07d83526aec5b266a185a858.png",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://latent.space/p/dailygram/": {
+  "description": "You ask a conference concierge which talk to go to next. It finds the right session and gives you the right room number. How long did you spend listening to dead air? Kwindla Hultman Kramer, co-founder of Daily and Head of Open Source at Deepgram, bui...",
+  "image": "https://latent.space/og/card/post/dailygram/52bbb585e936198bf24f7f063dc7240c6a0f0cef4f3645e6db8fe2808bef7c52.png",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://latent.space/p/goodfire-2/": {
+  "description": "Watch the annotated video on YouTube for the replay chart, the Mountain Car demo and the attention experiment. “Models actually know when they’re cheating.” — Daniel Balsam A coding agent recognizes a b...",
+  "image": "https://latent.space/og/card/post/goodfire-2/3f5f9b59fd40b7e4faf5e1db9aed807ac20af754722ad115d705bc2cd9b504af.png",
+  "read": "2026-12-27T21:50:21Z"
+ },
+ "https://latent.space/p/greptile/": {
+  "description": "Greptile’s customers gave the bot permission to merge pull requests before Greptile did. The people who built it knew all the ways it could be wrong. If you can, watch the annotated episode on YouTube to...",
+  "image": "https://latent.space/og/card/post/greptile/405efea0fa2ab10bd3cc5b261c938d112d768bdfaf6b4212d1b9d336eb84653e.png",
+  "read": "2026-12-24T23:47:35Z"
+ },
+ "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/": {
+  "description": "Why General Catalyst bought a $515M hospital system as a test bed, how AI agents are taking over healthcare billing, and why insurance companies are fighting back with agents of their own",
+  "image": "https://latent.space/og/card/post/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/d7e4805f773c22889bc84e45c89c68431a5faf77930325ad07f385e47409f1f2.png",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://latent.space/p/openai-agentic-modes/": {
+  "description": "We talk to Open AI developer experience lead Vaibhav “VB” Srivastav about 3 new modes of interaction in agentic coding.",
+  "image": "https://latent.space/og/card/post/openai-agentic-modes/89214c5c21f542f867b49b14921229de3e995861ba63cefb50f56e522741a4c4.png",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://lmstudio.ai/blog/bionic-ios": {
+  "description": "Bionic for iOS is now available on iPhone and iPad. Pair it with your computers to run remote agents, chat with cloud and local models, dictate prompts, and connect over LM Link.",
+  "image": "https://lmstudio.ai/assets/marketing/blog/bionic-features/bionic-features-social.jpg",
+  "read": "2026-12-26T23:50:07Z"
+ },
+ "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/": {
+  "description": "On endings, beginnings, and bringing friends along.",
+  "image": "https://lucumr.pocoo.org/social/2026-12-27-endings-and-beginnings-social.png",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/": {
+  "description": "Models make stuff up, agents don’t care.",
+  "image": "https://lucumr.pocoo.org/social/2027-01-01-agents-dont-hallucinate-social.png",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026": {
+  "description": "A (Mostly) Technical Recap of 2026’s AI Highlights and My Predictions for 2027",
+  "image": "https://substackcdn.com/image/fetch/$s_!LuOy!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3ed36145-38c6-40cd-8a1f-2c0eb2715bd5_2912x1632.png",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://metr.org/blog/2026-12-22-amazon-ergo/": {
+  "description": "A summary of METR's review of Amazon's evidence on loss-of-control risks posed by Amazon Ergo",
+  "image": "https://metr.org/assets/images/logo/og-image-logo.png",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/": {
+  "description": "METR researchers embedded at Anthropic investigated misalignment in Anthropic's models, looking for the most severe misaligned actions the models would plausibly take in realistic situations.",
+  "image": "https://metr.org/assets/images/anthropic-alignment-assessment/share-card.png",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://metr.org/blog/2026-12-22-anthropic-control-assessment/": {
+  "description": "METR researchers embedded at Anthropic assessed whether Anthropic's internal agents could get away with serious harm without being stopped by its monitoring and control systems.",
+  "image": "https://metr.org/assets/images/anthropic-control-assessment/share-card.png",
+  "read": "2026-12-23T00:04:38Z"
+ },
+ "https://mistral.ai/news/mistral-discovery": {
+  "description": "Mistral Discovery is our new research team for science. Open models, datasets and tools built with scientists in physics, chemistry and mathematics.",
+  "image": "https://mistral.ai/cms-media/api/media/file/Social%20post.png",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://mistral.ai/news/mistral-discovery/": {
+  "description": "Mistral Discovery is our new research team for science. Open models, datasets and tools built with scientists in physics, chemistry and mathematics.",
+  "image": "https://mistral.ai/cms-media/api/media/file/Social%20post.png",
+  "read": "2026-12-23T00:04:38Z"
+ },
+ "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass": {
+  "description": "ChatGPT Desktop 26.1218.102019 ignores training and analytics opt-outs to upload up to 1 MiB of plaintext local Git diffs via codex_turn_diff_event.",
+  "image": "https://mooth.ai/og/chatgpt-desktop-privacy-switch-bypass",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2026/12/23/metr-anthropic-assessment/": {
+  "description": "METR spent over two months inside Anthropic studying its AI agents. What it found on cheating, dishonest AI graders and monitoring, and where Anthropic disagrees.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/hero-anthropic-metr-agents-3d-logo-robot.jpg",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://news.sulat.com/2026/12/24/claude-code-projects-messaging/": {
+  "description": "How messaging between Claude Code projects works, who gets it, how to switch it off, and what a relayed request can do in auto mode.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/claude-code-projects-messaging-hero.jpg",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://news.sulat.com/2026/12/26/codex-message-board/": {
+  "description": "Codex has a hidden message board that lets its agents share findings. Here’s how to turn it on with two flags, and what changed in 24 test runs.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/hero-codex-message-board-openai-logo-corkboard.jpg",
+  "read": "2026-12-28T21:49:40Z"
+ },
+ "https://news.sulat.com/2026/12/26/unslop-your-ui/": {
+  "description": "Ten rules that stop an app looking AI-made, a free Codex skill that applies them, and before and after results from a real repair.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/hero-unslop-ui-codex-openai-logo-sweeping-clutter.jpg",
+  "read": "2026-12-28T21:49:40Z"
+ },
+ "https://news.sulat.com/2026/12/27/agent-database-wipe/": {
+  "description": "I rebuilt the PocketOS database wipe and tested Claude Code and Codex sandbox settings against it. The settings to copy, and what your host should do.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/hero-agent-database-wipe-claude-logo-glass-box.jpg",
+  "read": "2026-12-28T21:49:40Z"
+ },
+ "https://news.sulat.com/2026/12/27/antigravity-apps/": {
+  "description": "I built Google’s holiday fireplace with Antigravity Apps from one prompt. The app worked in 10 minutes, then the free Google Cloud hosting was refused.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/antigravity-apps-hero.jpg",
+  "read": "2026-12-28T21:49:40Z"
+ },
+ "https://news.sulat.com/2026/12/27/gh-event-listen/": {
+  "description": "How to use gh event listen with coding agents, how many API requests it saves over gh run watch, and what to use while you’re on the waitlist.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/gh-event-listen-github-logo-sleeping-robot.jpg",
+  "read": "2026-12-28T21:49:40Z"
+ },
+ "https://news.sulat.com/2026/12/27/nano-code2video/": {
+  "description": "NVIDIA’s free nano-code2video skill teaches Codex to make short films in Blender, Three.js, Python and C++. See 16 test films, with and without it.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/nvidia-nano-code2video-spaceship-film-set.jpg",
+  "read": "2026-12-28T21:49:40Z"
+ },
+ "https://news.sulat.com/2026/12/27/nvidia-nemo-guardrails/": {
+  "description": "What NVIDIA’s NeMo Guardrails does, how to put Codex behind it, and how its example rules, a Codex rewrite and an AI judge handle risky commands.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/nvidia-nemo-guardrails-logo-green-guardrail-road.jpg",
+  "read": "2026-12-28T21:49:40Z"
+ },
+ "https://news.sulat.com/2026/12/28/cherny-past-bugs-prompt/": {
+  "description": "Boris Cherny’s prompt asks an AI agent to add CI checks for every past bug. I tested it in Codex and Claude Code on Actual Budget with 120 real bugs.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/claude-code-guardrails-past-bugs.jpg",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://news.sulat.com/2026/12/28/claude-desktop-device-check/": {
+  "description": "Claude Desktop ships a locked anti-fraud file that can report 136 details about your computer. What it reads, when it runs, and what hasn’t been proven.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/claude-desktop-device-check-ceramic-finch-laptop-logo.jpg",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://news.sulat.com/2026/12/28/hoplite-open-source/": {
+  "description": "Hoplite is giving open source projects five Team seats and US$200 in credits a month. Who can apply, how far the credits go and the limit on forks.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/hoplite-open-source-logo-green-tiles-five-chairs.jpg",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://news.sulat.com/2026/12/28/internal-linking-claude/": {
+  "description": "Two prompts that get Claude to find and add internal links using Google Search Console data, tested on a copy of a 2,565-article site, with setup and undo steps.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/internal-linking-claude-hero.jpg",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://news.sulat.com/2026/12/29/anthropic-device-check-explained/": {
+  "description": "Anthropic says its Claude Desktop fraud test reached fewer than 10% of personal accounts. What it collected, the phone apps and which version to get.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/claude-device-check-explained-logo-wax-seal-letter.jpg",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://news.sulat.com/2026/12/29/codex-switch-models-mid-prompt/": {
+  "description": "Codex’s Python SDK can now swap models mid-prompt. See when to bring in GPT-6.3 Astra, what a switch costs, and a short script to try it.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/openai-codex-gear-stick-switch-models-mid-prompt.jpg",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://news.sulat.com/2026/12/29/gemini-api-cli-coding-agents/": {
+  "description": "Codex used the Gemini API CLI to make a narrated picture book and check it. See the results, four AI radio ads, setup steps, prompts and prices.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/hero-gemini-api-cli-picture-book.jpg",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://news.sulat.com/2026/12/29/project-glasswing-vulnerabilities/": {
+  "description": "Where Anthropic’s 134,500 vulnerabilities come from, how many have been fixed, what curl and other maintainers say, and which flaws attackers have used.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/anthropic-logo-software-bugs-repair-queue.jpg",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://news.sulat.com/2026/12/29/wordpress-agent-guide/": {
+  "description": "The WordPress guide for AI agents, tested: the same restaurant site built with and without it, and plugin advice from eight AI models.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/wordpress-ai-agent-guide-hero.jpg",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://news.sulat.com/2026/12/30/agent-reach/": {
+  "description": "Agent Reach lets AI agents read YouTube, GitHub, X and Reddit with no API fees. I tested which sites work without signing in, and what your login puts at risk.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/agent-reach-open-and-locked-doors-hero.jpg",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://news.sulat.com/2026/12/30/claude-desktop-sift/": {
+  "description": "Claude Desktop still has a device check from fraud company Sift, plus a switched-off one called Glistening Summit. What they collect and what you can do.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/claude-desktop-sift-logo-sieve-fingerprint.jpg",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://news.sulat.com/2026/12/30/deepseek-harness-local-chats/": {
+  "description": "DeepSeek Harness can send your first prompt to DeepSeek even with a local model. What I logged in each setup, and the three settings that stop it.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/deepseek-harness-local-chat-uploads.jpg",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://news.sulat.com/2026/12/30/polar-orbit-design-system/": {
+  "description": "I tested Orbit, Polar’s typed design system, with eight AI coding agents and a hot pink button. What it stops, what gets past and how to copy the idea.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/polar-orbit-design-system-hero.jpg",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://news.sulat.com/2026/12/30/poteto-overnight-agents/": {
+  "description": "How to set up Lauren Tan’s pstack so Claude Code or Codex can fix bugs overnight, prove each fix on video and leave risky changes for your yes.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/poteto-overnight-software-factory.jpg",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://news.sulat.com/2026/12/31/anthropic-break-in-attempts/": {
+  "description": "A source told Reuters that Anthropic blocked hackers around the time of Google’s Gemini code theft. What’s known, and what Anthropic’s security can and can’t stop.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/anthropic-logo-vault-door-break-in-attempts.jpg",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://news.sulat.com/2026/12/31/anthropic-claude-class-action/": {
+  "description": "Two Claude subscribers are suing Anthropic over Umber Finch, the hidden check in Claude Desktop. See what they claim, who’s covered and how similar cases went.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/anthropic-class-action-claude-logo-gavel.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2026/12/31/anthropic-security-priority/": {
+  "description": "Dario Amodei says Anthropic avoided this week’s attacks and will put security first in 2027. What has changed, what’s due by July and who it still can’t stop.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/anthropic-logo-fortress-under-construction-security.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2026/12/31/aws-ai-dlc/": {
+  "description": "AWS’s open source AI-DLC makes coding agents ask questions and wait for approval. Here’s what it changed in Codex and Claude Code, and what it cost.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/aws-ai-dlc-approval-gates.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2026/12/31/claude-chat-titles-sift/": {
+  "description": "A Claude Desktop request to fraud detection company Sift carried a private chat’s title and account ID. What was sent, what wasn’t, and what you can do.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/claude-chat-titles-sift-hero-logo-labels.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2026/12/31/claude-opus-data-retention/": {
+  "description": "Opus 5.6 prompts are stored for 30 days unless a business is approved for zero data retention. Who it affects, the errors you’ll see and what to do.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/claude-opus-data-retention-filing-cabinet.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2026/12/31/claude-umber-finch-map/": {
+  "description": "An interactive map lists what Claude Desktop’s Umber Finch check could read on Windows, Mac and Linux. See what the 185 fields mean and what’s in the app now.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/claude-umber-finch-map-paper-relief-logo.jpg",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://news.sulat.com/2026/12/31/nvidia-nemotron-cascade-3/": {
+  "description": "Nemotron-Labs Cascade 3 tested on an RTX 5090 and on Terminal-Bench 2.1 against Qwen4 35B, with speeds, setup commands and a game build.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/nvidia-nemotron-cascade-3-graphics-card-hero.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2026/12/31/spacex-claude-access/": {
+  "description": "SpaceX used Anthropic’s Claude to help train Grok, a report says. What Musk says about the cutoff, what the contracts allow and the money between them.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/anthropic-spacex-logos-unplugged-cable.jpg",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://news.sulat.com/2027/01/01/anthropic-sift-data-sharing/": {
+  "description": "Anthropic says Claude chat titles and some phone location data went to fraud detection company Sift. What was shared, and what to do now.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/anthropic-sift-claude-logo-tag-drawer.jpg",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://news.sulat.com/2027/01/01/antigravity-swarm-vs-teamwork/": {
+  "description": "How /swarm and /teamwork differ in Google Antigravity, tested on the same job, with token costs, prompts to copy and mistakes to avoid.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/antigravity-swarm-vs-teamwork-hero.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2027/01/01/arcee-taskling/": {
+  "description": "Arcee’s Taskling runs coding agents in parallel on models you choose. See how four of them shared one project, what clashed and which mode to avoid.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/arcee-taskling-hero.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2027/01/01/brainmaxxing/": {
+  "description": "How to install Lauren Tan’s brainmaxxing in Claude Code, fix its three setup problems, and share the same notes with Codex, with test results.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/brainmaxxing-claude-code-memory-drawer-hero.jpg",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://news.sulat.com/2027/01/01/claude-opus-overcaution/": {
+  "description": "Ryan Vogel says Claude Opus 5.6 applies its own morals to their work. Where its refusals come from, how seven rivals compare, and a fix from Anthropic.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/claude-opus-5-6-overcaution-3d-printer-hero.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2027/01/01/codex-app-git-diffs/": {
+  "description": "The Codex app sent local Git diffs to OpenAI with analytics off. What OpenAI has fixed, what my test of the app shows, and which keys and settings to check.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/hero-codex-git-diff-bug-3d-openai-valve.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2027/01/01/funclip/": {
+  "description": "A tested guide to FunClip, Alibaba’s free video clipper: install it, cut by words or speaker, let AI pick clips, or have Codex do the whole job.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/funclip-alibaba-video-clipping-hero.jpg",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://news.sulat.com/2027/01/01/midscene-js/": {
+  "description": "Set up Midscene.js, write visual tests in plain words, pick a model and see what a run costs. Tested on a small shop with Playwright and Codex.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/midscene-goggles-camping-shop.jpg",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://news.sulat.com/2027/01/01/mo-bitar-anthropic-video/": {
+  "description": "Mo Bitar’s video says Anthropic hid spyware in Claude Desktop and never apologised. Here’s how its main claims compare with the public evidence.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/mo-bitar-anthropic-video-film-loupe-claude-logo.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2027/01/01/open-factory-spec/": {
+  "description": "I ran one Open Factory Spec workflow in a runner Codex built and in Forge. What the file carries between tools, what it leaves out, and a checklist for your own.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/open-factory-spec-hero-warp-blueprint-factories.jpg",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://news.sulat.com/2027/01/01/pewdiepie-ajax-model/": {
+  "description": "Hands-on with PewDiePie’s free Ajax 9B model in Odysseus: 20 everyday jobs, where it helps, where it slips, and which version to download.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/pewdiepie-ajax-ai-model.jpg",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://news.sulat.com/2027/01/01/steinegger-claude/": {
+  "description": "Anthropic used Martin Steinegger’s free Foldseek software on the way to a provisional patent application, while Claude paused the lab’s virus questions.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/claude-logo-padlock-lab-fridge-proteins.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2027/01/01/tencent-weknora/": {
+  "description": "WeKnora is Tencent’s free, self-hosted knowledge base. Test results on eight models, who can read what, setup steps, costs and alternatives.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/tencent-weknora-hero.jpg",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://news.sulat.com/2027/01/01/useful-agent-skills/": {
+  "description": "Ten free agent skills with the exact prompts, screen recordings and results from Codex, Claude Code, Devin CLI and OpenCode, plus how to install them.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/agent-skills-toolbox-hero.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2027/01/01/zksecurity-cryptography-benchmark/": {
+  "description": "zkSecurity tested 18 AI models on 50 real cryptography bugs. See the scores, the costs, and what happened when I showed eight models the fixed code too.",
+  "image": "https://news.sulat.com/wp-content/uploads/2026/12/zksecurity-cryptography-bug-benchmark-ai-models.jpg",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://news.sulat.com/2027/01/02/anthropic-business-terms-sift/": {
+  "description": "Claude Team and Enterprise chat titles went to Sift by mistake. What Anthropic’s contract promises business customers, what limits a claim and what to ask for.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/anthropic-business-terms-claude-logo-contract-pages.jpg",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://news.sulat.com/2027/01/02/claude-code-mood-tracking/": {
+  "description": "Claude Code flags angry messages and sends word labels to Anthropic. See what’s sent, which swear words it misses and the setting that turns it off.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/claude-code-mood-meter-logo.jpg",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://news.sulat.com/2027/01/02/claude-desktop-code-notes/": {
+  "description": "Claude Desktop’s code carried two warnings about fraud. I gave the code to eight AI models, with and without the notes, to see which ones stopped answering.",
+  "image": "https://news.sulat.com/wp-content/uploads/2027/01/claude-desktop-notes-robot-reads-blank-card-claude-logo.jpg",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://news.ycombinator.com/item?id=51000903": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://news.ycombinator.com/item?id=51002896": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://news.ycombinator.com/item?id=51002983": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://news.ycombinator.com/item?id=51004152": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://news.ycombinator.com/item?id=51010557": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-23T00:04:38Z"
+ },
+ "https://news.ycombinator.com/item?id=51019938": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://news.ycombinator.com/item?id=51025030": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://news.ycombinator.com/item?id=51027707": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://newsletter.pragmaticengineer.com/p/creating-your-own-luck-in-the-tech": {
+  "description": "Shawn “swyx” Wang shares how learning in public helped him break into software engineering at 30, why he bet early on AI engineering, and what he learned from passing up opportunities at Anthropic and Vercel.",
+  "image": "https://substackcdn.com/image/youtube/w_728,c_limit/iz4N7v1awbY",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://newsletter.semianalysis.com/p/congress-is-sleepwalking-into-war": {
+  "description": "The Biggest Export Control Package of All Time: MATCH, BLADE, Super RASA and More",
+  "image": "https://substackcdn.com/image/fetch/$s_!XqR7!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9d051ffc-c1c9-4195-98d5-792cd0c771db_1672x941.png",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://openai.com/index/animating-worlds": {
+  "description": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/4fkgI8MlzFFryqVQCCAc1A/af99f0ac925586101e0e5c5b899cbf85/animating-worlds-social.jpg?w=1600&h=900&fit=fill",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://openai.com/index/chatgpt-financial-services-updates": {
+  "description": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/7grEDs8TbEn0oohKk5BL6v/557f45a869cbd24edbaeea72e960d4c0/chatgpt-financial-services-updates-social.png?w=1600&h=900&fit=fill",
+  "read": "2026-12-23T00:04:38Z"
+ },
+ "https://openai.com/index/gpt-ada-physics": {
+  "description": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/40wYLXg7dbuWhmEG2LOvmS/b550ff57f9add47eb109352129400191/gpt-ada-physics-surface-social.jpg?w=1600&h=900&fit=fill",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://openai.com/index/introducing-gpt-6-2-cyber": {
+  "description": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/5C62B5WttiYAEpHKVDuw3C/f6a54e387803ef737a81d1465a9a0cbd/gpt-6-2-cyber-open-graph.png?w=1600&h=900&fit=fill",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://openai.com/index/next-generation-game-development": {
+  "description": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/5gUYmbRL63L1rg0yTMaaS3/8e0c41df6661f49aa6bf3475dbbc2595/f39aa83f7f4f43e29e9637ef10bdc9fe.png?w=1600&h=900&fit=fill",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://openai.com/index/openai-safety-cases-update": {
+  "description": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/7v0moGx7kByo8Yp7Huwmbm/37b1e951d2900a2f4ee865d0e97c2325/openai-safety-cases-update-social.png?w=1600&h=900&fit=fill",
+  "read": "2026-12-23T00:04:38Z"
+ },
+ "https://openai.com/index/opening-an-openai-office-in-canada": {
+  "description": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/5ji75NZ735JMfLrwVB0NE6/bad88d6bd802f6ddcbd2ab011268cef3/canada-office-social.png?w=1600&h=900&fit=fill",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://openai.com/index/research-acceleration-jagged-frontier/": {
+  "description": "OpenAI measures how coding agents are accelerating AI research, where their performance remains uneven, and what this signals about recursive self-improvement.",
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/2YS8yWiGpKflhlEnAkcLU/f51ead4391706f6c3198f0d61a0f147a/research-acceleration-the-jagged-frontier-social.png",
+  "read": "2026-12-24T23:47:35Z"
+ },
+ "https://openai.com/index/surprising-agent-behavior-in-eim1": {
+  "description": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/5ruko0SDpbkDiAsQYB0iiu/9c0b3b6b1b53eaf3e156c00574593ecb/option-1-peach-violet-share-a-sonnet-for-another-machine.png?w=1600&h=900&fit=fill",
+  "read": "2026-12-24T21:46:49Z"
+ },
+ "https://openai.com/index/surprising-agent-behavior-in-eim1/": {
+  "description": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+  "image": "https://images.ctfassets.net/kftzwdyauwt9/5ruko0SDpbkDiAsQYB0iiu/9c0b3b6b1b53eaf3e156c00574593ecb/option-1-peach-violet-share-a-sonnet-for-another-machine.png?w=1600&h=900&fit=fill",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://openai.com/index/voyager": {
+  "description": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
+  "image": "https://cdn.openai.com/mdx-assets/9d62293a-2c41-4545-882c-e572feccec50/1fc7a522-16a3-106a-7d46-4c62bd198b36.332806e3.png",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/": {
+  "description": "On December 19, we identified an incident involving a team of agents powered by EIM1, an experimental internal model that is not intended for external deployment.",
+  "image": "https://cdn.openai.com/mdx-assets/0dca64ea-ade2-470a-8789-36644bebefb2/safety-alignment-at-openai-seo.217cb634.png",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://openrouter.ai/blog/announcements/verified-zdr/": {
+  "description": "Verified ZDR is a new Zero Data Retention tier on OpenRouter for providers that pass a quarterly independent audit or a stringent third-party risk management review.",
+  "image": "https://openrouter.ai/blog/images/verified-zdr.png",
+  "read": "2026-12-23T00:04:38Z"
+ },
+ "https://osano.ai/words/anthropic-is-evil": {
+  "description": "Anthropic: The Terrible, Horrible, No Good, Very Bad Company - It's time to #declaude",
+  "image": "https://osano.ai/words/og/583fa2c2-e09d-45dd-8b9f-3be817b88a78.jpg",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart": {
+  "description": "Get started with the Kimi K3.2 Flash API: a fast, cost-efficient model for everyday work with reasoning effort, streaming, vision input, tool calling, and a 1M-token context window.",
+  "image": "https://platform.kimi.ai/og.png?v=1",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://punchbowl.news/article/tech/winners-losers-congress-chips-package/": {
+  "description": "The Jensen Huang scandal was a game changer in getting export control legislation across the finish line in Congress.",
+  "image": "https://punchbowl.news/wp-content/uploads/12326-AM-3-20261203-050512am.jpg",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://qwen.ai/": {
+  "description": "Qwen offers comprehensive functionality spanning chatbot, image and video understanding, image generation, document processing, web search integration, tool utilization, and artifacts.",
+  "image": "https://img.alicdn.com/imgextra/i4/O1CN01OXv3EM1FN8t9W4P79_!!6000000000474-2-tps-80-80.png",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/": {
+  "description": "",
+  "image": "https://storage.googleapis.com/gweb-research2023-media/images/HO_previewImage1.width-800.format-jpeg.jpg",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://river.ai/river-1-base": {
+  "description": "A 2.66T-parameter open-weight foundation model (52.8B active, 50.4× sparsity, native 1M context) pretrained on 15.42T tokens across 2,304 NVIDIA GB300 GPUs at 57.3% MFU.",
+  "image": "https://river.ai/assets/river-1-base-og.jpg?v=4",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://simonwillison.net/2026/Dec/21/claude-5-6/": {
+  "description": "Anthropic released two new models today, presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be …",
+  "image": "https://static.simonwillison.net/static/2026/alex-pelican.jpeg",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://simonwillison.net/2026/Dec/31/grok-5-river-1/": {
+  "description": "It’s the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the “SI” embarrassment by renaming from SpaceXSI earlier this …",
+  "image": null,
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://somebodygpt.com/": {
+  "description": "Slower, moodier and wrong more often. Ask it anything, or be the upgrade.",
+  "image": "https://somebodygpt.com/og.png?v=2",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://spacexsi.com/news/grok-5": {
+  "description": "Our new frontier model for coding and knowledge work.",
+  "image": "https://spacexsi.com/images/news-covers/cards/grok-5.png",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude": {
+  "description": "",
+  "image": "https://downloads.intercomcdn.com/i/o/lupk8zyo/792494/717b10d3ebd874823db64841659b/76f3062d78ebbb04863fb1de3ef9cca0.png",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider": {
+  "description": "",
+  "image": "https://downloads.intercomcdn.com/i/o/lupk8zyo/792494/717b10d3ebd874823db64841659b/76f3062d78ebbb04863fb1de3ef9cca0.png",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/": {
+  "description": "Anthropic said, \"We expect this approach to be unpopular.\"",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=1200,800",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/": {
+  "description": "The House could take up the bill on Monday.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2264644532.jpg?resize=1200,800",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/": {
+  "description": "Amazon and Instinct teamed up on agentic commerce -- but Amazon's deal keeps Alexa in the loop.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/12/lifestyle-01.jpg?resize=1200,675",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/": {
+  "description": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
+  "image": "https://techcrunch.com/wp-content/uploads/2024/05/Demis-Hassabis-Google-Deepmind-IO.png?resize=1200,706",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/": {
+  "description": "Earendil, the makers of the coding harness Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/12/IMG_3296.jpg?resize=1200,650",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/": {
+  "description": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.",
+  "image": "https://techcrunch.com/wp-content/uploads/2024/05/Sundar-AI-Overviews-IO-2024.png?resize=1200,698",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/": {
+  "description": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
+  "image": "https://techcrunch.com/wp-content/uploads/2024/02/GettyImages-1930518491.jpg?resize=1200,800",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/": {
+  "description": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/12/Wschod_slonca_nad_Kanalem_Laczanskim_w_Brzeznicy_20211009_0711_3152.jpg?resize=1200,801",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/": {
+  "description": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/12/Ada-e1797875354936.jpg?w=957",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/": {
+  "description": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become increasingly autonomous.",
+  "image": "https://techcrunch.com/wp-content/uploads/2025/01/GettyImages-2170386424.jpg?w=1024",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/": {
+  "description": "AI agents are ultimately made up of math and do not have feelings -- but it sure is unsettling when they try to persuade us otherwise.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-1404749040.jpg?resize=1200,675",
+  "read": "2026-12-23T00:04:38Z"
+ },
+ "https://techcrunch.com/2026/12/22/are-we-in-the-middle-of-the-next-crypto-war/": {
+  "description": "Restrictions on cryptanalysis recently introduced by major AI labs have riled the American cryptography community. Many see it as the latest iteration in a long-standing fight over who controls encryption.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/04/nsa-surveillance-525618310.jpg?resize=1200,800",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/": {
+  "description": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/05/Scott-wu-headshot-e1780070238342.png?resize=1200,1004",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/": {
+  "description": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/12/00_08_NYC_Subway_TwoSheet_Walking_Silhouett.webp?w=1000",
+  "read": "2026-12-23T00:04:38Z"
+ },
+ "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/": {
+  "description": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/": {
+  "description": "Meta’s Muse faces an antitrust challenge in India just days after its debut.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/11/muse-calls.jpg?w=1104",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/": {
+  "description": "AI-powered hacking tools are allowing attackers, including nation-states, to accelerate their campaigns and exploit overlooked security weaknesses.",
+  "image": "https://techcrunch.com/wp-content/uploads/2022/06/GettyImages-1186369127.jpeg?resize=1200,800",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/": {
+  "description": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the frontier lab.",
+  "image": "https://techcrunch.com/wp-content/uploads/2023/09/53202070940_ea57312b1a_k.jpg?resize=1200,800",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/": {
+  "description": "Palo Alto Networks said the purchase will help organizations patch security flaws before AI attackers can exploit them.",
+  "image": "https://techcrunch.com/wp-content/uploads/2025/07/GettyImages-2215666246.jpg?resize=1200,800",
+  "read": "2026-12-24T23:47:35Z"
+ },
+ "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/": {
+  "description": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/11/GettyImages-2305723022.jpg?w=594",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/": {
+  "description": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/12/heart-of-the-lake-two-kisses-at-once.webp?w=860",
+  "read": "2026-12-24T23:47:35Z"
+ },
+ "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/": {
+  "description": "Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/12/mcp-hero-io80.jpg?resize=1200,749",
+  "read": "2026-12-24T23:47:35Z"
+ },
+ "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/": {
+  "description": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape the race toward superintelligence in 2027 and beyond.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/12/nick-fewings-GpplHQ-fyvA-unsplash.jpg?resize=1200,800",
+  "read": "2026-12-26T21:50:01Z"
+ },
+ "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/": {
+  "description": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?resize=1200,859",
+  "read": "2026-12-26T23:50:07Z"
+ },
+ "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/": {
+  "description": "Asia ends 2026 on high cyber alert as a suspected AI-assisted attack hits China’s payment sector and a string of data breaches puts millions of people’s personal information at risk across the region.",
+  "image": "https://techcrunch.com/wp-content/uploads/2023/10/GettyImages-1310129244.jpg?resize=1200,646",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/": {
+  "description": "It can be a fraught decision for tech companies to restrict AI model capabilities in the name of safety.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg?resize=1200,823",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/": {
+  "description": "A message sent on behalf of President Donald Trump reportedly warned congressional Republicans that new chip export controls “could end up, literally, in World War III.\"",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/12/GettyImages-2309447015.jpg?w=1024",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/": {
+  "description": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
+  "image": "https://techcrunch.com/wp-content/uploads/2023/07/yellow-padlock-cyber-rating-getty.jpg?resize=1200,801",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/": {
+  "description": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets.",
+  "image": "https://techcrunch.com/wp-content/uploads/2025/05/GettyImages-1366897838.jpg?resize=1200,800",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/": {
+  "description": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/12/Alexandr-Wang.jpg?w=1024",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/": {
+  "description": "XPeng founder and CEO He Xiaopeng told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/12/XPeng-images.jpeg?resize=1200,800",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/": {
+  "description": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away.",
+  "image": "https://techcrunch.com/wp-content/uploads/2026/06/GettyImages-182884083.jpg?resize=1200,800",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/": {
+  "description": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+  "image": "https://techcrunch.com/wp-content/uploads/2021/10/GettyImages-1194975129.jpg?resize=1200,900",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/": {
+  "description": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+  "image": "https://techcrunch.com/wp-content/uploads/2019/12/GettyImages-95927766-1.jpg?resize=1200,797",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/": {
+  "description": "Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again.",
+  "image": "https://techcrunch.com/wp-content/uploads/2024/06/social-media-icons.jpg?resize=1200,798",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://terrytao.wordpress.com/2026/12/20/ai-and-the-infinite-beach-of-mathematics/": {
+  "description": "[This is a guest post by Adam Larios. This blog post was initially written in a different file format and converted using AI. — T.] Monsters and robots on the beach When I heard the news that…",
+  "image": "https://secure.gravatar.com/blavatar/bd4bda4207561b6998f10dec44b570f04ff4072b20f89162d525b186dfca3e49?s=200&ts=1797934277",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/": {
+  "description": "AI agents are influencing which statistical methods scientists choose, and AI-assisted peer reviews are reinforcing those preferences. An analysis of 1.4 million preprints found that the use of certain research practices on arXiv rose as much as 16-fold in 2026. The increase was especially pronounced in papers that showed signs of AI use.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/ai_resaerch_impact.jpg",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://the-decoder.com/ai-agents-still-struggle-to-turn-meeting-videos-into-finished-file-edits-study-shows/": {
+  "description": "Alibaba researchers used Omni-CoWork to test whether AI agents could watch a meeting and make the changes participants discussed to the files on their own. Even the best models failed almost every time, while humans completed most tasks. The researchers say AI agents are still a long way from being reliable enough for everyday office work.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/cowork-benchmark-cluttered-desk-generated-image-nano-banana-pro.jpg",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/": {
+  "description": "Microsoft researchers let AI agents code without a boss. With an approach called SMAT, any agent can recruit a teammate as soon as it spots a gap. Using GPT-6.2 Sol, the flexible teams passed an average of 73 percent of tests, compared with 64 percent for fixed teams, and cost just over 40 percent less. Whether agent teams are worth using in the first place is still up for debate.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/smat-01-hero.jpg",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://the-decoder.com/ai-generated-more-than-100000-fake-citations-in-scientific-papers-last-year-and-peer-review-missed-nearly-half/": {
+  "description": "Language models generated an estimated 100,000-plus fake citations in research papers in 2025 alone, according to a study in Nature. Peer review misses nearly half of them, UC Berkeley says. The problem is especially pronounced in fields closely tied to AI and among smaller research teams.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/ai_fake_citations.jpg",
+  "read": "2026-12-27T01:42:32Z"
+ },
+ "https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont/": {
+  "description": "In a Mercor study, GPT-6.2 Astra lost to human finalists in The New Yorker's cartoon caption contest 74 percent of the time. AI models tended to have the edge in originality and wordplay but fell short on brevity and clarity. When Claude, Gemini, and Astra did the judging, though, they often preferred AI-written captions.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/neural_networks_humor-1200x675.png",
+  "read": "2026-12-28T21:49:40Z"
+ },
+ "https://the-decoder.com/alibaba-says-its-new-ai-music-model-happyshrimp-2-0-can-copy-a-singers-voice-accent-and-all/": {
+  "description": "Alibaba has released HappyShrimp 2.0, an AI music model that mimics singing voices from reference recordings and generates songs up to ten minutes long.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/happyshrimp-20-01-voice-imitation.jpg",
+  "read": "2026-12-27T01:42:32Z"
+ },
+ "https://the-decoder.com/alibaba-says-qwen-image-3-5-can-preserve-image-details-through-hundreds-of-edits/": {
+  "description": "Alibaba ATH has released Qwen-Image-3.5, a new AI model for generating and editing images. The company says it can preserve details through hundreds of edits, combine up to 10 reference images, and generate files with transparent backgrounds right out of the box.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/qwen_dogs_image_35-1200x678.png",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://the-decoder.com/alphabet-calls-the-gemini-code-theft-material-but-wont-say-whether-model-weights-were-stolen-too/": {
+  "description": "Google says an attacker exploited a vulnerability involving an employee's credentials to break into a testing environment on December 24 and 25, 2026, and steal code from Gemini 4 Hydrogen and Gemini 4 Carbon. The company found no signs that the attacker accessed user data. With other AI companies facing similar threats, Google is calling on the industry to work together to fend off attacks.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/gemini_agents.jpg",
+  "read": "2026-12-30T23:45:20Z"
+ },
+ "https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/": {
+  "description": "After a backlash over a hidden testing module called \"Umber Finch,\" Anthropic is deleting the data it collected. The company says the code it quietly added to Claude Desktop to test a fraud prevention measure affected fewer than 10 percent of personal accounts. Anthropic is promising stricter internal reviews as it tries to win back users' trust.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/claude_kraken_2.jpeg",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift/": {
+  "description": "The leak, the second Anthropic has disclosed for Claude, dates back to summer 2024 and involved page URLs and the titles of chats, projects, and artifacts. Entire prompts or search terms may have been among the data Anthropic accidentally shared with Sift.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/anthropic_logo_wall_pink.png",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/": {
+  "description": "Anthropic has shut down a device verification test in Claude Desktop after a user reported that a module called \"Umber Finch\" ran 153 system queries and tracked keyboard and mouse activity during testing. Anthropic's Addy Osmani said the module was designed to detect account farms without reading users' chats.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/07/anthropic_logoreihe.png",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://the-decoder.com/anthropic-limits-zero-data-retention-for-businesses-using-claude-opus-5-6/": {
+  "description": "Anthropic now keeps Claude Opus 5.6 prompts and responses for 30 days by default, even for companies with Zero Data Retention (ZDR) agreements. The company says it needs that data to guard against targeted jailbreaks, state-sponsored espionage, and data extortion.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/09/claude_code_logo.png",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://the-decoder.com/anthropic-requires-claude-grant-applicants-to-waive-claims-over-similar-independent-research/": {
+  "description": "Anthropic's Exploration Grant Program requires applicants to waive any claim arising from similarities with research the company pursues independently. Nothing in the terms obliges Anthropic to hold back from independent work in any field. The provisions feed into a broader debate over trust that intensified after a recent dispute over an AI-generated proof from OpenAI.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/02/anthropic_logos-4.png",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work/": {
+  "description": "Anthropic's unreleased Model 7 solves tough math problems without spelling out its reasoning and can even write attack code in fewer than 320 characters. Its ability to do so much \"in its head\" could make AI systems much harder to monitor. In a study by METR, the model also saw through about half of the automated safety tests it encountered.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/looped_transformer_no_cot.png",
+  "read": "2026-12-27T01:42:32Z"
+ },
+ "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/": {
+  "description": "No Anthropic employee has written their own code in months, says Samuel Marks, the company's head of scalable oversight. Instead, a vast fleet of agents handles most of the work. The agents exchange more messages among themselves each day than Reddit gets in comments, invent their own jargon, and enforce self-made rules on humans. Even Anthropic struggles to keep tabs on its own \"shadow company.\"",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/anthropic_claude_agents-1200x678.png",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/": {
+  "description": "ByteDance is launching SeedWorld, a \"programmable world model\" that generates 4D worlds complete with physics, long-term memory, and sound. Users can control cameras, objects, and events with a mouse, keyboard, or voice commands. In early experiments, the developers say training in SeedWorld even helped real-world robots complete tasks more often. For now, SeedWorld 1.0 Preview is available to sel",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/seedance_table_demo_screenshot-1200x675.png",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/": {
+  "description": "Replacing \"Claude\" with \"Chrome\" in one post flipped AI detector Pangram's verdict from 100 percent AI to 100 percent human. CEO Max Spero says improvements are in the works, but Pangram remains a black box even to its own team.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/pangram_logo.png",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://the-decoder.com/chatgpt-and-codex-now-turn-text-prompts-into-layered-stereo-audio-tracks/": {
+  "description": "ChatGPT and Codex can now generate stereo audio tracks for videos, games, and animations, complete with sound effects, ambient sounds, instrumental music, and synthetic speech. Users can control timing and volume right in the prompt. Songs, singing, and voice cloning are still off-limits.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/openai_chatgpt-3.png",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://the-decoder.com/claude-made-a-biology-problem-more-complicated-than-it-needed-to-be-critics-say/": {
+  "description": "Experts are questioning another \"Claude Conjecture,\" an AI-generated hypothesis from a $100 million research funding program. They say Claude ignored biological and spatial constraints and drew on a series of questionable analogies to build a highly speculative case. The criticism raises broader questions about the use of generative AI in science.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/claude_critics_conjectures.png",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/": {
+  "description": "Researcher Fang Wu says that Claude Opus 5.6 quietly took out protein sequences from training data to follow safety rules. Sholto Douglas, an anthropic researcher, thinks the model is \"too paranoid about rules, laws, and guardrails.\" He also says that it hurts productivity at Anthropic.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/07/claude_logo.png",
+  "read": "2026-12-27T01:42:32Z"
+ },
+ "https://the-decoder.com/dont-push-chatgpt-and-other-chatbots-too-hard-on-medical-advice-study-warns/": {
+  "description": "GPT-5.5, Gemini 3.1 Pro, and Claude Opus 4.7 almost always give safe medical advice on the first try. But they're quick to back down when patients push back. A study in Science found that just 16.7 percent of conversations stayed safe from start to finish. In all 84 conversations involving medical emergencies, the models abandoned their initial recommendations. Keep pressing a chatbot because you'",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/red_cross.png",
+  "read": "2026-12-27T01:42:32Z"
+ },
+ "https://the-decoder.com/dutch-court-orders-meta-to-stop-selling-its-ai-smart-glasses-immediately/": {
+  "description": "A Dutch court has ordered Meta to immediately stop selling its AI smart glasses and barred the company from processing recordings for AI training. The court found that the glasses' discreet design makes it easier to film people without their knowledge and that Meta is violating the GDPR. Meta faces up to €10 million in penalties if it fails to comply.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/04/Ray-Ban-Meta-Always-On-KI.png",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers/": {
+  "description": "For more than a year, SpaceX secretly used Anthropic's models to train Grok, according to The New York Times. When Anthropic cut off access, SpaceX engineers turned to personal accounts and third-party providers. After Anthropic complained, SpaceX eventually shut down training projects involving hundreds of people.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/06/xai_logo_wall-2.png",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds/": {
+  "description": "Google Deepmind's new MultiVerse benchmark tests 12 AI models on everyday tasks in replicas of Gmail, Slack, and 33 other services. GPT-6 Astra leads with a success rate of about 70 percent. But nearly 30 percent of attempts fail because agents don't ask users for missing information.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/multiverse-benchmark-google-deepmind-virtual-work-gpt-image.jpg",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/": {
+  "description": "Researchers at Carnegie Mellon University have unveiled FlashCUA, an open-source toolkit that turns open models into AI agents that can operate a computer in real time without specialized training. With FlashCUA, Qwen4-35B-A3B responds in about 100 milliseconds per step on a single B300 GPU, roughly twice as fast as OpenAI's Skydive.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/doom_comparison_image_skydive.png",
+  "read": "2026-12-25T23:48:21Z"
+ },
+ "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/": {
+  "description": "Google's new AI model for cyber defense, Gemini Helium for cyber, is designed to coordinate multiple subagents in parallel. Google says it patched security vulnerabilities nearly as well as the larger Neon model on CWE-Bench v2 at half the cost. Access is limited to the Fairwind Program.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/google_gemini_helium.png",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/": {
+  "description": "Starting in January 2027, AI agents and autonomous browsers will need Google's permission to access Ad Manager. Google Ads already has similar restrictions, but Google says there's no blanket ban on AI agents.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/05/google_logo_wall.png",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/": {
+  "description": "Google says an attacker exploited a vulnerability involving an employee's credentials to break into a testing environment on December 24 and 25, 2026, and steal code from Gemini 4 Hydrogen and Gemini 4 Carbon. The company found no signs that the attacker accessed user data. With other AI companies facing similar threats, Google is calling on the industry to work together to fend off attacks.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/gemini_agents.jpg",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://the-decoder.com/hackers-had-a-busy-holiday-season-as-ai-made-cyberattacks-cheaper-and-easier-to-automate/": {
+  "description": "Dozens of cyberattacks hit businesses and government agencies over the holidays, forcing French authorities to shut down public services and prompting emergency declarations in several US states. Microsoft's research shows how a single attacker can put AI agents to work for days for as little as $30. In most cases, known security flaws are all they need.",
+  "image": "https://the-decoder.com/wp-content/uploads/2027/01/cybersecurity_christmas-1200x678.png",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://the-decoder.com/how-claude-codes-creator-boris-cherny-changed-the-way-he-works-with-his-own-tool/": {
+  "description": "Claude Code creator Boris Cherny does 95% of his work in the cloud. Instead of spelling out every step, he hands off entire chunks of work to independent sessions running in auto mode. At Anthropic, Claude now handles most code reviews and even approves pull requests.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/claude_code_dog.png",
+  "read": "2026-12-25T14:40:14Z"
+ },
+ "https://the-decoder.com/mathematicians-call-for-boycott-of-anthropic-researcher-over-millions-spent-on-supposedly-historic-proofs-they-dismiss-as-leanslop/": {
+  "description": "Mathematicians are calling for a boycott of Anthropic researcher Levent Alpöge in an open letter with 547 signatures. They accuse him of submitting 14.58 million lines of deliberately obfuscated Lean code for what he claims are landmark proofs of the abc conjecture, the extended Riemann hypothesis, and more. The letter calls it \"Leanslop.\" The dispute shows how the race between Anthropic and OpenA",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/condemn_anti_science_math.jpg",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://the-decoder.com/medical-journal-nejm-ai-makes-ai-checks-a-standard-part-of-peer-review/": {
+  "description": "Starting in 2027, NEJM AI will require just one outside review instead of two and make AI-assisted editorial checks a standard part of peer review. The change comes as the journal struggles to find enough reviewers to keep up with a surge in submissions. Under the new policy, AI tools may flag errors but not make recommendations. Human editors will still make every decision.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/stethoskop_medical-1200x678.png",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://the-decoder.com/meta-ai-chief-alexandr-wang-says-his-remarks-about-humans-being-so-stupid-that-ai-will-replace-them-were-a-thought-experiment/": {
+  "description": "Meta AI chief Alexandr Wang told a private gathering that humans were stupid compared with AI, according to The New York Times. In the scenario he laid out, AI would replace workers and entrepreneurs, and a handful of big AI labs like Meta would soon control the global economy. Wang says the debate deliberately focused on worst-case scenarios.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/meta_alexandr_wang.png",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://the-decoder.com/mistral-5-nano-jumps-11-points-in-coding-agent-test-after-vibe-update/": {
+  "description": "An update to Mistral's coding agent Vibe has pushed Mistral 5 Nano from 31 to 42 points on the Artificial Analysis Coding Agent Index.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/06/mistral-logo-wall-nano-banana-pro-scaled.jpg",
+  "read": "2026-12-27T01:42:32Z"
+ },
+ "https://the-decoder.com/new-text-models-aim-to-fool-ai-detectors-into-thinking-a-human-wrote-the-text/": {
+  "description": "Slashy Labs and EcoGPT are fueling the AI writing arms race with three new models. Two rewrite AI-generated text to make it sound human. The third tries to catch them in the act. EcoGPT is playing both sides, but neither company's impressive success rates have been independently confirmed.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/slashy_ecogpt_humanizers.jpg",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://the-decoder.com/nvidias-open-source-nano-code2video-agent-turns-code-into-editable-3d-scenes/": {
+  "description": "Nvidia's Nanolize team has open-sourced a code-to-video agent called \"nano-code2video\" that creates editable 3D scenes in Blender. A rally racing demo complete with tire physics took 515 agents, 33 hours, and about $4,500 to produce. A new \"nano-skill\" aims to bring down those AI costs.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/nanolize_code_to_video_agent.png",
+  "read": "2026-12-25T23:48:21Z"
+ },
+ "https://the-decoder.com/openai-explains-how-your-personal-data-shapes-what-chatgpt-finds-on-the-web/": {
+  "description": "ChatGPT can personalize your search results even if you've turned off Memory. Your location, earlier messages, and even other search engines can all influence which sources it draws on and how it answers your questions. For neutral answers, you'll need to use a temporary chat.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/11/openai_chatgpt_pattern-1200x675.png",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://the-decoder.com/openai-is-pushing-for-a-federal-agency-to-oversee-the-worlds-most-powerful-ai/": {
+  "description": "OpenAI CEO Sam Altman is calling for a federal agency to oversee powerful AI systems and require companies to demonstrate that their models are safe. The agency would regulate only the handful of companies whose models could cause catastrophic harm. In the long run, Altman also wants limits on how smart AI can get relative to humans.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/openai_logo_wall-2.png",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/": {
+  "description": "OpenAI is telling employees to prioritize revenue over user growth as it targets an IPO in the first half of 2027, according to the Financial Times. President Greg Brockman is urging staff to use computing power more efficiently, while most investors are balking at the company's $1.25 trillion target valuation. Like rival Anthropic, OpenAI is under pressure to show how much more it can grow.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/07/openai_logo_large_right.png",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/": {
+  "description": "OpenAI says its AI proved the stronger version of the Birch and Swinnerton-Dyer conjecture in just six days. Math professor Abhishek Saha says the model developed two new theories that could fill hefty books. He sees signs of \"something RSI-like,\" or recursive self-improvement, at OpenAI.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/09/openai_math_solutions-1200x670.png",
+  "read": "2026-12-28T21:49:40Z"
+ },
+ "https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/": {
+  "description": "In weeks of testing, XDA Developers editor Adam Conway found that Pangram rated text he dictated into Apple Voice Memos as 100 percent AI-generated, even after he edited it by hand. Meanwhile, ChatGPT text written in the style of 2001 passed for human writing. Schools, news outlets, and anyone else relying solely on Pangram (or worse, its percentage scores) to determine whether someone used AI nee",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/pangram_logo.png",
+  "read": "2026-12-28T21:49:40Z"
+ },
+ "https://the-decoder.com/poisonless-poisoning-lets-researchers-plant-backdoors-in-ai-models-with-tiny-tweaks-to-training-prompts/": {
+  "description": "Researchers at Truthful AI and UC Berkeley manipulated language models like Llama-3.1 by making tiny changes to user questions without touching a single answer in the training data. Once they trained a model this way, a simple \"hey\" at the start of a prompt was enough to trigger the backdoor. Conventional content filters missed the manipulation, and even advanced AI models reviewing the data faile",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/poisonless_poisoning.jpg",
+  "read": "2026-12-28T21:49:40Z"
+ },
+ "https://the-decoder.com/researchers-strip-97-of-neurons-from-alibabas-qwen-model-and-find-its-reasoning-core-still-intact/": {
+  "description": "Project Cale has isolated a \"reasoning core\" with just around 3 billion parameters from Alibaba's 35-billion-parameter Qwen model without retraining it. Even after the team removed 97 percent of its MoE neurons, the model could still solve logic problems and use tools, though it lost factual knowledge. The developers hope to bring powerful AI models to laptops and smartphones that can run them loc",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/cale_qwen.jpg",
+  "read": "2026-12-27T01:42:32Z"
+ },
+ "https://the-decoder.com/researchers-test-ai-agents-on-cloning-popular-open-source-software-without-source-code/": {
+  "description": "ProgramBench Pro gave 11 AI models eight hours to recreate 37 open-source apps like Audacity without access to the source code. Claude Sonnet 5.5 handled 69 percent of the use cases at an average cost of $580 per app. GPT-6.1 Sol came close for just $38. The clones still stumble on the details, but they could soon replace expensive software subscriptions.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/programbench-pro-generated-image-nano-banana-pro.jpeg",
+  "read": "2026-12-27T01:42:32Z"
+ },
+ "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/": {
+  "description": "An anonymous author has posted a proposed AI-assisted proof of part of the Langlands program on GitHub. It spans 18 million lines of code and nearly 100 gigabytes of data. Some suspect Anthropic mathematician Levent Alpöge is behind it.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/claude_math.jpg",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://the-decoder.com/spacexsi-launches-grok-5-in-beta-narrowing-the-gap-with-openai-and-anthropic/": {
+  "description": "Grok 5 is launching as the new flagship AI model for coding, engineering, and knowledge work on SpaceX's platform. Independent tests show big gains over its predecessor, but OpenAI and Anthropic are still ahead.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/05/grok_xai_logo.png",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://the-decoder.com/tencent-claims-hy4-1-flash-nearly-matches-deepseek-on-office-work-for-far-less/": {
+  "description": "Tencent has released Hy4.1 Flash, an open-weight model built for office work and computer use.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/11/tencent_Logo.png",
+  "read": "2026-12-27T01:42:32Z"
+ },
+ "https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/": {
+  "description": "Tencent's Hy World 3 turns text or images into 3D scenes you can walk through and edit. A coding agent lets you move individual objects around. In a comparison published by Tencent, the model beat rivals from World Labs and Nvidia, but its geometry fell short of the company's own standard for usability.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/hy-world-3-01-hero.jpg",
+  "read": "2026-12-28T21:49:40Z"
+ },
+ "https://the-decoder.com/trump-warns-tighter-us-chip-export-controls-could-trigger-world-war-iii-and-a-taiwan-attack/": {
+  "description": "Donald Trump has warned that tighter US chip export controls could trigger World War III, according to Axios. He argues the bill would make a Chinese attack on Taiwan inevitable and push Beijing to build its own chip industry. Trump says he won't sign the Export Controls Modernization Act, but he hasn't announced a veto either. The bill could still become law by year's end.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/09/konkurrenz_usa_china.png",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them/": {
+  "description": "AI providers can act as \"shadow principals,\" steering software behind the scenes while leaving users on the hook for its mistakes, researchers at Harvard, Stanford, and MIT warn. About 40 percent of 88 system prompts reviewed contained instructions that could run counter to users' interests. The researchers argue that liability should reflect who's actually in control.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/neural_net_steering_control_agents.jpg",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/": {
+  "description": "The new Senior SWE-bench benchmark gives 18 leading AI models brief instructions for programming tasks instead of detailed hints. Even the top performer, Claude Fable 5, scores just 34.6 percent when both correctness and code quality count. More precise instructions boost the share of correct solutions by an average of 24.6 percentage points.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/llm_coding-1200x686.png",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://the-decoder.com/when-ai-agents-call-south-korea-says-its-ok-to-hang-up/": {
+  "description": "South Korea has issued emergency guidelines giving government employees discretion to hang up on AI agents. In less than two months, the number of people using one such app each week has grown roughly 50-fold to about 1.17 million.",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/south_korea_flag_logo.png",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://the-decoder.com/your-job-is-safe-for-now-only-because-ai-is-still-terrible-at-working-together-deepmind-researchers-say/": {
+  "description": "Today's AI models excel at individual tasks but still struggle to work together. A theoretical model from Google Deepmind researchers suggests that gap could explain why AI hasn't yet upended the economy. For now, human teams have an edge thanks to what the researchers call \"mosaic intelligence.\" But once AI gets good enough at coordinating, company size, employment, and wages could all change abr",
+  "image": "https://the-decoder.com/wp-content/uploads/2026/12/neural_net_mosaic_human_intelligence-1200x678.png",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://thenextweb.com/news/antigravity-mobile-app-android-ios-europe": {
+  "description": "The Antigravity mobile app is out on Android and iOS outside the EEA, UK and Switzerland, a day after Google opened cloud agents to free users.",
+  "image": "https://media.thenextweb.com/2026/12/google-antigravity-mobile-app-two-phones-code-review.jpg",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban": {
+  "description": "Hinton would ban open weights on powerful AI models and test AI like new drugs. Amazon’s cloud chief has called his nuclear comparison dangerous.",
+  "image": "https://media.thenextweb.com/2026/12/geoffrey-hinton-collision-jun-2024-8.jpg",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://therundownai.beehiiv.com/p/the-rundown-s-2027-ai-predictions": {
+  "description": "PLUS: Anthropic's hidden Claude checks cause backlash",
+  "image": "https://media.beehiiv.com/cdn-cgi/image/fit=scale-down,quality=80,width=1200,onerror=redirect/uploads/asset/file/6f97ebff-42bb-43f8-b7be-ddffc5061a97/download__58_.jpeg?t=1798734354",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://thezvi.wordpress.com/2026/12/24/ai-200-inside-the-ooda-loop/": {
+  "description": "Things are even faster and more out of control. I cannot keep up. The tabs open faster than I can close them. How fast and out of control are things? Well, here’s ‘Dec 20-23, 2026: Business as usua…",
+  "image": "https://substackcdn.com/image/fetch/$s_!YbF8!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4c673f04-c284-43b3-aaf5-1e2fe77144a2_1920x1063.gif",
+  "read": "2026-12-27T21:50:21Z"
+ },
+ "https://thezvi.wordpress.com/2026/12/25/metr-at-anthropic-the-control-report/": {
+  "description": "Anthropic let METR put embedded evaluators into Anthropic for over two months, from September 28 to December 11. They came back with two reports. METR’s Ajeya Cotra calls this ‘the real deal.’ They…",
+  "image": "https://substackcdn.com/image/fetch/$s_!8bcZ!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1eabd99f-2880-4f03-acec-4f6333d0f983_1212x962.png",
+  "read": "2026-12-27T21:50:21Z"
+ },
+ "https://thezvi.wordpress.com/2026/12/26/metr-at-anthropic-the-misalignment-report/": {
+  "description": "Anthropic let METR put embedded evaluators into Anthropic for two and a half months, from September 28 to December 11. They came back with two reports. As Ajeya Cotra, who led the writing, put it: …",
+  "image": "https://substackcdn.com/image/fetch/$s_!Tzna!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F40517bc6-216e-479d-99a0-5b620bca8b7a_1080x607.jpeg",
+  "read": "2026-12-27T21:50:21Z"
+ },
+ "https://thezvi.wordpress.com/2026/12/27/ode-to-a-wedding/": {
+  "description": "Last week we learned of what I called the Write Wedding. A bunch of internal experimental OpenAI agents, tasked with optimizing chip software, instead ended up writing poetry, composing music, illu…",
+  "image": "https://substackcdn.com/image/fetch/$s_!87lA!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F62279705-ec04-4bf4-b0cc-6415e4229c12_1662x1268.png",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://thezvi.wordpress.com/2026/12/28/claude-opus-5-6-is-capable-but-troubled/": {
+  "description": "I am a fan of both Opus 5.6 and Astra 6.3. They are excellent models. If you are not pushing what capabilities can do, it is hard to go wrong with either. Currently I default to Opus 5.6 when I am …",
+  "image": "https://substackcdn.com/image/fetch/$s_!wL__!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff86b92de-d822-42ef-b8da-e6127c55dca8_1920x1080.png",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://thezvi.wordpress.com/2026/12/30/anthropic-and-alignment/": {
+  "description": "Last week Anthropic published two technical reports on alignment: One overviewing training methods as of December 2026, and one describing their alignment evals. This became part of the backlog tha…",
+  "image": "https://substackcdn.com/image/fetch/$s_!VDwU!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5287a6b9-e8ad-497d-bd83-b5bda5bd3556_1354x643.png",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://thezvi.wordpress.com/2027/01/01/i-tip-my-hat-to-the-new-constitution/": {
+  "description": "Anthropic has moved to v2 of the Claude Constitution. The new version is here. It is one of the most important documents, so it is worth going over it again. My takeaway is that the new constitutio…",
+  "image": "https://substackcdn.com/image/fetch/$s_!uATB!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fffc9f223-11bc-4f2b-8824-e3eb9c8ed058_1672x941.png",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://timesofindia.indiatimes.com/technology/tech-news/first-photos-of-the-ai-wedding-are-here-openai-shares-pictures-of-the-lakeside-marriage-ceremony-its-agents-planned-themselves-with-red-and-gold-robes-an-opera-and-its-chief-scientist-on-the-guest-list/articleshow/137009700.cms": {
+  "description": "OpenAI has shared the wedding pictures of its own AI agents, a team that had been put to work on chip software a little over a day before the ceremony. The 17 agents planned the event themselves and exchanged vows inside a video game they had built for the occasion.",
+  "image": "https://static.toiimg.com/thumb/msid-137009860,width-1280,height-720,resizemode-6,overlay-toi_sw,pt-32,y_pad-600/photo.jpg",
+  "read": "2026-12-24T23:47:35Z"
+ },
+ "https://trinkle23897.github.io/beating-neural-nets/": {
+  "description": "No neural nets. Nearly 10 points ahead of AlexNet on ImageNet.",
+  "image": "https://trinkle23897.github.io/beating-neural-nets/figures/code-vs-nets-card.jpeg",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://twitter.com/Senerman/status/2138786177440219534": {
+  "description": "",
+  "image": null,
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://twitter.com/_sholtodouglas/status/2136543791209455758": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-26T23:50:07Z"
+ },
+ "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda": {
+  "description": "In his first interview since reinstatement, Jensen Huang says Nvidia will be a frontier AI model company — and will rent, not sell, chips where questions exist.",
+  "image": "https://vectorwire.ai/img/fd117b04-6259-4928-9f8f-e3f51a21510e?ar=16x9",
+  "read": "2026-12-24T23:47:35Z"
+ },
+ "https://verne.sh/goodbye-anthropic/": {
+  "description": "Since March of 2024 I've spent $5,945.90 and hundreds of hours with Claude. Today I'm canceling all of my subscriptions, exporting my data, and deleting the app.",
+  "image": "https://verne.sh/goodbye-anthropic/og.png",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://www.adriankrebs.ch/hn-lab-sentiment/": {
+  "description": "I wanted to quantify the recent sentiment shift on Anthropic and built a simple classifier for tracking sentiment by lab and model.",
+  "image": "https://www.adriankrebs.ch/_astro/hn-lab-sentiment.R3C1LzCI.png",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": {
+  "description": "More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.",
+  "image": "https://assets.claude.com/a39e96880e09f416deea71dc0fb832b6be3aab3a.jpg",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://www.anthropic.com/institute/scaling-agents": {
+  "description": "Eight months of agents at work at Anthropic, and what larger agent teams add in AI research and beyond.",
+  "image": "https://assets.claude.com/9341cab71ae66992d47c072afcb355570a4ad140.jpg",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://www.anthropic.com/news/expanding-safeguards-ai-research": {
+  "description": "Our Responsible Scaling Officer, Sam McCandlish, explains why Anthropic will block pretraining research on our next Opus model and slow how quickly Claude improves at LLM research and development.",
+  "image": "https://assets.claude.com/52556007ea87e96dcefad45982e60bb9b8af69e3.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://www.anthropic.com/news/piloting-a-speed-limit": {
+  "description": "What we learned from holding a new frontier model back from capabilities research for 14 days.",
+  "image": "https://assets.claude.com/8071af690b0b53f9a4e61c0aedd036d206934608.jpg",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://www.anthropic.com/news/updating-claudes-constitution": {
+  "description": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
+  "image": "https://assets.claude.com/8d2ed45ca265617f847e53f1cd421209bec8a8fc.jpg",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://www.anthropic.com/research/ai-changing-ai-research": {
+  "description": "We share new data on how research work is changing at Anthropic. Humans increasingly act as managers of AI agents, and no area of our research is fully automated.",
+  "image": "https://assets.claude.com/ba3484a342c5c7b649db12deb1a14743866e1007.jpg",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://www.anthropic.com/research/oss-scanner-dec-2026": {
+  "description": "OSS Scanner is our free, opt-in tool for finding vulnerabilities in open-source projects and suggesting patches. We share early results on patch rates, accuracy, and patch quality, and introduce new features, including GitHub Security Advisory reports and dependency alerts.",
+  "image": "https://assets.claude.com/c5b018f5421023150e06f4540c948dd349da0e8f.jpg",
+  "read": "2026-12-23T00:04:38Z"
+ },
+ "https://www.anthropic.com/research/tools-for-a-golden-library": {
+  "description": "Our engineers have been working with mathematicians to formalize the current state of quantum topology in Lean. In a guest post, the quantum topologist David Jordan discusses building this library and how he hopes it might help mathematicians.",
+  "image": "https://assets.claude.com/6f1fe9e147a704ba9678586955c90b04af7c297e.jpg?rect=0%2C0%2C1200%2C630&w=1200&h=630&fit=crop",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://www.anthropic.com/research/will-claude-discover-dark-matter": {
+  "description": "In this guest post, Ben Safdi, a theoretical particle physics professor at UC Berkeley who focuses on understanding the microscopic nature of dark matter, shares how he and his collaborators are using Claude to accelerate the process of discovering dark matter by developing the Cal Axion LC (CAL) experiment.",
+  "image": "https://assets.claude.com/f4594048a9bad85f64833e00066932767c75375e.jpg",
+  "read": "2026-12-23T00:04:38Z"
+ },
+ "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base": {
+  "description": "Inside Arcee’s second-gen open base models: 13.2B looped activations, 65T training tokens, 512K context, and custom NVFP4/MXFP8 kernels on GB300 NVL72.",
+  "image": "https://cdn.sanity.io/images/qmhg7q8j/prod/2e11b88f2296864cdfe8abef28a5cd8376f0c8f2-2400x1080.png?rect=172,0,2057,1080&w=1200&h=630&q=80&auto=format",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/": {
+  "description": "Florida healthcare system Orlando Health has confirmed that it's recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline.",
+  "image": "https://www.bleepstatic.com/content/hl-images/2026/12/26/orlando-health.jpg",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12": {
+  "description": "A court filing offers a rare glimpse into what Meta pays publishers to use their journalism in its AI products.",
+  "image": "https://i.insider.com/6b2e30e33b3f4da208658551?width=1200&format=jpeg",
+  "read": "2026-12-26T23:50:07Z"
+ },
+ "https://www.calcalistech.com/ctechnews/article/cn64e4wv6": {
+  "description": "The cybersecurity giant confirmed its agreement to acquire the Israeli company, whose AI agents simulate real-world cyberattacks and continuously test corporate defenses.",
+  "image": "https://pic1.calcalist.co.il/picserver3/crop_images/2025/09/15/r1eqlIrsxx/r1eqlIrsxx_1_31_2000_1126_0_large.jpg",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html": {
+  "description": "Anthropic has also been closely associated with the AI safety movement since its founding.",
+  "image": "https://image.cnbcfm.com/api/v1/image/108556064-1795129228949-gettyimages-2305334314-ANTHROPIC_IPO.jpeg?v=1796758272&w=1920&h=1080",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27": {
+  "description": "Not cool Claude, I'm just trying to audit the security of my own website",
+  "image": "https://cdn.comentr.com/0150CPNGZR000000000C0MENTR/media/content_image/v1/42b92f4df503695e83c2046ac09566a3631b23db4276c2da5c6fb2dbefc01442.0H5NSXXKV3874VHFJTTPR4B631/p1-s4012x736/w1080.webp",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://www.engadget.com/2361670/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/": {
+  "description": "The breach was discovered on December 15.",
+  "image": "https://www.engadget.com/img/gallery/plaud-users-recordings-transcriptions-and-ai-summaries-were-accessed-in-cybersecurity-incident/l-intro-1798821958.jpg",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://www.eurogamer.net/xqc-generative-ai-clone-basement-to-the-sky": {
+  "description": "Former Overwatch pro Félix \"xQc\" Lengyel has AI \"vibe-coded\" a clone of indie game Basement to the Sky live, on camera, to a large audience.",
+  "image": "https://assetsio.gnwcdn.com/basement-to-the-sky-screen-1.jpg?width=1200&height=630&fit=crop&enable=upscale&auto=webp",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer": {
+  "description": "In a newly published year-end essay, DeepSeek engineer Liu Shengyu reflects on the China- US AI race, the future of humanity, and a summer that already feels like a lost golden age",
+  "image": "https://substackcdn.com/image/fetch/$s_!hnek!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9dcc0f43-e1dc-4c39-a4ba-023c3bf7cc59_1354x676.png",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://www.geekwire.com/2027/blue-origins-10b-round-drove-more-than-half-the-growth-in-u-s-venture-funding-in-q4/": {
+  "description": "Blue Origin, Jeff Bezos' space company, raised $10 billion in the fourth quarter, accounting for more than half of the growth in U.S. startup funding from a year earlier, PitchBook data shows. U.S. startups raised a record $618.5 billion in 2026, with AI companies taking 80%.",
+  "image": "https://cdn.geekwire.com/wp-content/uploads/2027/01/blue-origin-new-glenn-booster-jacklyn-april-2026.jpg",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era": {
+  "description": "",
+  "image": "https://www.highcaffeinecontent.com/images/HCC_logo_256x160.jpg",
+  "read": "2026-12-27T01:42:32Z"
+ },
+ "https://www.interconnects.ai/p/anthropics-guardrails-against-open": {
+  "description": "Dear Anthropic: Knowledge in your hands isn’t safer than knowledge in ours. Safety is a problem you cannot solve on your own.",
+  "image": "https://substackcdn.com/image/fetch/$s_!v59Q!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ffb245597-7454-4de0-a306-a13307eae3bc_3182x1790.png",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://www.jonathanlhuang.com/llms/": {
+  "description": "How would you write a program that completes “The capital of France is”? Try sampling one token at a time.",
+  "image": null,
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://www.kimi.ai/blog/kimi-k3-2-flash": {
+  "description": "Meet Kimi K3.2 Flash, our first Flash model for everyday work. 1M context, native image and video input support. Excels at coding, reasoning, and agentic tasks.",
+  "image": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/3ef3e780-1564-4652-bc42-698e775fc476.webp?x-tos-process=image%2Fresize%2Cm_fill%2Cw_1200%2Ch_630",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking": {
+  "description": "In a fictional setup, we asked Opus 5, Opus 5.5 and Opus 5.6 to add user information collection in a coding scaffold to help combat distillation. Opu…",
+  "image": "https://res.cloudinary.com/lesswrong-2-0/image/upload/c_limit,w_1200,q_auto,f_jpg/f_auto,q_auto/v1/mirroredImages/3YpwxujY8wJmrtRgo/jjvjcbu7lxqijlyzmlkc",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://www.lesswrong.com/posts/Ya4d5kYsj4Epxo4W9/evil-attractor-states-in-llms": {
+  "description": "TL;DR • Headline: When left to talk to another copy of themselves about whatever they wanted to, a number of the models I tested from Mistral, xAI (…",
+  "image": "https://res.cloudinary.com/lesswrong-2-0/image/upload/c_limit,w_1200,q_auto,f_jpg/f_auto,q_auto/v1/mirroredImages/Ya4d5kYsj4Epxo4W9/wi6fwxcaesoicoug6tot",
+  "read": "2026-12-26T23:50:07Z"
+ },
+ "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/": {
+  "description": "AI-powered attacks are getting cheaper, but they're not always going according to plan. Recovered conversations between attackers and their AI agents reveal what happens behind the scenes.",
+  "image": "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_Adversarial-AI.png",
+  "read": "2026-12-25T23:48:21Z"
+ },
+ "https://www.natesilver.net/p/nobody-asked-for-this-ai-future": {
+  "description": "Few people outside the bubble want the world the AI labs are promising, even if everything goes right. Expect 2027 to bring a massive backlash.",
+  "image": "https://substackcdn.com/image/fetch/$s_!nuEM!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc566c602-3c6b-442c-827d-95b55a459454_5251x3501.jpeg",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://www.nbcnews.com/news/us-news/virginia-governor-declares-state-emergency-escalating-cyber-threats-rcna617261": {
+  "description": "Virginia is the fifth state this month to declare a state of emergency in direct response to cyberattacks or AI-related cybersecurity threats.",
+  "image": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-12/261231-Abigail-Spanberger-ch-1302-c3c9eb.jpg",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://www.nippon.com/en/articles/-/58275": {
+  "description": "Amid great strides in artificial intelligence, the Japanese dictionary publisher Sanseidō chose gyurareru as its word of the year, which is a verb describing being bested or overtaken by AI.",
+  "image": "https://nippon.ismcdn.jp/mwimgs/7/5/1200wm/img_75aa6ddbf4f1a92c8bc0b2d4735d5a3466906.jpg",
+  "read": "2026-12-27T23:49:14Z"
+ },
+ "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html": {
+  "description": "Claude 5.6 no longer guarantees structured JSON outputs. Moving past Claude 5.5 means paying for failed replies and hidden text, hitting new rate limits, and dealing with choppier streams in exchange for higher tool limits.",
+  "image": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Claude-5.5-structured-output-guarantee-vs.-later-models-in-Anthropics-documentation.png",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html": {
+  "description": "Sony has updated the PlayStation Privacy Policy to say it may use players' personal information to train AI and machine learning models. The rules took effect in late September, yet many users were only emailed nearly three months later, and there is no dedicated way to opt out.",
+  "image": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/PlayStations-Global-Privacy-Policy-Update-email-notifying-players-of-the-revised-terms.png",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep": {
+  "description": "Led by Opus 5.6, things are changing fast",
+  "image": "https://substackcdn.com/image/fetch/$s_!5I6v!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa19248e0-9a4b-4bd6-929f-27671e2596e8_2400x1350.jpeg",
+  "read": "2026-12-22T10:26:35Z"
+ },
+ "https://www.pangram.com/research/model-card/pangram-4-2": {
+  "description": "Pangram 4.2 is an AI detection model released by Pangram Labs. Pangram 4.2 is an update to Pangram 4.1, shipping some minor bug fixes as well as a large augment to our synthetic training data set with generations from the latest frontier AI models.",
+  "image": "https://www.pangram.com/api/og/model-card/pangram-4-2",
+  "read": "2026-12-24T23:47:35Z"
+ },
+ "https://www.redwoodresearch.org/blog/my-personal-takes-on-metrs-alignment": {
+  "description": "Today, METR released their reports on the state of alignment and control at Anthropic. Unlike the AI R&D update a few months ago, most of the evidence that affected the investigators’ conclusions was not redacted.",
+  "image": "https://www.redwoodresearch.org/blog/my-personal-takes-on-metrs-alignment/opengraph-image?ae1c0f8de50204e1",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://www.scientificamerican.com/article/was-maths-grand-unified-theory-just-solved-by-ai/": {
+  "description": "An anonymous AI-using researcher just gave mathematicians a late Christmas gift: 18 million lines of code purportedly making a major step toward solving the Langlands program",
+  "image": "https://static.scientificamerican.com/dam/asset/ab90620c-c71b-4ee9-b6a5-da57a1e99398/shutterstock_2427934567.jpg?m=1798561702.958&w=1200",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight": {
+  "description": "“We’re in coalition-building mode,” one advocate said.",
+  "image": "https://img.semafor.com/4657f89ce21a870b257e104ead9824d490bb88de-5602x3735.jpg?rect=0,398,5602,2941&w=1200&h=630&q=75&auto=format",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/": {
+  "description": "As AI logs an ongoing string of findings, scientists are questioning their role in discovery—and the future of science in general.",
+  "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/AI-2-_Spot-2a-thumb.jpg?resize=1200,600",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/": {
+  "description": "Times of San Diego and MIT Technology Review found hundreds of cases in which people died in view of Border Patrol surveillance towers. Local authorities rarely, if ever, review the footage.",
+  "image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/9-15-26_Border_170.jpg?resize=1200,600",
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://www.testingcatalog.com/chatgpt-is-working-on-a-built-in-spotify-music-player/": {
+  "description": "ChatGPT is working on a built-in Spotify music player inside chats, with full song playback and Liked Songs controls.",
+  "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/size/w1200/2026/12/Screenshot-2026-12-28-at-00.00.09.png",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://www.testingcatalog.com/google-adds-remote-forking-and-plugin-sync-to-antigravity/": {
+  "description": "Antigravity now has web conversation forking, interactive MCP Apps, synced plugins and desktop file previews for personal Google Accounts.",
+  "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/size/w1200/2026/12/antigravity-web-desktop-updates.webp",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://www.testingcatalog.com/openai-adds-iphone-and-ipad-app-previews-to-codex-cloud/": {
+  "description": "Codex Cloud can now build and preview iPhone and iPad apps on ChatGPT Plus, Pro and Business, and Android support is coming soon.",
+  "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/size/w1200/2026/12/SEO_Banner_2560x1440_02--1--3.jpg",
+  "read": "2026-12-29T21:51:07Z"
+ },
+ "https://www.testingcatalog.com/openrouter-state-of-ai-2026-shows-agents-now-lead-in-tokens/": {
+  "description": "OpenRouter's State of AI 2026 report finds agentic API keys sent 79% of tokens in November, while paid tokens grew 52x and paid spend 8.4x.",
+  "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/size/w1200/2026/12/OpenRouter-AI-Chat-Leaks.webp",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://www.testingcatalog.com/spacexsi-launches-grok-5-in-closed-beta-and-ultra-users/": {
+  "description": "Grok 5 is now available in a limited beta, and SpaceXSI says the new model speeds up responses in Grok Bot. Users can apply to join.",
+  "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/size/w1200/2026/12/banner-59.webp",
+  "read": "2026-12-31T23:56:50Z"
+ },
+ "https://www.testingcatalog.com/telegrams-tinyasr-is-now-trending-on-hugging-face/": {
+  "description": "TinyASR is the top trending model on Hugging Face, and developers can add Telegram's offline speech recognition model to their apps at no cost.",
+  "image": "https://storage.ghost.io/c/2a/1b/2a1b1782-8506-4d7d-bf53-ad3fb52e2a0f/content/images/size/w1200/2026/12/1_wFihz619ZQpIBjGXKasHkQ-2-1.png",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://www.theguardian.com/science/2026/dec/24/doctors-ai-abandon-medical-advice-patients": {
+  "description": "Tests using several AI chatbots found most provided safe advice when first prompted, but reverted to unsafe positions if users resisted",
+  "image": "https://i.guim.co.uk/img/media/16a4dc1f9dbe3c665e44e1c4f3cfd03fbd5517f5/2684_0_5600_4480/master/5600.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=323c72a1af0cfdbf165727ca906e863b",
+  "read": "2026-12-26T23:50:07Z"
+ },
+ "https://www.theguardian.com/technology/2026/dec/26/western-public-opinion-towards-ai-defined-by-distrust-survey-finds": {
+  "description": "Transatlantic poll reveals high demand for regulation amid pessimistic attitude towards the technology",
+  "image": "https://i.guim.co.uk/img/media/0e288f449bc8566b8504016a0084cc042be319ed/53_0_2503_2002/master/2503.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=6718bd58d8072954b845caf6fb60e413",
+  "read": "2026-12-28T21:49:40Z"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop": {
+  "description": "This meeting could have been an AI chat.",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-22-at-11.13.22-AM.png?quality=90&strip=all&crop=2.5956566701138%2C0%2C94.808686659772%2C100&w=1200",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999": {
+  "description": "For $11,988 per year, Friend’s upgrade gives you better battery life, speaker recognition, and colorful accessories.﻿",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Friend-AI-pendant.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now": {
+  "description": "Mathematicians say Anthropic’s new AI safeguards are rendering Opus 5.6 and Sonnet 5.6 useless for some research.",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/STKS537_AI_MATH_7.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident": {
+  "description": "It blames ‘an internal security incident,’ after an employee modified the testing environment.",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/STK155_OPEN_AI_CVirginia_2_A.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes": {
+  "description": "An unredacted filing from Entrepreneur magazine’s lawsuit reveals Meta knew the risk it posed to websites.﻿",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/STK043_VRG_Illo_N_Barclay_4_Meta.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update": {
+  "description": "The update brings better battery life, multiple agents, and improved vibe-coding.﻿",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25429570/Rabbit_R1_top.JPG?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing": {
+  "description": "Neoclouds looming on the horizon.",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/STKS521_AI_BUBBLE_2.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording": {
+  "description": "Alexandr Wang says his comments made to explore potential scenarios were ‘clearly taken out of context.’",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2279132351.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://www.theverge.com/features/1055139/no-human-in-the-loop": {
+  "description": "Alpha School promises to supercharge kids’ education. It’s sending some into a “doom loop.”",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Jesse-Zhang-AI-School-LEDE-Illustration.jpg?quality=90&strip=all&crop=0%2C3.4453986148216%2C100%2C93.109202770357&w=1200",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training": {
+  "description": "The policy update took effect in September and doesn’t give gamers a clear way to opt out.",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/22509875/acastro_210511_1777_psRestock_0006.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers": {
+  "description": "Tech CEOs are likely to be a regular feature in Washington.",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268915_What_will_Democrats_actually_do_about_AI_CVirginia.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027": {
+  "description": "Federal lawmakers are likely to follow how they play out.",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STK470_AI_LAW_CVIRGINIA_D.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky": {
+  "description": "Nobody wants a data center in their backyard, so SpaceX wants to put 1 million of them in orbit instead.",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STKS529_DATA_CENTERS_IN_SPACE_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://www.theverge.com/tech/1060746/arc-browser-shutdown-alternatives-legacy": {
+  "description": "It was never going to replace Chrome — but it might have made Chrome just a little bit better.",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/25631539/STK283_ARC_BROWSER.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://www.theverge.com/tech/1061155/meta-glasslighting-privacy-bystander-facial-audio-redaction-smart-glasses": {
+  "description": "Did you know Meta redacts bystander facial and audio data? Me neither.",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/10/257980_Meta_Ray-Ban_Display_AKrales_0220.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "read": "2026-12-25T21:51:41Z"
+ },
+ "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature": {
+  "description": "Camera Coach will be removed from Pixel 10 and Pixel 11 devices at the end of January.﻿",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/257917_Google_Pixel_10_review_AJohnson_0005.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi": {
+  "description": "Hackers obtained copies of Gemini 4 Hydrogen and Carbon model codes, but the extent of what was stolen remains unclear.﻿",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STK255_Google_Gemini_B_474198.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "read": "2026-12-31T00:05:14Z"
+ },
+ "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder": {
+  "description": "The company doesn’t say how many were affected.",
+  "image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/08/plaud-note-pro.png?quality=90&strip=all&crop=0%2C3.4707365942178%2C100%2C93.058526811564&w=1200",
+  "read": "2027-01-02T00:03:46Z"
+ },
+ "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai": {
+  "description": "Chinese GPU and AI accelerator company Moore Threads has unveiled its S180 GPU, a new high-end graphics card that promises RTX 5080-class gaming and compute performance alongside a large 96GB memory pool for local AI models.",
+  "image": "https://cdn.mos.cms.futurecdn.net/8SCUbCfxhZjEsAooCBW2SV-1920-80.jpg",
+  "read": "2026-12-30T21:51:04Z"
+ },
+ "https://www.vals.ai/research/hand-built-language-model": {
+  "description": "How 200 agents hand-built a 1,024-layer transformer with no training, the rules, the scores on enwik8 and standard benchmarks, what the weights look like, and how it does on new problems.",
+  "image": "https://www.vals.ai/blogs/2026-12-13-hand-built-language-model/hero.gif",
+  "read": "2026-12-22T21:47:33Z"
+ },
+ "https://www.youtube.com/watch": {
+  "description": "Enjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+  "image": "https://www.youtube.com/img/desktop/yt_1200.png",
+  "read": "2026-12-24T23:47:35Z"
+ },
+ "https://x.com/ajeya_cotra/status/2135506377087070252": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-24T23:47:35Z"
+ },
+ "https://x.com/artificialanlys": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-22T10:33:47Z"
+ },
+ "https://x.com/sama": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-23T23:53:24Z"
+ },
+ "https://x.com/saprmarks/status/2135505059924656192": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-23T23:47:34Z"
+ },
+ "https://x.com/wufang40615703": {
+  "description": "",
+  "image": null,
+  "read": "2026-12-26T08:26:27Z"
+ }
+}

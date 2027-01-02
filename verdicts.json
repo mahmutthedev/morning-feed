@@ -1,169 +1,5 @@
 {
  "posts": {
-  "x:2133775235426168928": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2133796358545088932": {
-   "keep": false,
-   "why": "one-line opinion"
-  },
-  "x:2133816817923891478": {
-   "keep": false,
-   "why": "engagement ask"
-  },
-  "x:2133817355407138832": {
-   "keep": false,
-   "why": "one-line ranking, no reasoning"
-  },
-  "x:2133821723523092801": {
-   "keep": false,
-   "why": "personal token brag"
-  },
-  "x:2133825078802645210": {
-   "keep": false,
-   "why": "own product teaser"
-  },
-  "x:2133839289578639616": {
-   "keep": false,
-   "why": "own product praise"
-  },
-  "x:2133859373357346824": {
-   "keep": false,
-   "why": "own product mention"
-  },
-  "x:2133872401406628086": {
-   "keep": false,
-   "why": "event giveaway"
-  },
-  "x:2133886065568272797": {
-   "keep": false,
-   "why": "joke, own product"
-  },
-  "x:2133914603465949256": {
-   "keep": false,
-   "why": "joke"
-  },
-  "x:2133948231558045822": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133949120301912506": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133960979360985268": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133961310098583746": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133963958016999919": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133964488571547738": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133964671229026316": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133966950648643796": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133967312403189777": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133972228052074998": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133978640165597360": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133985631860846733": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133993424911282209": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2133998167653818577": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2134000429050495338": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2134001670183088189": {
-   "keep": false,
-   "why": "joke about his team"
-  },
-  "x:2134004771342168358": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2134012523238314168": {
-   "keep": false,
-   "why": "personal pride"
-  },
-  "x:2134016302587035725": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2134018484606509530": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2134023457423888712": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2134028025931223136": {
-   "keep": false,
-   "why": "bare reaction"
-  },
-  "x:2134034743054540927": {
-   "keep": false,
-   "why": "cat video"
-  },
-  "x:2134035004175028414": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2134039628982423836": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2134045838598893973": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2134046962764984418": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2134048809529614495": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2134053666172940345": {
-   "keep": true,
-   "why": "useful AI news"
-  },
-  "x:2134062999866581381": {
-   "keep": true,
-   "why": "useful AI news"
-  },
   "x:2134086822766759970": {
    "keep": true,
    "why": "useful AI news"
@@ -1527,6 +1363,94 @@
   "x:2138759663550452084": {
    "keep": true,
    "why": "time of next Codex reset"
+  },
+  "x:2138793269094146456": {
+   "keep": false,
+   "why": "promoting own app"
+  },
+  "x:2138799379628908825": {
+   "keep": false,
+   "why": "cryptic remark"
+  },
+  "x:2138800497696063608": {
+   "keep": false,
+   "why": "bare praise"
+  },
+  "x:2138803676957536571": {
+   "keep": true,
+   "why": "Grok 5 video demo"
+  },
+  "x:2138805081932001443": {
+   "keep": true,
+   "why": "Codex usage limits reset"
+  },
+  "x:2138806722743681212": {
+   "keep": true,
+   "why": "concrete Opus 5.6 failures"
+  },
+  "x:2138823724597948788": {
+   "keep": true,
+   "why": "Anthropic privacy incident apology"
+  },
+  "x:2138839639616291045": {
+   "keep": false,
+   "why": "vague one-liner"
+  },
+  "x:2138856961966055516": {
+   "keep": false,
+   "why": "banter"
+  },
+  "x:2138872117508874386": {
+   "keep": false,
+   "why": "promoting own app"
+  },
+  "x:2138874778866127073": {
+   "keep": false,
+   "why": "bare praise, no detail"
+  },
+  "x:2138893070368436303": {
+   "keep": false,
+   "why": "New Year greeting"
+  },
+  "x:2138893422538969549": {
+   "keep": false,
+   "why": "one word, no content"
+  },
+  "x:2138918298838614321": {
+   "keep": false,
+   "why": "joke"
+  },
+  "x:2139094543618515440": {
+   "keep": false,
+   "why": "New Year joke"
+  },
+  "x:2139115958740664747": {
+   "keep": false,
+   "why": "cryptic joke"
+  },
+  "x:2139118836347719781": {
+   "keep": false,
+   "why": "vague reaction, no detail"
+  },
+  "x:2139119149431537814": {
+   "keep": false,
+   "why": "promoting own app"
+  },
+  "x:2139120017493115075": {
+   "keep": true,
+   "why": "model comparison on code review"
+  },
+  "x:2139125131234660503": {
+   "keep": false,
+   "why": "own company year recap"
+  },
+  "x:2139125466451861611": {
+   "keep": false,
+   "why": "own yearly numbers"
+  },
+  "x:2139131456454799731": {
+   "keep": true,
+   "why": "Grok 5 versus Opus 5.6 observation"
   }
  }
 }

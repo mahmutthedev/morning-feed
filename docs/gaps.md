@@ -67,3 +67,10 @@ comes up twice, it is worth adding as a source.
 - 1 Jan 2027: Ember, Kevin Rose's free Slack alternative (31 Dec). Would have come from news.sulat.com (three of its tags are followed now).
 - 1 Jan 2027: Which free models run on a 16 GB M6 Mac (31 Dec). Would have come from news.sulat.com (three of its tags are followed now).
 - 1 Jan 2027: What Tao Lin of Anthropic really said about jobs (31 Dec). Would have come from news.sulat.com or a YouTube search for Palisade Research.
+- 2 Jan 2027: Emil Kowalski's /find-me-a-prompt skill (1 Jan). Would have come from news.sulat.com/tag/codex, added the same day.
+- 2 Jan 2027: Free Perplexity credits for GitHub users (1 Jan). Would have come from news.sulat.com (four of its tags are followed now).
+- 2 Jan 2027: ProjectDiscovery's agents and the bad Nuclei files (1 Jan). Would have come from news.sulat.com (four of its tags are followed now).
+- 2 Jan 2027: The Hermes catalog of ready-made agents (1 Jan). Would have come from news.sulat.com/tag/codex, added the same day.
+- 2 Jan 2027: How Blood was built with Gemini and DeepSeek (1 Jan). Would have come from news.sulat.com (four of its tags are followed now).
+- 2 Jan 2027: Blood Transfusion, a token saver tested (30 Dec). Would have come from news.sulat.com (four of its tags are followed now).
+- 2 Jan 2027: Microsoft's Agensh 1.6, one agent against four (1 Jan). Would have come from news.sulat.com/tag/codex, added the same day.

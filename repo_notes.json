@@ -155,6 +155,7 @@
  "erkamyaman/rust-anything": "Helps you rewrite an app in Rust piece by piece, running old and new side by side to show where they differ.",
  "ersinkoc/phonebox": "Turns an old Android phone into a control panel for your computer, showing PC stats, AI coding sessions and limits, music and buttons.",
  "every-app/openhawk": "An open-source alternative to PostHog, the tool that shows how people use a website or app: page views, clicks, errors and session replays. It runs in your own Cloudflare account, and you can ask your AI agent to find and fix where users get stuck.",
+ "examslice/examslice": "A tool that cuts scanned exam papers and PDFs into separate questions, sub-questions and their figures. It runs entirely in your browser, so the papers never leave your computer.",
  "f/prompts.chat": "The biggest open library of prompts, formerly Awesome ChatGPT Prompts. You can browse, share and host your own copy.",
  "farion1231/cc-switch": "A desktop app that switches the AI provider behind Claude Code, Codex and other agents in one click, and manages their tools and prompts.",
  "farrashaykar/not-just-x": "A skill for AI assistants that finds what makes writing sound machine-made, explains why, and rewrites it without changing the facts. Works in English, Indonesian and Mandarin. Named after the AI habit \"It's not just X, it's Y.\"",

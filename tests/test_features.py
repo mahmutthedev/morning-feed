@@ -228,9 +228,14 @@ class PageTests(unittest.TestCase):
             scenes = set(re.findall(r"^      (\w+): function", file.read(), re.M))
         for key, words in names.items():
             with self.subTest(key):
-                self.assertLessEqual(set(words), {"name", "line", "art", "inside"})
+                self.assertLessEqual(set(words), {"name", "line", "art", "inside", "grade", "why"})
                 self.assertTrue(0 < len(words["name"]) <= 42 and 0 < len(words["line"]) <= 125)
                 self.assertNotEqual("art" in words, words.get("inside", False))
+                self.assertNotEqual("grade" in words, words.get("inside", False))
+                self.assertIn(words.get("grade", "no"), features.GRADES)
+                self.assertLessEqual(len(words.get("why", "")), 110)
+                if words.get("grade") in ("yes", "maybe"):
+                    self.assertTrue(words.get("why"))
                 if "art" in words:
                     self.assertIn(words["art"].split(":")[0], scenes)
                     self.assertLessEqual(max(map(len, words["art"].split(":", 1)[1].split("~"))), 30)
@@ -243,9 +248,12 @@ class PageTests(unittest.TestCase):
         key = release["id"] + "#" + release["new"][0][0]
         self.assertEqual(len(release["new"][0]), 2)
         self.assertIn(key, [row["key"] for row in features.unnamed(everything)])
-        named = features.page_data(state, {}, [], NOW, {key: {"name": "A thing", "line": "What it does.", "art": "spark:Thing"}})
+        words = {"name": "A thing", "line": "What it does.", "art": "spark:Thing"}
+        self.assertIn(key, [row["key"] for row in features.unnamed(features.page_data(state, {}, [], NOW, {key: words}))])   # no grade yet
+        words.update(grade="yes", why="Looks great on screen.")
+        named = features.page_data(state, {}, [], NOW, {key: words})
         line = next(row for row in named["entries"] if row["id"] == release["id"])["new"][0]
-        self.assertEqual(line[2], {"name": "A thing", "line": "What it does.", "art": "spark:Thing"})
+        self.assertEqual(line[2], words)
         self.assertNotIn(key, [row["key"] for row in features.unnamed(named)])
 
 

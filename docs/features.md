@@ -42,11 +42,11 @@ Some launches are only announced on X (@ClaudeDevs, @claudeai, @OpenAIDevs, @Ope
 On 29 December 2026 Mahmut asked for the page to be easier to follow: every feature with a friendly name of a few words, a small line that says what it is about, an illustration, and what a person can directly experience apart from internal and code changes. `feature_names.json` holds them, one for each feature: a launch (its entry id) or one new line of a version (`entry id#line key`).
 
 ```json
-"claude:projects-can-message": {"name": "Projects talk to each other", "line": "One project can now message your other projects.", "art": "talk:Website project~Marketing project"},
+"claude:projects-can-message": {"name": "Projects talk to each other", "line": "One project can now message your other projects.", "art": "talk:Website project~Marketing project", "grade": "yes", "why": "Number 4 in your video of 28 December."},
 "claude-desktop:20.3155.1#d7c40b1e": {"name": "Skip all approvals", "line": "Company setting that lets people run tasks without Claude asking first.", "inside": true}
 ```
 
-`unnamed` in `features_todo.json` lists what still needs them, with its `key`. Until then a feature shows with the company's own words under "You can use it", so nothing is missed. Never change a key.
+`unnamed` in `features_todo.json` lists what still needs them, with its `key`. Until then a feature shows with the company's own words under "You decide", so nothing is missed. Never change a key.
 
 - `name`: two to five everyday words, at most 42 characters. What it does for him, not the company's term. No setting names, no version numbers.
 - `line`: one short sentence, at most 125 characters, for someone who uses the tools daily and isn't a programmer. Only what the changelog says.
@@ -84,6 +84,25 @@ On 29 December 2026 Mahmut asked for the page to be easier to follow: every feat
 | `board` / `cube` | top ~ left ~ right / object | a diagram / something in 3D |
 | `lock` / `undo` / `diff` / `code` / `words` | label / label / file / code / word ~ word ~ word | safety / bringing back / changed lines / code / languages |
 | `spark` / `gone` | name | a new model or product / something retired |
+
+## Grades: is it worth a video?
+
+On 2 January 2027 Mahmut asked for a grade on every feature, so he can go through the ones that fit a video first. The yardstick is what the features videos of Ben AI (BenAI92), RoboNuggets and his own (ixOFRL817fc, "Claude Just Got 6 MASSIVE Upgrades", 28 December 2026) showed and left out. Every feature that isn't `inside` gets:
+
+- `grade`: `yes` (For sure: fits a video without a doubt), `maybe` (You decide: close, it depends on the video) or `no` (Just a devlog: not worth showing).
+- `why`: one short, plain reason, at most 110 characters. Needed for `yes` and `maybe`. Name the video when one of theirs showed it, only if that is true. For `no` only when it repeats another feature: `Same as "…" of 12 December.`
+
+What those videos show, so `yes` when most of this is true:
+
+1. You see it happen on the screen in under a minute, without code or a terminal.
+2. Most viewers can try it today on a normal paid plan, in most countries.
+3. It replaces a paid app, saves real time, or makes people say "I didn't know it could do that".
+4. It is new: a launch or a clear step up, not a polish of something known.
+5. Or one of those videos showed the same thing, also for another company's tool.
+
+What they leave out, so `no`: shortcuts and settings, editor and terminal details, warnings, small steps of a phone app, the same feature again for Android or out of beta, connectors for one trade, things only a company admin turns on. In between, or strong but only for a team plan, one country or one group: `maybe`. `yes` stays rare, about 1 in 10. When unsure between `yes` and `maybe`, take `maybe`. The same rules hold for Anthropic, OpenAI and Grok.
+
+`unnamed` in `features_todo.json` also lists a feature that has its words but no grade. Until then it shows under "You decide".
 
 ## Notes, and what has been announced
 

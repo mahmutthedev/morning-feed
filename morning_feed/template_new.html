@@ -300,6 +300,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
   .one h3 { order: -2; margin: 0; font-size: 1.15rem; line-height: 1.25; }
   .one .words > .kind, .one .words > .when { order: -1; flex: 0 0 auto; max-width: 100%; margin: 0.15rem 0 0; font-size: 0.92rem; line-height: 1.35; }
   .one p { margin-top: 0.2rem; font-size: 1rem; line-height: 1.35; }
+  .one .why { margin-top: 0.45rem; padding-left: 0.6rem; border-left: 3px solid var(--line); color: var(--soft); font-size: 0.95rem; }
   .one .words > .acts:not(:has([aria-expanded="true"])):not(:focus-within):has(button) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
   .one .marks { gap: 0.3rem; }
   .one .marks button { width: 2.4rem; min-height: 2.4rem; padding: 0; flex: none; }
@@ -1089,15 +1090,18 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
   var MARKS_KEY = "mf:feature-marks";   // {"entry id" or "entry id#line": "done" | "keep" | "no"}, in this browser only
   var LISTS = [["new", "New"], ["keep", "Kept"], ["done", "Done"], ["no", "Not for me"]];
   var MARKS = [["done", "Done", "M4 12.5l5.5 5.5L20 7"], ["keep", "Keep", "M6.5 4h11v16l-5.5-4.2L6.5 20z"], ["no", "Not for me", "M6 6l12 12M18 6L6 18"]];
-  var KINDS = [["you", "You can use it", "Things you can see and try yourself."],
+  /* The first three are the grades for a video (feature_names.json, rules in docs/features.md). */
+  var KINDS = [["yes", "For sure", "Made for a video."],
+    ["maybe", "You decide", "Close. It depends on the video."],
+    ["no", "Just a devlog", "You can use it, but it isn't worth showing."],
     ["inside", "Behind the scenes", "For company admins and developers, and small polish you'd hardly notice."],
     ["fixes", "Fixes", "What each version repaired or changed."]];
   var TINTS = { anthropic: "#E08A66", openai: "#7CC7A6", grok: "#8FA8FF" };
   var PAGE_OF_FEATURES = 60;
   var featData = null, featItems = [], featFailed = false, featLoaded = 0, featShown = PAGE_OF_FEATURES;
-  var chosen = { company: "anthropic", tool: "", kind: "you", list: "new" };
+  var chosen = { company: "anthropic", tool: "", kind: "yes", list: "new" };
   var marks = readMarks();
-  try { chosen = Object.assign(chosen, JSON.parse(window.localStorage.getItem("mf:feature-view") || "{}"), { kind: "you", list: "new" }); } catch (error) { /* starts on Anthropic */ }
+  try { chosen = Object.assign(chosen, JSON.parse(window.localStorage.getItem("mf:feature-view") || "{}"), { kind: "yes", list: "new" }); } catch (error) { /* starts on Anthropic */ }
 
   function readMarks() {
     try { var kept = JSON.parse(window.localStorage.getItem(MARKS_KEY) || "{}"); return kept && typeof kept === "object" ? kept : {}; } catch (error) { return {}; }
@@ -1112,20 +1116,21 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       .then(function (response) { if (!response.ok) { throw new Error("no file"); } return response.json(); })
       .then(function (data) {
         var items = featureItems(data), before = featItems;
-        var changed = !featData || items.length !== before.length || items.some(function (item, at) { return item.id !== before[at].id || item.name !== before[at].name; });
+        var changed = !featData || items.length !== before.length || items.some(function (item, at) { return item.id !== before[at].id || item.name !== before[at].name || item.kind !== before[at].kind; });
         featData = data; featItems = items; featFailed = false; featLoaded = Date.now(); done(changed);
       })
       .catch(function () { featFailed = !featData; done(featFailed); });
   }
   /* One item for each feature: a launch, or one line of a version. The name, the plain line and the drawing come
-     from feature_names.json. Until a new feature has them, it shows with the company's own words among the
-     things to use, so nothing is missed. */
+     from feature_names.json. Until a new feature has them and its grade, it shows under "You decide", so
+     nothing is missed. */
   function featureItems(data) {
     var launches = [], lines = [], fixes = [];
     data.entries.forEach(function (entry) {
       function item(id, text, words, single) {
         return { id: id, entry: entry, text: text, name: words ? words.name : startOf(text, 70), line: words ? words.line : text.length > 70 || !single ? startOf(text, 160) : "",
-          art: words && words.art || "", kind: words && words.inside ? "inside" : "you" };
+          art: words && words.art || "", why: words && words.grade ? words.why || "" : "Not graded yet.",
+          kind: words && words.inside ? "inside" : words && words.grade || "maybe" };
       }
       if (!entry.new) {
         var plain = item(entry.id, entry.title, entry.plain, true);
@@ -1134,7 +1139,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
         return;
       }
       entry.new.forEach(function (line) { lines.push(item(entry.id + "#" + line[0], line[1], line[2])); });
-      if (entry.more || !entry.new.length) { fixes.push({ id: entry.id, entry: entry, name: entry.title, line: "", text: "", art: "", kind: "fixes" }); }
+      if (entry.more || !entry.new.length) { fixes.push({ id: entry.id, entry: entry, name: entry.title, line: "", text: "", art: "", why: "", kind: "fixes" }); }
     });
     /* Newest day first, and on the same day a launch before the lines of a version. */
     return launches.concat(lines, fixes).map(function (item, at) { return [localDay(item.entry.date), at, item]; })
@@ -1146,6 +1151,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
     var date = new Date(value);
     return new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())).toISOString().slice(0, 10);
   }
+  function isDrawn(kind) { return kind !== "inside" && kind !== "fixes"; }
   function listOf(id) { return marks[id] || "new"; }
   function company() { return featData.companies.filter(function (one) { return one.id === chosen.company; })[0] || featData.companies[0]; }
   function toolsShown() {
@@ -1198,7 +1204,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
   function featureCard(item) {
     var card = el("article"), id = item.id, entry = item.entry;
     function draw() {
-      var now = listOf(id), drawn = item.kind === "you";
+      var now = listOf(id), drawn = isDrawn(item.kind);
       card.textContent = ""; card.className = drawn ? "card one" : "card one flat";
       var about = entry.tools.map(toolName).concat(stageWord(entry.stage) || []).join(", ");
       var buttons = el("div", { class: "marks" }, MARKS.map(function (one) {
@@ -1217,7 +1223,8 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
       }) : out(entry.url, "go-to", ["Open the original"])) : opener("Details", "Hide the details", function () { return readFeature(item); });
       if (drawn) { card.appendChild(ART(item.art || "spark:" + startOf(about, 24), TINTS[company().id] || "#8FA8FF")); }
       card.appendChild(el("div", { class: "words" }, [
-        el("div", { class: "kind", text: about }), el("h3", { text: item.name }), el("span", { class: "when", text: when(entry.date) }), item.line ? el("p", { text: item.line }) : null, el("div", { class: "acts" }, [more])
+        el("div", { class: "kind", text: about }), el("h3", { text: item.name }), el("span", { class: "when", text: when(entry.date) }), item.line ? el("p", { text: item.line }) : null,
+        drawn && item.why ? el("p", { class: "why", text: item.why }) : null, el("div", { class: "acts" }, [more])
       ]));
       card.appendChild(buttons);
     }
@@ -1281,7 +1288,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
           return pickButton(chosen.tool === tool[0], counted(tool[1], [tool[0]], kind, "new"), { tool: tool[0] }, "t-" + tool[0]);
         }))),
         el("div", { class: "break" }),
-        el("div", { class: "lists", role: "group", "aria-label": "Kind of change" }, KINDS.map(function (one) {
+        el("div", { class: "lists", role: "group", "aria-label": "Worth a video?" }, KINDS.map(function (one) {
           return pickButton(kind === one[0], counted(one[1], tools, one[0], "new"), { kind: one[0], list: "new" }, "k-" + one[0]);
         })),
         el("p", { class: "under", text: KINDS.filter(function (one) { return one[0] === kind; })[0][2] }),
@@ -1298,7 +1305,7 @@ section > .under { margin-top: 0.3rem; color: var(--soft); max-width: 46rem; }
         items.slice(from, featShown).forEach(function (item) {
           var its = when(localDay(item.entry.date) + "T00:00:00Z");
           if (its !== day) {
-            day = its; grid = el("div", { class: kind === "you" ? "cards" : "cards flat-cards" });
+            day = its; grid = el("div", { class: isDrawn(kind) ? "cards" : "cards flat-cards" });
             holder.appendChild(el("div", { class: "day-row" }, [el("h2", { class: "day", text: its }), grid]));
           }
           grid.appendChild(featureCard(item));

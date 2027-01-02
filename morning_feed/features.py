@@ -628,6 +628,9 @@ def visible(entries: List[dict]) -> List[dict]:
     return rows
 
 
+GRADES = ("yes", "maybe", "no")   # for a video: for sure, he decides, only a devlog entry
+
+
 def _version(ident: str) -> List[int]:
     return [int(part) for part in re.findall(r"\d+", ident)[:5]]
 
@@ -639,7 +642,17 @@ def plain_words(names: dict, key: str) -> Optional[dict]:
     if not isinstance(found, dict) or not found.get("name") or not found.get("line"):
         return None
     words = {name: str(found[name])[:200] for name in ("name", "line", "art") if found.get(name)}
-    return dict(words, inside=True) if found.get("inside") else words
+    if found.get("inside"):
+        return dict(words, inside=True)
+    if found.get("grade") in GRADES:
+        words["grade"] = found["grade"]
+        if found.get("why"):
+            words["why"] = str(found["why"])[:200]
+    return words
+
+
+def _open(words: Optional[dict]) -> bool:
+    return not words or not (words.get("inside") or words.get("grade"))
 
 
 def page_data(state: dict, notes: dict, extra: List[dict], now: datetime, names: Optional[dict] = None) -> dict:
@@ -706,13 +719,13 @@ def unannounced(page: dict, notes: dict) -> List[dict]:
 
 
 def unnamed(page: dict) -> List[dict]:
-    """The features that still show with the company's own words."""
+    """The features that still miss their friendly words or their grade for a video."""
     out = []
     for row in page["entries"]:
         about = {"tools": row["tools"], "from": row["title"], "url": row["url"]}
         if "new" in row:
-            out += [dict(about, key=row["id"] + "#" + line[0], text=line[1]) for line in row["new"] if len(line) < 3]
-        elif "plain" not in row:
+            out += [dict(about, key=row["id"] + "#" + line[0], text=line[1]) for line in row["new"] if _open(line[2] if len(line) > 2 else None)]
+        elif _open(row.get("plain")):
             text = " ".join([row.get("lead") or ""] + [text for _, text in row.get("body") or []]).strip()
             out.append(dict(about, key=row["id"], text=text[:1500]))
     return out

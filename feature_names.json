@@ -6,6 +6,7 @@
  },
  "claude-code:2.1.341#34847354": {
   "art": "undo:Helpers resumed",
+  "grade": "no",
   "line": "After a cloud restart, helper agents pick up again.",
   "name": "Helpers resume by themselves"
  },
@@ -21,6 +22,7 @@
  },
  "claude-code:2.1.341#9c67d97a": {
   "art": "split:Your branch~main",
+  "grade": "no",
   "line": "See how your changes differ from another branch.",
   "name": "Compare with any branch"
  },
@@ -31,16 +33,19 @@
  },
  "claude-code:2.1.345#1821fabb": {
   "art": "keys:Shift~Click",
+  "grade": "no",
   "line": "Click the start, Shift-click the end, no dragging.",
   "name": "Shift-click to select"
  },
  "claude-code:2.1.345#2f2179f4": {
   "art": "undo:Continue workflow",
+  "grade": "no",
   "line": "Press P and it continues without redoing finished parts.",
   "name": "Resume a stopped workflow"
  },
  "claude-code:2.1.345#61b6b287": {
   "art": "switch:Fast mode~",
+  "grade": "no",
   "line": "Switch it on in the model menu during remote control.",
   "name": "Fast mode from the web"
  },
@@ -66,6 +71,7 @@
  },
  "claude-code:2.1.345#a78d7553": {
   "art": "chat:What went wrong?~Line 3 failed",
+  "grade": "no",
   "line": "In VS Code, it can read your recent commands and open tabs.",
   "name": "Claude sees your terminal"
  },
@@ -76,6 +82,7 @@
  },
  "claude-code:2.1.345#c91d4dce": {
   "art": "chat:Use the blue one~Will do",
+  "grade": "no",
   "line": "Write to a helper while it runs in the cloud.",
   "name": "Message a helper agent"
  },
@@ -106,6 +113,7 @@
  },
  "claude-code:2.1.345#ec410698": {
   "art": "bell:Fast mode~Uses credits",
+  "grade": "no",
   "line": "A notice reminds you that fast mode uses your credits.",
   "name": "Fast mode costs credits"
  },
@@ -146,6 +154,7 @@
  },
  "claude-code:2.1.346#9e8ebc8f": {
   "art": "ask:Open sign-in page?~Open~Cancel",
+  "grade": "no",
   "line": "Connected tools can send you to a sign-in page in VS Code.",
   "name": "Tools can open links"
  },
@@ -156,6 +165,7 @@
  },
  "claude-code:2.1.347#1cb6cda2": {
   "art": "ask:Delete chat?~Delete~Keep",
+  "grade": "no",
   "line": "A Delete button in the history, plus a cache timer.",
   "name": "Delete old chats in VS Code"
  },
@@ -166,6 +176,7 @@
  },
  "claude-code:2.1.347#347f428e": {
   "art": "undo:Older messages",
+  "grade": "no",
   "line": "Brings back the start of long chats in VS Code.",
   "name": "Show older messages"
  },
@@ -176,6 +187,7 @@
  },
  "claude-code:2.1.347#5007492c": {
   "art": "term:/eval-builder~Report ready",
+  "grade": "no",
   "line": "/eval-builder checks your code review against past pull requests.",
   "name": "Test your review setup"
  },
@@ -186,8 +198,10 @@
  },
  "claude-code:2.1.347#53ba07d1": {
   "art": "hand:Terminal~Desktop app",
+  "grade": "no",
   "line": "/desktop copies your session over, after asking.",
-  "name": "Jump to the desktop app"
+  "name": "Jump to the desktop app",
+  "why": "Same as \"Move a session to the desktop app\" of 20 December."
  },
  "claude-code:2.1.347#55857fdc": {
   "inside": true,
@@ -211,11 +225,13 @@
  },
  "claude-code:2.1.347#89acf045": {
   "art": "find:Sales dashboard~Found",
+  "grade": "no",
   "line": "Claude can now look up artifacts you made.",
   "name": "Find your artifacts by title"
  },
  "claude-code:2.1.347#aca7395a": {
   "art": "ask:Allow this?~Once~Always",
+  "grade": "no",
   "line": "When auto mode stops something, allow it once or always.",
   "name": "Say yes to blocked actions"
  },
@@ -231,11 +247,13 @@
  },
  "claude-code:2.1.347#e0ed473c": {
   "art": "ask:Switch account?~Continue~Cancel",
+  "grade": "no",
   "line": "You're asked before a chat continues on another account.",
   "name": "Different account warning"
  },
  "claude-code:2.1.347#e51534f3": {
   "art": "pick:Narrow~Medium~Wide",
+  "grade": "no",
   "line": "Narrow, medium or wide in VS Code.",
   "name": "Choose the chat width"
  },
@@ -246,16 +264,19 @@
  },
  "claude-code:2.1.347#f4c3aaf5": {
   "art": "lock:Disk protected",
+  "grade": "no",
   "line": "Claude Code won't delete your home folder or whole disk, even in a script.",
   "name": "Refuses to wipe your disk"
  },
  "claude-code:2.1.347#f9c4cca4": {
   "art": "files:report.pdf~+ 3 more",
+  "grade": "no",
   "line": "One button when Claude sends you several files.",
   "name": "Download everything at once"
  },
  "claude-code:2.1.348#51a1c6a7": {
   "art": "doc:Conversation~Copied",
+  "grade": "no",
   "line": "A button for copying long cloud chats completely.",
   "name": "Copy the whole conversation"
  },
@@ -266,6 +287,7 @@
  },
  "claude-code:2.1.348#680f55b7": {
   "art": "diff:Review changes",
+  "grade": "no",
   "line": "VS Code's review now includes files changed by commands.",
   "name": "See all changed files"
  },
@@ -276,21 +298,25 @@
  },
  "claude-code:2.1.348#7a6feb0e": {
   "art": "keys:Ctrl~]",
+  "grade": "no",
   "line": "Shift+Left selects text and Ctrl+] opens a link.",
   "name": "Select text and open links"
  },
  "claude-code:2.1.348#821a1c83": {
   "art": "term:/memory~2 files loaded",
+  "grade": "no",
   "line": "See which instruction files a cloud session loaded.",
   "name": "/memory in the cloud"
  },
  "claude-code:2.1.348#b3e3de9b": {
   "art": "lock:Home folder safe",
+  "grade": "no",
   "line": "On Windows, Claude Code refuses a command that would wipe it.",
   "name": "Won't delete your home folder"
  },
  "claude-code:2.1.348#c18120fb": {
   "art": "ask:Allow this?~Yes~Add note",
+  "grade": "no",
   "line": "Press Tab to add a note when you answer a permission question.",
   "name": "Notes in screen reader mode"
  },
@@ -306,8 +332,10 @@
  },
  "claude-code:2.1.349#28460094": {
   "art": "link:New event~Claude",
+  "grade": "no",
   "line": "Claude Code can respond when something happens in a connected tool.",
-  "name": "React to events"
+  "name": "React to events",
+  "why": "Same as \"Try tool events\" of 15 December."
  },
  "claude-code:2.1.349#79a337e5": {
   "inside": true,
@@ -316,11 +344,13 @@
  },
  "claude-code:2.1.349#80ac143c": {
   "art": "find:How do I stream?~Docs",
+  "grade": "no",
   "line": "A plugin that looks up Claude's developer docs while you build.",
   "name": "Claude docs built in"
  },
  "claude-code:2.1.349#ebaafef6": {
   "art": "ask:Sign in to continue?~Sign in~Not now",
+  "grade": "no",
   "line": "If a tool needs you to log in, Claude asks right then.",
   "name": "Sign in when needed"
  },
@@ -331,6 +361,7 @@
  },
  "claude-code:2.1.349#fdf9be9b": {
   "art": "split:Code~Wide chat",
+  "grade": "no",
   "line": "VS Code chat can now use the full width.",
   "name": "Chat fills the panel"
  },
@@ -346,6 +377,7 @@
  },
  "claude-code:2.1.352#14fa2754": {
   "art": "split:website~app",
+  "grade": "no",
   "line": "See each repository's changes in its own tab.",
   "name": "Tabs in /diff"
  },
@@ -371,21 +403,25 @@
  },
  "claude-code:2.1.352#75bd61b8": {
   "art": "bell:Sign in again~3 days left",
+  "grade": "no",
   "line": "VS Code warns you three days ahead, with a link to sign in again.",
   "name": "Sign-in about to expire"
  },
  "claude-code:2.1.352#7a3767a0": {
   "art": "board:Review~Branch 1~Branch 2",
+  "grade": "no",
   "line": "One /code-review run covers a branch and all the ones under it.",
   "name": "Review a whole stack"
  },
  "claude-code:2.1.352#86cc5dc7": {
   "art": "ask:Connect GitHub?~Connect~Skip for now",
+  "grade": "no",
   "line": "A Skip for now button when setting up cloud sessions at work.",
   "name": "Skip connecting GitHub"
  },
  "claude-code:2.1.352#8a378781": {
   "art": "chat:@Claude !effort high~Will do",
+  "grade": "no",
   "line": "Mention Claude with !effort and a level to set how hard it works.",
   "name": "Effort control in Slack"
  },
@@ -406,6 +442,7 @@
  },
  "claude-code:2.1.352#c770568b": {
   "art": "bell:Heads up~No push access",
+  "grade": "no",
   "line": "You're warned before starting a cloud session you can't push from.",
   "name": "No access to this repository"
  },
@@ -421,6 +458,7 @@
  },
  "claude-code:2.1.353#1d0cfc3e": {
   "art": "gone:Opus 4.1",
+  "grade": "no",
   "line": "You get a warning if you still use this old model.",
   "name": "Opus 4.1 is going away"
  },
@@ -431,6 +469,7 @@
  },
  "claude-code:2.1.353#5cc98ca7": {
   "art": "web:example.com~Link address",
+  "grade": "no",
   "line": "Hover over a link to see its address first.",
   "name": "See where a link goes"
  },
@@ -441,6 +480,7 @@
  },
  "claude-code:2.1.353#7de4bf91": {
   "art": "term:/plugin install~Plugin ready",
+  "grade": "no",
   "line": "Type /plugin install and a name in VS Code.",
   "name": "Install a plugin by command"
  },
@@ -456,6 +496,7 @@
  },
  "claude-code:2.1.353#b3fec46f": {
   "art": "click:Open link",
+  "grade": "no",
   "line": "The mouse turns into a hand over things you can click.",
   "name": "Hand pointer on buttons"
  },
@@ -471,11 +512,13 @@
  },
  "claude-code:2.1.353#c1aa2565": {
   "art": "pic:Preview",
+  "grade": "no",
   "line": "Images show as thumbnails. Click one to see it bigger.",
   "name": "Pictures in Ghostty and kitty"
  },
  "claude-code:2.1.353#e6bef817": {
   "art": "keys:Ctrl X~D",
+  "grade": "no",
   "line": "Press Ctrl+X then D to block something and jump to the next question.",
   "name": "Deny and move on"
  },
@@ -486,13 +529,17 @@
  },
  "claude-code:2.1.354#05bb5fd2": {
   "art": "hand:report.pdf~Connected app",
+  "grade": "no",
   "line": "Claude can send files from your computer to apps you've connected.",
-  "name": "Send files to connected apps"
+  "name": "Send files to connected apps",
+  "why": "Same as \"Swap files with your apps\" of 18 December."
  },
  "claude-code:2.1.354#3a35d02d": {
   "art": "spark:Sonnet 5.6",
+  "grade": "no",
   "line": "The new everyday Sonnet model, now the default on most plans.",
-  "name": "Claude Sonnet 5.6"
+  "name": "Claude Sonnet 5.6",
+  "why": "Same as \"Opus 5.6 and Sonnet 5.6\" of 21 December."
  },
  "claude-code:2.1.354#4e7f2c84": {
   "inside": true,
@@ -511,11 +558,14 @@
  },
  "claude-code:2.1.354#96a802c2": {
   "art": "hand:Connected app~Downloads",
+  "grade": "no",
   "line": "Files that connected apps offer land straight on your computer.",
-  "name": "Save files from connected apps"
+  "name": "Save files from connected apps",
+  "why": "Same as \"Swap files with your apps\" of 18 December."
  },
  "claude-code:2.1.354#9e536772": {
   "art": "meter:Memory file~100",
+  "grade": "no",
   "line": "You're told when Claude's memory file is too long to load completely.",
   "name": "Memory too full warning"
  },
@@ -526,31 +576,39 @@
  },
  "claude-code:2.1.354#b1d982df": {
   "art": "pic:Preview",
+  "grade": "no",
   "line": "Images show as small previews inside the conversation.",
   "name": "Pictures in iTerm2"
  },
  "claude-code:2.1.354#b6dfa716": {
   "art": "bell:Claude needs you~Approve a change?",
+  "grade": "no",
   "line": "VS Code can send a system notification while you're in another window.",
   "name": "Alerts when Claude needs you"
  },
  "claude-code:2.1.354#c3c4272c": {
   "art": "spark:Opus 5.6",
+  "grade": "no",
   "line": "The new top Opus model, now the default on most plans.",
-  "name": "Claude Opus 5.6"
+  "name": "Claude Opus 5.6",
+  "why": "Same as \"Opus 5.6 and Sonnet 5.6\" of 21 December."
  },
  "claude-code:2.1.354#c819b339": {
   "art": "keys:Shift~↑ ↓",
+  "grade": "maybe",
   "line": "Press Shift and Up or Down to make Claude think harder or faster.",
-  "name": "Change effort with two keys"
+  "name": "Change effort with two keys",
+  "why": "A 5-second tip for a list of quick tricks."
  },
  "claude-code:2.1.354#f0188bd2": {
   "art": "bell:Heads up~Open in another window",
+  "grade": "no",
   "line": "Claude Code warns you when the same conversation is open in another window.",
   "name": "Already open somewhere else"
  },
  "claude-code:2.1.354#f479129c": {
   "art": "chart:Wide table",
+  "grade": "no",
   "line": "Wide tables and code can be scrolled with the mouse.",
   "name": "Scroll wide tables sideways"
  },
@@ -561,6 +619,7 @@
  },
  "claude-desktop:18.57950.1#8fe63021": {
   "art": "bell:Restarting~In 1 minute",
+  "grade": "no",
   "line": "You get a minute's notice before an update.",
   "name": "A warning before it restarts"
  },
@@ -611,6 +670,7 @@
  },
  "claude-desktop:19.28495.1#bb9fa285": {
   "art": "ask:Edit this file?~For this task~Once",
+  "grade": "no",
   "line": "Approve a GitHub or Microsoft 365 action once for the whole task.",
   "name": "Allow for this task"
  },
@@ -621,13 +681,16 @@
  },
  "claude-desktop:19.39161.1#0095c1b7": {
   "art": "mail:Flagged email~Outlook",
+  "grade": "no",
   "line": "Claude can find SharePoint sites and flagged email, and mark mail as read.",
   "name": "More from Microsoft 365"
  },
  "claude-desktop:19.39161.1#137fed04": {
   "art": "web:upload form~photo.png",
+  "grade": "maybe",
   "line": "Claude can put a file from your computer into a website's upload field.",
-  "name": "Uploads in the built-in browser"
+  "name": "Uploads in the built-in browser",
+  "why": "Makes browser tasks go further. Needs a good example to be interesting."
  },
  "claude-desktop:19.39161.1#24cfb8f1": {
   "inside": true,
@@ -636,11 +699,13 @@
  },
  "claude-desktop:19.39161.1#34bcda4a": {
   "art": "ask:Blocked. Allow it?~Allow~Deny",
+  "grade": "no",
   "line": "If a command gets blocked, you're now asked instead of stuck.",
   "name": "Allow what auto mode blocked"
  },
  "claude-desktop:19.39161.1#9cd422ee": {
   "art": "find:Missing sessions~Found",
+  "grade": "no",
   "line": "Brings back Code sessions that disappeared from your list.",
   "name": "Find missing sessions"
  },
@@ -651,23 +716,28 @@
  },
  "claude-desktop:19.39161.1#d10b9cbe": {
   "art": "ask:Delete folder?~Delete~Cancel",
+  "grade": "no",
   "line": "A Delete folder button for archived remote sessions.",
   "name": "Delete old remote folders"
  },
  "claude-desktop:19.39161.1#e4f6bc83": {
   "art": "hand:Folder A~Folder B",
+  "grade": "no",
   "line": "Switch a remote session to another folder, or add one.",
   "name": "Move remote sessions"
  },
  "claude-desktop:19.39161.4#5989e748": {
   "art": "keys:Cmd Shift~T",
+  "grade": "no",
   "line": "Press Cmd+Shift+T to get back the session window you just closed.",
   "name": "Reopen a closed window"
  },
  "claude-desktop:19.39161.4#edbd3de1": {
   "art": "split:Blue window~Green window",
+  "grade": "maybe",
   "line": "Each session window gets its own sidebar, split view, name and color.",
-  "name": "Name and color your windows"
+  "name": "Name and color your windows",
+  "why": "Helps with many sessions at once. Small for everyone else."
  },
  "claude-desktop:19.39161.7#37661e3c": {
   "inside": true,
@@ -676,6 +746,7 @@
  },
  "claude-desktop:19.56994.1#0f0ae5d4": {
   "art": "undo:Session restored",
+  "grade": "no",
   "line": "If the app crashes mid-task, Claude continues when you reopen the session.",
   "name": "Picks up after a crash"
  },
@@ -686,13 +757,16 @@
  },
  "claude-desktop:19.56994.1#8193b55d": {
   "art": "meter:Your usage~72",
+  "grade": "no",
   "line": "Your company's personal limits show under Settings > Usage.",
   "name": "See your own limits"
  },
  "claude-desktop:19.56994.1#b36ccd18": {
   "art": "find:our budget chat~Found it",
+  "grade": "maybe",
   "line": "Mention an earlier chat and Claude looks it up and reads it.",
-  "name": "Claude searches your old chats"
+  "name": "Claude searches your old chats",
+  "why": "Saves searching. It may just feel expected."
  },
  "claude-desktop:19.9903.0#356186f3": {
   "inside": true,
@@ -701,11 +775,13 @@
  },
  "claude-desktop:19.9903.0#571d3452": {
   "art": "web:your-tool~Interactive page",
+  "grade": "no",
   "line": "Connected tools can show their own page inside a Code session.",
   "name": "Interactive tool pages"
  },
  "claude-desktop:19.9903.0#58ae7dc1": {
   "art": "link:SharePoint~Claude",
+  "grade": "no",
   "line": "Claude can work with them through Microsoft 365.",
   "name": "SharePoint lists and pages"
  },
@@ -736,8 +812,10 @@
  },
  "claude-desktop:19.9903.0#a1677e2a": {
   "art": "undo:Undo clear",
+  "grade": "maybe",
   "line": "Get back messages you cleared, even after a restart.",
-  "name": "Undo /clear"
+  "name": "Undo /clear",
+  "why": "Everyone clears a chat by mistake once. A 10-second tip."
  },
  "claude-desktop:19.9903.0#b5cec900": {
   "inside": true,
@@ -746,6 +824,7 @@
  },
  "claude-desktop:19.9903.0#c113c3c5": {
   "art": "link:OneNote~Claude",
+  "grade": "no",
   "line": "Claude can use OneNote and share files in Microsoft 365.",
   "name": "OneNote and sharing links"
  },
@@ -756,8 +835,10 @@
  },
  "claude-desktop:20.10192.0#0891d74d": {
   "art": "web:Live artifact~Made in Code",
+  "grade": "maybe",
   "line": "Claude can find, change and make saved web pages in Code sessions on your computer.",
-  "name": "Live artifacts in Code sessions"
+  "name": "Live artifacts in Code sessions",
+  "why": "Good for people who already build with artifacts. Hard to explain to others."
  },
  "claude-desktop:20.10192.0#1746afe5": {
   "inside": true,
@@ -771,16 +852,20 @@
  },
  "claude-desktop:20.10192.0#41c0ee50": {
   "art": "speed:Normal~Fast mode",
+  "grade": "no",
   "line": "Faster answers at the same quality, for a higher price, where your company offers it.",
   "name": "Fast mode in the Code tab"
  },
  "claude-desktop:20.10192.0#49eaa7f1": {
   "art": "ask:Save as a skill?~Yes~Not now",
+  "grade": "yes",
   "line": "Claude offers to save steps you often repeat as a skill.",
-  "name": "Turn repeated steps into a skill"
+  "name": "Turn repeated steps into a skill",
+  "why": "It writes the skill for you. Skills were in many of the big Claude videos."
  },
  "claude-desktop:20.10192.0#8af11a91": {
   "art": "list:New task~Older Windows app",
+  "grade": "no",
   "line": "New conversations become tasks there too, but Claude can't run commands in them.",
   "name": "Tasks on older Windows installs"
  },
@@ -796,8 +881,10 @@
  },
  "claude-desktop:20.10192.0#c0b33fb5": {
   "art": "clock:Limit resets~Code goes on",
+  "grade": "yes",
   "line": "A stopped Code session goes on by itself when your limit resets, if that's within 24 hours.",
-  "name": "Code continues after your limit"
+  "name": "Code continues after your limit",
+  "why": "No more waiting up for a reset. Every heavy Claude user has hit this limit."
  },
  "claude-desktop:20.10192.0#ece738f6": {
   "inside": true,
@@ -811,6 +898,7 @@
  },
  "claude-desktop:20.10192.0#fb035353": {
   "art": "switch:Time zone~Off",
+  "grade": "no",
   "line": "Stop Claude from being told your time zone, in Settings under Privacy.",
   "name": "Hide your time zone"
  },
@@ -826,8 +914,10 @@
  },
  "claude-desktop:20.12914.0#2f60b0a2": {
   "art": "clock:Tomorrow 9:00~Check back on this",
+  "grade": "maybe",
   "line": "Ask for a reminder or a later check in a task on your computer, and Claude picks it up in that same task.",
-  "name": "Ask Claude to remind you"
+  "name": "Ask Claude to remind you",
+  "why": "Handy and quick to show, but small. Good as an extra."
  },
  "claude-desktop:20.12914.0#684515ce": {
   "inside": true,
@@ -846,11 +936,13 @@
  },
  "claude-desktop:20.12914.0#99d5c6c7": {
   "art": "switch:Sync automatically~Update by hand",
+  "grade": "no",
   "line": "Marketplaces you add in the Claude tab now refresh plugins you haven't changed about once a day.",
   "name": "Plugins that update themselves"
  },
  "claude-desktop:20.12914.0#ababd73d": {
   "art": "hand:Claude tab~Code tab",
+  "grade": "no",
   "line": "Plugins from marketplaces you add in the Claude tab now also run in Code on the same computer, with a few exceptions.",
   "name": "Your plugins now work in Code too"
  },
@@ -881,6 +973,7 @@
  },
  "claude-desktop:20.12914.0#f08143dd": {
   "art": "menu:+~Connector files~Ready-made prompts",
+  "grade": "no",
   "line": "Pick files and ready-made prompts from your company's connectors in the message box, if the connector offers them.",
   "name": "Connector files in the + menu"
  },
@@ -891,6 +984,7 @@
  },
  "claude-desktop:20.12914.0#fcd0a655": {
   "art": "hand:GitHub~Your project",
+  "grade": "no",
   "line": "Add files from a GitHub repository to a project on your computer, where your company provides the GitHub connector.",
   "name": "Add GitHub files to a project"
  },
@@ -911,18 +1005,23 @@
  },
  "claude-desktop:20.3155.1#754ce9b7": {
   "art": "ask:What work do you do?~Design~Sales",
+  "grade": "no",
   "line": "New users get asked what work they do, then a guided setup.",
   "name": "First-day setup question"
  },
  "claude-desktop:20.3155.1#7a258c45": {
   "art": "play:YouTube in a slide",
+  "grade": "maybe",
   "line": "Put YouTube, Vimeo, Loom or Google Drive videos right into decks and artifacts.",
-  "name": "Videos inside your slides"
+  "name": "Videos inside your slides",
+  "why": "Small, but useful for anyone who presents."
  },
  "claude-desktop:20.3155.1#7e794278": {
   "art": "menu:/slides~New slide deck~New design",
+  "grade": "maybe",
   "line": "Type /slides or /design in a Code session on your computer to make one there.",
-  "name": "Slides and designs in Code"
+  "name": "Slides and designs in Code",
+  "why": "Nice shortcut, but slides and designs themselves were the news."
  },
  "claude-desktop:20.3155.1#91e2f452": {
   "inside": true,
@@ -936,8 +1035,10 @@
  },
  "claude-desktop:20.3155.1#d1a55306": {
   "art": "memo:Likes short answers~Uses metric units",
+  "grade": "yes",
   "line": "Chats outside projects now remember things about you too. You can turn it off in Settings.",
-  "name": "Memory in every chat"
+  "name": "Memory in every chat",
+  "why": "You and Ben AI both showed memory, and this brings it to every chat."
  },
  "claude-desktop:20.3155.1#d7c40b1e": {
   "inside": true,
@@ -946,6 +1047,7 @@
  },
  "claude-desktop:20.3155.1#e3be684e": {
   "art": "clock:9:00~Scheduled task",
+  "grade": "no",
   "line": "Tasks now run on most computers that couldn't handle Claude's virtual machine.",
   "name": "Tasks on more computers"
  },
@@ -956,11 +1058,13 @@
  },
  "claude:accept-artifact-invites-existing-account": {
   "art": "share:Artifact invite~You",
+  "grade": "no",
   "line": "Open a shared artifact even if the invite went to another email.",
   "name": "Accept invites with your account"
  },
  "claude:add-connectors-from-your-terminal": {
   "art": "term:Add connector~Connected",
+  "grade": "no",
   "line": "Connect a tool to your Claude account without leaving Claude Code.",
   "name": "Add connectors from the terminal"
  },
@@ -971,6 +1075,7 @@
  },
  "claude:also-shipped-december-14-2026#08b0d7a7": {
   "art": "hand:Old folder~New folder",
+  "grade": "no",
   "line": "Switch a session on another computer to a different folder.",
   "name": "Move a remote session"
  },
@@ -981,31 +1086,38 @@
  },
  "claude:also-shipped-december-14-2026#28f82693": {
   "art": "keys:Shift~←",
+  "grade": "no",
   "line": "In fullscreen, press Shift+Left to select and Ctrl+] to open a link.",
   "name": "Select text with the keyboard"
  },
  "claude:also-shipped-december-14-2026#3949f2ca": {
   "art": "board:Review~Branch 1~Branch 2",
+  "grade": "no",
   "line": "One command reviews a branch and everything it builds on.",
   "name": "Review stacked branches at once"
  },
  "claude:also-shipped-december-14-2026#3e3d9428": {
   "art": "hand:Terminal~Claude Desktop",
+  "grade": "maybe",
   "line": "Type /desktop and your session opens in Claude Desktop.",
-  "name": "Move a session to the desktop app"
+  "name": "Move a session to the desktop app",
+  "why": "Good if you show the terminal. Most viewers start in the app."
  },
  "claude:also-shipped-december-14-2026#3f242378": {
   "art": "chat:@Claude !effort xhigh~Thinking harder",
+  "grade": "no",
   "line": "Write !effort and a level to choose how hard Claude works in a thread.",
   "name": "Set effort from Slack"
  },
  "claude:also-shipped-december-14-2026#4f6e27e5": {
   "art": "ask:Allow this?~Yes~Add note",
+  "grade": "no",
   "line": "In screen reader mode, write a note when you allow or deny something.",
   "name": "Add a note to your answer"
  },
  "claude:also-shipped-december-14-2026#5bc4c60e": {
   "art": "split:website~app",
+  "grade": "no",
   "line": "/diff now shows the changes of each repository in its own tab.",
   "name": "A tab for each repository"
  },
@@ -1016,6 +1128,7 @@
  },
  "claude:also-shipped-december-14-2026#a2882e04": {
   "art": "find:Missing sessions~3 found",
+  "grade": "no",
   "line": "Get back Code sessions that vanished from your list.",
   "name": "Find missing sessions"
  },
@@ -1031,6 +1144,7 @@
  },
  "claude:also-shipped-december-14-2026#d9c7a444": {
   "art": "undo:Show older messages",
+  "grade": "no",
   "line": "Show older messages reloads the start of a long chat in VS Code.",
   "name": "Bring back older messages"
  },
@@ -1041,8 +1155,10 @@
  },
  "claude:also-shipped-december-7-2026#5a0a5460": {
   "art": "undo:Chat restored",
+  "grade": "no",
   "line": "Cleared a coding chat by mistake? Bring it back.",
-  "name": "Undo a cleared chat"
+  "name": "Undo a cleared chat",
+  "why": "Same as \"Undo /clear\" of 10 December."
  },
  "claude:also-shipped-december-7-2026#7c5b39e5": {
   "inside": true,
@@ -1076,11 +1192,14 @@
  },
  "claude:ask-claude-inside-artifacts-beta": {
   "art": "chat:Make the title bigger~Done",
+  "grade": "maybe",
   "line": "Ask Claude without leaving the page.",
-  "name": "Change an artifact from inside"
+  "name": "Change an artifact from inside",
+  "why": "Nice to watch, but still rolling out to some accounts."
  },
  "claude:auto-mode-changes-february-16": {
   "art": "bell:Update needed~Before 16 Feb",
+  "grade": "no",
   "line": "Update your Claude apps before 16 February 2027 to keep using auto mode.",
   "name": "Auto mode change coming"
  },
@@ -1091,6 +1210,7 @@
  },
  "claude:background-mcp-tasks-come-to-claude-code-on-the-web": {
   "art": "bell:Task done~Result ready",
+  "grade": "no",
   "line": "Claude collects the result when it's ready.",
   "name": "Long tool jobs in the background"
  },
@@ -1101,18 +1221,22 @@
  },
  "claude:bringing-quickbooks-financial-platform-into-claude": {
   "art": "gone:Old QuickBooks",
+  "grade": "no",
   "line": "The old connector stops in January 2027.",
   "name": "Move to the new QuickBooks"
  },
  "claude:buddy-is-now-available-in-claude-code": {
   "art": "spark:/buddy",
+  "grade": "no",
   "line": "A little companion hatches in Claude Code, until 3 January.",
   "name": "/buddy is back"
  },
  "claude:cards-come-to-iphone-and-android": {
   "art": "phone:Quiz~Question 1",
+  "grade": "maybe",
   "line": "Quiz, translation and link cards in the Claude app.",
-  "name": "Cards on your phone"
+  "name": "Cards on your phone",
+  "why": "Looks nice on the phone, but it does little."
  },
  "claude:centralized-management": {
   "inside": true,
@@ -1126,38 +1250,50 @@
  },
  "claude:charts-in-claude-code": {
   "art": "chart:In your terminal",
+  "grade": "maybe",
   "line": "Ask Claude Code for a chart.",
-  "name": "Charts in the terminal"
+  "name": "Charts in the terminal",
+  "why": "Visual, but for people who live in Claude Code."
  },
  "claude:choose-claude-duet-model-on-more-plans": {
   "art": "pick:Opus 5.6~Sonnet 5.6",
+  "grade": "maybe",
   "line": "Choose which model Duet uses and how hard it thinks.",
-  "name": "Pick a model in Claude Duet"
+  "name": "Pick a model in Claude Duet",
+  "why": "Only matters to people who already use Duet."
  },
  "claude:claude-auto-connect-is-generally-available": {
   "art": "link:Work app~Claude",
+  "grade": "no",
   "line": "After an admin turns it on, no sign-in screen at work.",
   "name": "Apps connect by themselves"
  },
  "claude:claude-code-advisor-turns-off-by-default": {
   "art": "gone:Advisor",
+  "grade": "no",
   "line": "The experimental advisor in Claude Code turns off on 5 January.",
   "name": "Advisor experiment ends"
  },
  "claude:claude-code-code-mode": {
   "art": "speed:Before~Now",
+  "grade": "maybe",
   "line": "Claude uses tools through small scripts and reads less. An experiment.",
-  "name": "Code Mode"
+  "name": "Code Mode",
+  "why": "RoboNuggets made a video about it, and it did below their usual."
  },
  "claude:claude-code-deny-instead-of-prompting": {
   "art": "switch:Keep going~",
+  "grade": "maybe",
   "line": "Skips what it can't do and carries on while you're away.",
-  "name": "Don't stop for permission"
+  "name": "Don't stop for permission",
+  "why": "Good for a video about letting Claude work alone, not by itself."
  },
  "claude:claude-code-desktop-themes": {
   "art": "spark:Your theme",
+  "grade": "yes",
   "line": "Change the colors and add a backdrop in the desktop app.",
-  "name": "Theme Claude Code"
+  "name": "Theme Claude Code",
+  "why": "Shown by Ben AI and RoboNuggets as Claude themes."
  },
  "claude:claude-code-fast-mode-google-cloud": {
   "inside": true,
@@ -1166,6 +1302,7 @@
  },
  "claude:claude-code-mcp-tasks": {
   "art": "bell:Long job~Result ready",
+  "grade": "no",
   "line": "Slow tool jobs run in the background.",
   "name": "Keeps working during long jobs"
  },
@@ -1176,173 +1313,234 @@
  },
  "claude:claude-comes-to-apple-watch": {
   "art": "watch:Hi Claude",
+  "grade": "yes",
   "line": "Talk with Claude from your wrist.",
-  "name": "Claude on Apple Watch"
+  "name": "Claude on Apple Watch",
+  "why": "Claude on your wrist. RoboNuggets showed the same thing for Grok Bot."
  },
  "claude:claude-data-certified-queries-live-sharing-ga": {
   "art": "chart:Certified",
+  "grade": "maybe",
   "line": "Checked queries and live sharing in Claude Data are out of beta.",
-  "name": "Trusted data questions"
+  "name": "Trusted data questions",
+  "why": "Ben AI and RoboNuggets showed this inside Claude Data. Mostly for teams."
  },
  "claude:claude-data-generally-available": {
   "art": "chart:Your dashboard",
+  "grade": "yes",
   "line": "Dashboards with stories and live sharing.",
-  "name": "Claude Data"
+  "name": "Claude Data",
+  "why": "Shown by Ben AI and RoboNuggets. Replaces a dashboard tool."
  },
  "claude:claude-design-built-into-claude": {
   "art": "pic:Poster design",
+  "grade": "yes",
   "line": "Go from idea to design in the same chat.",
-  "name": "Design inside Claude"
+  "name": "Design inside Claude",
+  "why": "Ben AI's Claude Design 2.0 video is about this."
  },
  "claude:claude-design-has-moved-into-claude": {
   "art": "hand:Claude Design~Claude",
+  "grade": "no",
   "line": "Design now lives inside Claude itself.",
-  "name": "Claude Design moved"
+  "name": "Claude Design moved",
+  "why": "Same as \"Design inside Claude\" of 14 December."
  },
  "claude:claude-docs-links-open-without-an-account": {
   "art": "share:Doc link~Anyone",
+  "grade": "maybe",
   "line": "People can open your Claude Docs link without an account.",
-  "name": "Share docs with anyone"
+  "name": "Share docs with anyone",
+  "why": "Small, but it removes a real annoyance."
  },
  "claude:claude-duet-out-of-research-preview": {
   "art": "bell:Duet~I handled 3 things",
+  "grade": "yes",
   "line": "Duet checks your email, calendar and tools and picks up tasks by itself.",
-  "name": "Claude Duet is fully out"
+  "name": "Claude Duet is fully out",
+  "why": "In RoboNuggets' 8 features, and Nate Herk made a full video on Duet."
  },
  "claude:claude-duet-pays-with-link": {
   "art": "shop:Your order~Pay with Link",
+  "grade": "maybe",
   "line": "Approve a purchase and it pays with Link.",
-  "name": "Duet can pay"
+  "name": "Duet can pay",
+  "why": "Claude buys something for you. US only, and it needs Link."
  },
  "claude:claude-duet-research-preview": {
   "art": "spark:Claude Duet",
+  "grade": "no",
   "line": "A new app where Claude works ahead for you, first as a preview.",
-  "name": "Claude Duet"
+  "name": "Claude Duet",
+  "why": "Same as \"Claude Duet is fully out\" of 10 December."
  },
  "claude:claude-fable-5-2-and-mythos-5-2": {
   "art": "spark:Fable 5.2",
+  "grade": "yes",
   "line": "For your hardest, longest work. Faster and cheaper than before.",
-  "name": "Claude Fable 5.2"
+  "name": "Claude Fable 5.2",
+  "why": "Almost every channel you follow made a video about it. Older by now."
  },
  "claude:claude-finds-verification-codes": {
   "art": "ask:Fill in the code?~OK~No",
+  "grade": "maybe",
   "line": "On Team plans, Claude can look up a two-step code and fill it in after your OK.",
-  "name": "Claude finds your login codes"
+  "name": "Claude finds your login codes",
+  "why": "Impressive to watch, but on Team plans only."
  },
  "claude:claude-for-ios-design-refresh": {
   "art": "phone:Claude~New look",
+  "grade": "no",
   "line": "A refreshed Claude app on iOS 26.",
   "name": "New look for iPhone"
  },
  "claude:claude-for-manufacturing": {
   "art": "doc:Quote~Draft ready",
+  "grade": "no",
   "line": "Drafts quotes and quality reports.",
   "name": "Claude for Manufacturing"
  },
  "claude:claude-for-outlook-generally-available": {
   "art": "mail:Draft a reply~Outlook",
+  "grade": "maybe",
   "line": "Claude in your inbox and calendar, for all paid plans.",
-  "name": "Claude for Outlook"
+  "name": "Claude for Outlook",
+  "why": "Good if your viewers use Outlook."
  },
  "claude:claude-for-powerpoint-parallel-slides": {
   "art": "deck:Your deck",
+  "grade": "maybe",
   "line": "Claude for PowerPoint makes several slides at once, so decks finish sooner.",
-  "name": "Slides built in parallel"
+  "name": "Slides built in parallel",
+  "why": "A clear before and after, if your viewers use PowerPoint."
  },
  "claude:claude-for-word-redlining": {
   "art": "doc:Contract~3 changes",
+  "grade": "maybe",
   "line": "See every change Claude made to a contract and accept or reject each one.",
-  "name": "All Word edits in one list"
+  "name": "All Word edits in one list",
+  "why": "Strong for people who work with contracts."
  },
  "claude:claude-meetings-beta": {
   "art": "voice:Let's plan the launch~Notes ready",
+  "grade": "yes",
   "line": "It takes notes, answers questions and builds docs live in Google Meet.",
-  "name": "Claude in your meetings"
+  "name": "Claude in your meetings",
+  "why": "Number 1 in RoboNuggets' 7 massive features, and Ben AI made a full video. Team plans only."
  },
  "claude:claude-motion-is-now-generally-available": {
   "art": "play:Animated chart",
+  "grade": "yes",
   "line": "Animate your charts, text and images, then change any word or timing.",
-  "name": "Claude Motion"
+  "name": "Claude Motion",
+  "why": "You can see it move. Anyone who makes videos or slides will want it."
  },
  "claude:claude-opus-5-6-and-sonnet-5-6": {
   "art": "spark:Opus 5.6",
+  "grade": "yes",
   "line": "Two smarter models for everyday coding and work.",
-  "name": "Opus 5.6 and Sonnet 5.6"
+  "name": "Opus 5.6 and Sonnet 5.6",
+  "why": "RoboNuggets and Nate Herk each gave it a whole video."
  },
  "claude:claude-profiles-on-max-plans": {
   "art": "share:@yourname~You",
+  "grade": "yes",
   "line": "Set up your own profile and username.",
-  "name": "Claude profiles on Max"
+  "name": "Claude profiles on Max",
+  "why": "In RoboNuggets' 8 features: grab your username early."
  },
  "claude:claude-projects-beta-team-enterprise": {
   "art": "team:Project~Thread 1~Thread 2",
+  "grade": "yes",
   "line": "Claude runs related work in parallel threads.",
-  "name": "Projects for companies"
+  "name": "Projects for companies",
+  "why": "Projects are in Ben AI's, RoboNuggets' and Nate Herk's videos. This opens them to teams."
  },
  "claude:claude-reads-gmail-attachments": {
   "art": "mail:contract.pdf~Attachment",
+  "grade": "maybe",
   "line": "Claude opens a PDF from an email and works with it.",
-  "name": "Work with Gmail attachments"
+  "name": "Work with Gmail attachments",
+  "why": "Useful in daily work, but not a surprise."
  },
  "claude:claude-saves-files-to-sharepoint-and-onedrive-faster": {
   "art": "speed:Before~Now",
+  "grade": "no",
   "line": "Files land in SharePoint and OneDrive sooner.",
   "name": "Faster saves to OneDrive"
  },
  "claude:claude-science-moving-into-claude": {
   "art": "hand:Claude Science~Claude",
+  "grade": "maybe",
   "line": "Use the science tools in the main app.",
-  "name": "Claude Science moves into Claude"
+  "name": "Claude Science moves into Claude",
+  "why": "Interesting, but for a small group."
  },
  "claude:claude-security-plugin-triages-findings": {
   "art": "list:Urgent~Medium~Low",
+  "grade": "no",
   "line": "The security plugin ranks issues and checks pull requests.",
   "name": "Sort security findings"
  },
  "claude:claude-sheets-beta": {
   "art": "chart:Budget",
+  "grade": "no",
   "line": "Get a spreadsheet from a prompt and edit it together.",
-  "name": "Claude Sheets beta"
+  "name": "Claude Sheets beta",
+  "why": "Same as \"Claude Sheets\" of 17 December."
  },
  "claude:claude-sheets-is-generally-available": {
   "art": "chart:Budget",
+  "grade": "yes",
   "line": "Ask for a tracker or budget and edit it together with Claude.",
-  "name": "Claude Sheets"
+  "name": "Claude Sheets",
+  "why": "Shown by Ben AI and RoboNuggets. Replaces Google Sheets for simple trackers."
  },
  "claude:claude-ship-unblocks-pull-requests": {
   "art": "pr:New feature~Reviewed",
+  "grade": "no",
   "line": "Code review plus helpers that look after pull requests, for companies.",
   "name": "Claude Ship"
  },
  "claude:claude-sonnet-4-6-leaves-the-model-selector": {
   "art": "gone:Sonnet 4.6",
+  "grade": "no",
   "line": "It disappears from the model list on 8 December.",
   "name": "Sonnet 4.6 leaves"
  },
  "claude:claude-tag-in-slack-is-generally-available": {
   "art": "chat:@Claude draft the reply~Here it is",
+  "grade": "maybe",
   "line": "Mention Claude in a channel and hand it work.",
-  "name": "Tag Claude in Slack"
+  "name": "Tag Claude in Slack",
+  "why": "Strong for teams in Slack. Team and Enterprise plans only."
  },
  "claude:claude-tag-read-only-github-access": {
   "art": "chat:How does login work?~It starts here",
+  "grade": "no",
   "line": "Slack users can ask Claude about a repository, read-only.",
   "name": "Ask about code, change nothing"
  },
  "claude:claude-translates-face-to-face-conversations": {
   "art": "words:Where is it?~¿Dónde está?",
+  "grade": "yes",
   "line": "Two people share one phone and Claude translates between them.",
-  "name": "Live translation out loud"
+  "name": "Live translation out loud",
+  "why": "Two people, one phone, two languages. A live demo anyone gets in seconds."
  },
  "claude:claude-whiteboards-beta": {
   "art": "board:Ideas~Doc~Deck",
+  "grade": "no",
   "line": "Brainstorm together and turn it into a doc or deck.",
-  "name": "Claude Whiteboards beta"
+  "name": "Claude Whiteboards beta",
+  "why": "Same as \"Claude Whiteboards\" of 17 December."
  },
  "claude:claude-whiteboards-is-now-generally-available": {
   "art": "board:Ideas~Launch~Video",
+  "grade": "yes",
   "line": "A shared board where your team brainstorms together with Claude.",
-  "name": "Claude Whiteboards"
+  "name": "Claude Whiteboards",
+  "why": "Ben AI called it his favorite, and RoboNuggets showed it too. Replaces Miro."
  },
  "claude:code-mode-on-cloud-providers": {
   "inside": true,
@@ -1351,6 +1549,7 @@
  },
  "claude:code-review-follows-review-md": {
   "art": "doc:REVIEW.md~Rules applied",
+  "grade": "no",
   "line": "Local code reviews read your team's REVIEW.md.",
   "name": "Reviews follow your rules"
  },
@@ -1366,18 +1565,22 @@
  },
  "claude:computer-use-beta-team-enterprise": {
   "art": "click:Your apps",
+  "grade": "no",
   "line": "Off until an owner turns it on.",
   "name": "Computer use for companies"
  },
  "claude:computer-use-in-claude-code-team-enterprise": {
   "art": "click:Approved app",
+  "grade": "no",
   "line": "Claude Code can click and type in apps you approve.",
   "name": "Computer use for teams"
  },
  "claude:connect-multiple-google-accounts": {
   "art": "team:Claude~Work~Personal",
+  "grade": "yes",
   "line": "Search all your inboxes and calendars in one chat.",
-  "name": "Connect several Google accounts"
+  "name": "Connect several Google accounts",
+  "why": "In RoboNuggets' 8 features. Useful for anyone with a work and a private inbox."
  },
  "claude:control-claude-mobile-access": {
   "inside": true,
@@ -1406,16 +1609,20 @@
  },
  "claude:design-3d-parts-in-claude": {
   "art": "cube:Phone stand",
+  "grade": "yes",
   "line": "Describe an object and get a 3D model you can change, test and build.",
-  "name": "Claude 3D Builds"
+  "name": "Claude 3D Builds",
+  "why": "Number 5 in your video of 28 December. Looks great on screen."
  },
  "claude:design-and-slides-desktop-3p-generally-available": {
   "art": "deck:Your deck",
+  "grade": "no",
   "line": "Now fully available where a company runs Claude itself.",
   "name": "Design and Slides for company setups"
  },
  "claude:design-and-slides-in-claude-desktop-beta": {
   "art": "deck:Your deck",
+  "grade": "no",
   "line": "In beta for company-run Claude.",
   "name": "Design and Slides on own setups"
  },
@@ -1446,16 +1653,20 @@
  },
  "claude:dictate-with-quick-write": {
   "art": "voice:Dear team~Typed for you",
+  "grade": "yes",
   "line": "Speak, and Claude types it wherever your cursor is.",
-  "name": "Dictate into any app"
+  "name": "Dictate into any app",
+  "why": "Number 2 in your video and number 1 in RoboNuggets'. Replaces Wispr Flow."
  },
  "claude:dispatch-is-now-retired": {
   "art": "gone:Dispatch",
+  "grade": "no",
   "line": "Save your Dispatch data from Claude Desktop while you can.",
   "name": "Dispatch is retired"
  },
  "claude:docs-export-any-access": {
   "art": "doc:Shared doc~Export",
+  "grade": "no",
   "line": "People you share with can download the doc.",
   "name": "Export shared docs"
  },
@@ -1476,23 +1687,29 @@
  },
  "claude:eval-builder-for-code-review-beta": {
   "art": "term:/eval-builder~Bugs it would catch",
+  "grade": "no",
   "line": "/eval-builder shows which past bugs your review would have caught.",
   "name": "Test your code review rules"
  },
  "claude:explore-is-now-in-beta": {
   "art": "pic:From your team",
+  "grade": "yes",
   "line": "Find things others made and build on them.",
-  "name": "Explore your coworkers' artifacts"
+  "name": "Explore your coworkers' artifacts",
+  "why": "In RoboNuggets' 8 features, plus a video of its own."
  },
  "claude:fast-mode-fable-5-2": {
   "art": "speed:Normal~Fast mode",
+  "grade": "no",
   "line": "Up to 2.5 times quicker, at a higher price.",
   "name": "Fast mode for Fable 5.2"
  },
  "claude:files-now-work-with-connectors": {
   "art": "hand:Your file~Connected app",
+  "grade": "maybe",
   "line": "Send files to connected apps and save files from them.",
-  "name": "Swap files with your apps"
+  "name": "Swap files with your apps",
+  "why": "Saves moving files around by hand. Needs the right app to look good."
  },
  "claude:github-org-link-limits": {
   "inside": true,
@@ -1511,8 +1728,10 @@
  },
  "claude:home-screen-widgets-from-claude": {
   "art": "phone:Home Screen~Your widget",
+  "grade": "yes",
   "line": "Tell Claude what you want to see and get a widget.",
-  "name": "Ask for a home screen widget"
+  "name": "Ask for a home screen widget",
+  "why": "In your video of 28 December and in RoboNuggets' 8 features."
  },
  "claude:inference-hooks-check-uploaded-files": {
   "inside": true,
@@ -1521,18 +1740,24 @@
  },
  "claude:install-claude-artifacts-as-apps": {
   "art": "spark:Your app",
+  "grade": "yes",
   "line": "Your artifact gets its own icon and window on Mac or Windows.",
-  "name": "Install artifacts as apps"
+  "name": "Install artifacts as apps",
+  "why": "Number 1 in Ben AI's 6 massive features, and he and RoboNuggets each made a full video."
  },
  "claude:interactive-connectors-full-tool": {
   "art": "split:Your chat~The whole app",
+  "grade": "yes",
   "line": "Use a connected app next to your chat, and Claude can edit in it.",
-  "name": "Open the whole tool in Claude"
+  "name": "Open the whole tool in Claude",
+  "why": "Shown by Ben AI and RoboNuggets as interactive connectors."
  },
  "claude:intuit-quickbooks-in-claude": {
   "art": "chart:Your books",
+  "grade": "maybe",
   "line": "Sort transactions, match accounts and manage bills.",
-  "name": "QuickBooks in Claude"
+  "name": "QuickBooks in Claude",
+  "why": "Good for a small business video."
  },
  "claude:ip-allowlist-api-beta": {
   "inside": true,
@@ -1541,13 +1766,17 @@
  },
  "claude:latest-release-channel-in-claude-desktop": {
   "art": "pick:Latest~Stable",
+  "grade": "maybe",
   "line": "Choose the Latest channel in Claude Desktop.",
-  "name": "Get updates sooner"
+  "name": "Get updates sooner",
+  "why": "A tip for people who want new features first. Very short."
  },
  "claude:local-folders-in-cloud-sessions": {
   "art": "hand:Cloud~Your computer",
+  "grade": "maybe",
   "line": "Claude Code on the web can run commands at home.",
-  "name": "Cloud sessions use your computer"
+  "name": "Cloud sessions use your computer",
+  "why": "Powerful with Projects. It takes some explaining."
  },
  "claude:lock-effort-level": {
   "inside": true,
@@ -1556,23 +1785,29 @@
  },
  "claude:marketplace-new-partners": {
   "art": "shop:Partner agents~Browse",
+  "grade": "no",
   "line": "More than 25 partner agents and products.",
   "name": "Claude Marketplace grows"
  },
  "claude:mcp-elicitation": {
   "art": "ask:Which project?~Website~App",
+  "grade": "no",
   "line": "A form or link pops up when a tool needs something.",
   "name": "Tools can ask you"
  },
  "claude:mcp-event-subscriptions-in-claude-code": {
   "art": "link:Event~Claude Code",
+  "grade": "maybe",
   "line": "Claude Code reacts when something happens in a connected tool.",
-  "name": "Try tool events"
+  "name": "Try tool events",
+  "why": "Ben AI showed tasks that start from an event. This version is still a hidden test."
  },
  "claude:mcp-servers-now-deliver-skills": {
   "art": "link:Your tool~New skill",
+  "grade": "no",
   "line": "A connected tool can teach Claude how to use it.",
-  "name": "Tools bring skills"
+  "name": "Tools bring skills",
+  "why": "Same as \"Skills that come with tools\" of 19 December."
  },
  "claude:mcp-tunnels-is-generally-available": {
   "inside": true,
@@ -1581,13 +1816,16 @@
  },
  "claude:microsoft-365-personal-accounts": {
   "art": "link:Outlook~Claude",
+  "grade": "no",
   "line": "Hotmail, Live and Outlook.com accounts work, no admin needed.",
   "name": "Connect personal Outlook"
  },
  "claude:microsoft-365-write-tools-turning-on": {
   "art": "ask:Send this email?~Send~Cancel",
+  "grade": "maybe",
   "line": "These tools turn on gradually, and Claude always asks first.",
-  "name": "Claude can write in Microsoft 365"
+  "name": "Claude can write in Microsoft 365",
+  "why": "Big for offices with Microsoft 365, nothing for the rest."
  },
  "claude:mobile-restrictions-cover-browsers": {
   "inside": true,
@@ -1596,18 +1834,24 @@
  },
  "claude:monthly-recap-comes-to-phones": {
   "art": "chart:Your month",
+  "grade": "maybe",
   "line": "See how you worked with Claude this month, also on your phone.",
-  "name": "Monthly recap"
+  "name": "Monthly recap",
+  "why": "Fun and personal, like a yearly recap. Quickly told."
  },
  "claude:more-voice-and-dictation-languages": {
   "art": "words:Hola~Merhaba~Bonjour",
+  "grade": "maybe",
   "line": "Talk or dictate to Claude in more languages.",
-  "name": "More languages for voice"
+  "name": "More languages for voice",
+  "why": "Great if your viewers speak other languages."
  },
  "claude:move-chats-into-projects": {
   "art": "hand:Chat~Project",
+  "grade": "maybe",
   "line": "Put an existing chat into one of your private projects.",
-  "name": "Move chats into projects"
+  "name": "Move chats into projects",
+  "why": "Useful next to a Projects video, thin by itself."
  },
  "claude:new-menu-in-organization-settings": {
   "inside": true,
@@ -1616,11 +1860,14 @@
  },
  "claude:personal-finance-beta": {
   "art": "chart:Personal Finance",
+  "grade": "maybe",
   "line": "Connect bank and card accounts, read-only, in the US.",
-  "name": "Ask about your money"
+  "name": "Ask about your money",
+  "why": "Interesting and personal, but US only. RoboNuggets showed Grok's version."
  },
  "claude:personal-finance-privacy-mode": {
   "art": "lock:•••• hidden",
+  "grade": "no",
   "line": "Open Personal Finance without showing amounts to people around you.",
   "name": "Hide your balances"
  },
@@ -1636,18 +1883,24 @@
  },
  "claude:plugins-page": {
   "art": "list:Skills~Connectors~Plugins",
+  "grade": "maybe",
   "line": "Skills, connectors and plugins together.",
-  "name": "Everything on one Plugins page"
+  "name": "Everything on one Plugins page",
+  "why": "Worth a mention, because every older tutorial shows the old menus."
  },
  "claude:plugins-page-on-enterprise-plans": {
   "art": "list:Skills~Connectors~Plugins",
+  "grade": "no",
   "line": "Everything you add to Claude in one place, now for Enterprise.",
-  "name": "One Plugins page"
+  "name": "One Plugins page",
+  "why": "Same as \"Everything on one Plugins page\" of 20 November."
  },
  "claude:plugins-page-reaches-team-enterprise": {
   "art": "list:Skills~Connectors~Plugins",
+  "grade": "no",
   "line": "Find and manage everything you add to Claude.",
-  "name": "Plugins page for teams"
+  "name": "Plugins page for teams",
+  "why": "Same as \"Everything on one Plugins page\" of 20 November."
  },
  "claude:project-tags": {
   "inside": true,
@@ -1666,8 +1919,10 @@
  },
  "claude:projects-can-message-each-other": {
   "art": "talk:Website project~Marketing project",
+  "grade": "yes",
   "line": "One project can now message your other projects.",
-  "name": "Projects talk to each other"
+  "name": "Projects talk to each other",
+  "why": "Number 4 in your video of 28 December."
  },
  "claude:proxy-for-self-hosted-claude-code": {
   "inside": true,
@@ -1676,13 +1931,16 @@
  },
  "claude:request-full-microsoft-365-files": {
   "art": "files:budget.xlsx~plan.docx",
+  "grade": "no",
   "line": "Claude can get the whole file, not just the text.",
   "name": "Full Microsoft 365 files"
  },
  "claude:request-work-in-voice-mode": {
   "art": "voice:Make me a budget sheet~On it",
+  "grade": "yes",
   "line": "Ask for a document or slides while talking, and keep chatting as it works.",
-  "name": "Give Claude tasks by voice"
+  "name": "Give Claude tasks by voice",
+  "why": "The step after the voice calls you called your favorite: it makes the slides while you talk."
  },
  "claude:retention-covers-scheduled-task-runs": {
   "inside": true,
@@ -1691,16 +1949,20 @@
  },
  "claude:salesforce-in-claude-is-generally-available": {
   "art": "link:Salesforce~Claude",
+  "grade": "no",
   "line": "Work with Salesforce in chat, with new marketing and sales skills.",
   "name": "Salesforce in Claude"
  },
  "claude:saved-logins-for-browser-tasks": {
   "art": "lock:Login saved",
+  "grade": "yes",
   "line": "Save a login once and Claude can sign in to that site for you next time.",
-  "name": "Saved logins for browser tasks"
+  "name": "Saved logins for browser tasks",
+  "why": "Claude gets past a login by itself. Easy to show, and it saves real time."
  },
  "claude:secure-form-pins-and-api-keys": {
   "art": "lock:PIN ••••",
+  "grade": "no",
   "line": "Type PINs and keys into a secure form instead of the chat.",
   "name": "Enter PINs safely"
  },
@@ -1721,13 +1983,17 @@
  },
  "claude:share-threads-by-link": {
   "art": "share:Thread link~Signed-in viewers",
+  "grade": "maybe",
   "line": "Send a link so others can read it.",
-  "name": "Share a project thread"
+  "name": "Share a project thread",
+  "why": "Handy for showing others your work. Small."
  },
  "claude:sign-in-with-claude-is-now-available": {
   "art": "lock:Sign in with Claude",
+  "grade": "yes",
   "line": "Use your Claude account to log in to plugins that support it.",
-  "name": "Sign in with Claude"
+  "name": "Sign in with Claude",
+  "why": "In RoboNuggets' 8 features, among the small upgrades."
  },
  "claude:sign-out-everywhere": {
   "inside": true,
@@ -1736,8 +2002,10 @@
  },
  "claude:skills-from-mcp-servers-are-generally-available": {
   "art": "link:Your tool~Claude",
+  "grade": "yes",
   "line": "Tools you connect can now bring their own skills along.",
-  "name": "Skills that come with tools"
+  "name": "Skills that come with tools",
+  "why": "One of Ben AI's 6 massive features."
  },
  "claude:smart-reports-mcp": {
   "inside": true,
@@ -1746,11 +2014,14 @@
  },
  "claude:ssh-sessions-in-claude-desktop-are-generally-available": {
   "art": "hand:Your Mac~Remote machine",
+  "grade": "maybe",
   "line": "Connect to a remote computer from the desktop app.",
-  "name": "Claude Code on another machine"
+  "name": "Claude Code on another machine",
+  "why": "Powerful, but only for people with a second machine."
  },
  "claude:status-page-uptime-from-requests": {
   "art": "chart:Uptime",
+  "grade": "no",
   "line": "The status page now counts requests that worked.",
   "name": "Fairer uptime numbers"
  },
@@ -1771,13 +2042,17 @@
  },
  "claude:unified-claude-on-by-default-enterprise": {
   "art": "split:Chat~Cowork",
+  "grade": "no",
   "line": "On by default for more companies.",
-  "name": "Chat and Cowork together"
+  "name": "Chat and Cowork together",
+  "why": "Same as \"Chat and Cowork together\" of 12 November."
  },
  "claude:unified-claude-team-plans": {
   "art": "split:Chat~Cowork",
+  "grade": "maybe",
   "line": "One conversation for both, now on Team plans.",
-  "name": "Chat and Cowork together"
+  "name": "Chat and Cowork together",
+  "why": "A change many people notice and wonder about. Team plans here."
  },
  "claude:unified-claude-works-with-cmek": {
   "inside": true,
@@ -1791,16 +2066,20 @@
  },
  "claude:voice-conversations-in-claude-code": {
   "art": "voice:Fix the menu~Fixed",
+  "grade": "yes",
   "line": "Have a voice conversation while you build, on web and desktop.",
-  "name": "Talk to Claude Code"
+  "name": "Talk to Claude Code",
+  "why": "The one you liked most in your video, and in RoboNuggets' too."
  },
  "claude:vs-code-new-look": {
   "art": "split:Code~Claude chat",
+  "grade": "no",
   "line": "A redesigned chat panel and session list.",
   "name": "New look in VS Code"
  },
  "claude:vs-code-reads-terminal-and-tabs": {
   "art": "chat:Why did it fail?~A missing file",
+  "grade": "no",
   "line": "Ask Claude about your VS Code terminal without copying anything.",
   "name": "Why did my build fail?"
  },
@@ -1816,11 +2095,14 @@
  },
  "claude:your-library": {
   "art": "files:Chats~Artifacts",
+  "grade": "maybe",
   "line": "All your chats and artifacts together in one place.",
-  "name": "Your library"
+  "name": "Your library",
+  "why": "Tidier, but it's mostly a new place for old things."
  },
  "codex-cli:0.167.0#09b98e49": {
   "art": "list:● New result~Seen~Seen",
+  "grade": "no",
   "line": "See which tasks have news.",
   "name": "Unread results marked"
  },
@@ -1841,11 +2123,13 @@
  },
  "codex-cli:0.167.0#b96bafcb": {
   "art": "ask:Apply this change?~Yes~No",
+  "grade": "no",
   "line": "Open the details while the question waits.",
   "name": "Read a change before you approve"
  },
  "codex-cli:0.167.0#c7f33f04": {
   "art": "pic:Attached",
+  "grade": "no",
   "line": "Preview images you attach.",
   "name": "See pictures while typing"
  },
@@ -1856,26 +2140,32 @@
  },
  "codex-cli:0.168.0#09f3f07e": {
   "art": "play:your.gif",
+  "grade": "maybe",
   "line": "Create or edit them by asking.",
-  "name": "Make animated GIFs"
+  "name": "Make animated GIFs",
+  "why": "Fun to see, but it has to be switched on first."
  },
  "codex-cli:0.168.0#488544e4": {
   "art": "pick:OpenAI~Vertex AI~Bedrock",
+  "grade": "no",
   "line": "Pick the default for new chats.",
   "name": "Browse model providers"
  },
  "codex-cli:0.168.0#5844e9c0": {
   "art": "pic:Your pet",
+  "grade": "no",
   "line": "On Ghostty and Kitty.",
   "name": "Pictures and pets in tmux"
  },
  "codex-cli:0.168.0#70d08004": {
   "art": "split:Main chat~Side chat",
+  "grade": "no",
   "line": "Drag to resize.",
   "name": "Side chat beside the main one"
  },
  "codex-cli:0.168.0#bf00da46": {
   "art": "voice:meeting.m4a~Heard",
+  "grade": "no",
   "line": "Attach audio when the model can listen.",
   "name": "Send recordings"
  },
@@ -1886,11 +2176,13 @@
  },
  "codex-cli:0.169.0#04d91b5f": {
   "art": "pic:Sent to cloud",
+  "grade": "no",
   "line": "Also pick the model and archive chats from the terminal.",
   "name": "Pictures to cloud chats"
  },
  "codex-cli:0.169.0#582cb50f": {
   "art": "files:report.zip~Saved",
+  "grade": "no",
   "line": "As a file on your computer.",
   "name": "Save a problem report"
  },
@@ -1901,21 +2193,25 @@
  },
  "codex-cli:0.169.0#8bbe60e2": {
   "art": "split:Side chat 1~Side chat 2",
+  "grade": "no",
   "line": "Keep several side chats open and reopen them later.",
   "name": "Side-chat tabs"
  },
  "codex-cli:0.169.0#98781ed1": {
   "art": "find:login bug~2 tasks",
+  "grade": "no",
   "line": "By name, text or folder.",
   "name": "Search older tasks"
  },
  "codex-cli:0.169.0#a58bb7cb": {
   "art": "list:Prompt~Answer~Steps folded",
+  "grade": "no",
   "line": "See just prompts and answers.",
   "name": "Fold finished steps"
  },
  "codex-cli:0.170.0#68e7f38b": {
   "art": "voice:Run the tests~Running",
+  "grade": "no",
   "line": "Groundwork for talking to Codex live.",
   "name": "Voice calls in the terminal"
  },
@@ -1931,6 +2227,7 @@
  },
  "codex-cli:0.171.0#3e0a1adf": {
   "art": "spark:GPT-6.2 Sol",
+  "grade": "no",
   "line": "New models in the list, with Sol as default.",
   "name": "GPT-6.2 in Codex"
  },
@@ -1941,36 +2238,45 @@
  },
  "codex-cli:0.171.0#b076c302": {
   "art": "menu:/statusline~Tool status~Custom",
+  "grade": "no",
   "line": "Pick or write your own.",
   "name": "Tool info in the status line"
  },
  "codex-cli:0.171.0#dad46fc0": {
   "art": "split:Chat~Preview",
+  "grade": "maybe",
   "line": "Documents, pictures and helpers next to your chat.",
-  "name": "Side-by-side workspace"
+  "name": "Side-by-side workspace",
+  "why": "Good in a Codex video."
  },
  "codex-cli:0.171.0#dd00b1dc": {
   "art": "undo:Your draft",
+  "grade": "no",
   "line": "Brings back attachments too.",
   "name": "Undo and redo typing"
  },
  "codex-cli:0.171.0#ef4efde3": {
   "art": "term:/remote~Pairing code",
+  "grade": "maybe",
   "line": "/remote shows a code to pair your device.",
-  "name": "Remote control codes"
+  "name": "Remote control codes",
+  "why": "Work from your phone. Good in a Codex video."
  },
  "codex-cli:0.172.0#186eb78b": {
   "art": "find:Last week's fix~Open chat",
+  "grade": "no",
   "line": "Open saved conversations from search results.",
   "name": "Follow links to old chats"
  },
  "codex-cli:0.172.0#4ebfd77f": {
   "art": "term:/mcp lo⇥~/mcp login",
+  "grade": "no",
   "line": "Press Tab to finish what you're typing.",
   "name": "Commands complete themselves"
  },
  "codex-cli:0.172.0#89b43287": {
   "art": "keys:Shift~↓",
+  "grade": "no",
   "line": "Shift with Up or Down.",
   "name": "Jump between task groups"
  },
@@ -1996,6 +2302,7 @@
  },
  "codex-cli:0.173.0#51c612f4": {
   "art": "list:Left~Center~Right",
+  "grade": "no",
   "line": "Align items left, center or right.",
   "name": "Arrange your status line"
  },
@@ -2016,21 +2323,25 @@
  },
  "codex-cli:0.173.0#e0dc11ef": {
   "art": "board:Diagram~Yes~No",
+  "grade": "no",
   "line": "Labels and equations draw correctly in the terminal.",
   "name": "Better diagrams and math"
  },
  "codex-cli:0.174.0#3859421c": {
   "art": "split:Your computer~Cloud",
+  "grade": "no",
   "line": "Local and cloud tasks side by side.",
   "name": "All tasks in one place"
  },
  "codex-cli:0.174.0#488e4ddf": {
   "art": "term:/status~Usage · Limits",
+  "grade": "no",
   "line": "Usage, limits and permissions in one tidy report.",
   "name": "/status in tabs"
  },
  "codex-cli:0.174.0#b0836f37": {
   "art": "pick:Auto~Concise~Detailed",
+  "grade": "no",
   "line": "Choose short, detailed or no summaries.",
   "name": "How much thinking to show"
  },
@@ -2041,11 +2352,14 @@
  },
  "codex-cli:0.174.0#de5567ad": {
   "art": "split:Chat~Changes",
+  "grade": "maybe",
   "line": "See the diff next to your conversation.",
-  "name": "Review changes beside the chat"
+  "name": "Review changes beside the chat",
+  "why": "Good in a Codex video, not for a wide audience."
  },
  "codex-cli:0.174.0#e01da23c": {
   "art": "term:codex --cloud~Cloud chat ready",
+  "grade": "no",
   "line": "Start or reopen one with a short command.",
   "name": "Cloud chat from the terminal"
  },
@@ -2056,6 +2370,7 @@
  },
  "codex-cli:0.175.0#5eefaa48": {
   "art": "diff:All changes",
+  "grade": "no",
   "line": "See all changes in the project, from any folder.",
   "name": "/diff shows everything"
  },
@@ -2071,21 +2386,25 @@
  },
  "codex-cli:0.175.0#c91fee5e": {
   "art": "meter:Rate limit~45",
+  "grade": "no",
   "line": "See usage limits of custom models in /status.",
   "name": "Limits for other providers"
  },
  "codex-cli:0.175.0#feb8dcae": {
   "art": "keys:Ctrl~Ñ",
+  "grade": "no",
   "line": "Choose key combinations and look them up in the guide.",
   "name": "Set your own shortcuts"
  },
  "codex-cli:0.177.0#1c313e79": {
   "art": "list:Checked~Sent~Waiting",
+  "grade": "no",
   "line": "See what your automations did and their status.",
   "name": "Review cards in dot chats"
  },
  "codex-cli:0.177.0#33a97bd6": {
   "art": "split:Chat 1~Chat 2",
+  "grade": "no",
   "line": "Jump between chats while each one keeps running.",
   "name": "Switch chats without losing your place"
  },
@@ -2096,11 +2415,13 @@
  },
  "codex-cli:0.177.0#9825806e": {
   "art": "menu:/plugins~Figma~Notion",
+  "grade": "no",
   "line": "Type /plugins to find one and mention it in chat.",
   "name": "Search plugins in the cloud"
  },
  "codex-cli:0.177.0#ad90196e": {
   "art": "keys:3~w",
+  "grade": "no",
   "line": "Counts like 3w and 2dd work now.",
   "name": "More Vim keys"
  },
@@ -2111,13 +2432,16 @@
  },
  "codex-cli:0.178.0#188201dd": {
   "art": "menu:$~my-skill~summarize",
+  "grade": "no",
   "line": "Open them from Codex and type $ to pick a skill.",
   "name": "Cloud chats on Windows"
  },
  "codex-cli:0.178.0#3a693c75": {
   "art": "term:/goal~Working towards it",
+  "grade": "maybe",
   "line": "Type /goal, then your task, and it keeps going until it's done.",
-  "name": "Give Codex a goal"
+  "name": "Give Codex a goal",
+  "why": "Strong idea: it keeps going until it's done. For Codex users."
  },
  "codex-cli:0.178.0#73cd2bff": {
   "inside": true,
@@ -2126,53 +2450,65 @@
  },
  "codex-cli:0.178.0#94fc05d1": {
   "art": "menu:/statusline~Model~Tool status",
+  "grade": "no",
   "line": "Pick a custom footer with /statusline.",
   "name": "Choose what the footer shows"
  },
  "codex-cli:0.178.0#abbb27f5": {
   "art": "spark:GPT-6.3 Astra",
+  "grade": "no",
   "line": "New chats use the new model by default.",
-  "name": "GPT-6.3 Astra in Codex"
+  "name": "GPT-6.3 Astra in Codex",
+  "why": "Same as \"GPT-6.3 Astra\" of 11 December."
  },
  "codex-cli:0.178.0#cc8a3881": {
   "art": "meter:Monthly spend~70",
+  "grade": "no",
   "line": "Codex warns you at 70% and 85% of your limit.",
   "name": "Spending warnings"
  },
  "codex-cli:0.179.0#3f34ca82": {
   "art": "keys:Ctrl X~O",
+  "grade": "no",
   "line": "Press Ctrl+X then O to see only the conversation.",
   "name": "Hide both sidebars"
  },
  "codex-cli:0.179.0#68bd3bcc": {
   "art": "files:index.html~style.css",
+  "grade": "no",
   "line": "Click to open a file or show it in its folder.",
   "name": "Open files from the sidebar"
  },
  "codex-cli:0.179.0#6c5899ce": {
   "art": "list:Pinned task~Task 2~Task 3",
+  "grade": "no",
   "line": "Keep important cloud tasks at the top.",
   "name": "Pin cloud tasks"
  },
  "codex-cli:0.179.0#ab5dff4e": {
   "art": "list:Step 1~Step 2~Step 3",
+  "grade": "no",
   "line": "Expand just one step in a group of commands.",
   "name": "Open single commands"
  },
  "codex-cli:0.179.0#afa9ee0f": {
   "art": "menu:/mcp login~github~notion",
+  "grade": "no",
   "line": "Server names complete themselves when you log in to a tool.",
   "name": "Tool names fill in"
  },
  "codex-cli:0.179.0#f36ea96a": {
   "art": "keys:v~y",
+  "grade": "no",
   "line": "Select and copy text with Vim-style keys.",
   "name": "Copy with Vim keys"
  },
  "codex-cli:0.180.0#14d5f8ba": {
   "art": "list:Asked~Reviewed~Approved",
+  "grade": "maybe",
   "line": "Codex reviews its own requests to act, so it stops to ask you less often.",
-  "name": "Auto review by default"
+  "name": "Auto review by default",
+  "why": "Codex stops to ask less often. Good in a Codex video."
  },
  "codex-cli:0.180.0#1abcaf61": {
   "inside": true,
@@ -2186,51 +2522,61 @@
  },
  "codex-cli:0.180.0#51cd3eeb": {
   "art": "split:Working…~New session",
+  "grade": "no",
   "line": "Start a new session, open an old one or change settings while Codex is busy.",
   "name": "Do more while it works"
  },
  "codex-cli:0.180.0#71569cda": {
   "art": "split:Chat 1~Chat 2",
+  "grade": "no",
   "line": "Click a file link in either chat and it opens in the right app.",
   "name": "Files open from split view"
  },
  "codex-cli:0.180.0#7e85542a": {
   "art": "meter:Long job~64",
+  "grade": "no",
   "line": "Codex follows long jobs in connected tools to the end and shows how far they are.",
   "name": "Live progress on long jobs"
  },
  "codex:2026-11-02:chatgpt-for-ios#8ca76296": {
   "art": "hand:iPhone~Computer",
+  "grade": "no",
   "line": "No old unread dots on other devices.",
   "name": "Read status matches"
  },
  "codex:2026-11-02:chatgpt-for-ios#a736e418": {
   "art": "files:photo.png~brief.pdf",
+  "grade": "no",
   "line": "Add and preview while writing on iPhone.",
   "name": "Attachments in full screen"
  },
  "codex:2026-11-10:chatgpt-for-ios#41ec5036": {
   "art": "pick:C:~D:",
+  "grade": "no",
   "line": "In the folder picker on iPhone.",
   "name": "Switch Windows drives"
  },
  "codex:2026-11-10:chatgpt-for-ios#60460054": {
   "art": "voice:Make this blue~Note added",
+  "grade": "no",
   "line": "Dictate comments on a change.",
   "name": "Speak your notes"
  },
  "codex:2026-11-10:chatgpt-for-ios#69a74070": {
   "art": "phone:Task~List hidden",
+  "grade": "no",
   "line": "Without leaving your task.",
   "name": "Hide the list on iPhone Duo"
  },
  "codex:2026-11-10:chatgpt-for-ios#6f0aee87": {
   "art": "files:photo.png~notes.pdf",
+  "grade": "no",
   "line": "Into the full-screen message box.",
   "name": "Paste files on iPhone"
  },
  "codex:2026-11-12:codex-app#3b2325e5": {
   "art": "board:Chat~Original~Copy",
+  "grade": "no",
   "line": "Make a copy from the title menu.",
   "name": "Fork a chat"
  },
@@ -2241,266 +2587,335 @@
  },
  "codex:2026-11-17:gpt-6-2-astra-and-gpt-6-2-sol-in-work-and-codex": {
   "art": "spark:GPT-6.2 Astra",
+  "grade": "no",
   "line": "Pick Astra for your hardest projects.",
   "name": "GPT-6.2 for everyone in Codex"
  },
  "codex:2026-11-18:chatgpt-for-ios#087877b8": {
   "art": "keys:Cmd~N",
+  "grade": "no",
   "line": "Press Command+N.",
   "name": "New task key on iPad"
  },
  "codex:2026-11-18:chatgpt-for-ios#7e45aa8b": {
   "art": "split:Task~Side chat",
+  "grade": "no",
   "line": "Reopen them later on iPhone.",
   "name": "Side chats saved"
  },
  "codex:2026-11-18:chatgpt-for-ios#89024c8a": {
   "art": "switch:Word wrap~",
+  "grade": "no",
   "line": "For single blocks on iPhone.",
   "name": "Wrap long code lines"
  },
  "codex:2026-11-18:chatgpt-for-ios#99d8028a": {
   "art": "pick:Cloud~My Mac",
+  "grade": "no",
   "line": "Choose the cloud or a paired computer.",
   "name": "New project picker"
  },
  "codex:2026-11-23:codex-app#376a1d4f": {
   "art": "split:Source~Preview",
+  "grade": "no",
   "line": "Source or preview for Markdown files.",
   "name": "Remembers your view"
  },
  "codex:2026-11-23:codex-app#567c55df": {
   "art": "chart:data.csv",
+  "grade": "no",
   "line": "See the rows, or switch to edit the source.",
   "name": "Open a CSV as a table"
  },
  "codex:2026-11-25:chatgpt-for-ios#3fc8a6c9": {
   "art": "pick:All chats~This device~None",
+  "grade": "no",
   "line": "All Codex chats, only this phone's, or none.",
   "name": "Choose which chats you see"
  },
  "codex:2026-11-25:chatgpt-for-ios#abcd766d": {
   "art": "web:example.com~Copied",
+  "grade": "no",
   "line": "Straight from a task on iPhone.",
   "name": "Copy links from messages"
  },
  "codex:2026-12-01:chatgpt-for-ios#05d77609": {
   "art": "phone:Codex~New environment",
+  "grade": "no",
   "line": "Create and edit Codex environments.",
   "name": "Set up cloud spaces on iPhone"
  },
  "codex:2026-12-01:chatgpt-for-ios#29fd661f": {
   "art": "split:Task~Side chat",
+  "grade": "no",
   "line": "Reopen them from the original task.",
   "name": "Side chats are kept"
  },
  "codex:2026-12-01:chatgpt-for-ios#c3dc5f76": {
   "art": "phone:Ask Codex~Pick a project",
+  "grade": "no",
   "line": "Choose the model and project in your iPhone shortcut.",
   "name": "Ask Codex shortcut"
  },
  "codex:2026-12-02:retiring-gpt-5-6-sol-and-terra-in-codex": {
   "art": "gone:GPT-5.6",
+  "grade": "no",
   "line": "Codex switches you to a newer model.",
   "name": "GPT-5.6 Sol and Terra leave Codex"
  },
  "codex:2026-12-04:codex-app#42f3a1c2": {
   "art": "ask:Allow downloads?~For this site~Once",
+  "grade": "no",
   "line": "One OK for a site covers future downloads.",
   "name": "Always allow downloads from a site"
  },
  "codex:2026-12-04:codex-app#78a196ed": {
   "art": "switch:Spell check~",
+  "grade": "no",
   "line": "Turn the red underlines on or off.",
   "name": "Spell check switch"
  },
  "codex:2026-12-10:chatgpt-for-ios#072f383c": {
   "art": "find:my setup~Found",
+  "grade": "no",
   "line": "Search your saved environments on iPhone.",
   "name": "Find a cloud computer"
  },
  "codex:2026-12-10:chatgpt-for-ios#1a4ed2ff": {
   "art": "share:report.pdf~Send",
+  "grade": "no",
   "line": "Send it on straight from where you're looking.",
   "name": "Share a file from the viewer"
  },
  "codex:2026-12-10:chatgpt-for-ios#e26bce45": {
   "art": "voice:Read aloud~♪",
+  "grade": "no",
   "line": "Read Aloud works for finished cloud tasks on iPhone.",
   "name": "Listen to cloud results"
  },
  "codex:2026-12-10:codex-app#4c8fa7a6": {
   "art": "list:New header~Fix login~Docs",
+  "grade": "no",
   "line": "Quickly get back to ones you've opened.",
   "name": "Recent pull requests"
  },
  "codex:2026-12-10:codex-app#5aafcd6e": {
   "art": "doc:Click here~Linked",
+  "grade": "no",
   "line": "Select words, paste a web address, and it becomes a link.",
   "name": "Paste a link onto text"
  },
  "codex:2026-12-10:codex-app#67fe0235": {
   "art": "list:Website~App~Videos",
+  "grade": "no",
   "line": "Fold the sidebar down to just project names.",
   "name": "Collapse all projects"
  },
  "codex:2026-12-10:codex-app#a6aed41f": {
   "art": "switch:Show test files~",
+  "grade": "no",
   "line": "Stop hiding test changes in a review.",
   "name": "Show test files open"
  },
  "codex:2026-12-14:chat-and-work-are-now-in-one-place": {
   "art": "split:Chat~Work",
+  "grade": "maybe",
   "line": "No more switching tabs between quick questions and big projects.",
-  "name": "Chat and Work in one place"
+  "name": "Chat and Work in one place",
+  "why": "Everyone will see it, but it's a tidier menu more than a new power."
  },
  "codex:2026-12-14:skydive-in-the-chatgpt-desktop-app-for-mac": {
   "art": "click:Show me how",
+  "grade": "yes",
   "line": "Control your Mac by voice or text, or let ChatGPT show you how.",
-  "name": "Skydive for Mac"
+  "name": "Skydive for Mac",
+  "why": "Nate Herk gave it a full video. Your voice moves the mouse."
  },
  "extra:broadcast-mode": {
   "art": "lock:Hidden on screen",
+  "grade": "yes",
   "line": "Hides emails, billing and keys while you record or share your screen.",
-  "name": "Broadcast mode"
+  "name": "Broadcast mode",
+  "why": "In RoboNuggets' 8 features. Made for people who record their screen."
  },
  "extra:claude-answers-while-working": {
   "art": "chat:How's it going?~Almost done",
+  "grade": "yes",
   "line": "Ask how it's going and get a quick reply without stopping the task.",
-  "name": "Claude answers while it works"
+  "name": "Claude answers while it works",
+  "why": "In RoboNuggets' 8 features. Everyone sees the difference at once."
  },
  "extra:claude-md-in-desktop": {
   "art": "doc:CLAUDE.md~First draft",
+  "grade": "yes",
   "line": "Get a first draft of your project instructions and edit it in the app.",
-  "name": "Claude writes your CLAUDE.md"
+  "name": "Claude writes your CLAUDE.md",
+  "why": "One of Ben AI's 6 massive features, together with memory."
  },
  "extra:claude-widgets-styles": {
   "art": "phone:Lock Screen~Your widget",
+  "grade": "yes",
   "line": "Ask for a look and get a widget to match, also on the Lock Screen and Control Center.",
-  "name": "Widgets in your own style"
+  "name": "Widgets in your own style",
+  "why": "Your video and RoboNuggets' showed widgets. The Lock Screen and styles are the new part."
  },
  "extra:grok-bot-in-imessage": {
   "art": "phone:iMessage~Hi, it's your Bot",
+  "grade": "yes",
   "line": "Text your Bot in Apple's Messages, or add it to a group chat.",
-  "name": "Grok Bot in iMessage"
+  "name": "Grok Bot in iMessage",
+  "why": "Text your Bot like a friend, also in a group chat. Everyone gets it at once."
  },
  "extra:iphone-apps-from-your-iphone": {
   "art": "phone:Your app~Live preview",
+  "grade": "yes",
   "line": "Describe an app to Codex and try it live beside your chat while it's being built. No Xcode needed.",
-  "name": "iPhone apps from your phone"
+  "name": "iPhone apps from your phone",
+  "why": "Describe an app, see it live on your phone. No Mac, no Xcode. A strong demo."
  },
  "extra:skydive-on-windows": {
   "art": "click:By voice or text",
+  "grade": "yes",
   "line": "Control your Windows computer by voice or text through ChatGPT.",
-  "name": "Skydive on Windows"
+  "name": "Skydive on Windows",
+  "why": "Nate Herk's Skydive video did well. This opens it to everyone on Windows."
  },
  "extra:sound-in-chatgpt-and-codex": {
   "art": "voice:Rain on a window~Sound ready",
+  "grade": "yes",
   "line": "Describe a sound, some music or a voice and add it to your project.",
-  "name": "Make sound effects and music"
+  "name": "Make sound effects and music",
+  "why": "You hear the result right away, and it can replace a sound library."
  },
  "grok-bot:2026-11-02#07e8bf36": {
   "art": "phone:Team Bots~Add",
+  "grade": "no",
   "line": "Browse and add Bots shared with you.",
   "name": "Team Bots on Android"
  },
  "grok-bot:2026-11-02#093581bd": {
   "art": "share:Team Bot~People you invite",
+  "grade": "no",
   "line": "Choose who has access.",
-  "name": "Share a team Bot"
+  "name": "Share a team Bot",
+  "why": "Same as \"Turn your Bot into a team Bot\" of 3 November."
  },
  "grok-bot:2026-11-02#24d6f34a": {
   "art": "chart:Forecast",
+  "grade": "no",
   "line": "Now, by hour and by day.",
   "name": "Weather card"
  },
  "grok-bot:2026-11-02#2d46f9dc": {
   "art": "shop:Preview~Buy now",
+  "grade": "no",
   "line": "Hold it to preview, buy or share.",
   "name": "Peek at a product"
  },
  "grok-bot:2026-11-02#3ee1240c": {
   "art": "list:Ana~Work phone~Email",
+  "grade": "no",
   "line": "Several numbers and emails.",
   "name": "More details per contact"
  },
  "grok-bot:2026-11-02#52ef1a4a": {
   "art": "phone:Team Bots~Add",
+  "grade": "no",
   "line": "Browse and add Bots shared with you.",
   "name": "Team Bots on iPhone"
  },
  "grok-bot:2026-11-02#7c0d394a": {
   "art": "pick:All~Pages~Media",
+  "grade": "no",
   "line": "Pages, media, links and files.",
   "name": "Filter the Library"
  },
  "grok-bot:2026-11-02#9ef84301": {
   "art": "voice:Table for two?~Booked",
+  "grade": "yes",
   "line": "Watch the live transcript and take over any time.",
-  "name": "Your Bot makes phone calls"
+  "name": "Your Bot makes phone calls",
+  "why": "It phones a business for you and you read along live. In RoboNuggets' 38 Grok Bot tips."
  },
  "grok-bot:2026-11-02#ad0cefb8": {
   "art": "share:Your Bot~Ana",
+  "grade": "no",
   "line": "The first person you add makes it a team Bot.",
   "name": "Share a personal Bot"
  },
  "grok-bot:2026-11-02#bcd3a8e2": {
   "art": "ask:Question 1 of 3~Next~Skip",
+  "grade": "no",
   "line": "With Back, Skip and Next.",
   "name": "One question at a time"
  },
  "grok-bot:2026-11-02#ce0877dc": {
   "art": "shop:3 stores~Select",
+  "grade": "no",
   "line": "Compare stores and pick one.",
   "name": "Where to buy"
  },
  "grok-bot:2026-11-02#e72228df": {
   "art": "chart:Hours saved",
+  "grade": "no",
   "line": "See users, messages and hours saved.",
   "name": "Team Bot numbers"
  },
  "grok-bot:2026-11-02#f981ea82": {
   "art": "share:This link~Your Bot",
+  "grade": "no",
   "line": "Your Bots show up in the share sheet.",
   "name": "Suggested when you share"
  },
  "grok-bot:2026-11-02#fa1d3861": {
   "art": "mail:Hello from your Bot~New address",
+  "grade": "yes",
   "line": "It asks first.",
-  "name": "An email address for your Bot"
+  "name": "An email address for your Bot",
+  "why": "In RoboNuggets' 38 Grok Bot tips: forward it an email and it's handled."
  },
  "grok-bot:2026-11-03#04d54acc": {
   "art": "list:Working~Failed~Done",
+  "grade": "no",
   "line": "Working, failed or done.",
   "name": "Follow your Bot's agents"
  },
  "grok-bot:2026-11-03#57edd0f4": {
   "art": "voice:Voice memo~Transcript",
+  "grade": "maybe",
   "line": "With a written version.",
-  "name": "Send a voice memo"
+  "name": "Send a voice memo",
+  "why": "Small and personal."
  },
  "grok-bot:2026-11-03#5849df64": {
   "art": "keys:Esc~",
+  "grade": "no",
   "line": "With a keyboard on iPhone.",
   "name": "Escape closes menus"
  },
  "grok-bot:2026-11-03#60dc2e57": {
   "art": "chat:Get my money back~3 ways to ask",
+  "grade": "yes",
   "line": "On subscriptions, after showing you how.",
-  "name": "Asks for refunds"
+  "name": "Asks for refunds",
+  "why": "Your Bot gets your money back from a subscription. A story people share."
  },
  "grok-bot:2026-11-03#763bcc55": {
   "art": "talk:Your Bot~Cloud agent",
+  "grade": "no",
   "line": "Their exchange shows as a conversation.",
   "name": "See Bots talk to agents"
  },
  "grok-bot:2026-11-03#a5e4ded4": {
   "art": "share:Your Bot~Your team",
+  "grade": "yes",
   "line": "Share it with this chat and its memories.",
-  "name": "Turn your Bot into a team Bot"
+  "name": "Turn your Bot into a team Bot",
+  "why": "Number 2 in RoboNuggets' 10 Grok Bot updates: one bot for the whole team."
  },
  "grok-bot:2026-11-03#bc270c1b": {
   "art": "chat:Can you do design?~Try Design Bot",
+  "grade": "no",
   "line": "When another one fits better.",
   "name": "Suggests other Bots"
  },
@@ -2516,11 +2931,14 @@
  },
  "grok-bot:2026-11-04#fd2e06cc": {
   "art": "shop:Usual list~Approve",
+  "grade": "maybe",
   "line": "One approval per order, with the total shown.",
-  "name": "Reorder your usual list"
+  "name": "Reorder your usual list",
+  "why": "Your weekly groceries in one tap. Depends on the store."
  },
  "grok-bot:2026-11-05#04bcb1e1": {
   "art": "ask:Who is it for?~Mum~Friend",
+  "grade": "no",
   "line": "Asks who, budget and date, and never orders one that comes late.",
   "name": "Finds the right gift"
  },
@@ -2531,31 +2949,38 @@
  },
  "grok-bot:2026-11-05#1bb5d2f7": {
   "art": "shop:Flight~Finish booking",
+  "grade": "maybe",
   "line": "On several airline sites, with a link if you need to finish.",
-  "name": "Books US flights"
+  "name": "Books US flights",
+  "why": "Impressive if it works to the end. US airlines only."
  },
  "grok-bot:2026-11-05#381ac3de": {
   "art": "mail:photos.zip~Attachment",
+  "grade": "no",
   "line": "Email drafts list and send your files.",
   "name": "Attachments on drafts"
  },
  "grok-bot:2026-11-05#69bce6ff": {
   "art": "words:Živjo~Hello",
+  "grade": "no",
   "line": "The app now speaks it.",
   "name": "Slovenian"
  },
  "grok-bot:2026-11-05#732acbfb": {
   "art": "pick:All~Pages~Files",
+  "grade": "no",
   "line": "Pages, media, links, files and apps.",
   "name": "Filters in the Library"
  },
  "grok-bot:2026-11-05#756914cd": {
   "art": "split:Bots~Chat",
+  "grade": "no",
   "line": "Hidden with one, full with five.",
   "name": "Sidebar grows with your Bots"
  },
  "grok-bot:2026-11-05#7b932307": {
   "art": "chat:Plan my week~New Bot is ready",
+  "grade": "no",
   "line": "Your text waits for the new Bot.",
   "name": "Message a Bot being made"
  },
@@ -2566,8 +2991,10 @@
  },
  "grok-bot:2026-11-05#94f265ad": {
   "art": "pic:Portrait",
+  "grade": "maybe",
   "line": "Create and edit them with reference photos.",
-  "name": "Pictures of real people"
+  "name": "Pictures of real people",
+  "why": "Strong to look at, and it raises questions."
  },
  "grok-bot:2026-11-05#c3914894": {
   "inside": true,
@@ -2576,88 +3003,108 @@
  },
  "grok-bot:2026-11-05#c6bdc2dd": {
   "art": "lock:Hidden instructions ignored",
+  "grade": "maybe",
   "line": "Tells you when a website tries to boss your Bot around.",
-  "name": "Spots hidden tricks"
+  "name": "Spots hidden tricks",
+  "why": "A good safety story: websites that try to trick your AI."
  },
  "grok-bot:2026-11-06#1c2db3cc": {
   "art": "switch:Dark theme~Light theme",
+  "grade": "no",
   "line": "A button that remembers your choice.",
   "name": "Dark or light Pages"
  },
  "grok-bot:2026-11-06#abab0a20": {
   "art": "chat:Hi from Partner Co~Hello!",
+  "grade": "no",
   "line": "People from shared workspaces can write to it.",
   "name": "Message a team Bot across Slack"
  },
  "grok-bot:2026-11-10#03078efa": {
   "art": "pic:Page photo",
+  "grade": "no",
   "line": "Shown in the app too.",
   "name": "Pictures in Pages"
  },
  "grok-bot:2026-11-10#08e70b96": {
   "art": "doc:Scan~Attached",
+  "grade": "no",
   "line": "Attach files or scan pages with the camera.",
   "name": "Paste a PDF or scan paper"
  },
  "grok-bot:2026-11-10#2ef2356a": {
   "art": "chart:data.csv",
+  "grade": "no",
   "line": "Scroll a CSV and copy a cell.",
   "name": "Open tables on your phone"
  },
  "grok-bot:2026-11-10#408d4ea4": {
   "art": "list:★ Budget~★ Trip~Notes",
+  "grade": "no",
   "line": "And see only the starred ones.",
   "name": "Star things in the Library"
  },
  "grok-bot:2026-11-10#5312d842": {
   "art": "map:Open now",
+  "grade": "no",
   "line": "See photos, ratings and if it's open.",
   "name": "Find places"
  },
  "grok-bot:2026-11-10#5655ef54": {
   "art": "pick:Google~Apple~Email",
+  "grade": "no",
   "line": "Google, Apple or email, right in the app.",
   "name": "Easier sign-in"
  },
  "grok-bot:2026-11-10#5bfba549": {
   "art": "words:مرحبا~שלום~Hello",
+  "grade": "no",
   "line": "Including Arabic, Hebrew and Urdu.",
   "name": "26 more languages"
  },
  "grok-bot:2026-11-10#5e6e319c": {
   "art": "share:This photo~Your Bot",
+  "grade": "maybe",
   "line": "From any app, without opening Grok Bot.",
-  "name": "Share to your Bot"
+  "name": "Share to your Bot",
+  "why": "Small, but it makes the Bot quicker to use every day."
  },
  "grok-bot:2026-11-10#7bb6c93c": {
   "art": "undo:Re-run",
+  "grade": "no",
   "line": "A routine can catch up right away.",
   "name": "Re-run after reconnecting"
  },
  "grok-bot:2026-11-10#ad80e39f": {
   "art": "shop:Gift order~View",
+  "grade": "no",
   "line": "Who it's for, the note and the receipt.",
   "name": "Gift row on phones"
  },
  "grok-bot:2026-11-10#ae6105da": {
   "art": "find:Ana~Ana, Design team",
+  "grade": "no",
   "line": "Across your organization.",
   "name": "Find people to share with"
  },
  "grok-bot:2026-11-10#bf0e07d9": {
   "art": "chat:Show my contacts~Ana, Ben, Cy",
+  "grade": "no",
   "line": "Ask without giving a name.",
   "name": "List your contacts"
  },
  "grok-bot:2026-11-11#0e539b96": {
   "art": "chat:@Team Bot hello~Hi team",
+  "grade": "no",
   "line": "An admin turns it on and approves it.",
   "name": "Team Bots in Microsoft Teams"
  },
  "grok-bot:2026-11-11#0e9a082a": {
   "art": "voice:Meeting~Summary sent",
+  "grade": "yes",
   "line": "Send it to Meet, Zoom or Teams and get a summary.",
-  "name": "Your Bot joins calls"
+  "name": "Your Bot joins calls",
+  "why": "In RoboNuggets' 10 Grok Bot updates. Replaces a note-taking app."
  },
  "grok-bot:2026-11-11#2ebc7175": {
   "inside": true,
@@ -2666,11 +3113,13 @@
  },
  "grok-bot:2026-11-11#9ce70314": {
   "art": "voice:1.5x speed~Got it",
+  "grade": "no",
   "line": "From half to double speed, for each voice.",
   "name": "Set the talking speed"
  },
  "grok-bot:2026-11-11#a96e8eca": {
   "art": "shop:Expired~Check again",
+  "grade": "no",
   "line": "An old order card gets a fresh price.",
   "name": "Check the price again"
  },
@@ -2681,21 +3130,27 @@
  },
  "grok-bot:2026-11-11#eaf6e6cf": {
   "art": "ask:Keep this lesson?~Approve~Reject",
+  "grade": "maybe",
   "line": "Team lessons wait for an OK.",
-  "name": "Approve what a Bot learns"
+  "name": "Approve what a Bot learns",
+  "why": "RoboNuggets showed it with team bots. Teams only."
  },
  "grok-bot:2026-11-12#5a1ff2a2": {
   "art": "pic:Change this 1",
+  "grade": "no",
   "line": "Mark it up and describe the change.",
-  "name": "Draw on an image"
+  "name": "Draw on an image",
+  "why": "Same as \"Draw on photos\" of 23 November."
  },
  "grok-bot:2026-11-12#730c3a32": {
   "art": "shop:Card from Vault~Pay",
+  "grade": "no",
   "line": "If the store's card fails, it uses one from your Vault.",
   "name": "Pays with another card"
  },
  "grok-bot:2026-11-12#7de29d62": {
   "art": "pic:Your photo",
+  "grade": "no",
   "line": "Right in Settings.",
   "name": "Change your profile photo"
  },
@@ -2706,121 +3161,152 @@
  },
  "grok-bot:2026-11-13#183dda6d": {
   "art": "ask:Trust this meeting?~Yes~Listen only",
+  "grade": "no",
   "line": "Your Bot listens only and asks if it may join in.",
   "name": "Careful in big calls"
  },
  "grok-bot:2026-11-13#1c14a7be": {
   "art": "mail:Draft 1 of 4~Send",
+  "grade": "no",
   "line": "Several messages in one card.",
   "name": "Page through drafts"
  },
  "grok-bot:2026-11-13#30112f12": {
   "art": "voice:Speak slower~Of course",
+  "grade": "no",
   "line": "Voice, speed and language of calls.",
   "name": "Change its voice by asking"
  },
  "grok-bot:2026-11-13#32ab9d18": {
   "art": "shop:Percent off~Code added",
+  "grade": "no",
   "line": "Shown on products and entered for you.",
   "name": "Percent off and promo codes"
  },
  "grok-bot:2026-11-13#4c34da8c": {
   "art": "bell:Back in stock~Size M",
+  "grade": "maybe",
   "line": "Pick a sold-out size and get notified.",
-  "name": "Restock alerts"
+  "name": "Restock alerts",
+  "why": "A good one for sneakers and concert fans."
  },
  "grok-bot:2026-11-13#4c576880": {
   "art": "list:Skill A~Skill B~Skill C",
+  "grade": "no",
   "line": "And preview them first.",
   "name": "Add several skills at once"
  },
  "grok-bot:2026-11-13#4fce444f": {
   "art": "chat:Update my card~Type the new number",
+  "grade": "no",
   "line": "Just tell your Bot.",
   "name": "Update a saved card"
  },
  "grok-bot:2026-11-13#5ca20797": {
   "art": "keys:⌘~Enter",
+  "grade": "no",
   "line": "Send with Cmd+Enter instead.",
   "name": "Enter for a new line"
  },
  "grok-bot:2026-11-13#612a8d1c": {
   "art": "ask:Help improve Grok Bot?~Allow~No",
+  "grade": "maybe",
   "line": "You can allow training use, and get your limit reset.",
-  "name": "Share data, reset your limit"
+  "name": "Share data, reset your limit",
+  "why": "Extra usage for free, but you give your data. Good for a discussion."
  },
  "grok-bot:2026-11-13#70319dfa": {
   "art": "link:Google Drive~Bot",
+  "grade": "maybe",
   "line": "Your Bot can fully edit Docs, Sheets and Slides.",
-  "name": "All Google editing tools"
+  "name": "All Google editing tools",
+  "why": "Useful in daily work, not a surprise."
  },
  "grok-bot:2026-11-13#78cc3de2": {
   "art": "shop:3 payments~Pay",
+  "grade": "no",
   "line": "A single Pay covers a split order.",
   "name": "One tap, several payments"
  },
  "grok-bot:2026-11-13#800a1db4": {
   "art": "chat:See you at 6~↩ Reply",
+  "grade": "no",
   "line": "Two fingers right on a message.",
   "name": "Swipe to reply"
  },
  "grok-bot:2026-11-13#89fa3692": {
   "art": "share:Your plan~Your team",
+  "grade": "no",
   "line": "Invite people from the account menu.",
   "name": "Turn your plan into a team"
  },
  "grok-bot:2026-11-13#978daeb3": {
   "art": "map:Leaving work",
+  "grade": "no",
   "line": "Alerts when you arrive or leave.",
-  "name": "Place reminders on iPhone"
+  "name": "Place reminders on iPhone",
+  "why": "Same as \"Remind me when I'm there\" of 14 November."
  },
  "grok-bot:2026-11-13#9d28b7a1": {
   "art": "shop:Gift order~On time",
+  "grade": "no",
   "line": "Who it's for, the message, and if it's on time.",
   "name": "Gift details on orders"
  },
  "grok-bot:2026-11-13#9f8dd37a": {
   "art": "shop:Product 2 of 6~Next",
+  "grade": "no",
   "line": "Step through results without going back.",
   "name": "Next product"
  },
  "grok-bot:2026-11-13#a6758b68": {
   "art": "switch:Just listen~Camera",
+  "grade": "no",
   "line": "It listens without speaking or showing a camera.",
   "name": "Quiet Bot in meetings"
  },
  "grok-bot:2026-11-13#a90d3686": {
   "art": "pick:Each person's~Yours~Bot's own",
+  "grade": "no",
   "line": "Choose per app for a team Bot.",
   "name": "Whose login does it use?"
  },
  "grok-bot:2026-11-13#b3e4a5c3": {
   "art": "menu:@1P~1Password",
+  "grade": "maybe",
   "line": "Let your Bot use saved logins for a task.",
-  "name": "Tag 1Password"
+  "name": "Tag 1Password",
+  "why": "RoboNuggets had it in the 38 tips. Needs 1Password."
  },
  "grok-bot:2026-11-13#b56b0678": {
   "art": "share:@someone~Follow",
+  "grade": "no",
   "line": "Hover a name to see bio and followers.",
   "name": "Profile cards for X"
  },
  "grok-bot:2026-11-13#b5f72c79": {
   "art": "chat:New post on X~Post · Discard",
+  "grade": "maybe",
   "line": "Your Bot writes, you press Post.",
-  "name": "Posts on X as drafts"
+  "name": "Posts on X as drafts",
+  "why": "Useful for creators, but a lot of tools write posts."
  },
  "grok-bot:2026-11-13#c71a4383": {
   "art": "shop:Gift for Mum~Approve",
+  "grade": "maybe",
   "line": "Keeps your gift list and budget, and buys only what you approve.",
-  "name": "Gift Concierge"
+  "name": "Gift Concierge",
+  "why": "Great before a holiday, less so now."
  },
  "grok-bot:2026-11-13#eb1f52a8": {
   "art": "switch:App messages~Texts",
+  "grade": "no",
   "line": "One without losing the other.",
   "name": "Stop texts or app messages"
  },
  "grok-bot:2026-11-13#edeb2692": {
   "art": "list:Call · Done~Call · Missed~Call · Done",
+  "grade": "no",
   "line": "See your last 20 calls and how they ended.",
   "name": "Recent calls"
  },
@@ -2831,38 +3317,47 @@
  },
  "grok-bot:2026-11-14#08dca622": {
   "art": "bell:Team Bot~No longer available",
+  "grade": "no",
   "line": "You're told if a team Bot is gone.",
   "name": "Lost access message"
  },
  "grok-bot:2026-11-14#2b96557b": {
   "art": "bell:Usage is back~Message sent",
+  "grade": "no",
   "line": "Your message goes out when usage is back.",
   "name": "Resends after a limit"
  },
  "grok-bot:2026-11-14#7f9720f5": {
   "art": "map:Price pins",
+  "grade": "no",
   "line": "Price pins on a full-screen map.",
   "name": "Hotels on a map"
  },
  "grok-bot:2026-11-14#95e84bc5": {
   "art": "find:flight~Grok Bot",
+  "grade": "no",
   "line": "From Spotlight into the app.",
   "name": "Continue a phone search"
  },
  "grok-bot:2026-11-14#a48df060": {
   "art": "words:Hello~Hola~Ciao",
+  "grade": "no",
   "line": "Pick it in your phone's settings.",
   "name": "App language on Android"
  },
  "grok-bot:2026-11-14#b466ee81": {
   "art": "map:At the store: milk",
+  "grade": "maybe",
   "line": "Your Bot sets a reminder for a place.",
-  "name": "Remind me when I'm there"
+  "name": "Remind me when I'm there",
+  "why": "Reminds you when you get there. Your phone can do that already."
  },
  "grok-bot:2026-11-14#b5d245d0": {
   "art": "shop:Hotel per night~More hotels",
+  "grade": "maybe",
   "line": "Compare nightly prices and refresh them.",
-  "name": "Hotel search in chat"
+  "name": "Hotel search in chat",
+  "why": "A clear demo, but other apps do it too."
  },
  "grok-bot:2026-11-14#db1c023b": {
   "inside": true,
@@ -2876,6 +3371,7 @@
  },
  "grok-bot:2026-11-14#e1ee9c90": {
   "art": "pick:Room A~Room B",
+  "grade": "no",
   "line": "Rooms and rates on one page.",
   "name": "Compare hotel rooms"
  },
@@ -2886,36 +3382,43 @@
  },
  "grok-bot:2026-11-16#1c673509": {
   "art": "pic:Hotel room",
+  "grade": "no",
   "line": "Flip through with thumbnails.",
   "name": "Hotel photos full size"
  },
  "grok-bot:2026-11-16#780fba63": {
   "art": "lock:Sign in with SSO",
+  "grade": "no",
   "line": "Log in with your work account.",
   "name": "Company sign-in for connectors"
  },
  "grok-bot:2026-11-16#886b2468": {
   "art": "map:Your hotel",
+  "grade": "no",
   "line": "Zoom, drag and copy the address.",
   "name": "Better hotel maps"
  },
  "grok-bot:2026-11-16#8b6d70ee": {
   "art": "map:Rental counter",
+  "grade": "no",
   "line": "See the company and if you pay there.",
   "name": "Find rental counters"
  },
  "grok-bot:2026-11-16#c47627a7": {
   "art": "phone:Verify~Scan code",
+  "grade": "no",
   "line": "Google phone checks show a QR code to scan.",
   "name": "Scan to verify"
  },
  "grok-bot:2026-11-16#daec6b42": {
   "art": "board:Diagram~Copy Image",
+  "grade": "no",
   "line": "Right-click to save it as a picture.",
   "name": "Copy a diagram"
  },
  "grok-bot:2026-11-16#dde45443": {
   "art": "shop:Compact car~View",
+  "grade": "no",
   "line": "Price and size, with the total.",
   "name": "Rental car cards"
  },
@@ -2926,13 +3429,16 @@
  },
  "grok-bot:2026-11-18#852b2039": {
   "art": "click:Draft reply",
+  "grade": "no",
   "line": "Press one and the text lands in your message box.",
   "name": "Buttons that write for you"
  },
  "grok-bot:2026-11-18#a89e65af": {
   "art": "pick:Always allow~Ask~Blocked",
+  "grade": "yes",
   "line": "Always allow, review, ask or block.",
-  "name": "Rules for every tool"
+  "name": "Rules for every tool",
+  "why": "In RoboNuggets' 10 Grok Bot updates, among the small upgrades."
  },
  "grok-bot:2026-11-18#bea928ff": {
   "inside": true,
@@ -2941,91 +3447,111 @@
  },
  "grok-bot:2026-11-23#1c4221f0": {
   "art": "pic:Fix this 1",
+  "grade": "maybe",
   "line": "Drop pins, write a note and send it.",
-  "name": "Draw on photos"
+  "name": "Draw on photos",
+  "why": "Draw on a photo to say what you mean. Small and visual."
  },
  "grok-bot:2026-11-23#1e61ce1a": {
   "art": "bell:Routine~Last run failed",
+  "grade": "no",
   "line": "A dot shows when the last run failed.",
   "name": "See failed routines"
  },
  "grok-bot:2026-11-23#1ec36374": {
   "art": "ask:Share with team?~Share~Cancel",
+  "grade": "no",
   "line": "See who gets it and what they can use.",
   "name": "Check before you share a Bot"
  },
  "grok-bot:2026-11-23#2cd30803": {
   "art": "ask:4 approvals~Allow all~Next",
+  "grade": "no",
   "line": "Several at once, with Allow all.",
   "name": "Page through approvals"
  },
  "grok-bot:2026-11-23#3a314db8": {
   "art": "find:invoice~2 files",
+  "grade": "no",
   "line": "Sort and filter everything it made.",
   "name": "Search your Bot's Library"
  },
  "grok-bot:2026-11-23#6535841e": {
   "art": "pick:Only me~Everyone",
+  "grade": "no",
   "line": "Only me, or everyone with access.",
   "name": "Who can use a routine"
  },
  "grok-bot:2026-11-23#8246a4d6": {
   "art": "mail:Bcc: Ana~Draft",
+  "grade": "no",
   "line": "Shown on email drafts.",
   "name": "Edit Bcc on your phone"
  },
  "grok-bot:2026-11-23#8a0871de": {
   "art": "phone:‹ 3~Your chat",
+  "grade": "no",
   "line": "Know how many chats are waiting.",
   "name": "Unread count on Back"
  },
  "grok-bot:2026-11-23#8a5a7afe": {
   "art": "list:This phone~Old phone",
+  "grade": "no",
   "line": "From Manage your devices.",
   "name": "Remove lost phones"
  },
  "grok-bot:2026-11-23#b7024f7a": {
   "art": "hand:This chat~Other Bot",
+  "grade": "no",
   "line": "Hold a line about it to open its thread.",
   "name": "Jump to another Bot"
  },
  "grok-bot:2026-11-23#bd070efa": {
   "art": "shop:Your item~Notify me",
+  "grade": "no",
   "line": "One button on each product card.",
   "name": "Buy or get notified"
  },
  "grok-bot:2026-11-24#145d582b": {
   "art": "bell:Card ••42~Needs an update",
+  "grade": "no",
   "line": "Your Bot asks for the detail the bank refused.",
   "name": "Card needs an update"
  },
  "grok-bot:2026-11-24#34d6e6d5": {
   "art": "bell:Back in stock~Buy now",
+  "grade": "no",
   "line": "Tap Notify me on a sold-out product.",
-  "name": "Back in stock alert"
+  "name": "Back in stock alert",
+  "why": "Same as \"Restock alerts\" of 13 November."
  },
  "grok-bot:2026-11-24#3cedd26e": {
   "art": "bell:Salesforce~Sign in again",
+  "grade": "no",
   "line": "When Okta, Warp or Salesforce disconnects.",
   "name": "Tells you to sign in again"
  },
  "grok-bot:2026-11-24#3ff71a64": {
   "art": "chat:Share this in the channel~Shared",
+  "grade": "no",
   "line": "Ask, and it shows outside the thread.",
   "name": "Share a reply to the channel"
  },
  "grok-bot:2026-11-24#4768c88a": {
   "art": "chat:Is the office open?~Yes, until 6",
+  "grade": "no",
   "line": "People without an account still get an answer.",
   "name": "Teams replies for everyone"
  },
  "grok-bot:2026-11-24#5076859b": {
   "art": "list:This Mac~Old phone",
+  "grade": "no",
   "line": "See your devices and drop offline ones.",
   "name": "Remove an old phone"
  },
  "grok-bot:2026-11-24#5e7b1346": {
   "art": "chat:Hey Bot, thoughts?~Here's mine",
+  "grade": "no",
   "line": "In group messages, no @ needed.",
   "name": "Just say its name"
  },
@@ -3036,6 +3562,7 @@
  },
  "grok-bot:2026-11-24#63e74e9e": {
   "art": "hand:Message~Channel",
+  "grade": "no",
   "line": "Private ones stay private.",
   "name": "Forward Slack messages"
  },
@@ -3046,516 +3573,634 @@
  },
  "grok-bot:2026-11-24#8fb69101": {
   "art": "mail:Your draft~Remove signature",
+  "grade": "no",
   "line": "Remove it from a Gmail draft.",
   "name": "Send without a signature"
  },
  "grok-bot:2026-11-24#929f339f": {
   "art": "link:Ashby~Bot",
+  "grade": "no",
   "line": "Ask about candidates and interviews in Ashby.",
   "name": "Hiring questions"
  },
  "grok-bot:2026-11-24#9ced334e": {
   "art": "mail:Bcc: Ana~Draft",
+  "grade": "no",
   "line": "Add hidden recipients.",
   "name": "Bcc in email drafts"
  },
  "grok-bot:2026-11-24#9d817d70": {
   "art": "chat:Open the deal~Salesforce card",
+  "grade": "no",
   "line": "What a helper opens now shows up for you.",
   "name": "Helper cards in your chat"
  },
  "grok-bot:2026-11-24#a39d7b7e": {
   "art": "ask:Add funds?~Add~Other card",
+  "grade": "no",
   "line": "The purchase stops first and you're asked how to pay.",
   "name": "Not enough balance"
  },
  "grok-bot:2026-11-24#aa83c0e0": {
   "art": "shop:Blue, size M~View",
+  "grade": "no",
   "line": "With the size and color you ordered.",
   "name": "Open the exact item"
  },
  "grok-bot:2026-11-24#ad350a77": {
   "art": "talk:Your Bot~Other Bot",
+  "grade": "no",
   "line": "When one Bot asks another, you get the reply in Slack.",
   "name": "Bot answers come back to you"
  },
  "grok-bot:2026-11-24#adfb6c2d": {
   "art": "chat:Quick question~Quick answer",
+  "grade": "no",
   "line": "Answers in the main chat, not always a thread.",
   "name": "Simple replies in DMs"
  },
  "grok-bot:2026-11-24#b8cfecc0": {
   "art": "voice:Find running shoes~Sent 3 to chat",
+  "grade": "no",
   "line": "You hear the answer and see the cards in chat.",
   "name": "Products during a call"
  },
  "grok-bot:2026-11-24#d48ab593": {
   "art": "link:Microsoft~Bot",
+  "grade": "no",
   "line": "Connects along with your other Microsoft apps.",
   "name": "Teams with one sign-in"
  },
  "grok-bot:2026-11-24#de0a4c6c": {
   "art": "pick:Work or school~Personal",
+  "grade": "no",
   "line": "Choose which kind of account to connect.",
   "name": "Work or personal Outlook"
  },
  "grok-bot:2026-11-24#e322522b": {
   "art": "shop:Your item~Buy now",
+  "grade": "no",
   "line": "Shown whenever the chat can buy it.",
   "name": "Buy now on phones"
  },
  "grok-bot:2026-11-24#e71e9c6e": {
   "art": "chat:Who joined?~Ana, Ben and Cy",
+  "grade": "no",
   "line": "Your Bot can name the people.",
   "name": "Who was in the meeting?"
  },
  "grok-bot:2026-11-24#e9c931d9": {
   "art": "menu:@~Sales Bot~Support Bot",
+  "grade": "no",
   "line": "Also ones you haven't added yet.",
   "name": "Find team Bots with @"
  },
  "grok-bot:2026-11-24#f472890f": {
   "art": "ask:Delete post?~Delete~Keep",
+  "grade": "no",
   "line": "Ask the Bot to take it down.",
   "name": "Delete a Bot's post"
  },
  "grok-bot:2026-11-29#0c3f0f3f": {
   "art": "voice:What's on today?~Two meetings",
+  "grade": "yes",
   "line": "Talk with it from the iPhone app.",
-  "name": "Call your Bot"
+  "name": "Call your Bot",
+  "why": "Talking instead of typing was the favorite in your own video."
  },
  "grok-bot:2026-11-29#259bfb89": {
   "art": "map:Car pickup",
+  "grade": "no",
   "line": "See details without sending a message.",
   "name": "Open a rental car"
  },
  "grok-bot:2026-11-29#261db0fc": {
   "art": "pic:Text found",
+  "grade": "no",
   "line": "Hold a photo to copy its text or call a number.",
   "name": "Text inside photos"
  },
  "grok-bot:2026-11-29#530e62ff": {
   "art": "pick:Card ••42~Card ••77",
+  "grade": "no",
   "line": "Pick a default and see which card needs an update.",
   "name": "Manage your cards"
  },
  "grok-bot:2026-11-29#7032fafe": {
   "art": "phone:Control Center~Grok Bot",
+  "grade": "maybe",
   "line": "Open it from Control Center or the Action button.",
-  "name": "One-tap Bot button"
+  "name": "One-tap Bot button",
+  "why": "RoboNuggets had it in the 38 tips. Five seconds to show."
  },
  "grok-bot:2026-11-29#770785ac": {
   "art": "shop:Best pick~Compare",
+  "grade": "no",
   "line": "See a verdict under compared products.",
   "name": "Which one should I buy?"
  },
  "grok-bot:2026-11-29#8041e0ff": {
   "art": "list:Permissions~App permissions",
+  "grade": "no",
   "line": "Jump to your connected apps.",
   "name": "App permissions shortcut"
  },
  "grok-bot:2026-11-29#846cd76b": {
   "art": "menu:Your Bot~Rename~Color",
+  "grade": "no",
   "line": "From the hold menu.",
   "name": "Rename and recolor Bots"
  },
  "grok-bot:2026-11-29#9b711e16": {
   "art": "lock:Passkey",
+  "grade": "no",
   "line": "Confirm purchases with your face or finger.",
   "name": "Approve with a passkey"
  },
  "grok-bot:2026-11-29#ce7fdc84": {
   "art": "keys:Esc~Tab",
+  "grade": "no",
   "line": "Extra buttons on the Bot's computer.",
   "name": "Esc and Tab keys"
  },
  "grok-bot:2026-11-29#d337cec9": {
   "art": "mail:4 drafts~Send all",
+  "grade": "no",
   "line": "One tap for everything your Bot drafted.",
   "name": "Send all messages"
  },
  "grok-bot:2026-11-29#e0291913": {
   "art": "ask:Delete routine?~Delete~Keep",
+  "grade": "no",
   "line": "A button on Bots you own.",
   "name": "Delete a routine"
  },
  "grok-bot:2026-11-29#e84a3f6f": {
   "art": "share:Table~Copy",
+  "grade": "no",
   "line": "Hold one to copy or share.",
   "name": "Copy tables and share files"
  },
  "grok-bot:2026-11-29#efbcb503": {
   "art": "pic:Try it on",
+  "grade": "yes",
   "line": "See yourself wearing it, from a selfie.",
-  "name": "Try clothes on"
+  "name": "Try clothes on",
+  "why": "You see yourself in the clothes. Very visual, and it works for everyone."
  },
  "grok-bot:2026-11-30#063d445b": {
   "art": "share:Table~Copy",
+  "grade": "no",
   "line": "Hold them to share, copy or save.",
   "name": "Share files and tables"
  },
  "grok-bot:2026-11-30#07d85f4b": {
   "art": "voice:On a call~Mute",
+  "grade": "no",
   "line": "Close the window and keep talking, with mute and hang up.",
   "name": "Small call pill"
  },
  "grok-bot:2026-11-30#12166e6a": {
   "art": "map:Car pickup",
+  "grade": "no",
   "line": "Trip, pickup and drop-off on one page.",
   "name": "Rental car pages"
  },
  "grok-bot:2026-11-30#28182d4c": {
   "art": "bell:Teams~Ask your admin",
+  "grade": "no",
   "line": "Explains that an admin must approve it, with a link.",
   "name": "Teams approval help"
  },
  "grok-bot:2026-11-30#2c1b8ffd": {
   "art": "switch:Only from clients~",
+  "grade": "no",
   "line": "Filters start a routine only when it matters.",
-  "name": "Ignore the noise"
+  "name": "Ignore the noise",
+  "why": "Same as \"Act when something happens\" of 30 November."
  },
  "grok-bot:2026-11-30#313424e3": {
   "art": "list:Work~Home~Unread",
+  "grade": "no",
   "line": "Right-click to group Bots and mark them unread.",
   "name": "Sidebar sections"
  },
  "grok-bot:2026-11-30#315ac5a6": {
   "art": "shop:Auto-approved~View order",
+  "grade": "no",
   "line": "Purchases it paid by itself are marked.",
   "name": "See what your Bot bought"
  },
  "grok-bot:2026-11-30#3a6e314d": {
   "art": "list:Permissions~App permissions",
+  "grade": "no",
   "line": "A shortcut to connected apps.",
   "name": "Find app permissions"
  },
  "grok-bot:2026-11-30#3e5ff466": {
   "art": "map:Weather and places",
+  "grade": "no",
   "line": "Weather, places, flights and hotels.",
   "name": "Helpers look things up"
  },
  "grok-bot:2026-11-30#481e2707": {
   "art": "phone:Parcel~Track package",
+  "grade": "no",
   "line": "Hold a parcel card to track it.",
   "name": "Card actions on Android"
  },
  "grok-bot:2026-11-30#49f70fe1": {
   "art": "shop:Order~Pay",
+  "grade": "no",
   "line": "Use a card you haven't saved.",
   "name": "Pay with a new card"
  },
  "grok-bot:2026-11-30#4eb06ddc": {
   "art": "bell:New email~Bot starts",
+  "grade": "yes",
   "line": "Routines start from an email, an alert or a pull request.",
-  "name": "Act when something happens"
+  "name": "Act when something happens",
+  "why": "In RoboNuggets' 10 Grok Bot updates: saves the most usage."
  },
  "grok-bot:2026-11-30#4fcc7ac7": {
   "art": "web:linkedin.com~Public profile",
+  "grade": "yes",
   "line": "No sign-in needed for profiles and companies.",
-  "name": "Reads public LinkedIn"
+  "name": "Reads public LinkedIn",
+  "why": "In RoboNuggets' 10 Grok Bot updates. No scraping tool needed."
  },
  "grok-bot:2026-11-30#5267b1d1": {
   "art": "doc:New Page~From chat",
+  "grade": "no",
   "line": "Your Bot can make one wherever it may save.",
   "name": "Pages from any chat"
  },
  "grok-bot:2026-11-30#528a93e0": {
   "art": "voice:Talk~Hi there",
+  "grade": "no",
   "line": "A Talk button when the field is empty.",
   "name": "Tap to talk on Android"
  },
  "grok-bot:2026-11-30#573e2b75": {
   "art": "speed:Every hour~On event",
+  "grade": "no",
   "line": "Event routines use credits only when they run.",
-  "name": "No wasted checks"
+  "name": "No wasted checks",
+  "why": "Same as \"Act when something happens\" of 30 November."
  },
  "grok-bot:2026-11-30#5bf72440": {
   "art": "spark:Lemon",
+  "grade": "no",
   "line": "A new Bot color and a new voice.",
   "name": "Lemon color and Claudia"
  },
  "grok-bot:2026-11-30#5cf382a5": {
   "art": "ask:3 approvals~Allow all~Review",
+  "grade": "no",
   "line": "Related approvals show together.",
   "name": "Approve a stack at once"
  },
  "grok-bot:2026-11-30#5e7dfe38": {
   "art": "doc:My skill~Added by you",
+  "grade": "no",
   "line": "With who added and changed them.",
   "name": "Readable skills on Android"
  },
  "grok-bot:2026-11-30#68a1412c": {
   "art": "lock:Passkey",
+  "grade": "no",
   "line": "Your phone checks it's you before money is spent.",
   "name": "Passkey for spending"
  },
  "grok-bot:2026-11-30#6e8f47d3": {
   "art": "meter:Trial usage~35",
+  "grade": "no",
   "line": "See how much of your trial is left.",
   "name": "Trial usage shown"
  },
  "grok-bot:2026-11-30#705cebfa": {
   "art": "share:Your Bot~Your team",
+  "grade": "no",
   "line": "Suggests your team first when you share a Bot.",
   "name": "Sharing suggestions"
  },
  "grok-bot:2026-11-30#71810044": {
   "art": "map:Get directions",
+  "grade": "no",
   "line": "Open maps or get directions.",
   "name": "Hold an address on Android"
  },
  "grok-bot:2026-11-30#72723cb7": {
   "art": "shop:Best pick~Compare",
+  "grade": "no",
   "line": "Compare a few and see which one wins.",
   "name": "A verdict on products"
  },
  "grok-bot:2026-11-30#79781f82": {
   "art": "phone:Skills~Write a new skill",
+  "grade": "no",
   "line": "Teach your Bot from its profile.",
   "name": "Write skills on Android"
  },
  "grok-bot:2026-11-30#7c0b3533": {
   "art": "mail:5 drafts~Send all",
+  "grade": "no",
   "line": "One button for a batch of emails.",
   "name": "Send all drafts"
  },
  "grok-bot:2026-11-30#7f52f615": {
   "art": "team:Routine~Slack~Gmail~GitHub",
+  "grade": "no",
   "line": "Slack, GitHub, Teams, Gmail and more.",
-  "name": "Many ways to start a routine"
+  "name": "Many ways to start a routine",
+  "why": "Same as \"Act when something happens\" of 30 November."
  },
  "grok-bot:2026-11-30#80f09518": {
   "art": "meter:Monthly limit~50",
+  "grade": "no",
   "line": "Set it in the Android app.",
   "name": "Monthly spend limit"
  },
  "grok-bot:2026-11-30#8d508bbe": {
   "art": "list:Done~Waiting~Blocked",
+  "grade": "yes",
   "line": "Your Bot asks them to remove you and reports back.",
-  "name": "Leave data broker sites"
+  "name": "Leave data broker sites",
+  "why": "It asks sites that sell your data to delete you. Easy to care about, and hardly covered."
  },
  "grok-bot:2026-11-30#90350518": {
   "art": "mail:Your draft~Remove signature",
+  "grade": "no",
   "line": "A button on Gmail drafts.",
   "name": "Remove the signature"
  },
  "grok-bot:2026-11-30#95211bb3": {
   "art": "voice:Voice memo~Sent",
+  "grade": "no",
   "line": "Bots post audio and see if someone is away.",
   "name": "Voice memos in Slack"
  },
  "grok-bot:2026-11-30#a2fec54d": {
   "art": "list:Daily news~Invoices~Inbox",
+  "grade": "no",
   "line": "Also from your other Bots.",
   "name": "All your routines in one list"
  },
  "grok-bot:2026-11-30#a4eb8241": {
   "art": "shop:Weekly order~Within limit",
+  "grade": "maybe",
   "line": "Let a routine finish a checkout within your limit.",
-  "name": "Routines that buy"
+  "name": "Routines that buy",
+  "why": "Your routine buys by itself. Strong, but you have to trust it."
  },
  "grok-bot:2026-11-30#a55f2e3f": {
   "art": "pic:Try it on",
+  "grade": "no",
   "line": "See how something looks on you from a selfie.",
-  "name": "Try clothes on, Android"
+  "name": "Try clothes on, Android",
+  "why": "Same as \"Try clothes on\" of 29 November."
  },
  "grok-bot:2026-11-30#add712d8": {
   "art": "shop:Deal~See terms",
+  "grade": "no",
   "line": "Shopping cards show the earlier price crossed out.",
   "name": "Deals with old prices"
  },
  "grok-bot:2026-11-30#b060dfab": {
   "art": "share:Invite~Teammates",
+  "grade": "no",
   "line": "Says clearly if you can't invite.",
   "name": "Invite links on Android"
  },
  "grok-bot:2026-11-30#b22562d1": {
   "art": "phone:Friday 3 PM~Add to calendar",
+  "grade": "no",
   "line": "Call, email or add to calendar.",
   "name": "Tap a number or date on Android"
  },
  "grok-bot:2026-11-30#b828fbde": {
   "art": "voice:What's on today?~Two meetings",
+  "grade": "no",
   "line": "Talk out loud, also while using other apps.",
-  "name": "Call your Bot on Android"
+  "name": "Call your Bot on Android",
+  "why": "Same as \"Call your Bot\" of 29 November."
  },
  "grok-bot:2026-11-30#bb005ac6": {
   "art": "voice:Hi, I'm Claudia~Hello!",
+  "grade": "no",
   "line": "A new voice for calls.",
   "name": "Claudia voice on Android"
  },
  "grok-bot:2026-11-30#bcf9e6fc": {
   "art": "switch:Auto-approve~",
+  "grade": "no",
   "line": "Choose if your Bot may pay without asking.",
   "name": "Auto-approve on Android"
  },
  "grok-bot:2026-11-30#c30de875": {
   "art": "web:example.com~Preview card",
+  "grade": "no",
   "line": "A link shows its title and picture.",
   "name": "Link previews on Android"
  },
  "grok-bot:2026-11-30#d0288528": {
   "art": "ask:Delete routine?~Delete~Keep",
+  "grade": "no",
   "line": "A button on your own Bot.",
   "name": "Delete a routine on Android"
  },
  "grok-bot:2026-11-30#d0885851": {
   "art": "pic:What is this?",
+  "grade": "no",
   "line": "Write while looking at it.",
   "name": "Ask about a photo on Android"
  },
  "grok-bot:2026-11-30#d2dec47f": {
   "art": "shop:Deal found~Buy now",
+  "grade": "no",
   "line": "A colored tag with price and terms.",
   "name": "Deals on Android"
  },
  "grok-bot:2026-11-30#e8108dae": {
   "art": "pick:Card ••42~Card ••77",
+  "grade": "no",
   "line": "See and switch the card it pays with.",
   "name": "Pick the routine's card"
  },
  "grok-bot:2026-11-30#f60ad230": {
   "art": "ask:Merge accounts?~Merge~Later",
+  "grade": "no",
   "line": "A banner offers it when your agents are elsewhere.",
   "name": "Merge your accounts"
  },
  "grok-bot:2026-11-30#f8db73fa": {
   "art": "menu:Your Bot~Rename~Color",
+  "grade": "no",
   "line": "From the hold menu, plus a new Lemon color.",
   "name": "Rename Bots faster"
  },
  "grok-bot:2026-11-30#fe84deb9": {
   "art": "share:Invite~Teammates",
+  "grade": "no",
   "line": "Says why if you can't.",
   "name": "Invite teammates on desktop"
  },
  "grok-bot:2026-11-30#ffb0a404": {
   "art": "keys:Esc~Tab",
+  "grade": "no",
   "line": "Extra keys while typing on Android.",
   "name": "Esc and Tab on the Bot's computer"
  },
  "grok-bot:2026-12-01#12b11676": {
   "art": "pic:Recent photo",
+  "grade": "no",
   "line": "Hold the attach button to grab a recent photo.",
   "name": "Quick photo picker"
  },
  "grok-bot:2026-12-01#481e2707": {
   "art": "phone:Parcel~Track package",
+  "grade": "no",
   "line": "Hold a parcel card to track it or copy the number.",
   "name": "Actions on cards"
  },
  "grok-bot:2026-12-01#528a93e0": {
   "art": "voice:Talk~Hi there",
+  "grade": "no",
   "line": "The empty message field shows a Talk button.",
   "name": "Tap to talk"
  },
  "grok-bot:2026-12-01#5e7dfe38": {
   "art": "doc:My skill~Updated by you",
+  "grade": "no",
   "line": "A skill opens as a clean page, with who changed it.",
   "name": "Skills easy to read"
  },
  "grok-bot:2026-12-01#71810044": {
   "art": "map:Get directions",
+  "grade": "no",
   "line": "Get directions straight away.",
   "name": "Hold an address"
  },
  "grok-bot:2026-12-01#750c42c6": {
   "art": "pic:Camera",
+  "grade": "no",
   "line": "Take a photo without leaving the chat.",
   "name": "Live camera in the picker"
  },
  "grok-bot:2026-12-01#79781f82": {
   "art": "phone:Skills~Write a new skill",
+  "grade": "no",
   "line": "Teach your Bot a new skill from its profile.",
   "name": "Write skills on your iPhone"
  },
  "grok-bot:2026-12-01#87bda593": {
   "art": "ask:Connect Gmail?~Connect~Not now",
+  "grade": "no",
   "line": "Your Bot asks to connect or finds another way.",
   "name": "Routines without Gmail access"
  },
  "grok-bot:2026-12-01#b060dfab": {
   "art": "share:Invite~Teammates",
+  "grade": "no",
   "line": "Says clearly if your account can't invite.",
   "name": "Invite teammates by link"
  },
  "grok-bot:2026-12-01#b22562d1": {
   "art": "phone:Friday 3 PM~Add to calendar",
+  "grade": "no",
   "line": "Call, email, add to calendar or track a parcel.",
   "name": "Tap a number or date"
  },
  "grok-bot:2026-12-01#bcf9e6fc": {
   "art": "switch:Auto-approve~",
+  "grade": "no",
   "line": "Choose if your Bot may pay without asking.",
   "name": "Auto-approve purchases"
  },
  "grok-bot:2026-12-01#c30de875": {
   "art": "web:example.com~Preview card",
+  "grade": "no",
   "line": "A shared link shows its title and picture.",
   "name": "Link previews"
  },
  "grok-bot:2026-12-01#d0885851": {
   "art": "pic:What is this?",
+  "grade": "no",
   "line": "Write a question while looking at the picture.",
   "name": "Ask about a photo"
  },
  "grok-bot:2026-12-01#d0bb85e9": {
   "art": "phone:Flight number~Flight status",
+  "grade": "no",
   "line": "See the flight's status.",
   "name": "Tap a flight number"
  },
  "grok-bot:2026-12-01#d2dec47f": {
   "art": "shop:Deal found~Buy now",
+  "grade": "no",
   "line": "A colored tag shows a deal, with price and terms.",
   "name": "Deals stand out"
  },
  "grok-bot:2026-12-01#f23805b7": {
   "art": "voice:Hi, I'm Claudia~Hello!",
+  "grade": "no",
   "line": "A new voice for calls.",
   "name": "Claudia voice on iPhone"
  },
  "grok-bot:2026-12-01#f4147bf9": {
   "art": "phone:Your Bot~Tap for info",
+  "grade": "no",
   "line": "Your Bot's picture sits large in the middle.",
   "name": "New chat header"
  },
  "grok-bot:2026-12-01#f46534ca": {
   "art": "phone:Lock Screen~Your Bot",
+  "grade": "yes",
   "line": "See your Bots on the Home or Lock Screen.",
-  "name": "Bot widgets on iPhone"
+  "name": "Bot widgets on iPhone",
+  "why": "In RoboNuggets' 10 Grok Bot updates."
  },
  "grok-bot:2026-12-02#38752126": {
   "art": "link:Search Console~Bot",
+  "grade": "yes",
   "line": "See how your site, search and ads are doing, and plan posts.",
-  "name": "Connect search and ad tools"
+  "name": "Connect search and ad tools",
+  "why": "In RoboNuggets' 10 Grok Bot updates. Fits creators: it connects vidIQ and Analytics."
  },
  "grok-bot:2026-12-02#3d61e2c0": {
   "art": "link:Jobber~Bot",
+  "grade": "no",
   "line": "Manage jobs, guests and parcels.",
   "name": "Connect booking and shipping"
  },
  "grok-bot:2026-12-02#52b2331b": {
   "art": "link:QuickBooks~Bot",
+  "grade": "maybe",
   "line": "QuickBooks, PayPal and more for invoices and reports.",
-  "name": "Connect your accounting"
+  "name": "Connect your accounting",
+  "why": "RoboNuggets mentioned it. For business owners."
  },
  "grok-bot:2026-12-02#78ad4271": {
   "art": "link:folk~Bot",
+  "grade": "no",
   "line": "Follow up leads in Close, folk and others.",
   "name": "Connect sales tools"
  },
  "grok-bot:2026-12-02#950cd14e": {
   "art": "link:Teams~Bot",
+  "grade": "no",
   "line": "Read channels and mail from Teams, Superhuman or Obsidian.",
   "name": "Connect Teams and inboxes"
  },
  "grok-bot:2026-12-02#f83cf91f": {
   "art": "link:Eight Sleep~Bot",
+  "grade": "no",
   "line": "Eight Sleep, Uber Courier and more.",
   "name": "Connect sleep and travel"
  },
  "grok-bot:2026-12-02#fccaa14b": {
   "art": "link:Databricks~Bot",
+  "grade": "no",
   "line": "Ask about your data in Databricks and others.",
   "name": "Connect data and app tools"
  },
@@ -3566,6 +4211,7 @@
  },
  "grok-bot:2026-12-03#1737fce1": {
   "art": "ask:Daily report~Pause~Edit",
+  "grade": "no",
   "line": "Pause, edit or delete a routine in one place.",
   "name": "Clearer routine window"
  },
@@ -3576,121 +4222,151 @@
  },
  "grok-bot:2026-12-03#3a81de05": {
   "art": "ask:Send message?~Send~Cancel",
+  "grade": "no",
   "line": "Send a message or change an app after you confirm.",
   "name": "Act from a Page"
  },
  "grok-bot:2026-12-03#3f604166": {
   "art": "chart:Live data",
+  "grade": "maybe",
   "line": "Open a Page and the data is already up to date.",
-  "name": "Pages with live numbers"
+  "name": "Pages with live numbers",
+  "why": "Strong together with Pages, needs some explaining."
  },
  "grok-bot:2026-12-03#5bd2563b": {
   "art": "lock:Saved login used",
+  "grade": "no",
   "line": "They use your saved logins without changing them.",
   "name": "Routines can sign in"
  },
  "grok-bot:2026-12-03#6cd081e3": {
   "art": "pic:Your brand",
+  "grade": "no",
   "line": "Add photos, screenshots and your colors.",
   "name": "Pages in your brand"
  },
  "grok-bot:2026-12-03#98ded1d5": {
   "art": "ask:Let Page read mail?~Allow~Deny",
+  "grade": "no",
   "line": "You give permission the first time only.",
   "name": "Asks once per Page"
  },
  "grok-bot:2026-12-03#ae6e9605": {
   "art": "click:Follow up invoices",
+  "grade": "maybe",
   "line": "Press a button on a Page to run a routine.",
-  "name": "Buttons that start work"
+  "name": "Buttons that start work",
+  "why": "A button that starts the work. Needs a good example."
  },
  "grok-bot:2026-12-03#d51d4e2e": {
   "art": "share:Team Page~Your data",
+  "grade": "no",
   "line": "Each person sees their own numbers.",
   "name": "One Page, everyone's own data"
  },
  "grok-bot:2026-12-03#dde5d346": {
   "art": "cube:3D view",
+  "grade": "no",
   "line": "Pages can show better charts, maps and 3D views.",
   "name": "Richer charts and 3D"
  },
  "grok-bot:2026-12-03#f8dca41d": {
   "art": "doc:Your Page~Make this bigger",
+  "grade": "maybe",
   "line": "Click any part, leave notes, and your Bot fixes them all.",
-  "name": "Comment on a Page"
+  "name": "Comment on a Page",
+  "why": "RoboNuggets showed the same for pictures. Good with Pages."
  },
  "grok-bot:2026-12-04#0265ef7f": {
   "art": "voice:Muted~Press to talk",
+  "grade": "no",
   "line": "Press the stem during a call.",
   "name": "Mute with your AirPods"
  },
  "grok-bot:2026-12-04#1082df48": {
   "art": "doc:Long message~Expanded",
+  "grade": "no",
   "line": "Expand a long message to write comfortably.",
   "name": "Full-screen writing"
  },
  "grok-bot:2026-12-04#8e116aca": {
   "art": "ask:Switch account?~Switch~Cancel",
+  "grade": "no",
   "line": "Asks to switch when a Bot is on your other account.",
   "name": "Offers the right account"
  },
  "grok-bot:2026-12-04#99489d65": {
   "art": "chart:Sleep",
+  "grade": "yes",
   "line": "Your Bot reads heart rate, activity and sleep you share from iPhone.",
-  "name": "Ask about your health data"
+  "name": "Ask about your health data",
+  "why": "In RoboNuggets' 10 Grok Bot updates."
  },
  "grok-bot:2026-12-04#9ec0c90d": {
   "art": "chart:Holdings",
+  "grade": "no",
   "line": "See your holdings and a stock's price chart.",
   "name": "Your investments in chat"
  },
  "grok-bot:2026-12-04#a11ca585": {
   "art": "bell:Cart~Needs your input",
+  "grade": "no",
   "line": "Items waiting on you say so, and you can cancel.",
   "name": "Cart shows what it needs"
  },
  "grok-bot:2026-12-04#bcdac0b0": {
   "art": "shop:Cart · 2 items~Checkout",
+  "grade": "no",
   "line": "Collect items and let your Bot check out.",
   "name": "Cart on iPhone"
  },
  "grok-bot:2026-12-04#d2db428e": {
   "art": "chart:Spending",
+  "grade": "no",
   "line": "Spending, balances and transactions at a glance.",
   "name": "Money cards on your phone"
  },
  "grok-bot:2026-12-04#d45f9080": {
   "art": "web:example.com~Preview",
+  "grade": "no",
   "line": "Hold a link to preview the page.",
   "name": "Peek at a link"
  },
  "grok-bot:2026-12-04#e08cf477": {
   "art": "shop:Morning flight~Select",
+  "grade": "maybe",
   "line": "See flight cards and choose going and return.",
-  "name": "Pick flights in chat"
+  "name": "Pick flights in chat",
+  "why": "A clear demo, but other apps do it too."
  },
  "grok-bot:2026-12-04#f32a6dc7": {
   "art": "chart:Steps",
+  "grade": "no",
   "line": "Your Bot can read sleep, steps and heart rate you allow.",
-  "name": "Health data on Android"
+  "name": "Health data on Android",
+  "why": "Same as \"Ask about your health data\" of 4 December."
  },
  "grok-bot:2026-12-04#f7105d77": {
   "art": "pic:Your photo",
+  "grade": "no",
   "line": "Take or pick one, then drag and pinch to fit.",
   "name": "Change your photo"
  },
  "grok-bot:2026-12-08#45fd317d": {
   "art": "list:Changelog~Settings~Account",
+  "grade": "no",
   "line": "Open the list of updates from your account menu.",
   "name": "Changelog in the menu"
  },
  "grok-bot:2026-12-08#614ad706": {
   "art": "files:message.eml~Saved",
+  "grade": "no",
   "line": "Keep a whole Outlook message as a file.",
   "name": "Save an email as a file"
  },
  "grok-bot:2026-12-08#710ffff4": {
   "art": "shop:Cart · 2 items~Checkout",
+  "grade": "no",
   "line": "See items by store, then ask your Bot to check out.",
   "name": "Cart in the chat header"
  },
@@ -3701,11 +4377,13 @@
  },
  "grok-bot:2026-12-09#6abc8629": {
   "art": "lock:Do Not Call",
+  "grade": "no",
   "line": "Your Bot won't call people who asked not to be called.",
   "name": "Respects Do Not Call"
  },
  "grok-bot:2026-12-09#75116c41": {
   "art": "play:Thinking…",
+  "grade": "no",
   "line": "A custom picture animates while it works and listens.",
   "name": "Your Bot's picture moves"
  },
@@ -3716,36 +4394,44 @@
  },
  "grok-bot:2026-12-09#c067f6d8": {
   "art": "list:Main Bot~Hidden Bots",
+  "grade": "no",
   "line": "Drag it onto Hidden Bots, and drag it back when you need it.",
   "name": "Hide a Bot"
  },
  "grok-bot:2026-12-09#d1fa77be": {
   "art": "hand:Ana~Ben",
+  "grade": "no",
   "line": "Give it to a new owner.",
   "name": "Hand over a team Bot"
  },
  "grok-bot:2026-12-10#0ff0f382": {
   "art": "phone:Grok Bot~Shared Page",
+  "grade": "no",
   "line": "Links from colleagues no longer jump to the browser.",
   "name": "Pages open in the app on Android"
  },
  "grok-bot:2026-12-10#1313ca43": {
   "art": "pic:Photo strip",
+  "grade": "no",
   "line": "Drag the thumbnails and feel each photo click by.",
   "name": "Swipe photos on Android"
  },
  "grok-bot:2026-12-10#147c0428": {
   "art": "memo:Only big news~Once a day",
+  "grade": "maybe",
   "line": "Tell it what to bring up, what to skip and how often.",
-  "name": "When should your Bot write?"
+  "name": "When should your Bot write?",
+  "why": "Solves a real annoyance: a bot that writes too much."
  },
  "grok-bot:2026-12-10#2578c560": {
   "art": "shop:Routine purchase~Buy then",
+  "grade": "no",
   "line": "Pick address and card, then arm or stop the routine.",
   "name": "Purchase cards on Android"
  },
  "grok-bot:2026-12-10#30c6aa92": {
   "art": "ask:Use your account?~Yes~New one",
+  "grade": "no",
   "line": "Before signing up anywhere, it asks if you already have one.",
   "name": "Checks for an existing account"
  },
@@ -3756,68 +4442,83 @@
  },
  "grok-bot:2026-12-10#5f60741c": {
   "art": "react:Table booked~❤️",
+  "grade": "no",
   "line": "Hold a card to react, double-tap to like.",
   "name": "React to cards on Android"
  },
  "grok-bot:2026-12-10#5ffdfb79": {
   "art": "bell:Bot~Halfway there",
+  "grade": "no",
   "line": "Your Bot tells you how background work is going.",
   "name": "Progress updates"
  },
  "grok-bot:2026-12-10#7ff9390a": {
   "art": "share:Café address~Send",
+  "grade": "no",
   "line": "Send an address with a map link.",
   "name": "Share a place"
  },
  "grok-bot:2026-12-10#9b0e2952": {
   "art": "play:From Slack",
+  "grade": "no",
   "line": "Videos your teammates share get saved for your Bot to watch.",
   "name": "Watches Slack videos"
  },
  "grok-bot:2026-12-10#b88495e3": {
   "art": "map:Open now",
+  "grade": "no",
   "line": "Ratings, hours, photos and directions in one card.",
   "name": "Place cards on Android"
  },
  "grok-bot:2026-12-10#bcdac0b0": {
   "art": "shop:Cart · 3 items~Checkout",
+  "grade": "maybe",
   "line": "Collect items, then ask your Bot to check out.",
-  "name": "Shopping cart in chat"
+  "name": "Shopping cart in chat",
+  "why": "Shopping in a chat. Nice, but there's a lot of it lately."
  },
  "grok-bot:2026-12-10#bcff64fb": {
   "art": "share:Team Bot~Everyone",
+  "grade": "no",
   "line": "With another team or the whole organization.",
   "name": "Share Team Bots wider"
  },
  "grok-bot:2026-12-10#dc0f123a": {
   "art": "shop:Seller~Open store",
+  "grade": "no",
   "line": "Tap the seller to see the item in their shop.",
   "name": "Open the store page"
  },
  "grok-bot:2026-12-11#01b958a7": {
   "art": "chat:Pay now, auto approve~Ordered",
+  "grade": "no",
   "line": "Say \"pay now, auto approve\" to buy on the spot.",
   "name": "Pay now, no extra step"
  },
  "grok-bot:2026-12-11#19fa8ddb": {
   "art": "code:color: blue",
+  "grade": "no",
   "line": "Code in chat is easier to read on Android.",
   "name": "Colored code"
  },
  "grok-bot:2026-12-11#5485bb75": {
   "art": "map:Your route",
+  "grade": "no",
   "line": "Show places and routes on an interactive map.",
   "name": "Maps in Pages"
  },
  "grok-bot:2026-12-11#7ebad92c": {
   "art": "voice:Hi, I'm Claudia~Hello!",
+  "grade": "no",
   "line": "Pick it for voice calls on Android.",
   "name": "Claudia, a new voice"
  },
  "grok-bot:2026-12-11#8fff6dcf": {
   "art": "deck:Google Slides",
+  "grade": "maybe",
   "line": "Your Bot changes the deck in place, or styles one from a PDF or image.",
-  "name": "Edit Google Slides directly"
+  "name": "Edit Google Slides directly",
+  "why": "Good if viewers work in Google Slides."
  },
  "grok-bot:2026-12-11#9aff584e": {
   "inside": true,
@@ -3826,61 +4527,78 @@
  },
  "grok-bot:2026-12-11#a08137c2": {
   "art": "click:What's this?",
+  "grade": "yes",
   "line": "Point at anything on your screen and ask your Bot about it.",
-  "name": "Point and Chat on Mac"
+  "name": "Point and Chat on Mac",
+  "why": "Number 1 in RoboNuggets' 10 Grok Bot updates."
  },
  "grok-bot:2026-12-11#f1a8472b": {
   "art": "list:What's new~Voice~Cards",
+  "grade": "no",
   "line": "Open the list of Grok Bot changes from the app.",
   "name": "What's new in Settings"
  },
  "grok-bot:2026-12-11#f7dca5c9": {
   "art": "pick:Work~Personal",
+  "grade": "no",
   "line": "When a security key holds several logins, pick one.",
   "name": "Choose which account"
  },
  "grok-bot:2026-12-12#bd2ba372": {
   "art": "map:Table for two",
+  "grade": "maybe",
   "line": "Ask where to eat, see photos and reviews, and tap Reserve.",
-  "name": "Book a table"
+  "name": "Book a table",
+  "why": "A clear everyday demo. Depends on where viewers live."
  },
  "grok-bot:2026-12-13#d537aa94": {
   "art": "chart:Spending",
+  "grade": "yes",
   "line": "See spending, balances and transactions from linked accounts.",
-  "name": "Ask about your money"
+  "name": "Ask about your money",
+  "why": "In RoboNuggets' 10 Grok Bot updates. US accounts only."
  },
  "grok-bot:2026-12-14#00283e8d": {
   "art": "link:OneNote~Bot",
+  "grade": "no",
   "line": "Your Bot reads and writes your notebooks.",
   "name": "Connect OneNote"
  },
  "grok-bot:2026-12-14#0ac75183": {
   "art": "chat:Yes~Approved",
+  "grade": "no",
   "line": "Reply yes in chat to approve, same as tapping the button.",
   "name": "Just say yes"
  },
  "grok-bot:2026-12-14#19fc8a31": {
   "art": "ask:Connect repository?~Connect~Not now",
+  "grade": "no",
   "line": "Connect it when asked and your Bot continues.",
   "name": "Asks for repository access"
  },
  "grok-bot:2026-12-14#235674d4": {
   "art": "web:my-app~Live",
+  "grade": "no",
   "line": "Get a working web app with login and database, ready to share.",
-  "name": "Full apps from a description"
+  "name": "Full apps from a description",
+  "why": "Same as \"Your Bot builds web apps\" of 14 December."
  },
  "grok-bot:2026-12-14#44e0be4c": {
   "art": "web:your-app~Publish",
+  "grade": "yes",
   "line": "Make and publish an app straight from chat.",
-  "name": "Your Bot builds web apps"
+  "name": "Your Bot builds web apps",
+  "why": "A working app from a chat message. RoboNuggets' app videos show people want this."
  },
  "grok-bot:2026-12-14#480c93b3": {
   "art": "mail:New message~Outlook",
+  "grade": "no",
   "line": "Routines start the moment an email arrives.",
   "name": "Act on new Outlook mail"
  },
  "grok-bot:2026-12-14#5399eff7": {
   "art": "spark:X Premium",
+  "grade": "no",
   "line": "Premium members get a Bot computer and routines each week.",
   "name": "Bot computer on X Premium"
  },
@@ -3891,26 +4609,32 @@
  },
  "grok-bot:2026-12-14#62a838f4": {
   "art": "talk:Notion~Bot",
+  "grade": "no",
   "line": "The main chat knows what you said in Notion and other apps.",
   "name": "Remembers your app chats"
  },
  "grok-bot:2026-12-14#b9667b3d": {
   "art": "memo:Weekly report~Trip planning",
+  "grade": "no",
   "line": "Your Bot learns skills, no team needed.",
-  "name": "Bots with their own skills"
+  "name": "Bots with their own skills",
+  "why": "Same as \"Your Bot learns skills\" of 18 December."
  },
  "grok-bot:2026-12-14#bf63d9b7": {
   "art": "mail:invoice.pdf~Attachment",
+  "grade": "no",
   "line": "Your Bot downloads files from Outlook and Greenhouse.",
   "name": "Grabs email attachments"
  },
  "grok-bot:2026-12-14#c5dd20bb": {
   "art": "chat:/bot list~2 Bots here",
+  "grade": "no",
   "line": "Bots share a tile and answer /bot commands in the chat.",
   "name": "One tile in meetings"
  },
  "grok-bot:2026-12-14#e409a681": {
   "art": "react:Report ready~👍",
+  "grade": "no",
   "line": "Your reaction wakes the Bot, and it can reach Bots on other teams.",
   "name": "React to a team Bot"
  },
@@ -3921,101 +4645,125 @@
  },
  "grok-bot:2026-12-15#1e4e95d8": {
   "art": "phone:Benefits~Open app",
+  "grade": "no",
   "line": "Links go straight to the app or App Store.",
   "name": "Benefits open the right app"
  },
  "grok-bot:2026-12-15#337a89dc": {
   "art": "pic:Photo strip",
+  "grade": "no",
   "line": "Drag the strip of thumbnails to flip through.",
   "name": "Swipe through photos"
  },
  "grok-bot:2026-12-15#85b4d3c1": {
   "art": "shop:Your item~Buy then",
+  "grade": "maybe",
   "line": "Pick the item, address and card once, and a routine buys it.",
-  "name": "Buy automatically, your way"
+  "name": "Buy automatically, your way",
+  "why": "Impressive and a bit scary. Good for a discussion."
  },
  "grok-bot:2026-12-15#93afd9d0": {
   "art": "map:Coffee nearby",
+  "grade": "no",
   "line": "Places come with directions and an easy way to share.",
   "name": "Place cards"
  },
  "grok-bot:2026-12-15#96bb7808": {
   "art": "watch:Call your Bot",
+  "grade": "yes",
   "line": "Call your Bot from your watch face.",
-  "name": "Grok Bot on Apple Watch"
+  "name": "Grok Bot on Apple Watch",
+  "why": "In RoboNuggets' 10 Grok Bot updates."
  },
  "grok-bot:2026-12-15#a1e6172e": {
   "art": "react:Flight booked~❤️",
+  "grade": "no",
   "line": "Double-tap to like, or hold a card to react.",
   "name": "Like messages and cards"
  },
  "grok-bot:2026-12-15#ae07ce62": {
   "art": "shop:Pairs well with~View",
+  "grade": "no",
   "line": "Product pages suggest similar items and things that match.",
   "name": "Goes well with"
  },
  "grok-bot:2026-12-15#ae6d0de2": {
   "art": "phone:Grok Bot~Shared Page",
+  "grade": "no",
   "line": "A colleague's Page opens right inside the app.",
   "name": "Pages open in the app"
  },
  "grok-bot:2026-12-15#bddeb102": {
   "art": "link:Dynamics 365~Bot",
+  "grade": "no",
   "line": "Use Microsoft's sales tool with your Bot.",
   "name": "Connect Dynamics 365 Sales"
  },
  "grok-bot:2026-12-15#d6a1eef6": {
   "art": "speed:Before~Now",
+  "grade": "no",
   "line": "Routines finish quicker and use less of your allowance.",
   "name": "Faster routines"
  },
  "grok-bot:2026-12-15#dea122d0": {
   "art": "undo:Skill history",
+  "grade": "no",
   "line": "Read each edit and undo the last one.",
   "name": "See how a skill changed"
  },
  "grok-bot:2026-12-16#02399229": {
   "art": "lock:Secret ready · Copy",
+  "grade": "no",
   "line": "Your Bot generates the secret an app needs, ready to copy.",
   "name": "App passwords made for you"
  },
  "grok-bot:2026-12-16#2756c347": {
   "art": "keys:Shift~Esc",
+  "grade": "no",
   "line": "Pick the shortcut that gets you out of the Bot's computer view.",
   "name": "Choose how to exit fullscreen"
  },
  "grok-bot:2026-12-16#283c0099": {
   "art": "hand:Cloud agent~Team Bot",
+  "grade": "no",
   "line": "It can read and continue its owner's cloud agent chat.",
   "name": "Team Bot picks up your agent"
  },
  "grok-bot:2026-12-16#3b181b9c": {
   "art": "shop:Similar items~See more",
+  "grade": "no",
   "line": "See alternatives in a row, and let your Bot confirm a fraud-check email.",
   "name": "Similar products"
  },
  "grok-bot:2026-12-16#49e96af7": {
   "art": "meter:Weekly limit~85",
+  "grade": "maybe",
   "line": "See when you're near your limit and ask for more in one tap.",
-  "name": "Limit warnings with a button"
+  "name": "Limit warnings with a button",
+  "why": "RoboNuggets showed the usage tips. Small."
  },
  "grok-bot:2026-12-16#51637255": {
   "art": "ask:Disconnect app?~Disconnect~Keep",
+  "grade": "no",
   "line": "Stop a sign-in halfway, or disconnect an app with one confirm.",
   "name": "Cancel or disconnect apps"
  },
  "grok-bot:2026-12-16#54925e90": {
   "art": "files:photos.zip~12 files",
+  "grade": "no",
   "line": "Your Bot can list what's in a zip file without unpacking it.",
   "name": "Peek inside a zip"
  },
  "grok-bot:2026-12-16#5d810240": {
   "art": "shop:Concert tonight~Get tickets",
+  "grade": "maybe",
   "line": "Ask for movies, concerts or games near you and book in one click.",
-  "name": "Find and buy tickets"
+  "name": "Find and buy tickets",
+  "why": "Nice demo, but it depends on where viewers live."
  },
  "grok-bot:2026-12-16#61f812fc": {
   "art": "ask:Turn drafts off?~Yes~No",
+  "grade": "no",
   "line": "Your Bot shows a card and changes it only when you tap.",
   "name": "Turn drafts on or off by asking"
  },
@@ -4026,16 +4774,19 @@
  },
  "grok-bot:2026-12-16#7eddbbde": {
   "art": "cube:Cross-section",
+  "grade": "no",
   "line": "Slice a model to look inside and pin a comment there.",
   "name": "Cut open a 3D model"
  },
  "grok-bot:2026-12-16#874ae073": {
   "art": "talk:Sales Bot~Support Bot",
+  "grade": "no",
   "line": "One team Bot can message another, and managers can rename them.",
   "name": "Team Bots in Slack team up"
  },
  "grok-bot:2026-12-16#8c4e02ea": {
   "art": "bell:Team Bot~New reply",
+  "grade": "no",
   "line": "The desktop app notifies you, and solo teams can have team Bots.",
   "name": "Told when a team Bot replies"
  },
@@ -4046,16 +4797,19 @@
  },
  "grok-bot:2026-12-16#a60a2aab": {
   "art": "ask:Security key press?~Send anyway~Cancel",
+  "grade": "no",
   "line": "Asks before sending if you touched your key by accident.",
   "name": "Security key slip catcher"
  },
  "grok-bot:2026-12-16#b96a49a3": {
   "art": "list:Page~App~Skill",
+  "grade": "no",
   "line": "Fold a long list back to its first page.",
   "name": "Show less in Library"
  },
  "grok-bot:2026-12-16#d5af1f17": {
   "art": "pick:Ubuntu~Blank machine",
+  "grade": "no",
   "line": "A Bot can start a cloud agent without any repository.",
   "name": "Agents on Ubuntu or blank"
  },
@@ -4066,6 +4820,7 @@
  },
  "grok-bot:2026-12-16#e586856b": {
   "art": "pr:New homepage~Open",
+  "grade": "no",
   "line": "A link shows title, status and changed lines right in chat.",
   "name": "Pull request cards"
  },
@@ -4076,16 +4831,20 @@
  },
  "grok-bot:2026-12-18#07830937": {
   "art": "click:Point at this",
+  "grade": "no",
   "line": "Pick something on your screen and it stays attached to your message.",
-  "name": "Point and Chat in the menu"
+  "name": "Point and Chat in the menu",
+  "why": "Same as \"Point and Chat on Mac\" of 11 December."
  },
  "grok-bot:2026-12-18#1a538556": {
   "art": "files:template.docx~logo.png",
+  "grade": "no",
   "line": "Skills can hold files you can open, edit and roll back.",
   "name": "Files inside a skill"
  },
  "grok-bot:2026-12-18#43bcb8c8": {
   "art": "doc:Notes~Add to chat",
+  "grade": "no",
   "line": "Select text on the web version and send it to your message.",
   "name": "Add selected text to chat"
  },
@@ -4096,6 +4855,7 @@
  },
  "grok-bot:2026-12-18#74b69ca3": {
   "art": "chat:Make me a travel Bot~Created",
+  "grade": "no",
   "line": "It can create one on your own account.",
   "name": "Ask a team Bot for a new Bot"
  },
@@ -4106,53 +4866,67 @@
  },
  "grok-bot:2026-12-18#852599df": {
   "art": "pick:Windows~macOS~Ubuntu",
+  "grade": "no",
   "line": "Cloud agents can run on Windows or macOS, and fetch files from your drive.",
   "name": "Agents on Windows and Mac"
  },
  "grok-bot:2026-12-18#8c8dc880": {
   "art": "chat:The server is down~On it",
+  "grade": "no",
   "line": "A Bot can act on posts that don't mention it, once an admin agrees.",
   "name": "Listens to a whole Teams channel"
  },
  "grok-bot:2026-12-18#a727fe7e": {
   "art": "pic:Caption",
+  "grade": "no",
   "line": "Press a picture to see it large with its caption.",
   "name": "Full-screen pictures in Pages"
  },
  "grok-bot:2026-12-18#bed4b232": {
   "art": "memo:How I invoice~My writing style",
+  "grade": "maybe",
   "line": "Tell it how you like things done and it saves that as a skill.",
-  "name": "Your Bot learns skills"
+  "name": "Your Bot learns skills",
+  "why": "Teaching it once is a good story, but many bots do it now."
  },
  "grok-bot:2026-12-18#d05d2fb0": {
   "art": "voice:Read aloud~♪",
+  "grade": "no",
   "line": "Open a reply's menu and let your Bot read it to you.",
   "name": "Read replies aloud"
  },
  "grok-bot:2026-12-18#e3056181": {
   "art": "memo:Brand guide~Price list",
+  "grade": "maybe",
   "line": "Hand it a link, file or text to remember, and remove it later.",
-  "name": "Give your Bot background"
+  "name": "Give your Bot background",
+  "why": "Makes every answer better. Not much to see."
  },
  "grok-bot:2026-12-20#22d85408": {
   "art": "ask:Erase computer?~Erase~Cancel",
+  "grade": "no",
   "line": "Wipe your Bot's computer and start fresh from Settings.",
   "name": "Erase the Bot's computer"
  },
  "grok-bot:2026-12-20#5fca9a2a": {
   "art": "talk:Your Bot~Research Bot",
+  "grade": "yes",
   "line": "Your Bot can read what your other Bots did and pass a task on.",
-  "name": "Bots hand work to each other"
+  "name": "Bots hand work to each other",
+  "why": "RoboNuggets showed bots passing work to each other. Feels like having a team."
  },
  "grok-bot:2026-12-20#7132a9b1": {
   "art": "menu:@not~Notion · Connect",
+  "grade": "no",
   "line": "Type @ and an app's name, and connect it right there.",
   "name": "Connect apps as you type"
  },
  "grok-bot:2026-12-20#7ddeafea": {
   "art": "chat:@Bot summarize this~Here's the summary",
+  "grade": "maybe",
   "line": "Write @Bot in any thread and your own Bot answers there.",
-  "name": "Tag your Bot in Slack"
+  "name": "Tag your Bot in Slack",
+  "why": "Strong for teams in Slack."
  },
  "grok-bot:2026-12-20#97008dbe": {
   "inside": true,
@@ -4161,68 +4935,85 @@
  },
  "grok-bot:2026-12-20#9aab4c11": {
   "art": "team:@Bot~Ana's Bot~Ben's Bot",
+  "grade": "no",
   "line": "When several people tag @Bot in a thread, each one's own Bot replies.",
   "name": "Everyone gets their own Bot"
  },
  "grok-bot:2026-12-20#a130cf7a": {
   "art": "voice:Voice clip~Got it",
+  "grade": "no",
   "line": "Your Bot listens to voice messages and notices edits.",
   "name": "Hears voice clips in Slack"
  },
  "grok-bot:2026-12-20#dcc8bfe2": {
   "art": "team:Bot~Ana~Ben~Cy",
+  "grade": "maybe",
   "line": "Your Bot can message several teammates and collect their answers.",
-  "name": "Asks your team for you"
+  "name": "Asks your team for you",
+  "why": "It collects answers from your team. Good for a business audience."
  },
  "grok-bot:2026-12-20#e0f0251a": {
   "art": "chat:Any news today?~Three things",
+  "grade": "no",
   "line": "Message your Bot one-on-one, without leaving Slack.",
   "name": "DM your Bot in Slack"
  },
  "grok-bot:2026-12-20#e6ca1cf4": {
   "art": "bell:Bot~Still want this?",
+  "grade": "maybe",
   "line": "In Slack, your Bot finds the right teammate and nudges you when it goes quiet.",
-  "name": "It follows up for you"
+  "name": "It follows up for you",
+  "why": "A good story about an assistant that remembers. Slack only."
  },
  "grok-build:android-v0.4.0#0b0d8db4": {
   "art": "phone:Grok Build~On Android",
+  "grade": "maybe",
   "line": "The coding app is now on Android, in beta.",
-  "name": "Grok Build on Android"
+  "name": "Grok Build on Android",
+  "why": "A mention if you cover the phone apps."
  },
  "grok-build:desktop-v3.31#00cc9a49": {
   "art": "hand:Chat~Project",
+  "grade": "no",
   "line": "Also side chats.",
   "name": "Add any chat to a Project"
  },
  "grok-build:desktop-v3.31#124681b5": {
   "art": "memo:Prefers dark mode~Short titles",
+  "grade": "no",
   "line": "A line shows each saved preference.",
   "name": "See what it remembered"
  },
  "grok-build:desktop-v3.31#2082d5b5": {
   "art": "undo:Work resumed",
+  "grade": "no",
   "line": "They pick up where they were when you quit.",
   "name": "Agents continue after a restart"
  },
  "grok-build:desktop-v3.31#2305f75b": {
   "art": "list:Header~Footer~Login",
+  "grade": "no",
   "line": "Listed in one tab.",
   "name": "All of an agent's pull requests"
  },
  "grok-build:desktop-v3.31#23c49f8c": {
   "art": "list:To do~Doing~Done",
+  "grade": "no",
   "line": "Every new Project tracks its tasks from the start.",
   "name": "Projects with a task list"
  },
  "grok-build:desktop-v3.31#30439358": {
   "art": "speed:Before~Now",
+  "grade": "no",
   "line": "No setup needed for the cloud.",
   "name": "Projects start right away"
  },
  "grok-build:desktop-v3.31#3a417078": {
   "art": "share:Project~Teammates",
+  "grade": "maybe",
   "line": "Teammates get their own chat and shared context.",
-  "name": "Share a Project"
+  "name": "Share a Project",
+  "why": "Good for teams that build together."
  },
  "grok-build:desktop-v3.31#586d2cc5": {
   "inside": true,
@@ -4231,36 +5022,44 @@
  },
  "grok-build:desktop-v3.31#66aeac60": {
   "art": "ask:Delete agent?~Delete~Keep",
+  "grade": "no",
   "line": "Its helpers and side chats go too.",
   "name": "Delete an agent completely"
  },
  "grok-build:desktop-v3.31#77f6c138": {
   "art": "split:Preview tab~Kept tab",
+  "grade": "no",
   "line": "The next pull request replaces it, unless you double-click.",
   "name": "Temporary tabs"
  },
  "grok-build:desktop-v3.31#812a3871": {
   "art": "menu:@~Tuesday's chat~Launch plan",
+  "grade": "no",
   "line": "Give the agent another chat as background.",
   "name": "Mention old chats in the cloud"
  },
  "grok-build:desktop-v3.31#848eaca2": {
   "art": "click:Pick this button",
+  "grade": "maybe",
   "line": "Works inside embedded previews too.",
-  "name": "Pick more things in Design mode"
+  "name": "Pick more things in Design mode",
+  "why": "Point at a thing and change it. For people who build websites."
  },
  "grok-build:desktop-v3.31#96053ccd": {
   "art": "voice:Add a dark mode~Sent",
+  "grade": "no",
   "line": "Press Enter while talking and it all gets sent.",
   "name": "Dictate and send"
  },
  "grok-build:desktop-v3.31#a5e84ea5": {
   "art": "chart:Your chart",
+  "grade": "no",
   "line": "Copy, download or add them to the chat.",
   "name": "Charts in full size"
  },
  "grok-build:desktop-v3.31#b7219e03": {
   "art": "pr:Description~Open",
+  "grade": "no",
   "line": "Opens on the description, with tidy menus.",
   "name": "Cleaner pull request tab"
  },
@@ -4271,26 +5070,31 @@
  },
  "grok-build:desktop-v3.31#c2e5b525": {
   "art": "menu:/~code-review~debug",
+  "grade": "no",
   "line": "/code-review and others show up everywhere.",
   "name": "Commands in cloud chats"
  },
  "grok-build:desktop-v3.31#d12288e5": {
   "art": "ask:2 of 3 answered~Skip rest~Back",
+  "grade": "no",
   "line": "Answers you picked are still sent.",
   "name": "Skip only what's left"
  },
  "grok-build:desktop-v3.31#d44937be": {
   "art": "pr:Edit description~Saved",
+  "grade": "no",
   "line": "Change the description and save.",
   "name": "Edit pull request text"
  },
  "grok-build:desktop-v3.31#d8ff3154": {
   "art": "split:Library~Tasks",
+  "grade": "no",
   "line": "Keep files and tasks open side by side.",
   "name": "Library in its own tab"
  },
  "grok-build:desktop-v3.31#d9237ebf": {
   "art": "pick:Match~Custom",
+  "grade": "no",
   "line": "Same as the lead agent, or another one.",
   "name": "Pick the workers' model"
  },
@@ -4301,61 +5105,73 @@
  },
  "grok-build:desktop-v3.31#e9f6927a": {
   "art": "ask:Build failed~Fix and rebuild~Details",
+  "grade": "no",
   "line": "A failed setup shows what broke, with a fix button.",
   "name": "Fix and rebuild"
  },
  "grok-build:desktop-v3.33#25c7ca0f": {
   "art": "words:Olá~Hej~Hola",
+  "grade": "no",
   "line": "Portuguese, Swedish and others, switched instantly.",
   "name": "Even more languages"
  },
  "grok-build:desktop-v3.33#2c86281f": {
   "art": "lock:API keys",
+  "grade": "no",
   "line": "Keys for AWS and Azure have their own cards.",
   "name": "A page for cloud API keys"
  },
  "grok-build:desktop-v3.33#3380913b": {
   "art": "split:Same draft~Same draft",
+  "grade": "no",
   "line": "Your draft shows up wherever the chat is open.",
   "name": "Chats match in every window"
  },
  "grok-build:desktop-v3.33#51e55e5f": {
   "art": "find:that blue logo~Found in 1 chat",
+  "grade": "no",
   "line": "Find an old chat by something you remember from it.",
   "name": "Search what was said"
  },
  "grok-build:desktop-v3.33#5e42adf7": {
   "art": "play:Recording",
+  "grade": "no",
   "line": "Thumbnails with length, and a full player.",
   "name": "Watch videos in chat"
  },
  "grok-build:desktop-v3.33#75bd2128": {
   "art": "keys:F2~",
+  "grade": "no",
   "line": "Resize panels and rename terminals from the keyboard.",
   "name": "Works without a mouse"
  },
  "grok-build:desktop-v3.33#7e7ec252": {
   "art": "link:Plugin skill~Your mode",
+  "grade": "no",
   "line": "Your own modes can use skills from plugins.",
   "name": "Plugin skills in custom modes"
  },
  "grok-build:desktop-v3.33#9b6f93ac": {
   "art": "list:Website~App~Videos",
+  "grade": "no",
   "line": "Pin them in their own section and keep open files with you.",
   "name": "Tidier Projects"
  },
  "grok-build:desktop-v3.33#9d5a818b": {
   "art": "pr:Redesign~Viewed",
+  "grade": "no",
   "line": "Mark whole folders as viewed and hover links for details.",
   "name": "Faster pull request reviews"
  },
  "grok-build:desktop-v3.33#cb473c39": {
   "art": "keys:Cmd~/",
+  "grade": "no",
   "line": "Cmd+/ switches models, Up edits your last message.",
   "name": "Quick keys in the message box"
  },
  "grok-build:desktop-v3.33#f779abbb": {
   "art": "files:Any folder~notes.txt",
+  "grade": "no",
   "line": "No Git repository needed.",
   "name": "Start a chat in any folder"
  },
@@ -4366,208 +5182,255 @@
  },
  "grok-build:desktop-v3.34#220b8d7f": {
   "art": "diff:index.html",
+  "grade": "no",
   "line": "Colored bars mark the lines you edited.",
   "name": "See what changed in a file"
  },
  "grok-build:desktop-v3.34#24e9f361": {
   "art": "pr:Merge request~Open",
+  "grade": "no",
   "line": "Your team's own merge requests open in the pull request tab.",
   "name": "Self-hosted GitLab in the app"
  },
  "grok-build:desktop-v3.34#55c65e20": {
   "art": "hand:Your changes~New agent",
+  "grade": "no",
   "line": "A new agent copy starts with your current changes.",
   "name": "Bring your unsaved work along"
  },
  "grok-build:desktop-v3.34#60ce4b13": {
   "art": "hand:Laptop~Desktop",
+  "grade": "no",
   "line": "Your chat list looks the same on every computer.",
   "name": "Sidebar follows you"
  },
  "grok-build:desktop-v3.34#63d7dd48": {
   "art": "click:Mini preview",
+  "grade": "no",
   "line": "Watch in a corner, and drag it wherever you like.",
   "name": "Floating Computer Use preview"
  },
  "grok-build:desktop-v3.34#689fef7c": {
   "art": "chat:Make this chat blue~Done",
+  "grade": "no",
   "line": "Ask for a new icon or color for a chat.",
   "name": "Agents change a chat's look"
  },
  "grok-build:desktop-v3.34#7c422b81": {
   "art": "react:Looks great~👏",
+  "grade": "maybe",
   "line": "You react to the agent and it reacts to you.",
-  "name": "Emoji reactions both ways"
+  "name": "Emoji reactions both ways",
+  "why": "Fun, but it doesn't do much."
  },
  "grok-build:desktop-v3.34#97efc637": {
   "art": "chat:Love this version~Reply",
+  "grade": "no",
   "line": "Hover a message, also a teammate's, to reply or copy.",
   "name": "Reply to any message in a Project"
  },
  "grok-build:desktop-v3.34#b2255575": {
   "art": "keys:Alt~Z",
+  "grade": "no",
   "line": "Press Alt+Z to see long lines without scrolling.",
   "name": "Wrap long lines"
  },
  "grok-build:desktop-v3.34#cabc820d": {
   "art": "chat:🔗 New homepage~Opened",
+  "grade": "no",
   "line": "Paste a link and see its title, or paste as plain text.",
   "name": "Links become chips"
  },
  "grok-build:desktop-v3.34#d273c335": {
   "art": "term:npm run dev~Restored",
+  "grade": "no",
   "line": "Reopen the app and see what was there before.",
   "name": "Terminals come back"
  },
  "grok-build:desktop-v3.34#f861db96": {
   "art": "pic:Draw here",
+  "grade": "maybe",
   "line": "Reply to pictures and videos from the full-screen view.",
-  "name": "Draw on an image and send it"
+  "name": "Draw on an image and send it",
+  "why": "Show, don't tell. Good in a Grok Build video."
  },
  "grok-build:desktop-v3.35#22c283f1": {
   "art": "web:new-name~Your app",
+  "grade": "no",
   "line": "Pick a new web address for a published app.",
   "name": "Change your app's address"
  },
  "grok-build:desktop-v3.35#2a1b6741": {
   "art": "spark:New icon",
+  "grade": "no",
   "line": "A fresh Liquid Glass look on macOS 26.",
   "name": "New Mac icon"
  },
  "grok-build:desktop-v3.35#3b1b4dc6": {
   "art": "menu:/~/our-release~/our-style",
+  "grade": "no",
   "line": "Commands your team adds show up when you type /.",
   "name": "Team commands in the menu"
  },
  "grok-build:desktop-v3.35#3cbce380": {
   "art": "chat:About this table…~Got it",
+  "grade": "no",
   "line": "Quote just one table, diagram or code block.",
   "name": "Reply to any part"
  },
  "grok-build:desktop-v3.35#4050c11b": {
   "art": "meter:Extra usage~40",
+  "grade": "no",
   "line": "Allow extra usage and cap it per month.",
   "name": "Set your own spending limit"
  },
  "grok-build:desktop-v3.35#7ad4fe57": {
   "art": "pick:Notice~Silent~Open it",
+  "grade": "no",
   "line": "Choose what happens when your app opens a local web page.",
   "name": "Quieter port messages"
  },
  "grok-build:desktop-v3.35#7df12fc7": {
   "art": "hand:Project~My computer",
+  "grade": "no",
   "line": "Start one on a computer you connected.",
   "name": "Run project agents on your machine"
  },
  "grok-build:desktop-v3.35#7f82be40": {
   "art": "menu:!~Fix header~New footer",
+  "grade": "no",
   "line": "Type ! to pick one of your merge requests.",
   "name": "GitLab merge requests in chat"
  },
  "grok-build:desktop-v3.35#825548af": {
   "art": "bell:New review~Agent is on it",
+  "grade": "no",
   "line": "Comments and approvals wake the cloud agent.",
   "name": "Agents follow Bitbucket reviews"
  },
  "grok-build:desktop-v3.35#952b49af": {
   "art": "pic:Open",
+  "grade": "no",
   "line": "Images grow open from where they sit, and you can right-click them anywhere.",
   "name": "Smoother image viewer"
  },
  "grok-build:desktop-v3.35#a3f0be0e": {
   "art": "doc:x² + y² = z²~",
+  "grade": "no",
   "line": "Math shows properly in Markdown files.",
   "name": "Equations in notes"
  },
  "grok-build:desktop-v3.35#d7bec75f": {
   "art": "files:website~+ Add folder",
+  "grade": "no",
   "line": "Add or remove folders with a right-click.",
   "name": "Edit workspace folders"
  },
  "grok-build:desktop-v3.35#efe1b408": {
   "art": "doc:Notes.md~Edit here",
+  "grade": "no",
   "line": "Change a Markdown file right where you read it.",
   "name": "Edit notes in the preview"
  },
  "grok-build:desktop-v3.36#073fb334": {
   "art": "web:yourapp~Link preview",
+  "grade": "no",
   "line": "Published apps can hold large files and show a picture when you share the link.",
   "name": "Bigger files and link previews"
  },
  "grok-build:desktop-v3.36#2a3461ed": {
   "art": "click:Your Windows app",
+  "grade": "yes",
   "line": "Agents can see and control your Windows apps from a chat, like they do on Mac.",
-  "name": "Computer Use on Windows"
+  "name": "Computer Use on Windows",
+  "why": "The agent uses your Windows apps by itself. You see the mouse move."
  },
  "grok-build:desktop-v3.36#2b844558": {
   "art": "bell:Triggers~Waiting for 1 event",
+  "grade": "no",
   "line": "A Triggers pill shows the timers and events a chat waits on.",
   "name": "See what a chat is waiting for"
  },
  "grok-build:desktop-v3.36#5b734428": {
   "art": "menu:#~#launch~#design",
+  "grade": "no",
   "line": "Type # in the message box to point the agent at a Slack channel.",
   "name": "Mention Slack channels"
  },
  "grok-build:desktop-v3.36#5c394006": {
   "art": "list:Tests~Build~Merge",
+  "grade": "no",
   "line": "A cloud agent waits quietly until all checks pass, then carries on.",
   "name": "Agents wait for checks"
  },
  "grok-build:desktop-v3.36#696b5070": {
   "art": "pick:website~app~docs",
+  "grade": "no",
   "line": "When an agent works in several repositories, choose which one you look at.",
   "name": "Pick a repository in Changes"
  },
  "grok-build:desktop-v3.36#714ccc7c": {
   "art": "words:Ciao~Hallo~Merhaba",
+  "grade": "no",
   "line": "The app now speaks Italian, Dutch, Russian, Turkish and Traditional Chinese.",
   "name": "Five new languages"
  },
  "grok-build:desktop-v3.36#7aae831a": {
   "art": "voice:Walk me through the plan~Sure, step one",
+  "grade": "yes",
   "line": "Start a call right away and talk through a plan with the agent.",
-  "name": "Voice calls from an empty chat"
+  "name": "Voice calls from an empty chat",
+  "why": "Voice was the favorite in your own video. This is Grok's version for building."
  },
  "grok-build:desktop-v3.36#7acb7401": {
   "art": "pick:Private~Team",
+  "grade": "no",
   "line": "Switch a cloud chat between just you and your team from its header.",
   "name": "Private or Team chat"
  },
  "grok-build:desktop-v3.36#7f6d8518": {
   "art": "keys:Cmd~F",
+  "grade": "no",
   "line": "Press Cmd+F to search a pull request, or quote text from it into chat.",
   "name": "Search inside pull requests"
  },
  "grok-build:desktop-v3.36#86f7a834": {
   "art": "find:that pricing idea~Found in Tuesday's chat",
+  "grade": "maybe",
   "line": "Ask about something you discussed before and the agent finds it by itself.",
-  "name": "It searches your old chats"
+  "name": "It searches your old chats",
+  "why": "Good for people who build every day."
  },
  "grok-build:desktop-v3.36#8ea737ff": {
   "art": "ask:Run this hook?~Allow~Skip",
+  "grade": "no",
   "line": "Automatic scripts from a repository now need your OK first.",
   "name": "Hooks ask before they run"
  },
  "grok-build:desktop-v3.36#96d9c267": {
   "art": "split:Preview~Source",
+  "grade": "no",
   "line": "HTML files show as the finished page, with a switch to the code.",
   "name": "Web pages open as pages"
  },
  "grok-build:desktop-v3.36#9cb2b8ab": {
   "art": "files:brief.pdf~photo.png",
+  "grade": "no",
   "line": "Drag tasks, pull requests and folders where you need them, and reorder images.",
   "name": "Drag almost anything into chat"
  },
  "grok-build:desktop-v3.36#af9f14c6": {
   "art": "react:Done!~🎉",
+  "grade": "no",
   "line": "Use and react with your team's custom emoji in chats.",
   "name": "Your team's Slack emoji"
  },
  "grok-build:desktop-v3.36#e19847b1": {
   "art": "board:Diagram~Start~Finish",
+  "grade": "maybe",
   "line": "Click a diagram to open it big, zoom in, draw on it or copy it.",
-  "name": "Full-screen diagrams"
+  "name": "Full-screen diagrams",
+  "why": "Visual and handy for explaining things."
  },
  "grok-build:ios-v1.19.0#03a6af43": {
   "inside": true,
@@ -4576,41 +5439,50 @@
  },
  "grok-build:ios-v1.19.0#123043d1": {
   "art": "phone:Your project~3 working",
+  "grade": "no",
   "line": "See how many agents are working.",
   "name": "Project on your Lock Screen"
  },
  "grok-build:ios-v1.19.0#47188455": {
   "art": "undo:Draft restored",
+  "grade": "no",
   "line": "Your draft is back when you reopen the app.",
   "name": "Unsent text is kept"
  },
  "grok-build:ios-v1.19.0#5401b48e": {
   "art": "bell:Input Needed~Worker 2",
+  "grade": "no",
   "line": "The Working pill says when an agent waits for input.",
   "name": "See who needs you"
  },
  "grok-build:ios-v1.19.0#5949dbc5": {
   "art": "list:To do 3~Doing 2~Done 5",
+  "grade": "no",
   "line": "A Tasks pill shows how many are open, on iPhone.",
   "name": "Open tasks at a glance"
  },
  "grok-build:ios-v1.19.0#5e4d9de6": {
   "art": "voice:Start the footer~Sent",
+  "grade": "maybe",
   "line": "Talk to any worker, and hear when a task is really sent.",
-  "name": "Voice calls follow the project"
+  "name": "Voice calls follow the project",
+  "why": "Talk to your agents while walking. Needs Grok Build Projects."
  },
  "grok-build:ios-v1.19.0#6dffcbe5": {
   "art": "lock:Private repo",
+  "grade": "no",
   "line": "Says it when you create one.",
   "name": "Who can see a private repo"
  },
  "grok-build:ios-v1.19.0#c3e07ecf": {
   "art": "pick:Squash~Merge~Rebase",
+  "grade": "no",
   "line": "Squash, merge or rebase from your phone.",
   "name": "Choose how to merge"
  },
  "grok-build:ios-v1.19.0#c89850cc": {
   "art": "voice:Fix the header~Send",
+  "grade": "no",
   "line": "One tap stops and sends.",
   "name": "Send while dictating"
  },
@@ -4661,11 +5533,13 @@
  },
  "grok-build:origin-v2026-11-09#c04ef9d4": {
   "art": "pr:Draft idea~Draft",
+  "grade": "no",
   "line": "Pull requests can open as drafts again.",
   "name": "Drafts are back"
  },
  "grok-build:origin-v2026-11-09#e603bd8b": {
   "art": "speed:Before~Now",
+  "grade": "no",
   "line": "Shows right away when you return.",
   "name": "Faster review inbox"
  },
@@ -4681,16 +5555,19 @@
  },
  "grok-build:v1.0.74#00f252a0": {
   "art": "talk:Helper 1~Helper 2",
+  "grade": "no",
   "line": "Messages show sender and receiver.",
   "name": "Who helpers talk to"
  },
  "grok-build:v1.0.74#240fbc25": {
   "art": "click:Open helper",
+  "grade": "no",
   "line": "Opens it, also on remote computers.",
   "name": "Click a helper's name"
  },
  "grok-build:v1.0.74#6fc2ad8e": {
   "art": "ask:Blocked: see why~Allow~Deny",
+  "grade": "no",
   "line": "Approval cards show the reason.",
   "name": "Why it was blocked"
  },
@@ -4731,11 +5608,13 @@
  },
  "grok-build:v1.0.74#b2dbb228": {
   "art": "speed:Before~Now",
+  "grade": "no",
   "line": "Uses less power while helpers run.",
   "name": "Lighter on your computer"
  },
  "grok-build:v1.0.74#b4589d79": {
   "art": "keys:Shift~Enter",
+  "grade": "no",
   "line": "Shift+Enter works there.",
   "name": "New line in VS Code"
  },
@@ -4756,11 +5635,13 @@
  },
  "grok-build:v1.0.74#ccb27b9b": {
   "art": "menu:@~/Desktop~photo.png~notes.md",
+  "grade": "no",
   "line": "Type a path outside your project.",
   "name": "Mention any file"
  },
  "grok-build:v1.0.74#dcd25a8a": {
   "art": "doc:Quote~Copy",
+  "grade": "no",
   "line": "A button for the whole thing.",
   "name": "Copy a quote"
  },
@@ -4771,6 +5652,7 @@
  },
  "grok-build:v1.0.75#008fd0b4": {
   "art": "keys:Cmd~↑ ↓",
+  "grade": "no",
   "line": "Of your whole message.",
   "name": "Jump to start or end"
  },
@@ -4781,6 +5663,7 @@
  },
  "grok-build:v1.0.75#5679f6d4": {
   "art": "chat:\"this part\"~Quoted",
+  "grade": "no",
   "line": "Ctrl+L adds the selected text.",
   "name": "Quote into your message"
  },
@@ -4791,6 +5674,7 @@
  },
  "grok-build:v1.0.75#81b2d2a2": {
   "art": "chat:typing…~",
+  "grade": "no",
   "line": "The message box takes over.",
   "name": "Just start typing"
  },
@@ -4821,6 +5705,7 @@
  },
  "grok-build:v1.0.75#e7f891d7": {
   "art": "keys:←~",
+  "grade": "no",
   "line": "From any session.",
   "name": "Left opens the dashboard"
  },
@@ -4851,6 +5736,7 @@
  },
  "grok-build:v1.0.77#eaaeb80d": {
   "art": "keys:Ctrl~L",
+  "grade": "no",
   "line": "Ctrl+L works in more places.",
   "name": "Redraw the screen"
  },
@@ -4866,11 +5752,13 @@
  },
  "grok-build:v1.0.78#88764782": {
   "art": "menu:@~/~notes.md~photo.png",
+  "grade": "no",
   "line": "Change an @ file without retyping.",
   "name": "Edit file mentions"
  },
  "grok-build:v1.0.78#cf1aed56": {
   "art": "menu:@app.js:42~Line 42",
+  "grade": "no",
   "line": "Add a line number to an @ mention.",
   "name": "Point to a line"
  },
@@ -4881,6 +5769,7 @@
  },
  "grok-build:v1.0.79#08a2f46d": {
   "art": "switch:Auto-review~",
+  "grade": "no",
   "line": "The message bar shows the mode.",
   "name": "Blue means auto-review"
  },
@@ -4896,6 +5785,7 @@
  },
  "grok-build:v1.0.79#32a1b5f2": {
   "art": "bell:Turn finished~2 still running",
+  "grade": "no",
   "line": "Shown at the end of a turn.",
   "name": "What's still running"
  },
@@ -4946,6 +5836,7 @@
  },
  "grok-build:v1.0.79#bf1583f4": {
   "art": "undo:Rewind",
+  "grade": "no",
   "line": "Goes back without reloading everything.",
   "name": "Faster rewind"
  },
@@ -4961,6 +5852,7 @@
  },
  "grok-build:v1.0.79#fb328ae5": {
   "art": "term:/vim-mode all~Vim is on",
+  "grade": "no",
   "line": "Turn it on with /vim-mode all.",
   "name": "Full Vim typing"
  },
@@ -5096,6 +5988,7 @@
  },
  "grok-build:v1.0.82#2bade305": {
   "art": "keys:Ctrl~O",
+  "grade": "no",
   "line": "Press Ctrl+O.",
   "name": "Copy the last reply"
  },
@@ -5136,6 +6029,7 @@
  },
  "grok-build:v1.0.82#dc4be87a": {
   "art": "keys:Enter~",
+  "grade": "no",
   "line": "Enter opens or closes them.",
   "name": "Fold long messages"
  },
@@ -5191,6 +6085,7 @@
  },
  "grok-build:v1.0.85#06d30f9d": {
   "art": "term:/skills invoice~Found",
+  "grade": "no",
   "line": "Type /skills and its name.",
   "name": "Find a skill by name"
  },
@@ -5201,11 +6096,13 @@
  },
  "grok-build:v1.0.85#38363fa2": {
   "art": "keys:Ctrl~C",
+  "grade": "no",
   "line": "With Ctrl+C.",
   "name": "Cancel a waiting clean-up"
  },
  "grok-build:v1.0.85#54f2b71e": {
   "art": "hand:Helper~Main agent",
+  "grade": "no",
   "line": "Even when they run out of turns.",
   "name": "Helpers return their work"
  },
@@ -5241,6 +6138,7 @@
  },
  "grok-build:v1.0.85#9eea7bcb": {
   "art": "bell:Grok Build~A question for you",
+  "grade": "no",
   "line": "Questions and plans notify you too.",
   "name": "More alerts from the terminal"
  },
@@ -5256,6 +6154,7 @@
  },
  "grok-build:v1.0.85#bdabfc7c": {
   "art": "menu:/rename <title>~/model <name>",
+  "grade": "no",
   "line": "See what to type after a command.",
   "name": "Command hints"
  },
@@ -5266,6 +6165,7 @@
  },
  "grok-build:v1.0.85#d151aed6": {
   "art": "find:pricing page~Session found",
+  "grade": "no",
   "line": "/resume looks through the text as you type.",
   "name": "Search inside sessions"
  },
@@ -5371,6 +6271,7 @@
  },
  "grok-build:v1.0.86#637c115b": {
   "art": "click:Double-click",
+  "grade": "no",
   "line": "Folds or opens it.",
   "name": "Double-click a thought"
  },
@@ -5441,6 +6342,7 @@
  },
  "grok-build:v1.0.86#dfcc55db": {
   "art": "web:example.com~Open",
+  "grade": "no",
   "line": "In your own messages too.",
   "name": "Clickable links you typed"
  },
@@ -5456,6 +6358,7 @@
  },
  "grok-build:v1.0.87#0a697cd1": {
   "art": "bell:Microphone blocked~Allow Terminal",
+  "grade": "no",
   "line": "Names the app that needs permission.",
   "name": "Microphone help on Mac"
  },
@@ -5486,11 +6389,13 @@
  },
  "grok-build:v1.0.87#ba74e7ff": {
   "art": "doc:Conversation~Selected",
+  "grade": "no",
   "line": "Selecting skips tool steps.",
   "name": "Copy only the conversation"
  },
  "grok-build:v1.0.87#f85c742a": {
   "art": "ask:Delete session?~Yes~No",
+  "grade": "no",
   "line": "In the minimal session list.",
   "name": "Asks before deleting"
  },
@@ -5546,6 +6451,7 @@
  },
  "grok-build:v1.0.88#71145392": {
   "art": "clock:Next run~Check the site",
+  "grade": "no",
   "line": "See when a repeating task runs again.",
   "name": "Next run shown in /tasks"
  },
@@ -5581,6 +6487,7 @@
  },
  "grok-build:v1.0.88#a3c836bf": {
   "art": "bell:Microphone blocked~Open settings",
+  "grade": "no",
   "line": "Tells you where to allow it.",
   "name": "Microphone help on Windows"
  },
@@ -5591,6 +6498,7 @@
  },
  "grok-build:v1.0.88#a8ab4677": {
   "art": "menu:/help~/docs~/release-notes",
+  "grade": "no",
   "line": "/help and /docs open there too.",
   "name": "Help from the dashboard"
  },
@@ -5661,6 +6569,7 @@
  },
  "grok-build:v1.0.88#fadae2f5": {
   "art": "ask:Limit reached~Switch to Auto~Wait",
+  "grade": "no",
   "line": "At a limit, the exact settings are shown.",
   "name": "See what you switch to"
  },
@@ -5696,11 +6605,13 @@
  },
  "grok-build:v1.0.89#571a79ea": {
   "art": "keys:Ctrl~W",
+  "grade": "no",
   "line": "Ctrl+W works in dashboard boxes.",
   "name": "Delete a word"
  },
  "grok-build:v1.0.89#a4d5ac26": {
   "art": "doc:workflow.js~Search",
+  "grade": "no",
   "line": "Press Enter to view and search it.",
   "name": "Read a workflow's file"
  },
@@ -5711,6 +6622,7 @@
  },
  "grok-build:v1.0.89#e03254ee": {
   "art": "term:/rename Landing page~Renamed",
+  "grade": "no",
   "line": "/rename works from the dashboard.",
   "name": "Rename without opening"
  },
@@ -5731,6 +6643,7 @@
  },
  "grok-build:v1.0.89#f4df56ca": {
   "art": "menu:/models~Grok~New model",
+  "grade": "no",
   "line": "Type /models to load new ones.",
   "name": "Refresh the model list"
  },
@@ -5761,6 +6674,7 @@
  },
  "grok-build:v1.0.90#5f822e44": {
   "art": "bell:Goal paused~No progress in 3 rounds",
+  "grade": "no",
   "line": "After three rounds without progress, it tells you why.",
   "name": "Why a goal stopped"
  },
@@ -5776,6 +6690,7 @@
  },
  "grok-build:v1.0.90#7d0ad4a8": {
   "art": "menu:/mcps~Reconnect~Permissions",
+  "grade": "no",
   "line": "Choose new permissions from /mcps.",
   "name": "Reconnect hosted tools"
  },
@@ -5796,6 +6711,7 @@
  },
  "grok-build:v1.0.90#e0ad92cb": {
   "art": "chat:No, use the old one~Understood",
+  "grade": "no",
   "line": "The helper's answer shows in the main chat.",
   "name": "Say no with a reason"
  },
@@ -5811,6 +6727,7 @@
  },
  "grok-build:v1.0.91#3f9fbf25": {
   "art": "keys:Ctrl~[ ]",
+  "grade": "no",
   "line": "Also new empty ones.",
   "name": "Switch between all sessions"
  },
@@ -5831,6 +6748,7 @@
  },
  "grok-build:v1.0.91#bcdcecd9": {
   "art": "keys:↑~↓",
+  "grade": "no",
   "line": "Move through the menu directly.",
   "name": "Arrow keys on the start screen"
  },
@@ -5856,16 +6774,19 @@
  },
  "grok-build:v1.0.92#630be790": {
   "art": "pic:Pasted",
+  "grade": "no",
   "line": "Works through tmux too.",
   "name": "Paste images over remote"
  },
  "grok-build:v1.0.92#99d8ee83": {
   "art": "files:report.html~Open",
+  "grade": "no",
   "line": "Links to files on your computer open.",
   "name": "Click local files"
  },
  "grok-build:v1.0.93#417a8f8c": {
   "art": "web:localhost~Open",
+  "grade": "no",
   "line": "Open them without expanding.",
   "name": "Links in folded steps"
  },
@@ -5886,11 +6807,13 @@
  },
  "grok-build:v1.0.94#22eb87ab": {
   "art": "ask:Run command?~Yes~Always",
+  "grade": "no",
   "line": "You're asked less often, with clearer choices.",
   "name": "Fewer permission questions"
  },
  "grok-build:v1.0.94#3f41c59b": {
   "art": "meter:Tokens this turn~60",
+  "grade": "no",
   "line": "Includes what tools used.",
   "name": "Honest token count"
  },
@@ -5906,11 +6829,13 @@
  },
  "grok-build:v1.0.94#afd9ce83": {
   "art": "bell:Review~See reason",
+  "grade": "no",
   "line": "Open the card to see the reason.",
   "name": "Why the review failed"
  },
  "grok-build:v1.0.94#b6133f85": {
   "art": "chat:Also fix the footer~On it",
+  "grade": "no",
   "line": "Enter sends the waiting message.",
   "name": "Send follow-ups at once"
  },
@@ -5936,6 +6861,7 @@
  },
  "grok-build:v1.0.95#3578ff38": {
   "art": "ask:Allow this?~Yes~No",
+  "grade": "no",
   "line": "You can't pick a hidden option by accident.",
   "name": "Safer small windows"
  },
@@ -5946,11 +6872,13 @@
  },
  "grok-build:v1.0.95#b9f60a15": {
   "art": "keys:Esc~",
+  "grade": "no",
   "line": "The dashboard names the Esc key.",
   "name": "Shows how to go back"
  },
  "grok-build:v1.0.95#e1bcc170": {
   "art": "term:/cd website~Now in website",
+  "grade": "no",
   "line": "New messages run where you moved to.",
   "name": "Right folder after /cd"
  },
@@ -5961,16 +6889,19 @@
  },
  "grok-build:v2.0.13#0a81d481": {
   "art": "list:Queued 1~Queued 2",
+  "grade": "no",
   "line": "Queued prompts show again.",
   "name": "Waiting messages reappear"
  },
  "grok-build:v2.0.13#0b7b4864": {
   "art": "menu:/model~Grok~New model",
+  "grade": "no",
   "line": "/model lists them right away.",
   "name": "New models show up sooner"
  },
  "grok-build:v2.0.13#1a028854": {
   "art": "bell:Helper~New message",
+  "grade": "no",
   "line": "A running helper is told when one arrives.",
   "name": "Helpers hear new messages"
  },
@@ -5981,11 +6912,13 @@
  },
  "grok-build:v2.0.13#2b5bf4b1": {
   "art": "board:Session~Open~Copy",
+  "grade": "no",
   "line": "Suggests making a copy instead.",
   "name": "Session already open hint"
  },
  "grok-build:v2.0.13#44ecd2c9": {
   "art": "bell:Plugin~Update failed",
+  "grade": "no",
   "line": "You see when an action failed.",
   "name": "Plugin failures leave a note"
  },
@@ -6001,6 +6934,7 @@
  },
  "grok-build:v2.0.13#76656206": {
   "art": "list:Original~Copy",
+  "grade": "no",
   "line": "Easier to find the right session.",
   "name": "Copies listed after the original"
  },
@@ -6016,6 +6950,7 @@
  },
  "grok-build:v2.0.13#a86599c6": {
   "art": "list:Now~Next~Later",
+  "grade": "no",
   "line": "Your next message opens on its own page.",
   "name": "Queued prompts start on top"
  },
@@ -6031,6 +6966,7 @@
  },
  "grok-build:v2.0.13#c154bc95": {
   "art": "chart:Copied table",
+  "grade": "no",
   "line": "Tables paste neatly into Outlook and Teams.",
   "name": "Copy tables properly"
  },
@@ -6041,6 +6977,7 @@
  },
  "grok-build:v2.0.13#d41c21aa": {
   "art": "pic:Kept",
+  "grade": "no",
   "line": "A copied session keeps images and files.",
   "name": "Copies keep pictures"
  },
@@ -6056,6 +6993,7 @@
  },
  "grok-build:v2.0.13#f17a3f50": {
   "art": "bell:Sign-in~Use another account",
+  "grade": "no",
   "line": "Tells you the reason and what to do.",
   "name": "Why sign-in failed"
  },
@@ -6066,21 +7004,25 @@
  },
  "grok-build:v2.0.15#24851804": {
   "art": "switch:Plan mode~",
+  "grade": "no",
   "line": "You go back to the permission mode you had before.",
   "name": "Leaving Plan mode"
  },
  "grok-build:v2.0.15#6c8db721": {
   "art": "keys:Ctrl~]",
+  "grade": "no",
   "line": "Ctrl+] works in more terminals.",
   "name": "Switch sessions with a key"
  },
  "grok-build:v2.0.15#72f0b0a0": {
   "art": "term:/loop~Running again",
+  "grade": "no",
   "line": "Repeat a task even without a Grok sign-in.",
   "name": "/loop works with API keys"
  },
  "grok-build:v2.0.15#a1712bc5": {
   "art": "find:Imported chat~Found",
+  "grade": "no",
   "line": "Even without a date.",
   "name": "Search finds imported sessions"
  },
@@ -6091,11 +7033,13 @@
  },
  "grok-build:v2.0.15#d6398a03": {
   "art": "meter:Memory used~88",
+  "grade": "no",
   "line": "Chats shrink in time so the work can go on.",
   "name": "Long turns don't run out"
  },
  "grok-build:v2.0.21#088d5ee2": {
   "art": "undo:Code restored",
+  "grade": "no",
   "line": "Going back finds the right starting point, even after switching branches.",
   "name": "Restore code correctly"
  },
@@ -6121,11 +7065,13 @@
  },
  "grok-build:v2.0.21#573a8075": {
   "art": "hand:Phone~Computer",
+  "grade": "no",
   "line": "Moves between devices handle open work and closed tabs better.",
   "name": "Smoother remote control"
  },
  "grok-build:v2.0.21#68be0ebc": {
   "art": "menu:/rc~Remote Control",
+  "grade": "no",
   "line": "/rc opens it right away.",
   "name": "Shortcut for Remote Control"
  },
@@ -6156,11 +7102,13 @@
  },
  "grok-build:v2.0.21#c324ad9a": {
   "art": "board:Session~Original~Copy",
+  "grade": "no",
   "line": "A copied session keeps its settings and shows up at once.",
   "name": "Forks keep your mode"
  },
  "grok-build:v2.0.21#e4550ac3": {
   "art": "pick:Team A~Team B",
+  "grade": "no",
   "line": "Switch teams without signing in again.",
   "name": "Pick your team at sign-in"
  },
@@ -6171,16 +7119,19 @@
  },
  "grok-build:v2.0.25#00c208d8": {
   "art": "keys:Ctrl~D",
+  "grade": "no",
   "line": "Ctrl+D asks if you want to quit, also inside menus and viewers.",
   "name": "Quit from anywhere"
  },
  "grok-build:v2.0.25#15cae613": {
   "art": "term:/session-info~Signed in with Grok",
+  "grade": "no",
   "line": "/session-info shows network rules and how you signed in.",
   "name": "More in session info"
  },
  "grok-build:v2.0.25#171ae359": {
   "art": "board:Session~Original~Copy",
+  "grade": "no",
   "line": "Start a copy of a session without stopping the first one.",
   "name": "Fork a session"
  },
@@ -6196,11 +7147,13 @@
  },
  "grok-build:v2.0.25#de13634b": {
   "art": "pic:Remote",
+  "grade": "no",
   "line": "Images and copy-paste work in Ghostty on a remote machine.",
   "name": "Pictures over remote Ghostty"
  },
  "grok-build:v2.0.25#e270b156": {
   "art": "ask:Run command?~Allow~Deny",
+  "grade": "no",
   "line": "Permission cards show the reviewer's notes again.",
   "name": "Review notes are back"
  },
@@ -6211,6 +7164,7 @@
  },
  "grok-build:v2.0.30#08bec34b": {
   "art": "pick:Low~Medium~High",
+  "grade": "no",
   "line": "The lowest thinking level shows only for Gemini models that have it.",
   "name": "Right effort choices for Gemini"
  },
@@ -6221,41 +7175,50 @@
  },
  "grok-build:v2.0.30#151f64ee": {
   "art": "term:/effort high cost~Effort high, mode cost",
+  "grade": "no",
   "line": "One command now sets how hard it thinks and which mode it uses.",
   "name": "Set effort and mode together"
  },
  "grok-build:v2.0.30#1a95ffa2": {
   "art": "list:Read files~Thought~Edited page",
+  "grade": "no",
   "line": "Opening a thought no longer breaks the group of steps around it.",
   "name": "Steadier activity groups"
  },
  "grok-build:v2.0.30#3bf36b6d": {
   "art": "team:Agent~Helper 1~Helper 2",
+  "grade": "maybe",
   "line": "Helper agents now show their messages and steps in their own view as they go.",
-  "name": "Watch helpers work live"
+  "name": "Watch helpers work live",
+  "why": "Interesting for people who run several agents."
  },
  "grok-build:v2.0.30#5f5b3ddf": {
   "art": "pr:Add login page~Merged",
+  "grade": "no",
   "line": "Links in chat show at a glance if a pull request is open, draft, merged or closed.",
   "name": "Colored pull request icons"
  },
  "grok-build:v2.0.30#6ae245a2": {
   "art": "pick:Session 1~Session 2~Session 3",
+  "grade": "no",
   "line": "The list lights up when you move through it, and the message box dims.",
   "name": "Dashboard focus"
  },
  "grok-build:v2.0.30#7b575dc9": {
   "art": "menu:/sessions~Yesterday's fix~Landing page",
+  "grade": "no",
   "line": "Type /sessions to pick an earlier session, same as /resume.",
   "name": "Open past sessions faster"
  },
  "grok-build:v2.0.30#c0532eea": {
   "art": "react:Ship it~👍",
+  "grade": "no",
   "line": "When the agent reacts to your message, you see it right below.",
   "name": "Reactions under your prompts"
  },
  "grok-build:v2.0.30#c99abfaf": {
   "art": "memo:Use blue buttons~Test on phone",
+  "grade": "no",
   "line": "You can write and change memory files again while memory is on.",
   "name": "Memory files editable again"
  },
@@ -6266,61 +7229,79 @@
  },
  "grok-build:v2.0.5#07cae910": {
   "art": "talk:Agent A~Agent B",
+  "grade": "maybe",
   "line": "Helpers steer each other, and you can step in.",
-  "name": "Agents message each other"
+  "name": "Agents message each other",
+  "why": "Agents that talk to each other. Your projects feature was the same idea."
  },
  "grok-build:v2.0.5#3006c78d": {
   "art": "pick:Grok~Claude~Gemini",
+  "grade": "yes",
   "line": "Use Claude, Gemini or GPT models next to Grok.",
-  "name": "Models from other companies"
+  "name": "Models from other companies",
+  "why": "Claude, GPT and Gemini in one tool. Simple to explain, and it saves switching."
  },
  "grok-build:v2.0.5#465e9c9a": {
   "art": "team:Workflow~Step 1~Step 2",
+  "grade": "maybe",
   "line": "Run many helpers with a small script.",
-  "name": "Write your own workflows"
+  "name": "Write your own workflows",
+  "why": "Powerful, but you have to write a script."
  },
  "grok-build:v2.0.5#5745e0fd": {
   "art": "spark:Grok Build 2.0",
+  "grade": "yes",
   "line": "The terminal app now combines Grok Build and Cursor's agent.",
-  "name": "Grok Build 2.0"
+  "name": "Grok Build 2.0",
+  "why": "The big relaunch: Cursor's agent and Grok Build in one."
  },
  "grok-build:v2.0.5#6aadd860": {
   "art": "pick:Grok~Cursor~API key",
+  "grade": "no",
   "line": "One clear list of options.",
   "name": "Choose how to sign in"
  },
  "grok-build:v2.0.5#9819b021": {
   "art": "list:Run 1~Run 2~Run 3",
+  "grade": "no",
   "line": "See old workflow runs again.",
   "name": "Reopen finished runs"
  },
  "grok-build:v2.0.5#9ce70183": {
   "art": "hand:Laptop~Cloud agent",
+  "grade": "maybe",
   "line": "Hand your open work over and close the laptop.",
-  "name": "Continue in the cloud"
+  "name": "Continue in the cloud",
+  "why": "Close the laptop and it goes on. Starts from the terminal."
  },
  "grok-build:v2.0.5#a4eabb9c": {
   "art": "doc:analysis.ipynb~Edited",
+  "grade": "no",
   "line": "Agents change Jupyter notebooks directly.",
   "name": "Edit notebooks"
  },
  "grok-build:v2.0.5#c3b806d6": {
   "art": "hand:Your phone~Your terminal",
+  "grade": "yes",
   "line": "Follow and approve your computer's session from iPhone.",
-  "name": "Control it from your phone"
+  "name": "Control it from your phone",
+  "why": "Your computer works, you approve from the couch."
  },
  "grok-build:v2.0.5#c7a938d6": {
   "art": "hand:Old app~Grok Build 2.0",
+  "grade": "no",
   "line": "Your settings, skills and sessions come along.",
   "name": "Move over from the old apps"
  },
  "grok-build:v2.0.5#cbe5cf27": {
   "art": "hand:Cursor chats~Grok Build",
+  "grade": "no",
   "line": "Bring your login and old chats with you.",
   "name": "Works with Cursor chats"
  },
  "grok-build:v2.0.5#ec7c8169": {
   "art": "menu:/~my-skill~summarize",
+  "grade": "no",
   "line": "They show in the / menu faster after start.",
   "name": "Skills load sooner"
  },
@@ -6331,11 +7312,13 @@
  },
  "grok-build:v2.0.6#16751cd6": {
   "art": "list:Original~Copy",
+  "grade": "no",
   "line": "The session a copy came from is listed again.",
   "name": "Dashboard finds originals"
  },
  "grok-build:v2.0.6#3142281d": {
   "art": "switch:Auto theme~",
+  "grade": "no",
   "line": "Light or dark is picked correctly more often.",
   "name": "Theme follows your terminal"
  },
@@ -6356,6 +7339,7 @@
  },
  "grok-build:v2.0.6#946426c4": {
   "art": "team:Agent~Helper~Its helper",
+  "grade": "no",
   "line": "Nested agents are shown under their parent.",
   "name": "Helpers of helpers"
  },
@@ -6366,6 +7350,7 @@
  },
  "grok-build:v2.0.6#975feeae": {
   "art": "list:Open now~Closed~Closed",
+  "grade": "no",
   "line": "Marked in the list.",
   "name": "See which sessions are open"
  },
@@ -6406,6 +7391,7 @@
  },
  "grok-build:v2.0.7#71b7d032": {
   "art": "web:sign-in link~Copied",
+  "grade": "no",
   "line": "Works better on remote computers.",
   "name": "Copy sign-in links easily"
  },
@@ -6436,6 +7422,7 @@
  },
  "grok-build:v2.0.9#28007ca3": {
   "art": "list:Old~Older~Latest reply",
+  "grade": "no",
   "line": "You land at the newest message.",
   "name": "Opens on the latest reply"
  },
@@ -6446,6 +7433,7 @@
  },
  "grok-build:v2.0.9#34b3fb80": {
   "art": "bell:Remote Control~Not available yet",
+  "grade": "no",
   "line": "Says when another computer can't be controlled yet.",
   "name": "Clearer remote messages"
  },
@@ -6456,6 +7444,7 @@
  },
  "grok-build:v2.0.9#394e6de4": {
   "art": "files:photo.png~notes.md",
+  "grade": "no",
   "line": "Images and files stay in a forked session.",
   "name": "Copies keep attachments"
  },
@@ -6486,6 +7475,7 @@
  },
  "grok-build:v2.0.9#50f0657b": {
   "art": "undo:Back to here",
+  "grade": "no",
   "line": "Opens on the message you selected.",
   "name": "Rewind to the right spot"
  },
@@ -6511,11 +7501,13 @@
  },
  "grok-build:v2.0.9#a005f59a": {
   "art": "term:grok generate-rule~Rule saved",
+  "grade": "no",
   "line": "Create project rules by answering questions.",
   "name": "Write a rule file step by step"
  },
  "grok-build:v2.0.9#af914095": {
   "art": "hand:Terminal~Cloud",
+  "grade": "no",
   "line": "Sending work to the cloud uploads far less.",
   "name": "Lighter cloud hand-offs"
  },
@@ -6536,11 +7528,13 @@
  },
  "grok-build:v2.0.9#f1ea9efd": {
   "art": "term:grok about~Version 2.0",
+  "grade": "no",
   "line": "Shows version, account and system details.",
   "name": "grok about"
  },
  "grok-build:web-v2026-11-09#0d7df211": {
   "art": "hand:Browser 1~Browser 2",
+  "grade": "no",
   "line": "Same look in every browser, and a resizable sidebar.",
   "name": "Theme follows your account"
  },
@@ -6571,6 +7565,7 @@
  },
  "grok-build:web-v2026-11-09#70135b23": {
   "art": "pr:Ready for review~Open",
+  "grade": "no",
   "line": "Ask an automation to skip the draft step.",
   "name": "Ready pull requests"
  },
@@ -6606,66 +7601,82 @@
  },
  "grok-build:web-v2026-11-09#e43f09b5": {
   "art": "meter:This week~55",
+  "grade": "no",
   "line": "The weekly meter shows what used it.",
   "name": "Usage by product"
  },
  "grok-build:web-v2026-11-09#ed44996a": {
   "art": "pr:Agent's work~Open",
+  "grade": "no",
   "line": "Cloud agents open one for each run.",
   "name": "A pull request every time"
  },
  "grok-build:web-v2026-11-12-announcement#059252c7": {
   "art": "team:Project~Task 1~Task 2",
+  "grade": "no",
   "line": "Plan and follow work from your browser.",
   "name": "Projects on the web"
  },
  "grok-build:web-v2026-11-12-announcement#1edcab45": {
   "art": "hand:Browser~iPhone",
+  "grade": "no",
   "line": "Start on the web, continue on desktop or iPhone.",
   "name": "Same work on every device"
  },
  "grok-build:web-v2026-11-12-announcement#23145a2a": {
   "art": "share:Project~Teammates",
+  "grade": "no",
   "line": "Invite teammates to the same tasks.",
   "name": "Team Projects on the web"
  },
  "grok-build:web-v2026-11-12-announcement#96785f68": {
   "art": "web:Grok Build~Agent working",
+  "grade": "maybe",
   "line": "Everything the desktop app does, nothing to install.",
-  "name": "Agents in any browser"
+  "name": "Agents in any browser",
+  "why": "Nothing to install. Good if your viewers are new to it."
  },
  "grok-build:web-v2026-11-30#c1c06103": {
   "art": "words:Hallo~Hola~Bonjour",
+  "grade": "no",
   "line": "German, Spanish, French, Japanese and more.",
   "name": "Grok Build web in more languages"
  },
  "grok:oct-03-2026#299d8070": {
   "art": "spark:Grok 4.7",
+  "grade": "maybe",
   "line": "A stronger model for coding and knowledge work.",
-  "name": "Grok 4.7"
+  "name": "Grok 4.7",
+  "why": "A new model, but from October. Old news by now."
  },
  "grok:oct-03-2026#b7ee5520": {
   "art": "web:grok.com~Your Bots",
+  "grade": "no",
   "line": "Your Bots appear in the sidebar, for more subscribers.",
   "name": "Grok Bot on grok.com"
  },
  "grok:sep-19-2026#e66e512c": {
   "art": "web:grok.com~Bot working",
+  "grade": "no",
   "line": "Bots keep working after you leave.",
   "name": "Grok Bot in the browser"
  },
  "openai:cl-20261104-chat-566": {
   "art": "spark:Dots",
+  "grade": "no",
   "line": "Your assistant keeps going between chats.",
   "name": "Dots at work and school"
  },
  "openai:cl-20261110-chat-576": {
   "art": "web:Your business~Claimed",
+  "grade": "maybe",
   "line": "Manage how your business shows in ChatGPT.",
-  "name": "Claim your business"
+  "name": "Claim your business",
+  "why": "Worth it for a business audience."
  },
  "openai:cl-20261110-chat-577": {
   "art": "gone:Standard Voice",
+  "grade": "no",
   "line": "Replaced by ChatGPT Voice on 11 December.",
   "name": "Old voice modes end soon"
  },
@@ -6676,11 +7687,14 @@
  },
  "openai:cl-20261113-chat-581": {
   "art": "shop:New sweater~Dot can buy",
+  "grade": "maybe",
   "line": "Your dot can go from finding something to buying it for you.",
-  "name": "ChatGPT Wallet"
+  "name": "ChatGPT Wallet",
+  "why": "Your dot pays after your OK. Not in every country."
  },
  "openai:cl-20261116-chat-584": {
   "art": "find:Latest evidence~3 sources",
+  "grade": "no",
   "line": "ChatGPT for Clinicians finds and cites evidence better.",
   "name": "Better medical search"
  },
@@ -6691,31 +7705,40 @@
  },
  "openai:cl-20261117-code-619": {
   "art": "spark:GPT-6.2",
+  "grade": "no",
   "line": "Astra for the hard projects, Sol for everyday work, in preview.",
   "name": "GPT-6.2 in Work and Codex"
  },
  "openai:cl-20261118-chat-616": {
   "art": "voice:See you at…~Typing live",
+  "grade": "maybe",
   "line": "Words appear while you're still talking.",
-  "name": "Live Dictation"
+  "name": "Live Dictation",
+  "why": "Pleasant to use, short to tell."
  },
  "openai:cl-20261118-chat-617": {
   "art": "chart:Month-end",
+  "grade": "no",
   "line": "Match transactions and prepare month-end reports.",
   "name": "Accounting helper"
  },
  "openai:cl-20261119-chat-612": {
   "art": "phone:ChatGPT~Your dot",
+  "grade": "maybe",
   "line": "Your dot gets a tab, and you pin your favorites.",
-  "name": "New ChatGPT mobile app"
+  "name": "New ChatGPT mobile app",
+  "why": "Everyone will see the new app, but there's not much to do with it."
  },
  "openai:cl-20261119-chat-613": {
   "art": "chart:Health",
+  "grade": "maybe",
   "line": "On Android, desktop and with your dot.",
-  "name": "Health in more places"
+  "name": "Health in more places",
+  "why": "Good if health is a topic for you."
  },
  "openai:cl-20261119-chat-614": {
   "art": "spark:Dots",
+  "grade": "no",
   "line": "Business members in the US can make one.",
   "name": "Dots for small teams"
  },
@@ -6726,56 +7749,72 @@
  },
  "openai:cl-20261120-chat-610": {
   "art": "deck:Your Space",
+  "grade": "yes",
   "line": "Make interactive pages and presentations and invite others.",
-  "name": "ChatGPT Space on Plus"
+  "name": "ChatGPT Space on Plus",
+  "why": "Interactive pages that update themselves, like Claude's artifacts but in ChatGPT."
  },
  "openai:cl-20261123-chat-652": {
   "art": "spark:GPT-6.2",
+  "grade": "no",
   "line": "Better at detailed instructions.",
   "name": "GPT-6.2 in chat"
  },
  "openai:cl-20261130-chat-606": {
   "art": "shop:Live music~Tickets",
+  "grade": "maybe",
   "line": "Search concerts, sports and shows, and follow the ticket link.",
-  "name": "Find live events"
+  "name": "Find live events",
+  "why": "Nice demo, but apps did this before."
  },
  "openai:cl-20261201-chat-604": {
   "art": "shop:Tonight 8 PM~Tickets",
+  "grade": "no",
   "line": "See what's playing nearby and compare showtimes.",
   "name": "Find movies"
  },
  "openai:cl-20261201-chat-605": {
   "art": "shop:Gift card~Buy",
+  "grade": "no",
   "line": "Get digital gift cards right in ChatGPT, in the US.",
   "name": "Buy gift cards"
  },
  "openai:cl-20261202-chat-600": {
   "art": "spark:Dots",
+  "grade": "yes",
   "line": "Your own ongoing assistant, now for more people and countries.",
-  "name": "Dots on Plus"
+  "name": "Dots on Plus",
+  "why": "ChatGPT's own assistant that works ahead for you, now on the cheaper plan."
  },
  "openai:cl-20261202-chat-601": {
   "art": "phone:ChatGPT~Pinned tabs",
+  "grade": "no",
   "line": "Pin your favorite features to the bottom bar.",
   "name": "New mobile app layout"
  },
  "openai:cl-20261202-chat-602": {
   "art": "lock:1Password",
+  "grade": "maybe",
   "line": "ChatGPT and your dot can use logins from 1Password.",
-  "name": "Sign in with 1Password"
+  "name": "Sign in with 1Password",
+  "why": "Takes away the fear of giving AI your passwords. Needs 1Password."
  },
  "openai:cl-20261202-chat-603": {
   "art": "link:Salesforce~ChatGPT",
+  "grade": "no",
   "line": "Sales, marketing and revenue work inside ChatGPT.",
   "name": "Salesforce in ChatGPT"
  },
  "openai:cl-20261203-chat-596": {
   "art": "chart:Tax estimate",
+  "grade": "maybe",
   "line": "Gather your papers and get an estimate for tax season.",
-  "name": "Tax Checkup"
+  "name": "Tax Checkup",
+  "why": "Right on time for tax season, but US only."
  },
  "openai:cl-20261203-chat-597": {
   "art": "doc:My plugin~Edit",
+  "grade": "no",
   "line": "Change one instruction without starting a chat.",
   "name": "Edit plugins in ChatGPT"
  },
@@ -6786,43 +7825,58 @@
  },
  "openai:cl-20261204-chat-594": {
   "art": "chat:Thanks!~Tab ⇥ Add tests too",
+  "grade": "maybe",
   "line": "See an idea for your reply and press Tab to use it.",
-  "name": "Suggested next message"
+  "name": "Suggested next message",
+  "why": "Small and nice. One Tab press."
  },
  "openai:cl-20261208-chat-653": {
   "art": "mail:Book this trip~To: your dot",
+  "grade": "no",
   "line": "Give your dot its own address and send it tasks.",
-  "name": "Email your dot"
+  "name": "Email your dot",
+  "why": "Same as \"Email your dot\" of 15 December."
  },
  "openai:cl-20261208-chat-654": {
   "art": "doc:3-bed listing~Draft ready",
+  "grade": "no",
   "line": "Prepare listings, compare properties and draft follow-ups.",
   "name": "Real estate helper"
  },
  "openai:cl-20261209-chat-656": {
   "art": "chart:Lab results",
+  "grade": "maybe",
   "line": "Connect lab results to see changes, and find healthcare appointments.",
-  "name": "Lab results and doctor visits"
+  "name": "Lab results and doctor visits",
+  "why": "Useful, but personal, and US only."
  },
  "openai:cl-20261210-chat-657": {
   "art": "shop:Your design~Order",
+  "grade": "maybe",
   "line": "Turn an image you made into a gift or merch.",
-  "name": "Buy your ChatGPT designs"
+  "name": "Buy your ChatGPT designs",
+  "why": "A fun one: a design becomes a real mug or shirt."
  },
  "openai:cl-20261211-apip-665": {
   "art": "spark:GPT-6.3 Astra",
+  "grade": "yes",
   "line": "A new model for coding, visual design and research.",
-  "name": "GPT-6.3 Astra"
+  "name": "GPT-6.3 Astra",
+  "why": "The biggest OpenAI model launch in this list. Most channels you follow covered it."
  },
  "openai:cl-20261211-apip-666": {
   "art": "play:Watching…",
+  "grade": "yes",
   "line": "GPT-6.3 Astra can look through a video and replay the parts it needs.",
-  "name": "Video understanding"
+  "name": "Video understanding",
+  "why": "Drop in a video and ask about it. Useful for every creator."
  },
  "openai:cl-20261211-chat-669": {
   "art": "gone:Advanced Voice",
+  "grade": "no",
   "line": "Advanced and Standard Voice are gone. ChatGPT Voice replaces them.",
-  "name": "Old voice modes retired"
+  "name": "Old voice modes retired",
+  "why": "Same as \"Better voice, video and screen sharing\" of 18 December."
  },
  "openai:cl-20261214-chat-673": {
   "inside": true,
@@ -6831,11 +7885,14 @@
  },
  "openai:cl-20261215-chat-674": {
   "art": "mail:Can you handle this?~To: your dot",
+  "grade": "maybe",
   "line": "Give your dot tasks by email, or CC it on a thread.",
-  "name": "Email your dot"
+  "name": "Email your dot",
+  "why": "Forward an email and it's done. Only for people with a dot."
  },
  "openai:cl-20261215-chat-675": {
   "art": "voice:Read aloud~♪",
+  "grade": "no",
   "line": "ChatGPT reads to you with improved voices.",
   "name": "Nicer read-aloud voices"
  },
@@ -6846,8 +7903,10 @@
  },
  "openai:cl-20261217-chat-680": {
   "art": "watch:New from your dot",
+  "grade": "maybe",
   "line": "Read messages, dictate a reply or start a call from your wrist.",
-  "name": "Your dot on Apple Watch"
+  "name": "Your dot on Apple Watch",
+  "why": "Nice, but only for people who already have a dot."
  },
  "openai:cl-20261217-chat-682": {
   "inside": true,
@@ -6856,32 +7915,41 @@
  },
  "openai:cl-20261217-chat-683": {
   "art": "phone:ChatGPT~Lights off",
+  "grade": "maybe",
   "line": "Ask ChatGPT on iPhone to set a reminder, an alarm or switch off lights.",
-  "name": "Reminders, lights and alarms"
+  "name": "Reminders, lights and alarms",
+  "why": "Your voice turns the lights off. Siri does that too, so it needs a twist."
  },
  "openai:cl-20261218-chat-681": {
   "art": "voice:What's on my screen?~Looks like a chart",
+  "grade": "yes",
   "line": "ChatGPT Voice runs on the new Live 1.2. Video and screen sharing come with paid plans.",
-  "name": "Better voice, video and screen sharing"
+  "name": "Better voice, video and screen sharing",
+  "why": "Nate Herk's video on this did well: it sees through your camera while you talk."
  },
  "openai:cl-20261218-chat-684": {
   "art": "gone:Intel Mac",
+  "grade": "no",
   "line": "ChatGPT and Codex for Intel Macs stop getting support on 15 January.",
   "name": "Older Intel Macs lose support"
  },
  "openai:cl-20261222-chat-686": {
   "art": "chart:Fund data",
+  "grade": "no",
   "line": "New built-in data for researching companies and funds, no extra subscription.",
   "name": "More company and fund data"
  },
  "openai:cl-20261222-chat-687": {
   "art": "chart:Company screener",
+  "grade": "no",
   "line": "Screen companies and work on financial documents right from your inbox.",
   "name": "Finance tools in ChatGPT"
  },
  "openai:cl-20261222-chat-688": {
   "art": "voice:Let's launch Friday~Action: launch Friday",
+  "grade": "yes",
   "line": "With everyone's OK, it transcribes the meeting and picks out what to do next.",
-  "name": "Your dot listens in on meetings"
+  "name": "Your dot listens in on meetings",
+  "why": "Meeting notes without a bot in the call. The Claude and Grok versions were both in videos."
  }
 }

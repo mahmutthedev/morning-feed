@@ -115,6 +115,7 @@
  "anthropics/claude-code": "Anthropic's coding agent. It understands your codebase and writes, explains and ships code from plain requests.",
  "anthropics/claude-code-action": "Anthropic's own tool for putting Claude to work inside GitHub. Mention @claude on a task or a proposed code change and it answers questions, reviews the code or makes the fix itself.",
  "anthropics/skills": "Anthropic's own collection of skills for Claude, and a good place to see how a skill is written.",
+ "artemnovitckii/claude-animation-skills": "Sixteen skills for Claude Code that turn a one-line idea into a finished short animation, in styles such as The Sims, Minecraft, Vox or Kurzgesagt. Needs no footage or editing app, and everything is made on your own computer.",
  "beautifulrem/forge-neo-remi": "An app for making AI images on your own computer, based on Forge Neo, a version of the popular Stable Diffusion web interface. It adds a new design that also works on phones and a job queue that survives restarts.",
  "bex-co/beancount-io": "Bookkeeping kept in a plain text file you own, with reports, a phone app and a command-line tool. AI agents can record transactions and do the books for you.",
  "bharinosha/t3code": "Says it lets you control Claude Code and Codex from your phone or another computer. T3 Code is the name of a well-known app from pingdotgg. Be careful: this looks like a copy, not the original.",

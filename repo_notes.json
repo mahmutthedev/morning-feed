@@ -18,6 +18,7 @@
  "BitterSecurity/Decepticon": "An AI agent for security teams that attacks a system on its own, the way a real attacker would, to find its weak spots.",
  "Bndrwe/bob": "A small 3D engine for AI agents. You say what you want, and the agent writes a script, fixes its mistakes and hands you a model, picture or video.",
  "Callout-Studio/meet-callout-studio-video": "A step-by-step guide, with all the files, to how a computer science student made a motion graphics launch video with Claude. It uses Remotion, a tool that makes videos from code, plus ElevenLabs for the voice and Final Cut Pro for the edit.",
+ "CheshireMew/character-3d": "An add-on skill that lets an AI assistant turn a drawing of a character into an editable 3D model in Blender, the free 3D program. It can also compare a model with the original art, fix chosen parts and make it move.",
  "Comfy-Org/ComfyUI": "The main tool for making AI images, video, 3D and audio on your own computer, by connecting steps on a canvas.",
  "Companion-Inc/feynman": "An AI research assistant you run from the terminal. It searches scientific papers and the web, writes literature reviews with sources, compares a paper's claims with its code, and drafts papers.",
  "ComputerUseAgent/AutoCua": "A team of AI agents that uses your computer, browser and phone for you: it clicks through apps, browses the web and writes code on a separate screen, and asks you only for steps it can't do.",
